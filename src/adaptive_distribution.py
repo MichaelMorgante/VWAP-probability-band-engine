@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 import numpy as np
+import pandas as pd
 from scipy.special import ndtri
 from scipy.stats import t
 
@@ -325,3 +326,211 @@ def build_occupancy_snapshot(
         quantiles=quantiles,
         readiness_reason=reason,
     )
+
+
+def build_session_state(
+    prices,
+    seasonal_variance,
+    horizons,
+    lookback,
+):
+    """
+    Construct causal independent estimator state.
+
+    Prices are indexed by completed candle opening
+    timestamps.
+
+    The returned state is indexed by information
+    availability timestamps, one minute later.
+
+    The seasonal variance profile is predetermined
+    from earlier completed sessions. Its clock may
+    extend beyond the supplied price history.
+
+    No realised forward prices enter the estimates.
+    """
+
+    if (
+        not isinstance(lookback, (int, np.integer))
+        or lookback < 2
+    ):
+        raise ValueError(
+            "Lookback must be an integer of at least two."
+        )
+
+    horizons = tuple(horizons)
+
+    if (
+        not horizons
+        or len(set(horizons)) != len(horizons)
+        or any(
+            not isinstance(h, (int, np.integer))
+            or h <= 0
+            for h in horizons
+        )
+    ):
+        raise ValueError(
+            "Unique positive integer horizons required."
+        )
+
+    minute = pd.Timedelta(minutes=1)
+
+    prices = prices.astype(float).copy()
+
+    index = prices.index
+
+    if (
+        not isinstance(index, pd.DatetimeIndex)
+        or index.tz is None
+        or index.hasnans
+        or len(index) == 0
+        or not index.equals(index.floor("min"))
+        or index.has_duplicates
+        or not index.is_monotonic_increasing
+        or not (
+            index.to_series().diff().dropna()
+            .eq(minute).all()
+        )
+    ):
+        raise ValueError(
+            "Continuous chronological M1 prices required."
+        )
+
+    if not np.isfinite(prices.to_numpy()).all():
+        raise ValueError(
+            "Price observations must be finite."
+        )
+
+
+    # Local occupancy is independent of the
+    # historical predictive seasonal profile.
+    reference = prices.ewm(
+        span=lookback,
+        adjust=True,
+        min_periods=lookback,
+    ).mean()
+
+    changes = prices.diff()
+
+    state = pd.DataFrame({
+        "close": prices,
+        "reference": reference,
+        "residual": prices - reference.shift(1),
+    })
+
+    rolling_rms = np.sqrt(
+        changes.pow(2).rolling(
+            lookback,
+            min_periods=lookback,
+        ).mean()
+    )
+
+
+    # Predictive dispersion is unavailable until
+    # historical seasonal information exists.
+    normalised_rms = pd.Series(
+        np.nan,
+        index=index,
+        dtype=float,
+    )
+
+    profile = None
+
+    if seasonal_variance is not None:
+
+        profile = seasonal_variance.astype(
+            float
+        ).copy()
+
+        profile_index = profile.index
+
+        if (
+            not isinstance(
+                profile_index,
+                pd.DatetimeIndex,
+            )
+            or profile_index.tz is None
+            or profile_index.hasnans
+            or not profile_index.equals(
+                profile_index.floor("min")
+            )
+            or profile_index.has_duplicates
+            or not profile_index.is_monotonic_increasing
+            or not (
+                profile_index.to_series()
+                .diff().dropna().eq(minute).all()
+            )
+            or not index.isin(profile_index).all()
+        ):
+            raise ValueError(
+                "Invalid seasonal profile clock."
+            )
+
+        if (
+            not np.isfinite(profile.to_numpy()).all()
+            or not profile.gt(0).all()
+        ):
+            raise ValueError(
+                "Seasonal variance must be finite "
+                "and strictly positive."
+            )
+
+        current_variance = profile.reindex(index)
+
+        normalised_changes = (
+            changes / np.sqrt(current_variance)
+        )
+
+        normalised_rms = np.sqrt(
+            normalised_changes.pow(2).ewm(
+                span=lookback,
+                adjust=True,
+                min_periods=lookback,
+            ).mean()
+        )
+
+
+    state["normalised_rms"] = normalised_rms
+
+    state["seasonal_ready"] = (
+        profile is not None
+    )
+
+
+    for h in horizons:
+
+        # Horizon-specific naive Gaussian benchmarks.
+        state[f"naive_scale_{h}"] = (
+            np.sqrt(h) * rolling_rms
+        )
+
+        state[f"direct_scale_{h}"] = np.sqrt(
+            prices.diff(h).pow(2).rolling(
+                lookback,
+                min_periods=lookback,
+            ).mean()
+        )
+
+        state[f"base_scale_{h}"] = np.nan
+
+        if profile is not None:
+
+            # Only the predetermined seasonal clock
+            # is shifted forward, never realised prices.
+            future_variance = sum(
+                profile.shift(-step)
+                for step in range(1, h + 1)
+            )
+
+            state[f"base_scale_{h}"] = (
+                normalised_rms
+                * np.sqrt(
+                    future_variance.reindex(index)
+                )
+            )
+
+
+    state.index = index + minute
+    state.index.name = "origin_time"
+
+    return state

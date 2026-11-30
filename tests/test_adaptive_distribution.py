@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from scipy import stats
@@ -10,6 +11,7 @@ from src.adaptive_distribution import (
     prepare_innovation_shape,
     build_predictive_snapshot,
     build_occupancy_snapshot,
+    build_session_state
 )
 
 
@@ -384,3 +386,409 @@ def test_invalid_probability_order():
             probabilities=[0.95, 0.05],
             seasonal_ready=True,
         )
+
+
+@pytest.fixture
+def session_inputs():
+
+    index = pd.date_range(
+        ORIGIN,
+        periods=100,
+        freq="min",
+    )
+
+    rng = np.random.default_rng(42)
+
+    prices = pd.Series(
+        20000.0 + np.cumsum(
+            rng.normal(0, 10, len(index))
+        ),
+        index=index,
+    )
+
+    profile = pd.Series(
+        np.linspace(0.5, 2.0, len(index)),
+        index=index,
+    )
+
+    return prices, profile
+
+
+def test_session_state_prefix_invariance(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    full = build_session_state(
+        prices,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    prefix = build_session_state(
+        prices.iloc[:60],
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    pd.testing.assert_frame_equal(
+        full.iloc[:60],
+        prefix,
+        check_exact=False,
+        rtol=1e-12,
+        atol=1e-12,
+    )
+
+
+def test_future_price_perturbation(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    altered = prices.copy()
+    altered.iloc[60:] += 10000.0
+
+    original = build_session_state(
+        prices,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    changed = build_session_state(
+        altered,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    pd.testing.assert_frame_equal(
+        original.iloc[:60],
+        changed.iloc[:60],
+    )
+
+
+def test_occupancy_independent_of_seasonality(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    with_profile = build_session_state(
+        prices,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    without_profile = build_session_state(
+        prices,
+        None,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    columns = [
+        "close",
+        "reference",
+        "residual",
+    ]
+
+    pd.testing.assert_frame_equal(
+        with_profile[columns],
+        without_profile[columns],
+    )
+
+    assert without_profile[
+        "base_scale_1"
+    ].isna().all()
+
+    assert without_profile[
+        "base_scale_15"
+    ].isna().all()
+
+    assert without_profile[
+        "residual"
+    ].notna().any()
+
+
+def test_seasonal_variance_scaling_identity(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    original = build_session_state(
+        prices,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    rescaled = build_session_state(
+        prices,
+        7.0 * profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    # Multiplying the entire seasonal variance
+    # profile by a constant must cancel between
+    # normalisation and forecast rescaling.
+    np.testing.assert_allclose(
+        original[[
+            "base_scale_1",
+            "base_scale_15",
+        ]],
+        rescaled[[
+            "base_scale_1",
+            "base_scale_15",
+        ]],
+        rtol=1e-10,
+        atol=1e-10,
+        equal_nan=True,
+    )
+
+
+def test_constant_seasonality_reproduces_horizon_scaling(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    profile[:] = 1.0
+
+    state = build_session_state(
+        prices,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    common = state[
+        ["base_scale_1", "base_scale_15"]
+    ].dropna()
+
+    assert not common.empty
+
+    np.testing.assert_allclose(
+        common["base_scale_15"],
+        np.sqrt(15) * common["base_scale_1"],
+        rtol=1e-12,
+        atol=1e-12,
+    )
+
+
+def test_session_readiness_transitions(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    lookback = 20
+
+    state = build_session_state(
+        prices,
+        profile,
+        horizons=(1, 15),
+        lookback=lookback,
+    )
+
+    # Twenty prices initialise the local reference.
+    assert state["reference"].iloc[
+        :lookback - 1
+    ].isna().all()
+
+    assert np.isfinite(
+        state["reference"].iloc[lookback - 1]
+    )
+
+    # Twenty completed changes require 21 prices.
+    assert state["base_scale_1"].iloc[
+        :lookback
+    ].isna().all()
+
+    assert state["base_scale_1"].iloc[
+        lookback
+    ] > 0
+
+    # Twenty valid residuals require additional
+    # observations after reference initialisation.
+    for i in range(len(state)):
+
+        row = state.iloc[i]
+
+        snapshot = build_occupancy_snapshot(
+            origin_time=state.index[i],
+            reference=row["reference"],
+            residuals=state["residual"].iloc[:i + 1],
+            lookback=lookback,
+            probabilities=PROBABILITIES,
+        )
+
+        assert snapshot.ready == (
+            i >= 2 * lookback - 1
+        )
+
+
+def test_constant_prices_do_not_create_fake_dispersion(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    prices[:] = 20000.0
+
+    state = build_session_state(
+        prices,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    row = state.iloc[50]
+
+    snapshot = build_predictive_snapshot(
+        origin_time=state.index[50],
+        horizon_minutes=1,
+        model="A",
+        location=row["close"],
+        base_scale=row["base_scale_1"],
+        probabilities=PROBABILITIES,
+        seasonal_ready=True,
+    )
+
+    assert not snapshot.ready
+
+    assert snapshot.readiness_reason == (
+        "nonpositive_scale"
+    )
+
+
+def test_price_translation_invariance(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    original = build_session_state(
+        prices,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    translated = build_session_state(
+        prices + 5000,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    np.testing.assert_allclose(
+        translated["reference"],
+        original["reference"] + 5000,
+        rtol=0,
+        atol=1e-8,
+        equal_nan=True,
+    )
+
+    np.testing.assert_allclose(
+        translated[[
+            "residual",
+            "base_scale_1",
+            "base_scale_15",
+        ]],
+        original[[
+            "residual",
+            "base_scale_1",
+            "base_scale_15",
+        ]],
+        rtol=0,
+        atol=1e-8,
+        equal_nan=True,
+    )
+
+
+def test_session_rejects_missing_minute(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    incomplete = prices.drop(
+        prices.index[30]
+    )
+
+    with pytest.raises(ValueError):
+
+        build_session_state(
+            incomplete,
+            profile,
+            horizons=(1, 15),
+            lookback=20,
+        )
+
+
+def test_session_rejects_nonfinite_price(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    prices.iloc[30] = np.nan
+
+    with pytest.raises(ValueError):
+
+        build_session_state(
+            prices,
+            profile,
+            horizons=(1, 15),
+            lookback=20,
+        )
+
+
+def test_session_rejects_nonpositive_seasonal_variance(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    profile.iloc[30] = 0.0
+
+    with pytest.raises(ValueError):
+
+        build_session_state(
+            prices,
+            profile,
+            horizons=(1, 15),
+            lookback=20,
+        )
+
+
+def test_forecast_requires_complete_seasonal_horizon(
+    session_inputs,
+):
+
+    prices, profile = session_inputs
+
+    state = build_session_state(
+        prices,
+        profile,
+        horizons=(1, 15),
+        lookback=20,
+    )
+
+    assert state[
+        "base_scale_15"
+    ].iloc[-15:].isna().all()
+
+    assert state[
+        "base_scale_1"
+    ].iloc[-1:].isna().all()
+
+    assert state["reference"].iloc[-1] > 0
