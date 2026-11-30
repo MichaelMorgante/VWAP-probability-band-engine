@@ -346,3 +346,125 @@ def test_session_bootstrap_rejects_misaligned_index():
             replications=100,
             seed=42,
         )
+
+
+def test_session_bootstrap_default_block_equivalence():
+
+    values = pd.DataFrame({
+        "difference": [1.0, 2.0, 3.0, 10.0],
+    })
+
+    sessions = pd.Series(
+        ["A", "A", "A", "B"]
+    )
+
+    original = session_bootstrap_means(
+        values,
+        sessions,
+        replications=100,
+        seed=42,
+    )
+
+    explicit = session_bootstrap_means(
+        values,
+        sessions,
+        replications=100,
+        seed=42,
+        block_length=1,
+    )
+
+    pd.testing.assert_frame_equal(
+        original,
+        explicit,
+    )
+
+
+def test_moving_block_bootstrap():
+
+    values = pd.DataFrame({
+        "model_a": [1.0, 2.0, 4.0, 8.0, 16.0, 32.0],
+        "model_b": [2.0, 4.0, 8.0, 16.0, 32.0, 64.0],
+    })
+
+    sessions = pd.Series(
+        ["A", "A", "B", "C", "C", "D"]
+    )
+
+    replications = 100
+    seed = 42
+
+    actual = session_bootstrap_means(
+        values,
+        sessions,
+        replications=replications,
+        seed=seed,
+        block_length=3,
+    )
+
+    # Independently reconstruct sampled observations.
+    session_ids = ["A", "B", "C", "D"]
+
+    starts = np.random.default_rng(seed).integers(
+        0,
+        2,
+        size=(replications, 2),
+    )
+
+    expected = []
+
+    for first, second in starts:
+
+        sampled_sessions = (
+            session_ids[first:first + 3]
+            + session_ids[second:second + 3]
+        )[:4]
+
+        sampled_values = np.concatenate([
+            values.loc[
+                sessions.eq(session),
+                "model_a",
+            ].to_numpy()
+
+            for session in sampled_sessions
+        ])
+
+        expected.append(
+            sampled_values.mean()
+        )
+
+    np.testing.assert_allclose(
+        actual["model_a"],
+        expected,
+    )
+
+    np.testing.assert_allclose(
+        actual["model_b"],
+        2 * actual["model_a"],
+    )
+
+
+@pytest.mark.parametrize(
+    "block_length",
+    [0, -1, 1.5, 3],
+)
+def test_session_bootstrap_rejects_invalid_block_length(
+    block_length,
+):
+
+    values = pd.DataFrame({
+        "difference": [1.0, 2.0],
+    })
+
+    sessions = pd.Series(
+        ["A", "B"]
+    )
+
+    with pytest.raises(ValueError):
+
+        session_bootstrap_means(
+            values,
+            sessions,
+            replications=100,
+            seed=42,
+            block_length=block_length,
+        )

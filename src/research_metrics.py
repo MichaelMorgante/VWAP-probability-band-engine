@@ -185,15 +185,19 @@ def session_bootstrap_means(
     *,
     replications: int,
     seed: int,
+    block_length: int = 1,
 ):
     """
-    Observation-weighted complete-session bootstrap means.
+    Observation-weighted session bootstrap means.
 
     All columns use identical session draws, preserving
     paired comparisons across models and metrics.
 
-    Sessions are sampled independently with replacement.
-    Dependence between consecutive sessions is not modelled.
+    A block length of one reproduces independent
+    complete-session resampling.
+
+    Longer blocks preserve chronological dependence
+    within consecutive observed sessions.
     """
     if values.empty:
         raise ValueError(
@@ -240,6 +244,15 @@ def session_bootstrap_means(
             "At least two sessions required."
         )
 
+    if (
+        not isinstance(block_length, (int, np.integer))
+        or block_length < 1
+        or block_length > number_of_sessions
+    ):
+        raise ValueError(
+            "Invalid session bootstrap block length."
+        )
+
     session_totals = (
         values.groupby(
             session_labels,
@@ -251,11 +264,36 @@ def session_bootstrap_means(
 
     rng = np.random.default_rng(seed)
 
-    draws = rng.integers(
-        low=0,
-        high=number_of_sessions,
-        size=(replications, number_of_sessions),
-    )
+    if block_length == 1:
+
+        # Preserve the original Phase 2 bootstrap.
+        draws = rng.integers(
+            low=0,
+            high=number_of_sessions,
+            size=(replications, number_of_sessions),
+        )
+
+    else:
+
+        number_of_blocks = int(
+            np.ceil(
+                number_of_sessions / block_length
+            )
+        )
+
+        starts = rng.integers(
+            low=0,
+            high=number_of_sessions - block_length + 1,
+            size=(replications, number_of_blocks),
+        )
+
+        draws = (
+            starts[:, :, None]
+            + np.arange(block_length)
+        ).reshape(
+            replications,
+            -1,
+        )[:, :number_of_sessions]
 
     sampled_counts = (
         session_counts.to_numpy()[draws]
