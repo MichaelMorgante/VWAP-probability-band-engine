@@ -468,3 +468,106 @@ def test_session_bootstrap_rejects_invalid_block_length(
             seed=42,
             block_length=block_length,
         )
+
+from src.research_metrics import (
+    standardized_student_t_crps,
+    empirical_crps,
+)
+
+
+@pytest.mark.parametrize(
+    "nu",
+    [2.5, 4.0, 8.0, 30.0],
+)
+def test_student_t_crps_matches_integration(nu):
+
+    multiplier = np.sqrt((nu - 2) / nu)
+
+    distribution = stats.t(
+        df=nu,
+        scale=multiplier,
+    )
+
+    y = 1.3
+
+    left, _ = quad(
+        lambda x: distribution.cdf(x)**2,
+        -np.inf,
+        y,
+    )
+
+    right, _ = quad(
+        lambda x: distribution.sf(x)**2,
+        y,
+        np.inf,
+    )
+
+    actual = standardized_student_t_crps(
+        [y],
+        nu,
+    )[0]
+
+    assert actual == pytest.approx(
+        left + right,
+        rel=1e-8,
+        abs=1e-8,
+    )
+
+
+@pytest.mark.parametrize(
+    "nu",
+    [2.0, 1.0, np.nan, np.inf],
+)
+def test_student_t_crps_invalid_df(nu):
+
+    with pytest.raises(ValueError):
+
+        standardized_student_t_crps(
+            [0.0],
+            nu,
+        )
+
+
+def test_empirical_crps_matches_direct_formula():
+
+    sample = np.array([
+        -2.0, -1.0, 0.0, 0.0, 3.0,
+    ])
+
+    realised = np.array([
+        -3.0, -1.0, 0.0, 1.0, 5.0,
+    ])
+
+    expected = (
+        np.abs(
+            realised[:, None] - sample[None, :]
+        ).mean(axis=1)
+
+        - 0.5 * np.abs(
+            sample[:, None] - sample[None, :]
+        ).mean()
+    )
+
+    actual = empirical_crps(
+        realised,
+        sample,
+    )
+
+    np.testing.assert_allclose(
+        actual,
+        expected,
+        rtol=1e-12,
+        atol=1e-12,
+    )
+
+
+def test_empirical_crps_point_mass():
+
+    realised = np.array([
+        -2.0, 0.0, 1.0, 3.0,
+    ])
+
+    np.testing.assert_allclose(
+        empirical_crps(realised, [1.0]),
+        np.abs(realised - 1.0),
+    )

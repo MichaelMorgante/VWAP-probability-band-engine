@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from scipy import stats
+from scipy import stats, special
 
 
 def _matched_arrays(*values):
@@ -318,3 +318,90 @@ def session_bootstrap_means(
         )
 
     return pd.DataFrame(bootstrap_results)
+
+def standardized_student_t_crps(realised, degrees_of_freedom):
+    """
+    CRPS of a zero-mean, unit-variance Student's t
+    distribution.
+
+    Observations must already be expressed in
+    standardised innovation units.
+    """
+    realised, = _matched_arrays(realised)
+
+    nu = float(degrees_of_freedom)
+
+    if not np.isfinite(nu) or nu <= 2:
+        raise ValueError(
+            "Degrees of freedom must exceed two."
+        )
+
+    multiplier = np.sqrt((nu - 2) / nu)
+
+    x = realised / multiplier
+
+    constant = (
+        2 * np.sqrt(nu) / (nu - 1)
+        * np.exp(
+            special.betaln(0.5, nu - 0.5)
+            - 2 * special.betaln(0.5, nu / 2)
+        )
+    )
+
+    scores = multiplier * (
+        x * (2 * stats.t.cdf(x, df=nu) - 1)
+
+        + 2 * stats.t.pdf(x, df=nu)
+        * (nu + x**2) / (nu - 1)
+
+        - constant
+    )
+
+    return scores
+
+
+def empirical_crps(realised, historical_sample):
+    """
+    Exact CRPS of an equally weighted empirical
+    predictive distribution.
+
+    Uses sorted observations and cumulative sums
+    rather than constructing a pairwise distance matrix.
+    """
+    realised, = _matched_arrays(realised)
+
+    historical_sample, = _matched_arrays(
+        historical_sample
+    )
+
+    sample = np.sort(historical_sample)
+
+    n = len(sample)
+
+    cumulative = np.r_[
+        0.0,
+        np.cumsum(sample),
+    ]
+
+    counts = np.searchsorted(
+        sample,
+        realised,
+        side="right",
+    )
+
+    absolute_distance = (
+        realised * counts
+        - cumulative[counts]
+
+        + cumulative[-1]
+        - cumulative[counts]
+
+        - realised * (n - counts)
+    ) / n
+
+    pairwise_term = np.dot(
+        2 * np.arange(n) - n + 1,
+        sample,
+    ) / n**2
+
+    return absolute_distance - pairwise_term
