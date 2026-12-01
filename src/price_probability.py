@@ -7,6 +7,8 @@ semantics, including empirical atoms and explicit interval endpoints.
 
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from numbers import Integral
 import math
 
 from src.dynamic_distribution import (
@@ -339,3 +341,290 @@ class PriceDistribution:
                 self._standardise(realised)
             )
         )
+
+
+def _utc_datetime(value):
+    """Validate and normalise an information timestamp."""
+
+    if (
+        not isinstance(value, datetime)
+        or value.tzinfo is None
+        or value.utcoffset() is None
+    ):
+
+        raise ValueError(
+            "Timezone-aware datetime required."
+        )
+
+    return value.astimezone(timezone.utc)
+
+
+@dataclass(frozen=True)
+class ForecastProvenance:
+    """Estimation information associated with a predictive forecast.
+
+    The historical cutoff identifies when the latest observation
+    used in parameter estimation became available.
+
+    The scale multiplier is the complete correction applied to
+    the base predictive scale, not an additional correction.
+    """
+
+    estimation_policy: str
+    parameter_reference: str
+    history_available_through: datetime | None = None
+    base_scale: float | None = None
+    scale_multiplier: float | None = None
+
+    def __post_init__(self):
+
+        for name in (
+            "estimation_policy",
+            "parameter_reference",
+        ):
+
+            value = getattr(self, name)
+
+            if (
+                not isinstance(value, str)
+                or not value.strip()
+            ):
+
+                raise ValueError(
+                    f"Nonempty {name} required."
+                )
+
+        if self.history_available_through is not None:
+
+            object.__setattr__(
+                self,
+                "history_available_through",
+                _utc_datetime(
+                    self.history_available_through
+                ),
+            )
+
+        # A scale decomposition must be complete when supplied.
+        if (
+            (self.base_scale is None)
+            != (self.scale_multiplier is None)
+        ):
+
+            raise ValueError(
+                "Base scale and multiplier must be supplied together."
+            )
+
+        for name in (
+            "base_scale",
+            "scale_multiplier",
+        ):
+
+            value = getattr(self, name)
+
+            if value is not None:
+
+                value = float(value)
+
+                if (
+                    not math.isfinite(value)
+                    or value <= 0
+                ):
+
+                    raise ValueError(
+                        f"Positive finite {name} required."
+                    )
+
+                object.__setattr__(
+                    self,
+                    name,
+                    value,
+                )
+
+    @property
+    def reconstructed_scale(self):
+        """Predictive scale implied by the recorded decomposition."""
+
+        if self.base_scale is None:
+
+            return None
+
+        return (
+            self.base_scale
+            * self.scale_multiplier
+        )
+
+
+@dataclass(frozen=True)
+class PriceForecast:
+    """Terminal price distribution at a causal forecast origin.
+
+    Forecast origins denote completed-candle information
+    availability rather than candle-opening timestamps.
+
+    An unavailable forecast retains its readiness reason but
+    does not expose a usable predictive distribution.
+    """
+
+    origin_time: datetime
+    horizon_minutes: int
+    model: str
+    provenance: ForecastProvenance
+    price_distribution: PriceDistribution | None
+    readiness_reason: str = "ok"
+
+    def __post_init__(self):
+
+        origin = _utc_datetime(
+            self.origin_time
+        )
+
+        if (
+            origin.second != 0
+            or origin.microsecond != 0
+            or getattr(origin, "nanosecond", 0) != 0
+        ):
+
+            raise ValueError(
+                "Forecast origin must be aligned to an M1 boundary."
+            )
+
+        object.__setattr__(
+            self,
+            "origin_time",
+            origin,
+        )
+
+        if (
+            isinstance(self.horizon_minutes, bool)
+            or not isinstance(
+                self.horizon_minutes,
+                Integral,
+            )
+            or self.horizon_minutes <= 0
+        ):
+
+            raise ValueError(
+                "Positive integer forecast horizon required."
+            )
+
+        object.__setattr__(
+            self,
+            "horizon_minutes",
+            int(self.horizon_minutes),
+        )
+
+        if (
+            not isinstance(self.model, str)
+            or not self.model.strip()
+        ):
+
+            raise ValueError(
+                "Nonempty model identity required."
+            )
+
+        if not isinstance(
+            self.provenance,
+            ForecastProvenance,
+        ):
+
+            raise TypeError(
+                "Forecast provenance required."
+            )
+
+        if (
+            not isinstance(self.readiness_reason, str)
+            or not self.readiness_reason.strip()
+        ):
+
+            raise ValueError(
+                "Nonempty readiness reason required."
+            )
+
+        cutoff = (
+            self.provenance.history_available_through
+        )
+
+        if (
+            cutoff is not None
+            and cutoff > origin
+        ):
+
+            raise ValueError(
+                "Estimation history extends beyond forecast origin."
+            )
+
+        if self.ready:
+
+            if not isinstance(
+                self.price_distribution,
+                PriceDistribution,
+            ):
+
+                raise ValueError(
+                    "Ready forecast requires a price distribution."
+                )
+
+            reconstructed = (
+                self.provenance.reconstructed_scale
+            )
+
+            if (
+                reconstructed is not None
+                and not math.isclose(
+                    reconstructed,
+                    self.price_distribution.scale,
+                    rel_tol=1e-12,
+                    abs_tol=0.0,
+                )
+            ):
+
+                raise ValueError(
+                    "Predictive scale differs from its provenance."
+                )
+
+        elif self.price_distribution is not None:
+
+            raise ValueError(
+                "Unavailable forecast must not contain "
+                "a predictive distribution."
+            )
+
+    @property
+    def ready(self):
+        """Whether the predictive distribution is available."""
+
+        return self.readiness_reason == "ok"
+
+    @property
+    def target_time(self):
+        """Information-availability timestamp of the terminal target."""
+
+        return (
+            self.origin_time
+            + timedelta(
+                minutes=self.horizon_minutes
+            )
+        )
+
+    @property
+    def distribution_family(self):
+        """Identity of the retained innovation distribution."""
+
+        if not self.ready:
+
+            return None
+
+        return type(
+            self.price_distribution.distribution
+        ).__name__
+
+    def require_distribution(self):
+        """Return the predictive law or reject an unavailable query."""
+
+        if not self.ready:
+
+            raise RuntimeError(
+                f"Forecast unavailable: {self.readiness_reason}"
+            )
+
+        return self.price_distribution

@@ -1,6 +1,8 @@
 
 """Mathematical verification of price-space probability queries."""
 
+from dataclasses import FrozenInstanceError
+from datetime import datetime, timedelta, timezone
 import math
 
 import numpy as np
@@ -15,7 +17,11 @@ from src.dynamic_distribution import (
     TwoPieceStudentT,
 )
 
-from src.price_probability import PriceDistribution
+from src.price_probability import (
+    ForecastProvenance,
+    PriceDistribution,
+    PriceForecast,
+)
 
 
 def test_gaussian_price_transformation():
@@ -425,3 +431,313 @@ def test_empirical_density_is_undefined():
     with pytest.raises(TypeError):
 
         model.logpdf(20000.0)
+
+
+
+def _forecast_origin():
+
+    return datetime(
+        2025, 6, 10, 14, 30,
+        tzinfo=timezone.utc,
+    )
+
+
+def _forecast_provenance():
+
+    return ForecastProvenance(
+        estimation_policy="expanding_history",
+        parameter_reference="synthetic_reference",
+        history_available_through=(
+            _forecast_origin()
+            - timedelta(days=1)
+        ),
+        base_scale=40.0,
+        scale_multiplier=1.25,
+    )
+
+
+def test_forecast_retains_predictive_distribution():
+
+    distribution = PriceDistribution(
+        20000.0,
+        50.0,
+        TwoPieceStudentT(5.0),
+    )
+
+    forecast = PriceForecast(
+        origin_time=_forecast_origin(),
+        horizon_minutes=15,
+        model="C",
+        provenance=_forecast_provenance(),
+        price_distribution=distribution,
+    )
+
+    assert forecast.ready
+
+    assert forecast.require_distribution() is distribution
+
+    assert (
+        forecast.distribution_family
+        == "TwoPieceStudentT"
+    )
+
+    assert (
+        forecast.target_time
+        == _forecast_origin()
+        + timedelta(minutes=15)
+    )
+
+    assert (
+        forecast.require_distribution().cdf(20000)
+        == pytest.approx(0.5)
+    )
+
+    assert (
+        forecast.provenance.reconstructed_scale
+        == pytest.approx(50.0)
+    )
+
+
+def test_forecast_normalises_timezone():
+
+    local_origin = datetime(
+        2025, 6, 10, 10, 30,
+        tzinfo=timezone(
+            timedelta(hours=-4)
+        ),
+    )
+
+    forecast = PriceForecast(
+        origin_time=local_origin,
+        horizon_minutes=np.int64(15),
+        model="C",
+        provenance=_forecast_provenance(),
+        price_distribution=PriceDistribution(
+            20000,
+            50,
+            TwoPieceStudentT(5),
+        ),
+    )
+
+    assert (
+        forecast.origin_time
+        == _forecast_origin()
+    )
+
+    assert (
+        forecast.origin_time.tzinfo
+        == timezone.utc
+    )
+
+    assert type(forecast.horizon_minutes) is int
+
+
+@pytest.mark.parametrize(
+    "horizon",
+    [0, -1, 1.5, True, "15"],
+)
+def test_invalid_forecast_horizon(horizon):
+
+    with pytest.raises(ValueError):
+
+        PriceForecast(
+            origin_time=_forecast_origin(),
+            horizon_minutes=horizon,
+            model="C",
+            provenance=_forecast_provenance(),
+            price_distribution=PriceDistribution(
+                20000,
+                50,
+                Gaussian(),
+            ),
+        )
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        datetime(2025, 6, 10, 14, 30),
+
+        datetime(
+            2025, 6, 10, 14, 30, 1,
+            tzinfo=timezone.utc,
+        ),
+
+        datetime(
+            2025, 6, 10, 14, 30, 0, 1,
+            tzinfo=timezone.utc,
+        ),
+    ],
+)
+def test_invalid_forecast_origin(origin):
+
+    with pytest.raises(ValueError):
+
+        PriceForecast(
+            origin_time=origin,
+            horizon_minutes=15,
+            model="C",
+            provenance=_forecast_provenance(),
+            price_distribution=PriceDistribution(
+                20000,
+                50,
+                Gaussian(),
+            ),
+        )
+
+
+def test_forecast_rejects_future_estimation_history():
+
+    provenance = ForecastProvenance(
+        estimation_policy="expanding_history",
+        parameter_reference="synthetic_reference",
+        history_available_through=(
+            _forecast_origin()
+            + timedelta(minutes=1)
+        ),
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="extends beyond forecast origin",
+    ):
+
+        PriceForecast(
+            origin_time=_forecast_origin(),
+            horizon_minutes=15,
+            model="C",
+            provenance=provenance,
+            price_distribution=PriceDistribution(
+                20000,
+                50,
+                TwoPieceStudentT(5),
+            ),
+        )
+
+
+def test_forecast_rejects_inconsistent_scale():
+
+    with pytest.raises(
+        ValueError,
+        match="differs from its provenance",
+    ):
+
+        PriceForecast(
+            origin_time=_forecast_origin(),
+            horizon_minutes=15,
+            model="C",
+            provenance=_forecast_provenance(),
+            price_distribution=PriceDistribution(
+                20000,
+                60,
+                TwoPieceStudentT(5),
+            ),
+        )
+
+
+@pytest.mark.parametrize(
+    "base_scale, multiplier",
+    [
+        (40.0, None),
+        (None, 1.25),
+        (0.0, 1.25),
+        (40.0, -1.0),
+        (np.inf, 1.25),
+        (40.0, np.nan),
+    ],
+)
+def test_invalid_scale_provenance(
+    base_scale,
+    multiplier,
+):
+
+    with pytest.raises(ValueError):
+
+        ForecastProvenance(
+            estimation_policy="expanding_history",
+            parameter_reference="synthetic_reference",
+            base_scale=base_scale,
+            scale_multiplier=multiplier,
+        )
+
+
+def test_unavailable_forecast():
+
+    forecast = PriceForecast(
+        origin_time=_forecast_origin(),
+        horizon_minutes=15,
+        model="C",
+        provenance=ForecastProvenance(
+            estimation_policy="expanding_history",
+            parameter_reference="insufficient_history",
+        ),
+        price_distribution=None,
+        readiness_reason="insufficient_shape_history",
+    )
+
+    assert not forecast.ready
+
+    assert forecast.distribution_family is None
+
+    assert forecast.price_distribution is None
+
+    with pytest.raises(
+        RuntimeError,
+        match="insufficient_shape_history",
+    ):
+
+        forecast.require_distribution()
+
+
+def test_ready_forecast_requires_distribution():
+
+    with pytest.raises(ValueError):
+
+        PriceForecast(
+            origin_time=_forecast_origin(),
+            horizon_minutes=15,
+            model="C",
+            provenance=_forecast_provenance(),
+            price_distribution=None,
+        )
+
+
+def test_unavailable_forecast_cannot_contain_distribution():
+
+    with pytest.raises(ValueError):
+
+        PriceForecast(
+            origin_time=_forecast_origin(),
+            horizon_minutes=15,
+            model="C",
+            provenance=_forecast_provenance(),
+            price_distribution=PriceDistribution(
+                20000,
+                50,
+                Gaussian(),
+            ),
+            readiness_reason="insufficient_shape_history",
+        )
+
+
+def test_forecast_metadata_is_immutable():
+
+    forecast = PriceForecast(
+        origin_time=_forecast_origin(),
+        horizon_minutes=15,
+        model="C",
+        provenance=_forecast_provenance(),
+        price_distribution=PriceDistribution(
+            20000,
+            50,
+            TwoPieceStudentT(5),
+        ),
+    )
+
+    with pytest.raises(FrozenInstanceError):
+
+        forecast.horizon_minutes = 1
+
+    with pytest.raises(FrozenInstanceError):
+
+        forecast.provenance.scale_multiplier = 2.0
