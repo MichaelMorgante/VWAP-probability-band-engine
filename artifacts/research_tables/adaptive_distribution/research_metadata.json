@@ -1,0 +1,1113 @@
+{
+  "artifacts": [
+    {
+      "bytes": 173,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/development_dataset_verification.csv",
+      "rows": 3,
+      "sha256": "0c0988b15e9277c65a5199954faed8728751d663f5c6d0f3a4fb271a059f4992",
+      "type": "table"
+    },
+    {
+      "bytes": 132895,
+      "columns": 10,
+      "path": "artifacts/research_tables/adaptive_distribution/development_baseline_coverage.csv",
+      "rows": 936,
+      "sha256": "fcb174f8951647ff5caa51178c0730977d17742c88d204e5d76376705bb4e4b7",
+      "type": "table"
+    },
+    {
+      "bytes": 640,
+      "columns": 6,
+      "path": "artifacts/research_tables/adaptive_distribution/development_baseline_reproduction.csv",
+      "rows": 18,
+      "sha256": "8341db53d32502e1794c4e3fe74ecf311c94caf18bf5b933135b39c61c424be9",
+      "type": "table"
+    },
+    {
+      "bytes": 185,
+      "columns": 5,
+      "path": "artifacts/research_tables/adaptive_distribution/development_baseline_availability.csv",
+      "rows": 3,
+      "sha256": "a4c3d47dc02bee4f9bc4e68ee9ecb65eeac7c96b244462f113b1dfcc8ca3f100",
+      "type": "table"
+    },
+    {
+      "bytes": 302,
+      "columns": 3,
+      "path": "artifacts/research_tables/adaptive_distribution/development_score_summary.csv",
+      "rows": 4,
+      "sha256": "76f7f0617e57a938a7e7f696627aebe8c018aa734971735c6094f6c4d298264c",
+      "type": "table"
+    },
+    {
+      "bytes": 1081,
+      "columns": 11,
+      "path": "artifacts/research_tables/adaptive_distribution/development_comparison_calibration.csv",
+      "rows": 6,
+      "sha256": "66c20d7ecd48a32bb38834eeae080f555258c1ba6cff4823fa945d667a7fd976",
+      "type": "table"
+    },
+    {
+      "bytes": 751,
+      "columns": 3,
+      "path": "artifacts/research_tables/adaptive_distribution/development_quantile_score_summary.csv",
+      "rows": 14,
+      "sha256": "919ea2e11563c58c7c8ba318ea967975584c9467d0089927f7da64f1d4237ac0",
+      "type": "table"
+    },
+    {
+      "bytes": 998,
+      "columns": 5,
+      "path": "artifacts/research_tables/adaptive_distribution/development_bootstrap_score_summary.csv",
+      "rows": 11,
+      "sha256": "e4d0238bc723389b18bb143834c663a29c2ca7fcff1decebc60b101b2dabb5b8",
+      "type": "table"
+    },
+    {
+      "bytes": 1330,
+      "columns": 7,
+      "path": "artifacts/research_tables/adaptive_distribution/development_bootstrap_calibration_summary.csv",
+      "rows": 12,
+      "sha256": "ce70d6cf8e8d0cc14081339035c9df6abe371d6ee55df9166dd614cfac7fc621",
+      "type": "table"
+    },
+    {
+      "bytes": 1002,
+      "columns": 12,
+      "path": "artifacts/research_tables/adaptive_distribution/development_ablation_summary.csv",
+      "rows": 4,
+      "sha256": "457e9b5bc667f0e0b67f9fcec4798ee2d12af25e9a0598a3f5372a15bcb8f31c",
+      "type": "table"
+    },
+    {
+      "bytes": 2021,
+      "columns": 11,
+      "path": "artifacts/research_tables/adaptive_distribution/development_ablation_calibration.csv",
+      "rows": 12,
+      "sha256": "1e005bd00964abffa6fd7c2bc657b352791b49a40621bfeca9b73b5b79cf0cb1",
+      "type": "table"
+    },
+    {
+      "bytes": 1361,
+      "columns": 7,
+      "path": "artifacts/research_tables/adaptive_distribution/development_ablation_contrast_summary.csv",
+      "rows": 8,
+      "sha256": "f3c3b415426ea99d97910a389d9f8f6621a0a370b05b6a9ae3e251d1d1bf329c",
+      "type": "table"
+    },
+    {
+      "bytes": 1022,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/development_monthly_ablation_crps.csv",
+      "rows": 12,
+      "sha256": "7bbf11e437e66a0c9aac29657fb87b47bb2a0c7a26dbded0d2274fffb491f468",
+      "type": "table"
+    },
+    {
+      "bytes": 2114,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_monthly_ablation_contrasts.csv",
+      "rows": 12,
+      "sha256": "197a768b1f62152e31a5531830ec15de76ec5029576d85566dd0175425708ac8",
+      "type": "table"
+    },
+    {
+      "bytes": 194,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_horizon_readiness.csv",
+      "rows": 2,
+      "sha256": "8857a0661dcc82221a66bc07bc501e967951622f8b3e9e78d0109650ed78df97",
+      "type": "table"
+    },
+    {
+      "bytes": 865,
+      "columns": 12,
+      "path": "artifacts/research_tables/adaptive_distribution/development_horizon_score_summary.csv",
+      "rows": 4,
+      "sha256": "4ef87702b85df8c88a6340803fdcbcd40035be566d23386c553377306c41e55a",
+      "type": "table"
+    },
+    {
+      "bytes": 1466,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_horizon_calibration.csv",
+      "rows": 12,
+      "sha256": "3581e23d754b89b3cc8d9a3896e892e443a0a369805c06ab837935e57801e97c",
+      "type": "table"
+    },
+    {
+      "bytes": 294,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_horizon_skill.csv",
+      "rows": 2,
+      "sha256": "164e542713002b56e604fca605a8b35fe8cbd16df92d54c0ff0e67f9577d1ae3",
+      "type": "table"
+    },
+    {
+      "bytes": 625,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_reference_summary.csv",
+      "rows": 4,
+      "sha256": "0349a07b3379f5f08c0c44fbe8d589edaceed9b6279ac1964f3a076608fdbd75",
+      "type": "table"
+    },
+    {
+      "bytes": 2366,
+      "columns": 10,
+      "path": "artifacts/research_tables/adaptive_distribution/development_occupancy_summary.csv",
+      "rows": 18,
+      "sha256": "bfa5d03d3f1cd5e46bd308a5c0515728c5da059960a47a9d4deb784db4e37e96",
+      "type": "table"
+    },
+    {
+      "bytes": 3211,
+      "columns": 12,
+      "path": "artifacts/research_tables/adaptive_distribution/development_geometry_summary.csv",
+      "rows": 18,
+      "sha256": "5db994ce34a017e904c4256914b7da9016e0eaece652ee1fec76cb7e6ba1f180",
+      "type": "table"
+    },
+    {
+      "bytes": 312,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/development_occupancy_score_summary.csv",
+      "rows": 6,
+      "sha256": "f9812eddabe9c53bdaeffaf9cb4c5404d669b55239f505139aaea0ce205fb987",
+      "type": "table"
+    },
+    {
+      "bytes": 179,
+      "columns": 5,
+      "path": "artifacts/research_tables/adaptive_distribution/development_common_origin_summary.csv",
+      "rows": 2,
+      "sha256": "cbe209baca83b2e2b66cd41a593970ec00c3d02db2507ae841a09f126e57d85c",
+      "type": "table"
+    },
+    {
+      "bytes": 254,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_location_readiness.csv",
+      "rows": 2,
+      "sha256": "be9080d023d6b861c26418263575a971acc885f8018e8b42d6486ae87d91b996",
+      "type": "table"
+    },
+    {
+      "bytes": 1868,
+      "columns": 13,
+      "path": "artifacts/research_tables/adaptive_distribution/development_location_score_summary.csv",
+      "rows": 8,
+      "sha256": "ea879c0083adf7602cab1a75138a72813d12d098ee926c0139bd6768a2a2c63c",
+      "type": "table"
+    },
+    {
+      "bytes": 3006,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_location_calibration.csv",
+      "rows": 24,
+      "sha256": "8c94ce1cbc1d7570ca0af8451a556133f6cdd9aba3cf884463c251189954d72b",
+      "type": "table"
+    },
+    {
+      "bytes": 1005,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_location_geometry.csv",
+      "rows": 8,
+      "sha256": "376d1931217e517cbfce46690774b8e39644810c8a91a0e6b0921cb978da0060",
+      "type": "table"
+    },
+    {
+      "bytes": 1171,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_location_contrast_summary.csv",
+      "rows": 6,
+      "sha256": "75d8e5e58cefbaf6be80a01b417c7e629e1b194ec754c4806872237f713706f5",
+      "type": "table"
+    },
+    {
+      "bytes": 1896,
+      "columns": 5,
+      "path": "artifacts/research_tables/adaptive_distribution/development_location_monthly_summary.csv",
+      "rows": 24,
+      "sha256": "65a72836307f7d3854f63b206b438502a5c7c0042afa9c1fa86650f07111c163",
+      "type": "table"
+    },
+    {
+      "bytes": 708,
+      "columns": 10,
+      "path": "artifacts/research_tables/adaptive_distribution/development_location_coefficient_summary.csv",
+      "rows": 4,
+      "sha256": "7d5b8d189ca95d3a7466553f9008ab21505565fd9493629e0db1544abf117cd3",
+      "type": "table"
+    },
+    {
+      "bytes": 188,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/development_dispersion_settings.csv",
+      "rows": 4,
+      "sha256": "686eb448c6a3e90e46cfe7eb79c18e7382c4bb8b9dec0eed30c7718f1b2306c6",
+      "type": "table"
+    },
+    {
+      "bytes": 671,
+      "columns": 6,
+      "path": "artifacts/research_tables/adaptive_distribution/development_dispersion_readiness.csv",
+      "rows": 12,
+      "sha256": "f169e9c2c16ef641649ccfcf6ee9f36059ef60dade5da1fb24f54ce3e00e7ceb",
+      "type": "table"
+    },
+    {
+      "bytes": 3094,
+      "columns": 14,
+      "path": "artifacts/research_tables/adaptive_distribution/development_dispersion_score_summary.csv",
+      "rows": 12,
+      "sha256": "8dac0c9f172785776e02df86fe52c59ac8429eb0197c66cc09db64d357c82f92",
+      "type": "table"
+    },
+    {
+      "bytes": 4755,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_dispersion_calibration.csv",
+      "rows": 36,
+      "sha256": "0c90de0667c09bda3f7c18964f31cf4453f65518221425f7cc3475708dc70d7c",
+      "type": "table"
+    },
+    {
+      "bytes": 1979,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_dispersion_geometry.csv",
+      "rows": 12,
+      "sha256": "08bde1a01f68440bce4e2ac6c45b53be8315ce02879990fc130c7500169d4ba3",
+      "type": "table"
+    },
+    {
+      "bytes": 1925,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_dispersion_contrast_summary.csv",
+      "rows": 10,
+      "sha256": "f0f226f0e5fdf79900669d60faff88276a0becfc09c06d0fb47a662d5a101824",
+      "type": "table"
+    },
+    {
+      "bytes": 3055,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_dispersion_monthly_summary.csv",
+      "rows": 24,
+      "sha256": "4dc1fe2a8810759c5742709acc20fbe47b9e1a61ca68d42bd12d474034c1137e",
+      "type": "table"
+    },
+    {
+      "bytes": 295,
+      "columns": 6,
+      "path": "artifacts/research_tables/adaptive_distribution/development_seasonal_readiness.csv",
+      "rows": 8,
+      "sha256": "175ee00ce73433bf27f4d1afc97c5b83116753f1337fd6f59fa2ee48d5619795",
+      "type": "table"
+    },
+    {
+      "bytes": 9475,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/development_final_profile.csv",
+      "rows": 210,
+      "sha256": "3f63268f78dd7f007924d5dd44a1cce924268f673a47b9d9d0a16f481415b286",
+      "type": "table"
+    },
+    {
+      "bytes": 1893,
+      "columns": 14,
+      "path": "artifacts/research_tables/adaptive_distribution/development_seasonal_score_summary.csv",
+      "rows": 8,
+      "sha256": "98ab91d6a8e637a3492c684e86b5b1f243ca8674be03152f739ff5a68c796b0d",
+      "type": "table"
+    },
+    {
+      "bytes": 2646,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_seasonal_calibration.csv",
+      "rows": 24,
+      "sha256": "1438162cd3aca63e4ffce64247d763232fbdc793c9b3ef4104cb193dc40172a4",
+      "type": "table"
+    },
+    {
+      "bytes": 803,
+      "columns": 7,
+      "path": "artifacts/research_tables/adaptive_distribution/development_seasonal_geometry.csv",
+      "rows": 8,
+      "sha256": "dbba34d4031d3894d33cd8b7d53da871826b6beeaee5f941659cc1f389b8ff83",
+      "type": "table"
+    },
+    {
+      "bytes": 12784,
+      "columns": 10,
+      "path": "artifacts/research_tables/adaptive_distribution/development_seasonal_conditional.csv",
+      "rows": 96,
+      "sha256": "494f332bb0fb1163b503c0aa89674a41cd39e03c55e04f9362df9d37e577d71e",
+      "type": "table"
+    },
+    {
+      "bytes": 2163,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_seasonal_contrast_summary.csv",
+      "rows": 12,
+      "sha256": "7ff4c6168876404bc264171e7e248963c65d1841c4d771f25e4da875b2bef143",
+      "type": "table"
+    },
+    {
+      "bytes": 3412,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_seasonal_monthly_summary.csv",
+      "rows": 24,
+      "sha256": "fa8c16fb4a71220d063fef34dfbff1bfe956260dc41126420bc365407ea60330",
+      "type": "table"
+    },
+    {
+      "bytes": 347,
+      "columns": 6,
+      "path": "artifacts/research_tables/adaptive_distribution/development_activity_readiness.csv",
+      "rows": 6,
+      "sha256": "f591e125f04bfe771aa8e657e06b457514d42a08d4dec7529cf6739d3cda3c52",
+      "type": "table"
+    },
+    {
+      "bytes": 178,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/development_activity_selection.csv",
+      "rows": 4,
+      "sha256": "de64519a67eed9e2f4d30e1fa0c03fbb7c9fa811cd0b0ab4252df9758a4c0a30",
+      "type": "table"
+    },
+    {
+      "bytes": 1076,
+      "columns": 10,
+      "path": "artifacts/research_tables/adaptive_distribution/development_activity_score_summary.csv",
+      "rows": 6,
+      "sha256": "5962bdb48b0620be9a6747c74ba678e4aab1ff812c8448ef3b6b3adbd8ed3cb4",
+      "type": "table"
+    },
+    {
+      "bytes": 2332,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_activity_calibration.csv",
+      "rows": 18,
+      "sha256": "3f6e1cb97165a4cb6bf81c6d284b98fc53bbb1e31359c28f769e6b71d25f812e",
+      "type": "table"
+    },
+    {
+      "bytes": 1197,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_activity_contrast_summary.csv",
+      "rows": 6,
+      "sha256": "1c49fccfc16c83ebf43e50bfb703df9712a21ae6183c387cd5dd219f1d8b6b95",
+      "type": "table"
+    },
+    {
+      "bytes": 1909,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/development_activity_monthly_summary.csv",
+      "rows": 24,
+      "sha256": "d3305132b18dfbce3cc28467b2ca1b4ec063a32050203bb2ae4725d2c1958d49",
+      "type": "table"
+    },
+    {
+      "bytes": 721,
+      "columns": 6,
+      "path": "artifacts/research_tables/adaptive_distribution/development_cold_start_summary.csv",
+      "rows": 14,
+      "sha256": "06b06fba7da55957492c7262bce08987dd9b2c3c3eee691f6f045e0065330d36",
+      "type": "table"
+    },
+    {
+      "bytes": 1265,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_activity_response_summary.csv",
+      "rows": 9,
+      "sha256": "e1531db84d49c0ef81cd7c991dee585dbdef62caf12d4f33e3ed396c014418ff",
+      "type": "table"
+    },
+    {
+      "bytes": 290,
+      "columns": 5,
+      "path": "artifacts/research_tables/adaptive_distribution/development_local_readiness_summary.csv",
+      "rows": 6,
+      "sha256": "11eb4506f0ab181677e8a26a9852079aaf6f77aaf72393af0017aa4c04381024",
+      "type": "table"
+    },
+    {
+      "bytes": 2696,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_local_occupancy_summary.csv",
+      "rows": 18,
+      "sha256": "a898fc3bc2109730f08a35c978ebc101d0f61765dad10160dd3d61831e31cd91",
+      "type": "table"
+    },
+    {
+      "bytes": 1776,
+      "columns": 11,
+      "path": "artifacts/research_tables/adaptive_distribution/development_local_geometry_summary.csv",
+      "rows": 9,
+      "sha256": "56296d4ba14fc2ccc26d18d1a0f6eea911ac9fae6c11210c8cc50064e16d9d43",
+      "type": "table"
+    },
+    {
+      "bytes": 425,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/development_local_score_summary.csv",
+      "rows": 8,
+      "sha256": "dd17a161eb9f9b514aefb4d3ebdce383fd280f524295328f08828f59220186d2",
+      "type": "table"
+    },
+    {
+      "bytes": 287,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_shape_input_summary.csv",
+      "rows": 2,
+      "sha256": "0f65fe1a0f31047f8de68c6c5e85eea471d1ecae69254ce7c63fdb77c9565489",
+      "type": "table"
+    },
+    {
+      "bytes": 72460,
+      "columns": 16,
+      "path": "artifacts/research_tables/adaptive_distribution/development_shape_parameters.csv",
+      "rows": 390,
+      "sha256": "75597dc2111cf123d9ab2f1177d6b2e356d2fe3f0d05375d4f415980294b3ba7",
+      "type": "table"
+    },
+    {
+      "bytes": 1280,
+      "columns": 11,
+      "path": "artifacts/research_tables/adaptive_distribution/development_shape_score_summary.csv",
+      "rows": 8,
+      "sha256": "3ab3045f40b76ebe2578e7ee0976471bdbeefaaafe0019fe8497bf79092fdefb",
+      "type": "table"
+    },
+    {
+      "bytes": 3167,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_shape_calibration.csv",
+      "rows": 24,
+      "sha256": "adf5da08ead127c72d185b24a59283eef26eefbc69a4af9d9ad9636ffd622339",
+      "type": "table"
+    },
+    {
+      "bytes": 1242,
+      "columns": 7,
+      "path": "artifacts/research_tables/adaptive_distribution/development_shape_quantile_scores.csv",
+      "rows": 8,
+      "sha256": "210ed5926635b02e037acdc40e7c816103583235b5749ca11d139c3d34075b97",
+      "type": "table"
+    },
+    {
+      "bytes": 2178,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_shape_contrast_summary.csv",
+      "rows": 12,
+      "sha256": "82499fb0a99fe4c1a6343fc714454669eede6e8030689999286048c70faf643d",
+      "type": "table"
+    },
+    {
+      "bytes": 2919,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/development_shape_monthly_summary.csv",
+      "rows": 20,
+      "sha256": "a8770071a079e2aab760346aafd468250fa61a404af733e02db1c75f2cd26988",
+      "type": "table"
+    },
+    {
+      "bytes": 435,
+      "columns": 6,
+      "path": "artifacts/research_tables/adaptive_distribution/development_predictive_snapshot_summary.csv",
+      "rows": 8,
+      "sha256": "f58b0cab0a7445f522430c6470516a2af3dd95ec2bf74d7311fc7ea86fd4d440",
+      "type": "table"
+    },
+    {
+      "bytes": 947,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/development_predictive_readiness_summary.csv",
+      "rows": 30,
+      "sha256": "ffc844e32d293f8aba891f4f2bc8ecf65346035e239f6db035534370f2d8c047",
+      "type": "table"
+    },
+    {
+      "bytes": 101,
+      "columns": 2,
+      "path": "artifacts/research_tables/adaptive_distribution/development_occupancy_snapshot_summary.csv",
+      "rows": 3,
+      "sha256": "379163d2e7dc17532e02406c631fb5d07553333a49d9fc6eadfe7b343830211c",
+      "type": "table"
+    },
+    {
+      "bytes": 6981,
+      "columns": 5,
+      "path": "artifacts/research_tables/adaptive_distribution/development_state_verification_summary.csv",
+      "rows": 255,
+      "sha256": "983d66dcbd624e40ea335f220ac144ae1e6c7b3e7e931a23b5bb10d433830cca",
+      "type": "table"
+    },
+    {
+      "bytes": 41994,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_coverage.csv",
+      "rows": 312,
+      "sha256": "dcc330708db7232ace839b95a6b68211d1ac0f1524456f5b9ab8a3e8a3cbdfc4",
+      "type": "table"
+    },
+    {
+      "bytes": 180,
+      "columns": 7,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_coverage_summary.csv",
+      "rows": 1,
+      "sha256": "d10ca562835511ef3e9f27208a7b8b9fa7999e246127a95252eec7fd669e2c5a",
+      "type": "table"
+    },
+    {
+      "bytes": 9230,
+      "columns": 3,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_profile_provenance.csv",
+      "rows": 226,
+      "sha256": "c690e7abbb4ae4b9e9315501616f7a9e1726090ffe94cc88cf7251732574bc15",
+      "type": "table"
+    },
+    {
+      "bytes": 1833,
+      "columns": 7,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_availability_summary.csv",
+      "rows": 37,
+      "sha256": "9f9e35f28d1f29be7f01aea04604cad18db8fed21dd98cab305e6fc072400c14",
+      "type": "table"
+    },
+    {
+      "bytes": 6882,
+      "columns": 15,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_score_summary.csv",
+      "rows": 32,
+      "sha256": "3be17df27634b909179d872aa937375785ea47a0f074f2e415e1e08c1d4cb307",
+      "type": "table"
+    },
+    {
+      "bytes": 17042,
+      "columns": 14,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_calibration.csv",
+      "rows": 96,
+      "sha256": "73cbaf457e5be0b8f2ff425baa38f6df8178234c5e5a7c01f4a7427eec0e567e",
+      "type": "table"
+    },
+    {
+      "bytes": 4920,
+      "columns": 11,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_occupancy_summary.csv",
+      "rows": 30,
+      "sha256": "d68467369b359f840348c265faf2275475f5fb89840fd5d69461fbe9bdcc6faf",
+      "type": "table"
+    },
+    {
+      "bytes": 348,
+      "columns": 5,
+      "path": "artifacts/research_tables/adaptive_distribution/development_occupancy_challenge_summary.csv",
+      "rows": 5,
+      "sha256": "6bf0e6ff1b5244667c323cbb2fc9f62e6c35aee1d8725e714c2f09955f5b9d2b",
+      "type": "table"
+    },
+    {
+      "bytes": 19270,
+      "columns": 14,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_geometry_summary.csv",
+      "rows": 111,
+      "sha256": "cb7a5eaed082afcd523fa7c3b25ee024ee296d14e4621a798b3d9dafb7d2e44b",
+      "type": "table"
+    },
+    {
+      "bytes": 6127,
+      "columns": 12,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_contrast_summary.csv",
+      "rows": 34,
+      "sha256": "253db578e764cf9a04ceeef98b8678f419bdc02edde08ca86ec19231bdba0685",
+      "type": "table"
+    },
+    {
+      "bytes": 8741,
+      "columns": 12,
+      "path": "artifacts/research_tables/adaptive_distribution/development_wide_monthly_summary.csv",
+      "rows": 45,
+      "sha256": "d08de47bb0282272891810427cda9e8f7b283be18ccf797c1be577865688c2ba",
+      "type": "table"
+    },
+    {
+      "bytes": 2286,
+      "columns": 12,
+      "path": "artifacts/research_tables/adaptive_distribution/development_frozen_development_scores.csv",
+      "rows": 13,
+      "sha256": "e480cde0c00bba1e6554d68d6abfe36c339ece4942c8f730bd8495743b47bf02",
+      "type": "table"
+    },
+    {
+      "bytes": 4377,
+      "columns": 5,
+      "path": "artifacts/research_tables/adaptive_distribution/development_development_quantile_scores.csv",
+      "rows": 91,
+      "sha256": "1f46c9ff3a5fcd2824ea906ab13186d77de1dd675f900dccd4d4b94101052dde",
+      "type": "table"
+    },
+    {
+      "bytes": 534,
+      "columns": 7,
+      "path": "artifacts/research_tables/adaptive_distribution/development_frozen_volatility_summary.csv",
+      "rows": 6,
+      "sha256": "0d5bdd3cc53969c558745b708293d7bb1efc5121753b4426f4961574c01793b8",
+      "type": "table"
+    },
+    {
+      "bytes": 664,
+      "columns": 15,
+      "path": "artifacts/research_tables/adaptive_distribution/development_initial_innovation_history_summary.csv",
+      "rows": 2,
+      "sha256": "078cc80b9666bd3ad270079b8df1d8f8d88f3c1f698a7800c504b3c80cdd6175",
+      "type": "table"
+    },
+    {
+      "bytes": 20258,
+      "columns": 10,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_coverage.csv",
+      "rows": 129,
+      "sha256": "df540bdcd53fa636d8f1e0ca9b298a49ed2b7873eaabde9cb5fe1745b89727c9",
+      "type": "table"
+    },
+    {
+      "bytes": 6467,
+      "columns": 4,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_seasonal_provenance.csv",
+      "rows": 123,
+      "sha256": "28a6b3c14cf61ca5978987feeb61135338dbef2bc30883ebd3af78436599153b",
+      "type": "table"
+    },
+    {
+      "bytes": 34991,
+      "columns": 13,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_shape_provenance.csv",
+      "rows": 246,
+      "sha256": "79fa91e3e94645a7b4eee1419392b1777e49af71e0774ee14bfe23ae803bc0a6",
+      "type": "table"
+    },
+    {
+      "bytes": 4340,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_availability.csv",
+      "rows": 97,
+      "sha256": "c65e2939edf61de3205b88790d9671757cc82da74639bd6baec3466c646f82cf",
+      "type": "table"
+    },
+    {
+      "bytes": 5545,
+      "columns": 9,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_readiness_reasons.csv",
+      "rows": 112,
+      "sha256": "c9ae4d74862dfd179400c609f2645b8618f694d2f6e6060aab0d7955ba13fed9",
+      "type": "table"
+    },
+    {
+      "bytes": 13922,
+      "columns": 16,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_scores.csv",
+      "rows": 65,
+      "sha256": "6d050ad1d552006ff4b8a7060141184fd36866e18c8908065eaec32805ebbc5c",
+      "type": "table"
+    },
+    {
+      "bytes": 28169,
+      "columns": 7,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_quantile_scores.csv",
+      "rows": 455,
+      "sha256": "8337139385b8edca94f53d5b2d0af4d1ed5609c6797c8754966be34803648e98",
+      "type": "table"
+    },
+    {
+      "bytes": 13219,
+      "columns": 8,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_interval_scores.csv",
+      "rows": 195,
+      "sha256": "4d9a9edc4044ad315822b0796754c22b853abfc181ac43641c9bf058511aa56e",
+      "type": "table"
+    },
+    {
+      "bytes": 23689,
+      "columns": 13,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_score_contrasts.csv",
+      "rows": 189,
+      "sha256": "ee20af7e134a8dd3f0ff5c932bec892cf47334e44bf982a9c46129ba540f3e4c",
+      "type": "table"
+    },
+    {
+      "bytes": 2495,
+      "columns": 11,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_monthly_contrasts.csv",
+      "rows": 12,
+      "sha256": "3b2f33e8d5b6702f31f31a252b1d30b2e634452ca083aa7906a3417fa53c2593",
+      "type": "table"
+    },
+    {
+      "bytes": 3657,
+      "columns": 12,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_secondary_comparisons.csv",
+      "rows": 30,
+      "sha256": "8795f8cd7cd618b72b7a1571d87d8aec7a4a932bcf167dcfc3a3b76fc2d7aa56",
+      "type": "table"
+    },
+    {
+      "bytes": 714080,
+      "columns": 35,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_calibration.csv",
+      "rows": 1260,
+      "sha256": "1d6615dec20ce22c274f15aacb951f0273c935bfe0c556cf57008938e2bc67c0",
+      "type": "table"
+    },
+    {
+      "bytes": 32763,
+      "columns": 11,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_calibration_summary.csv",
+      "rows": 252,
+      "sha256": "3174b41f8e66e1cbd885ef95df8dde87337cd2030b965f2932cba12a75841772",
+      "type": "table"
+    },
+    {
+      "bytes": 1429,
+      "columns": 16,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_empirical_support.csv",
+      "rows": 13,
+      "sha256": "3f6618c0e759a5e53478e612d94942d9596f4c8c18e03a56ba2551c3b95142db",
+      "type": "table"
+    },
+    {
+      "bytes": 1301,
+      "columns": 11,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_current_occupancy.csv",
+      "rows": 9,
+      "sha256": "8211117cbf35d208ad8583f092a27962663bb9ffabbb9603aca9b383bbcfca87",
+      "type": "table"
+    },
+    {
+      "bytes": 12815,
+      "columns": 13,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_subsequent_occupancy.csv",
+      "rows": 78,
+      "sha256": "1107769feb1ff148a6e756c0b1e1370a88bbc4e2ea28c97a43a10482b693e03b",
+      "type": "table"
+    },
+    {
+      "bytes": 4242,
+      "columns": 7,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_occupancy_challenge.csv",
+      "rows": 65,
+      "sha256": "5123deed719b411b236ae2d98aab1d4f8c5e78e85251f8f642870f6bcea68ccd",
+      "type": "table"
+    },
+    {
+      "bytes": 49598,
+      "columns": 16,
+      "path": "artifacts/research_tables/adaptive_distribution/validation_geometry.csv",
+      "rows": 252,
+      "sha256": "b81e3de3a249781040cf672c3ab90233198e966c179798a43a1441c1f0bd5793",
+      "type": "table"
+    },
+    {
+      "bytes": 94343,
+      "path": "artifacts/research_figures/adaptive_distribution/01_conditional_location.png",
+      "sha256": "c7e0df3dd0463064abdc736c10832b60a62f4764b62604fe773f3ccdbe4008a7",
+      "type": "figure"
+    },
+    {
+      "bytes": 182972,
+      "path": "artifacts/research_figures/adaptive_distribution/02_adaptive_dispersion.png",
+      "sha256": "ee30f37672f091ac58fc988c058037c5ccf5cab1418ee509b032ab58413f34d6",
+      "type": "figure"
+    },
+    {
+      "bytes": 115847,
+      "path": "artifacts/research_figures/adaptive_distribution/03_intraday_seasonal_profile.png",
+      "sha256": "b293d0698ca9235da238d6a93f63f15b79d3313cfb509ea9ecd5080df808adec",
+      "type": "figure"
+    },
+    {
+      "bytes": 132036,
+      "path": "artifacts/research_figures/adaptive_distribution/04_seasonality_score_comparison.png",
+      "sha256": "24b64df33f8c93ae679a67ed3613dd5f840ba38593e95ccf4cde8cd34bb85fc6",
+      "type": "figure"
+    },
+    {
+      "bytes": 121812,
+      "path": "artifacts/research_figures/adaptive_distribution/05_activity_clock_comparison.png",
+      "sha256": "2e78e130f6e9c47266fddacb0361c67b6c5ff46d9e1c572840348ff8b2dd11fd",
+      "type": "figure"
+    },
+    {
+      "bytes": 209180,
+      "path": "artifacts/research_figures/adaptive_distribution/06_innovation_distribution_comparison.png",
+      "sha256": "868cac6ad64c4e4cce87d00b8bba253565be7d427715b58ab3137e0d1da532ab",
+      "type": "figure"
+    },
+    {
+      "bytes": 248217,
+      "path": "artifacts/research_figures/adaptive_distribution/07_validation_predictive_scores.png",
+      "sha256": "76cb472c5aaa97c8a3843a51ceb50deb9bdeaf26e3ad8f1a6a96cafba7a7a7b5",
+      "type": "figure"
+    },
+    {
+      "bytes": 333766,
+      "path": "artifacts/research_figures/adaptive_distribution/08_validation_probability_calibration.png",
+      "sha256": "4ec9cd38d7096be53be2ef95448686fe36c57a80d9b2c15392ca965214af69a7",
+      "type": "figure"
+    },
+    {
+      "bytes": 191623,
+      "path": "artifacts/research_figures/adaptive_distribution/09_validation_conditional_calibration.png",
+      "sha256": "30839cd2db0d357b5a31abf17b8e6d995f9a4ea516673d8b95fd0b1debb52eb0",
+      "type": "figure"
+    },
+    {
+      "bytes": 271924,
+      "path": "artifacts/research_figures/adaptive_distribution/10_validation_monthly_stability.png",
+      "sha256": "77625bd1b34f7a3144cc9d51fe4b11b9dc27c3cecba1cbf96d761c761d92480e",
+      "type": "figure"
+    },
+    {
+      "bytes": 186790,
+      "path": "artifacts/research_figures/adaptive_distribution/11_validation_boundary_geometry.png",
+      "sha256": "e9fc7837e88a6af9b9394029381a01b83b4c445a76887be4349a5501481daa57",
+      "type": "figure"
+    },
+    {
+      "bytes": 570208,
+      "path": "artifacts/research_figures/adaptive_distribution/12_independent_band_geometry.png",
+      "sha256": "ccce9a407afa81236a3438cf08c919fa935926207e5fb2d9873cf8077cbc9133",
+      "type": "figure"
+    },
+    {
+      "bytes": 119832,
+      "path": "artifacts/research_figures/adaptive_distribution/13_empirical_distribution_support.png",
+      "sha256": "7497f442eda33e1d3739f4188ec24c31826ff5e62d6359c314bdbc7de624d12c",
+      "type": "figure"
+    },
+    {
+      "bytes": 4831,
+      "path": "artifacts/research_tables/adaptive_distribution/research_results.md",
+      "sha256": "6c021be377b835b364687941aae9c08cb710df6179384ef6773d7fe79b878a53",
+      "type": "research_summary"
+    }
+  ],
+  "attribution_controls": [
+    "B"
+  ],
+  "bootstrap": {
+    "block_lengths": [
+      1,
+      5,
+      10
+    ],
+    "bootstrap_replications": 2000,
+    "conditional_intervals": "dependence_aware_diagnostics_not_independent_confirmatory_tests",
+    "confidence_level": 0.95,
+    "primary_comparison_family": "all_pairs_selection_eligible_models_within_each_horizon",
+    "principal_block_length": 10,
+    "random_seed": 42,
+    "report_block_length_sensitivity": true,
+    "report_monthly_stability": true,
+    "session_draws_paired_across_models": true,
+    "simultaneous_interval_method": "bootstrap_maximum_absolute_centred_standardised_deviation"
+  },
+  "candidate_names": {
+    "A": "Seasonal EWMA Gaussian",
+    "B": "Recalibrated Gaussian",
+    "C": "Student's t",
+    "D": "Empirical innovations",
+    "Direct": "Direct horizon RMS",
+    "Legacy": "VWAP Gaussian",
+    "Naive": "Rolling RMS Gaussian",
+    "Occupancy": "EWMA occupancy"
+  },
+  "development_complete_sessions": 246,
+  "development_dataset_sha256": "95618e3e598378ee47d4e214f3f5dfdab1c8e3923452757575edc9abef7b1f86",
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.3",
+    "pandas": "3.1.1",
+    "python": "3.11.9",
+    "scipy": "1.17.1"
+  },
+  "forecast_horizons_minutes": [
+    1,
+    15
+  ],
+  "illustrative_distribution": "Student's t; not selected as a winner",
+  "illustrative_session": "2026-01-02",
+  "instrument": "US100.cash",
+  "pre_validation_specification_commit": "d2e3c55b70a48c52a039a53edf971f3cfcae2184",
+  "pre_validation_specification_sha256": "533fadb7f4fdfe7997fc28200983bbcb2ee4bdbbd84f3655728feb6301610f6a",
+  "quantile_levels": [
+    0.0050000000000000044,
+    0.050000000000000044,
+    0.15000000000000002,
+    0.5,
+    0.85,
+    0.95,
+    0.995
+  ],
+  "retrospective_holdout_accessed": false,
+  "selection_eligible_models": [
+    "Naive",
+    "A",
+    "C",
+    "D"
+  ],
+  "session_timezone": "America/New_York",
+  "timeframe": "M1",
+  "title": "Adaptive Conditional Distributions for Intraday Probability Bands",
+  "validation_checkpoint": "c036b969dc7b791221a60e73ee6f432e2d57e464",
+  "validation_dates": [
+    "2026-01-02",
+    "2026-01-05",
+    "2026-01-06",
+    "2026-01-07",
+    "2026-01-08",
+    "2026-01-09",
+    "2026-01-12",
+    "2026-01-13",
+    "2026-01-14",
+    "2026-01-15",
+    "2026-01-16",
+    "2026-01-20",
+    "2026-01-21",
+    "2026-01-22",
+    "2026-01-23",
+    "2026-01-26",
+    "2026-01-27",
+    "2026-01-28",
+    "2026-01-29",
+    "2026-01-30",
+    "2026-02-02",
+    "2026-02-03",
+    "2026-02-04",
+    "2026-02-05",
+    "2026-02-06",
+    "2026-02-09",
+    "2026-02-10",
+    "2026-02-11",
+    "2026-02-12",
+    "2026-02-13",
+    "2026-02-17",
+    "2026-02-18",
+    "2026-02-19",
+    "2026-02-20",
+    "2026-02-23",
+    "2026-02-24",
+    "2026-02-25",
+    "2026-02-26",
+    "2026-02-27",
+    "2026-03-02",
+    "2026-03-03",
+    "2026-03-04",
+    "2026-03-05",
+    "2026-03-06",
+    "2026-03-09",
+    "2026-03-10",
+    "2026-03-11",
+    "2026-03-12",
+    "2026-03-13",
+    "2026-03-16",
+    "2026-03-17",
+    "2026-03-18",
+    "2026-03-19",
+    "2026-03-20",
+    "2026-03-23",
+    "2026-03-24",
+    "2026-03-25",
+    "2026-03-26",
+    "2026-03-27",
+    "2026-03-30",
+    "2026-03-31",
+    "2026-04-01",
+    "2026-04-02",
+    "2026-04-06",
+    "2026-04-07",
+    "2026-04-08",
+    "2026-04-09",
+    "2026-04-10",
+    "2026-04-13",
+    "2026-04-14",
+    "2026-04-15",
+    "2026-04-16",
+    "2026-04-17",
+    "2026-04-20",
+    "2026-04-21",
+    "2026-04-22",
+    "2026-04-23",
+    "2026-04-24",
+    "2026-04-27",
+    "2026-04-28",
+    "2026-04-29",
+    "2026-04-30",
+    "2026-05-01",
+    "2026-05-04",
+    "2026-05-05",
+    "2026-05-06",
+    "2026-05-07",
+    "2026-05-08",
+    "2026-05-11",
+    "2026-05-12",
+    "2026-05-13",
+    "2026-05-14",
+    "2026-05-15",
+    "2026-05-18",
+    "2026-05-19",
+    "2026-05-20",
+    "2026-05-21",
+    "2026-05-22",
+    "2026-05-26",
+    "2026-05-27",
+    "2026-05-28",
+    "2026-05-29",
+    "2026-06-01",
+    "2026-06-02",
+    "2026-06-03",
+    "2026-06-04",
+    "2026-06-05",
+    "2026-06-08",
+    "2026-06-09",
+    "2026-06-10",
+    "2026-06-11",
+    "2026-06-12",
+    "2026-06-15",
+    "2026-06-16",
+    "2026-06-17",
+    "2026-06-18",
+    "2026-06-22",
+    "2026-06-23",
+    "2026-06-24",
+    "2026-06-25",
+    "2026-06-26",
+    "2026-06-29",
+    "2026-06-30"
+  ],
+  "validation_provenance": {
+    "broker_server": "FTMO-Server",
+    "clock_correction": "src.research_data_diagnostics.ftmo_us100_utc_from_raw",
+    "clock_source_sha256": "6b6ff9aee9cca4e043ffa5a6a36d694d8ba12386b7b1fc97454a78e0aff6d444",
+    "complete_sessions": 123,
+    "corrected_first": "2026-01-01T23:05:00+00:00",
+    "corrected_last": "2026-06-30T20:49:00+00:00",
+    "corrected_partition_rows": 173345,
+    "excluded_weekdays": 6,
+    "freeze_commit": "d2e3c55b70a48c52a039a53edf971f3cfcae2184",
+    "holdout_accessed": false,
+    "numpy_version": "2.4.3",
+    "pandas_version": "3.1.1",
+    "partition": "validation",
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "raw_dataset_id": "sha256:e4bfa630cdd7dd70e0d993dfee8169fe9690ccf6324f6e29663142b250b7c481",
+    "raw_label": "us100_cash_m1_raw_2026_h1",
+    "raw_requested_end_exclusive": "2026-07-01T00:00:00+00:00",
+    "raw_requested_start": "2026-01-01T00:00:00+00:00",
+    "raw_rows": 173345,
+    "raw_sha256": "e4bfa630cdd7dd70e0d993dfee8169fe9690ccf6324f6e29663142b250b7c481",
+    "specification_sha256": "533fadb7f4fdfe7997fc28200983bbcb2ee4bdbbd84f3655728feb6301610f6a"
+  },
+  "validation_used_for_parameter_selection": false
+}

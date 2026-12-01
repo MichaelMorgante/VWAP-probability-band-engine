@@ -1,0 +1,7 @@
+horizon,model,eligible_outcomes,available,matched_observations
+1,Rolling reference,42300,39950,38293
+1,EWMA reference,42300,39950,38293
+1,Activity reference,42300,38499,38293
+15,Rolling reference,39010,36660,35059
+15,EWMA reference,39010,36660,35059
+15,Activity reference,39010,35265,35059
