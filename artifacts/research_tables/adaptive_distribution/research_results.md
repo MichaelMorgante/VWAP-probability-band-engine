@@ -86,6 +86,199 @@ Descriptive occupancy boundaries represent recent local residual distributions r
 
 The validation sample has not been reused for parameter optimisation. The retrospective holdout remains unexamined. No profitability, production performance or trading-edge conclusions are established.
 
+## Candidate review and research conclusions
+
+### 1 Development findings
+
+The controlled development comparisons did not justify replacing the
+latest completed close with a fitted conditional location.
+
+Scaled matched-memory EWMA dispersion and intraday seasonal
+normalisation were retained for validation. The original structural
+half-life and direct horizon estimators were not promoted.
+
+The equal-weight activity-clock experiment did not justify replacing
+the seasonal fixed-memory estimator. This negative result is specific
+to the construction tested and does not constitute a rejection of all
+activity-dependent estimation methods.
+
+The frozen candidate definitions, rather than development rankings
+alone, determine the chronological comparison.
+
+### 2 Chronological validation and candidate assessment
+
+The January-June 2026 validation comprises 123 complete sessions,
+33,210 matched one-minute forecast origins and 31,488 matched
+fifteen-minute forecast origins.
+
+The principal predictive scoring results are:
+
+| Candidate | 1-minute CRPS | 15-minute CRPS |
+|---|---:|---:|
+| Naive | 7.528155 | 28.398098 |
+| A | 7.480740 | 28.272843 |
+| B | 7.498567 | 28.363791 |
+| C | 7.476070 | 28.240228 |
+| D | 7.476009 | 28.195400 |
+
+Relative CRPS improvements against Naive are modest. Candidate A
+improves CRPS by approximately 0.630% and 0.441%, C by 0.692%
+and 0.556%, and D by 0.693% and 0.714%, respectively.
+
+At both horizons, A, C and D outperform Naive, while C and D
+outperform A, under the simultaneous full-window confidence
+intervals for session-block lengths of 1, 5 and 10.
+
+The incremental superiority of D over C remains inconclusive
+at every tested block length. The principal 95% intervals for
+D versus C are [-0.002201, 0.002324] and
+[-0.005362, 0.095020] price points.
+
+Candidate B worsens CRPS relative to A at both horizons despite
+improving nominal extreme-interval coverage. Scale recalibration
+alone is therefore not supported as a replacement for A.
+The attribution contrasts are not simultaneous selection contrasts.
+
+The evidence favours non-Gaussian distributional shape beyond
+scale recalibration alone, without establishing equivalence
+between C and D.
+
+| Candidate | Research disposition |
+|---|---|
+| Naive | Retained as the transparent benchmark. |
+| A | Incremental dispersion and seasonality evidence accepted; retained as the Gaussian comparator. |
+| B | Retained as an attribution control only; not promoted. |
+| C | Provisional research preference at both horizons under the frozen parsimony rule, subject to calibration restrictions and master approval. |
+| D | Retained as a competing candidate; incremental superiority over C remains inconclusive. |
+
+### 3 Temporal and conditional robustness
+
+C and D outperform Naive in every monthly point estimate at
+both horizons. However, both trail A in June at the one-minute
+horizon. A trails Naive in January and April at fifteen minutes.
+
+These are diagnostic point estimates rather than independent
+significance claims. They do not justify retrospective monthly,
+intraday or regime-dependent model switching.
+
+The diagnostic ten-session intervals for C versus Naive at
+fifteen minutes cross zero in the afternoon and cross-boundary
+strata. D versus C is positive in the morning alone under
+the pointwise diagnostic interval.
+
+The direct fifteen-minute RMS construction loses to scaled Naive
+by approximately 0.873 CRPS points, with a 95% improvement interval
+of [-1.049, -0.624].
+
+The original one-minute VWAP Gaussian has CRPS of approximately
+52.161 compared with 7.528 for Naive on common forecast origins.
+
+This is a comparison of predictive targets and does not constitute
+evidence against VWAP as an independent structural reference.
+
+### 4 Probability calibration and distributional limitations
+
+The full-window observed coverage of nominal 99% central intervals
+for C is 99.085% and 99.101% at the one-minute and fifteen-minute
+horizons, respectively. The corresponding values for D are
+98.994% and 99.025%.
+
+Aggregate coverage conceals directional and conditional errors.
+
+For C, the principal ten-session diagnostic does not reject
+either strict tail or central mass at 70% at either horizon.
+Non-rejection is not proof of adequate calibration.
+
+At 90%, the upper strict exceedance and central mass are
+incompatible with the model at both horizons. Observed central
+coverage is approximately 90.361% and 90.990%.
+
+At 99%, all three full-window events are not rejected at the
+one-minute horizon. However, the fifteen-minute upper strict
+exceedance rate is only approximately 0.289%, compared with
+the nominal 0.5%, and its error interval excludes zero.
+
+The fifteen-minute 99% central event is not rejected.
+
+Conditional extreme-interval calibration also remains imperfect.
+For C, incompatible 99% central mass occurs in the high-volatility
+stratum at both horizons and the low-volatility stratum at one minute.
+
+D exhibits incompatible one-minute upper extreme-tail mass relative
+to its exact empirical model probability.
+
+Consequently, no probability label is certified as reliably
+calibrated across all conditions. In particular, the 90% labels
+and the fifteen-minute 99% directional label for C must not be
+promoted as fully calibrated probability statements.
+
+The individual calibration diagnostics do not constitute
+simultaneous tests across every reported stratum.
+
+Improved extreme coverage also requires wider intervals.
+Mean 99% widths at one minute are approximately 68.88, 84.12
+and 82.44 price points for A, C and D, respectively.
+At fifteen minutes the corresponding widths are approximately
+266.67, 328.78 and 319.60.
+
+The empirical candidate has no realised out-of-support observations
+in this validation sample. Nevertheless, finite historical support
+must not be interpreted as a physical bound on possible market
+outcomes. No artificial continuous NLL or PIT is assigned to D.
+
+Overlapping forward outcomes, finite historical support and
+limited session counts constrain inference about rare events.
+Session-block sensitivity analysis mitigates, but does not
+eliminate, these limitations.
+
+### 5 Independent descriptive occupancy
+
+The independent EWMA residual construction is ready for
+32,103 of 33,333 eligible current observations (96.31%).
+
+Observed current occupancy for nominal residual masses of 70%,
+90% and 99% is approximately 62.225%, 83.357% and 95.944%.
+
+These are descriptive realised occupancy statistics rather than
+calibration measurements for future-price probabilities.
+
+On matched 90% origins, mean occupancy boundary movement is
+approximately 3.73 and 3.79 price points per minute, compared
+with 10.11 and 10.83 for C.
+
+Corresponding mean widths are approximately 56.87 and 57.84
+points for occupancy, compared with 43.96 and 169.56 for C.
+
+The occupancy construction therefore offers a distinct, more
+persistent local reference geometry. It is retained as an
+independent descriptive research object rather than a substitute
+predictive distribution or an established trading signal.
+
+No arbitrary acceptance threshold for boundary geometry is imposed.
+
+### 6 Research recommendation and remaining limitations
+
+Candidate C is the provisional predictive research preference
+under the frozen parsimony procedure. Candidate D remains
+a credible alternative whose incremental benefit is inconclusive.
+
+This recommendation is conditional on the calibration restrictions
+described above and is submitted for master review.
+
+It does not constitute production selection or authorisation
+to integrate the research into the operational engine.
+
+The original structural and operational VWAP baselines remain
+unchanged. The pre-validation specification is preserved.
+The retrospective holdout remains protected.
+
+No parameters have been retrospectively refitted using
+validation outcomes.
+
+Boundary-interaction probabilities, prospective performance,
+execution effects, trading profitability and production readiness
+remain outside the established findings of this study.
+
 ## Reproducibility
 
 The full numerical CSV tables, historical fitting provenance and research metadata accompany these results.
