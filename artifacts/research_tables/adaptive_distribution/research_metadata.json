@@ -810,79 +810,79 @@
     },
     {
       "bytes": 124409,
-      "path": "artifacts/research_figures/adaptive_distribution/01_conditional_location.png",
+      "path": "artifacts/research_figures/adaptive_distribution/conditional_location.png",
       "sha256": "8bcf3859aed26173aaa68585fe6cf844e95e40ea16f19a0a75a79f65e0b98b13",
       "type": "figure"
     },
     {
       "bytes": 188728,
-      "path": "artifacts/research_figures/adaptive_distribution/02_adaptive_dispersion.png",
+      "path": "artifacts/research_figures/adaptive_distribution/adaptive_dispersion.png",
       "sha256": "06702f800c1c5c07ac4ec15a3644d25db56576d82d40fb9a5fb3a9f1ccc1ef52",
       "type": "figure"
     },
     {
       "bytes": 133367,
-      "path": "artifacts/research_figures/adaptive_distribution/03_intraday_seasonal_profile.png",
+      "path": "artifacts/research_figures/adaptive_distribution/intraday_seasonal_profile.png",
       "sha256": "8039033e67b90e2156a5aa2896a929e3ee8a2dd4a5a0342ea8b6a46ecc2e446c",
       "type": "figure"
     },
     {
       "bytes": 135366,
-      "path": "artifacts/research_figures/adaptive_distribution/04_seasonality_score_comparison.png",
+      "path": "artifacts/research_figures/adaptive_distribution/seasonality_score_comparison.png",
       "sha256": "9f26f13445578017a0a079b140e3fe55b493f9a3e1bbe1ef0c946a946e035fcf",
       "type": "figure"
     },
     {
       "bytes": 127436,
-      "path": "artifacts/research_figures/adaptive_distribution/05_activity_clock_comparison.png",
+      "path": "artifacts/research_figures/adaptive_distribution/activity_clock_comparison.png",
       "sha256": "133a82d4dd5fc773922cf9f33130797bfdd67eda66551d8f5863bf9dd65f19ed",
       "type": "figure"
     },
     {
       "bytes": 211356,
-      "path": "artifacts/research_figures/adaptive_distribution/06_innovation_distribution_comparison.png",
+      "path": "artifacts/research_figures/adaptive_distribution/innovation_distribution_comparison.png",
       "sha256": "cc0c18052bbd1636be9d75a33439fe1910eebf34d7022ebb83fcaf45fef464c7",
       "type": "figure"
     },
     {
       "bytes": 236030,
-      "path": "artifacts/research_figures/adaptive_distribution/07_validation_predictive_scores.png",
+      "path": "artifacts/research_figures/adaptive_distribution/validation_predictive_scores.png",
       "sha256": "fbde7ca60592a7b813dee4a72c3fa4a7c59ad4ad56ded6d914d45b7e1faa4052",
       "type": "figure"
     },
     {
       "bytes": 285147,
-      "path": "artifacts/research_figures/adaptive_distribution/08_validation_probability_calibration.png",
+      "path": "artifacts/research_figures/adaptive_distribution/validation_probability_calibration.png",
       "sha256": "f133980d6c3456eed71e24057a450f85256e5d84f3934938164c34022861f7b6",
       "type": "figure"
     },
     {
       "bytes": 196952,
-      "path": "artifacts/research_figures/adaptive_distribution/09_validation_conditional_calibration.png",
+      "path": "artifacts/research_figures/adaptive_distribution/validation_conditional_calibration.png",
       "sha256": "9d7d790df25f317f06c070cb7242d6ed8f054c0804251599ec3d5d53df1cc679",
       "type": "figure"
     },
     {
       "bytes": 284305,
-      "path": "artifacts/research_figures/adaptive_distribution/10_validation_monthly_stability.png",
+      "path": "artifacts/research_figures/adaptive_distribution/validation_monthly_stability.png",
       "sha256": "3e6b3cc7bb0e1157aa8ea87d8dfd33e639dc8a591c43452a04e0220736fbdfdd",
       "type": "figure"
     },
     {
       "bytes": 311167,
-      "path": "artifacts/research_figures/adaptive_distribution/11_validation_boundary_geometry.png",
+      "path": "artifacts/research_figures/adaptive_distribution/validation_boundary_geometry.png",
       "sha256": "573a6dd936e679c6c6d9b564ee7ba75d9248970bd8fb3615c8ec15805abf9175",
       "type": "figure"
     },
     {
       "bytes": 604840,
-      "path": "artifacts/research_figures/adaptive_distribution/12_independent_band_geometry.png",
+      "path": "artifacts/research_figures/adaptive_distribution/independent_band_geometry.png",
       "sha256": "088ef56e735981f72d1108f1a7c5f8310830d4f8b27fd71da250f979109c184e",
       "type": "figure"
     },
     {
       "bytes": 116496,
-      "path": "artifacts/research_figures/adaptive_distribution/13_empirical_distribution_support.png",
+      "path": "artifacts/research_figures/adaptive_distribution/empirical_distribution_support.png",
       "sha256": "0562fd7edc499bfc55e442091fc0eeba6af0b9e8a1d959951a9b8fb88095b6d0",
       "type": "figure"
     },
@@ -891,6 +891,54 @@
       "path": "artifacts/research_tables/adaptive_distribution/research_results.md",
       "sha256": "c38411d5adf9173c514e1d3464d17ba39c2e120ed06673ea54563a7e653345cc",
       "type": "research_summary"
+    },
+    {
+      "bytes": 414069,
+      "path": "artifacts/research_figures/adaptive_distribution/location_dispersion_ablation.png",
+      "sha256": "8e5ac9bbb34f7043657c6ff17077a4c2a28b6cd1db6ecfcb071015f342d84d24",
+      "type": "figure"
+    },
+    {
+      "bytes": 788338,
+      "path": "artifacts/research_figures/adaptive_distribution/predictive_horizons_and_occupancy.png",
+      "sha256": "c0efa6e1af19c5646831c6e5a106e29a5389c456edd08b18105c0e49ef6f1f8f",
+      "type": "figure"
+    },
+    {
+      "bytes": 612100,
+      "path": "artifacts/research_figures/adaptive_distribution/conditional_location_diagnostics.png",
+      "sha256": "6aec9a33da46ef23be17df1565b82ec3f1e90254b55f5f13e0631915ca151766",
+      "type": "figure"
+    },
+    {
+      "bytes": 953489,
+      "path": "artifacts/research_figures/adaptive_distribution/conditional_dispersion_diagnostics.png",
+      "sha256": "6db3dc5cadb671bd2c04bb0351f442abe648d6a3de0fb473dc32e1f40d733703",
+      "type": "figure"
+    },
+    {
+      "bytes": 385860,
+      "path": "artifacts/research_figures/adaptive_distribution/intraday_seasonality_diagnostics.png",
+      "sha256": "10ebb168fd385bb2da1627adeabfa584b9ce1156632488640f237ec0774b7366",
+      "type": "figure"
+    },
+    {
+      "bytes": 652718,
+      "path": "artifacts/research_figures/adaptive_distribution/adaptive_local_displacement.png",
+      "sha256": "8e0bc931c982cc4c367559fbfd5afdb3975e30d4d1f03d520b628021c41e954a",
+      "type": "figure"
+    },
+    {
+      "bytes": 495113,
+      "path": "artifacts/research_figures/adaptive_distribution/innovation_parameter_diagnostics.png",
+      "sha256": "28b959146b5a790fe8e95b0f5fb0d91897fc0888150e636ecb8ee5392f6cb33a",
+      "type": "figure"
+    },
+    {
+      "bytes": 816117,
+      "path": "artifacts/research_figures/adaptive_distribution/independent_adaptive_band_snapshots.png",
+      "sha256": "9e1deb3f038019ce13d306aceb3413c912336d50386b9d8c5de0a6a5ab289696",
+      "type": "figure"
     }
   ],
   "attribution_controls": [
