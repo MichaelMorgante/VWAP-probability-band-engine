@@ -1,0 +1,259 @@
+
+{
+    "schema_version": 1,
+    "research_study": "Dynamic conditional innovation distributions",
+    "decision_status": "frozen_before_chronological_evaluation",
+    "reference_specification": {
+        "path": "artifacts/research_tables/phase3_frozen_specification.json",
+        "git_blob": "86d9d40d61f1d232ba9442317a9c8f840c5abb50",
+        "inherit_session_definition": true,
+        "inherit_predictive_target": true,
+        "inherit_base_scale": true,
+        "inherit_seasonal_estimation": true,
+        "inherit_volatility_conditioning": true,
+        "inherit_occupancy_construction": true
+    },
+    "mathematical_source_blobs": {
+        "src/adaptive_distribution.py": "b5958032a864d979e4d0a30e53202db605ddd002",
+        "src/dynamic_distribution.py": "1e948b728d328b608bef60356f287559056b5b10",
+        "src/research_config.py": "fbedbd1cb4ad8b16433a75cbdb82f1204bc832ec",
+        "src/research_metrics.py": "bb7edf4ba9f39b056c0c1664693e68822d74ce87",
+        "src/research_runner.py": "3d9bc618e2cc98d5d8845107b763c25035106af8",
+        "src/research_sessions.py": "d4f055d657a50cbbea7d1ce0fb5194b77007438f"
+    },
+    "data": {
+        "instrument": "US100.cash",
+        "broker_server": "FTMO-Server",
+        "timeframe": "M1",
+        "development_start_inclusive": "2025-01-01",
+        "development_end_exclusive": "2026-01-01",
+        "development_sha256": "95618e3e598378ee47d4e214f3f5dfdab1c8e3923452757575edc9abef7b1f86",
+        "validation_start_inclusive": "2026-01-01",
+        "validation_end_exclusive": "2026-07-01",
+        "validation_previously_examined": true,
+        "validation_evaluated_for_dynamic_candidates": false,
+        "protected_holdout_start_inclusive": "2026-07-01",
+        "allow_protected_holdout_access": false,
+        "reference_validation_counts": {
+            "complete_sessions": 123,
+            "one_minute_origins": 33210,
+            "fifteen_minute_origins": 31488
+        }
+    },
+    "candidates": {
+        "definitions": {
+            "Naive": "Latest completed close with scaled rolling RMS Gaussian innovations",
+            "A": "Seasonally adjusted matched-memory EWMA scale with Gaussian innovations",
+            "B": "Expanding historical scale correction with Gaussian innovations",
+            "C": "Expanding historical scale correction with symmetric Student t innovations",
+            "D": "Expanding historical scale correction with centred unit-variance empirical innovations",
+            "E": "Expanding historical scale correction with centred unit-variance two-piece Student t innovations",
+            "C-SC": "Volatility-conditional scale correction with expanding symmetric Student t innovations",
+            "M": "Equal-weight Gaussian, symmetric Student t and empirical mixture",
+            "Q": "Equal-weight symmetric Student t, empirical and asymmetric Student t mixture",
+            "H": "Constrained hard selection among C, D and E",
+            "W": "Historical predictive-performance-weighted mixture of C, D and E"
+        },
+        "reference_model": "C",
+        "selection_eligible": [
+            "C",
+            "D",
+            "E",
+            "C-SC",
+            "Q",
+            "W"
+        ],
+        "comparison_controls": [
+            "Naive",
+            "A",
+            "B",
+            "M",
+            "H"
+        ],
+        "simplicity_order": [
+            "C",
+            "E",
+            "C-SC",
+            "D",
+            "Q",
+            "W"
+        ],
+        "additional_families_allowed": false,
+        "additional_parameter_search_allowed": false
+    },
+    "parameters": {
+        "forecast_horizons_minutes": [
+            1,
+            15
+        ],
+        "dispersion_lookback": 20,
+        "seasonal_bucket_minutes": 15,
+        "seasonal_minimum_training_sessions": 20,
+        "shape_minimum_training_sessions": 40,
+        "quantile_levels": [
+            0.005,
+            0.05,
+            0.15,
+            0.5,
+            0.85,
+            0.95,
+            0.995
+        ],
+        "student_t": {
+            "estimation": "expanding_previous_completed_sessions",
+            "df_bounds": [
+                2.1,
+                200.0
+            ],
+            "optimizer_xatol": 0.00001,
+            "standardisation": "zero_mean_unit_variance"
+        },
+        "empirical": {
+            "estimation": "expanding_previous_completed_sessions",
+            "standardisation_ddof": 0,
+            "quantile_method": "inverted_cdf"
+        },
+        "asymmetric_student_t": {
+            "construction": "two_piece_student_t",
+            "estimation": "expanding_previous_completed_sessions",
+            "df_source": "expanding_symmetric_student_t",
+            "skew_bounds": [
+                0.5,
+                2.0
+            ],
+            "optimizer_xatol": 0.000001,
+            "standardisation": "zero_mean_unit_variance"
+        },
+        "conditional_scale": {
+            "estimation": "expanding_previous_completed_sessions",
+            "covariate": "log_naive_predictive_scale_relative_to_historical_median",
+            "clip_probabilities": [
+                0.05,
+                0.95
+            ],
+            "slope_bounds": [
+                -1.0,
+                1.0
+            ],
+            "optimizer_xatol": 0.000001,
+            "objective": "profiled_gaussian_quasi_likelihood"
+        },
+        "distribution_selection": {
+            "pool": [
+                "C",
+                "D",
+                "E"
+            ],
+            "performance_metric": "CRPS",
+            "performance_window_sessions": 40,
+            "hard_initial_family": "C",
+            "hard_relative_switch_margin": 0.0001,
+            "hard_persistence_sessions": 2,
+            "soft_weighting_eta": 1000.0,
+            "update_frequency": "once_before_each_eligible_session",
+            "carry_development_selector_state": true,
+            "carry_development_score_history": true,
+            "static_mixture_weights": "equal"
+        }
+    },
+    "training": {
+        "initial_history": "complete_2025_development_sessions",
+        "continue_expanding_history": true,
+        "retain_original_forecast_time_scales": true,
+        "allow_validation_history_updates": true,
+        "append_session_only_after_all_targets_complete": true,
+        "allow_validation_hyperparameter_selection": false,
+        "allow_post_validation_tuning": false,
+        "separate_estimation_by_horizon": true
+    },
+    "evaluation": {
+        "primary_metric": "CRPS",
+        "score_units": "index_price_points",
+        "observation_weighting": "equal",
+        "matching": "common_eligible_forecast_origins",
+        "evaluate_horizons_separately": true,
+        "supplementary_scores": [
+            "mean_quantile_pinball_loss",
+            "central_interval_score",
+            "continuous_NLL"
+        ],
+        "central_probability_levels": [
+            0.7,
+            0.9,
+            0.99
+        ],
+        "calibration": {
+            "report_central_coverage": true,
+            "report_directional_tails": true,
+            "report_model_implied_probability_mass": true,
+            "report_boundary_ties": true,
+            "report_event_and_session_counts": true,
+            "conditional_by_period": true,
+            "conditional_by_volatility": true,
+            "report_monthly_stability": true,
+            "practical_absolute_error_tolerances": {
+                "70": {
+                    "central": 0.02,
+                    "individual_tail": 0.01
+                },
+                "90": {
+                    "central": 0.01,
+                    "individual_tail": 0.005
+                },
+                "99": {
+                    "central": 0.0025,
+                    "individual_tail": 0.0015
+                }
+            }
+        },
+        "robustness": {
+            "report_interval_widths": true,
+            "report_support_violations": true,
+            "report_readiness": true,
+            "report_parameter_stability": true,
+            "report_selection_frequency": true,
+            "report_mixture_weight_turnover": true,
+            "report_research_runtime": true
+        },
+        "mixed_distribution_semantics": {
+            "quantiles": "generalised_inverse_cdf",
+            "lower_tail": "strict",
+            "upper_tail": "strict",
+            "central_interval": "inclusive",
+            "continuous_NLL_for_discrete_or_mixed": false,
+            "ordinary_PIT_for_discrete_or_mixed": false,
+            "finite_empirical_support_is_physical_bound": false
+        }
+    },
+    "uncertainty": {
+        "bootstrap_replications": 2000,
+        "random_seed": 42,
+        "confidence_level": 0.95,
+        "block_lengths": [
+            1,
+            5,
+            10
+        ],
+        "principal_block_length": 10,
+        "primary_comparison_family": "all_pairs_selection_eligible_models_within_each_horizon",
+        "session_draws_paired_across_models_and_horizons": true,
+        "simultaneous_interval_method": "bootstrap_maximum_absolute_centred_standardised_deviation",
+        "report_block_length_sensitivity": true,
+        "conditional_intervals": "exploratory_dependence_aware_diagnostics"
+    },
+    "selection": {
+        "reference_model": "C",
+        "minimum_practical_relative_CRPS_improvement": 0.0005,
+        "relative_CRPS_noninferiority_margin": 0.001,
+        "require_positive_lower_simultaneous_bound_for_score_superiority": true,
+        "allow_calibration_led_recommendation": true,
+        "require_incremental_value_over_simpler_candidates": true,
+        "require_conditional_calibration_review": true,
+        "require_numerical_validity": true,
+        "calibration_failure_policy": "do_not_certify_failed_or_uncertain_probability_labels",
+        "inconclusive_superiority_policy": "prefer_simpler_credible_construction_without_claiming_equivalence",
+        "allow_no_final_candidate": true,
+        "force_dynamic_distribution_selection": false,
+        "production_promotion_authorised": false
+    }
+}
