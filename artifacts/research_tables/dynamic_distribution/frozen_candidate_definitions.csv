@@ -1,0 +1,12 @@
+model,role,construction
+Naive,Comparison control,Latest completed close with scaled rolling RMS Gaussian innovations
+A,Comparison control,Seasonally adjusted matched-memory EWMA scale with Gaussian innovations
+B,Comparison control,Expanding historical scale correction with Gaussian innovations
+C,Eligible candidate,Expanding historical scale correction with symmetric Student t innovations
+D,Eligible candidate,Expanding historical scale correction with centred unit-variance empirical innovations
+E,Eligible candidate,Expanding historical scale correction with centred unit-variance two-piece Student t innovations
+C-SC,Eligible candidate,Volatility-conditional scale correction with expanding symmetric Student t innovations
+M,Comparison control,"Equal-weight Gaussian, symmetric Student t and empirical mixture"
+Q,Eligible candidate,"Equal-weight symmetric Student t, empirical and asymmetric Student t mixture"
+H,Comparison control,"Constrained hard selection among C, D and E"
+W,Eligible candidate,"Historical predictive-performance-weighted mixture of C, D and E"
