@@ -1,0 +1,7 @@
+horizon,model,observations,mean_predictive_pinball
+1,Scaled Gaussian,43350,1.7124852246775732
+1,Direct Gaussian,43350,1.7124852246775732
+1,Local occupancy,43350,4.4363815371837676
+15,Scaled Gaussian,39780,6.6687468655040361
+15,Direct Gaussian,39780,7.1426410797370119
+15,Local occupancy,39780,11.875726124135115
