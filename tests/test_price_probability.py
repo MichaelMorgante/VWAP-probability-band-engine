@@ -741,3 +741,444 @@ def test_forecast_metadata_is_immutable():
     with pytest.raises(FrozenInstanceError):
 
         forecast.provenance.scale_multiplier = 2.0
+
+
+
+@pytest.mark.parametrize(
+    "distribution, reference",
+    [
+        (
+            Gaussian(),
+            stats.norm(),
+        ),
+        (
+            TwoPieceStudentT(5),
+            stats.t(
+                df=5,
+                scale=np.sqrt(3 / 5),
+            ),
+        ),
+    ],
+)
+def test_price_interval_tail_symmetry(
+    distribution,
+    reference,
+):
+
+    model = PriceDistribution(
+        20000.0,
+        50.0,
+        distribution,
+    )
+
+    expected = (
+        reference.sf(9)
+        - reference.sf(10)
+    )
+
+    upper = model.interval_mass(
+        20450.0,
+        20500.0,
+    )
+
+    lower = model.interval_mass(
+        19500.0,
+        19550.0,
+    )
+
+    assert lower > 0
+    assert upper > 0
+
+    assert lower == pytest.approx(
+        expected,
+        rel=1e-10,
+        abs=0,
+    )
+
+    assert upper == pytest.approx(
+        expected,
+        rel=1e-10,
+        abs=0,
+    )
+
+
+def test_small_mixture_component_interval_mass():
+
+    weight = 1e-20
+
+    model = PriceDistribution(
+        0.0,
+        1.0,
+        Mixture(
+            [
+                Empirical([-1.0, 1.0]),
+                Gaussian(),
+            ],
+            [
+                1.0 - weight,
+                weight,
+            ],
+        ),
+    )
+
+    expected = weight * (
+        stats.norm.cdf(0.1)
+        - stats.norm.cdf(-0.1)
+    )
+
+    actual = model.interval_mass(
+        -0.1,
+        0.1,
+    )
+
+    assert actual > 0
+
+    assert actual == pytest.approx(
+        expected,
+        rel=1e-12,
+        abs=0,
+    )
+
+
+def test_small_empirical_mixture_atom():
+
+    weight = 1e-20
+
+    model = PriceDistribution(
+        0.0,
+        1.0,
+        Mixture(
+            [
+                Empirical([-1.0, 1.0]),
+                Empirical([-1.0, 0.0, 0.0, 1.0]),
+            ],
+            [
+                1.0 - weight,
+                weight,
+            ],
+        ),
+    )
+
+    expected = 0.5 * weight
+
+    assert model.atom(0.0) == pytest.approx(
+        expected,
+        rel=1e-12,
+        abs=0,
+    )
+
+    assert model.interval_mass(
+        -0.1,
+        0.1,
+    ) == pytest.approx(
+        expected,
+        rel=1e-12,
+        abs=0,
+    )
+
+
+def test_arbitrary_gaussian_partition():
+
+    model = PriceDistribution(
+        20000,
+        50,
+        Gaussian(),
+    )
+
+    boundaries = [
+        19870,
+        19920,
+        19975,
+        20045,
+        20100,
+        20175,
+    ]
+
+    reference = stats.norm(
+        loc=20000,
+        scale=50,
+    )
+
+    expected = np.diff(
+        [
+            0.0,
+            *reference.cdf(boundaries),
+            1.0,
+        ]
+    )
+
+    actual = model.partition_masses(
+        boundaries
+    )
+
+    np.testing.assert_allclose(
+        actual,
+        expected,
+        rtol=1e-12,
+        atol=1e-14,
+    )
+
+    assert len(actual) == 7
+
+    assert math.fsum(actual) == (
+        pytest.approx(1.0)
+    )
+
+
+def test_empirical_partition_with_coincident_boundaries():
+
+    model = PriceDistribution(
+        20000,
+        17.3,
+        Empirical(
+            [-1.0, 0.0, 0.0, 2.0]
+        ),
+    )
+
+    boundary = model.ppf(0.5)
+
+    masses = model.partition_masses(
+        [
+            boundary,
+            boundary,
+        ]
+    )
+
+    assert masses == pytest.approx(
+        (
+            0.75,
+            0.0,
+            0.25,
+        )
+    )
+
+
+def test_mixed_distribution_partition():
+
+    empirical = Empirical(
+        [-1.0, 0.0, 0.0, 2.0]
+    )
+
+    model = PriceDistribution(
+        20000,
+        50,
+        Mixture(
+            [
+                Gaussian(),
+                empirical,
+            ],
+            [
+                0.6,
+                0.4,
+            ],
+        ),
+    )
+
+    boundaries = [
+        19900,
+        19980,
+        20000,
+        20020,
+        20100,
+    ]
+
+    continuous = PriceDistribution(
+        20000,
+        50,
+        Gaussian(),
+    )
+
+    discrete = PriceDistribution(
+        20000,
+        50,
+        empirical,
+    )
+
+    expected = (
+        0.6 * np.asarray(
+            continuous.partition_masses(
+                boundaries
+            )
+        )
+
+        + 0.4 * np.asarray(
+            discrete.partition_masses(
+                boundaries
+            )
+        )
+    )
+
+    actual = model.partition_masses(
+        boundaries
+    )
+
+    np.testing.assert_allclose(
+        actual,
+        expected,
+        rtol=1e-12,
+        atol=1e-14,
+    )
+
+    assert math.fsum(actual) == (
+        pytest.approx(1.0)
+    )
+
+
+def test_partition_without_boundaries():
+
+    model = PriceDistribution(
+        20000,
+        50,
+        Gaussian(),
+    )
+
+    assert model.partition_masses(
+        []
+    ) == (1.0,)
+
+
+@pytest.mark.parametrize(
+    "boundaries",
+    [
+        [20100, 19900],
+        [20000, np.nan],
+        [-np.inf, 20000],
+        [20000, np.inf],
+    ],
+)
+def test_invalid_partition_boundaries(
+    boundaries,
+):
+
+    model = PriceDistribution(
+        20000,
+        50,
+        Gaussian(),
+    )
+
+    with pytest.raises(ValueError):
+
+        model.partition_masses(
+            boundaries
+        )
+
+
+def test_asymmetric_student_quantile_partition():
+
+    model = PriceDistribution(
+        20000,
+        50,
+        TwoPieceStudentT(
+            df=5,
+            skew=1.8,
+        ),
+    )
+
+    levels = [
+        0.005,
+        0.05,
+        0.15,
+        0.85,
+        0.95,
+        0.995,
+    ]
+
+    boundaries = [
+        model.ppf(p)
+        for p in levels
+    ]
+
+    expected = np.diff(
+        [
+            0.0,
+            *levels,
+            1.0,
+        ]
+    )
+
+    np.testing.assert_allclose(
+        model.partition_masses(
+            boundaries
+        ),
+        expected,
+        rtol=0,
+        atol=1e-9,
+    )
+
+    # A centred asymmetric distribution need not
+    # have its median at its conditional mean.
+    assert not np.isclose(
+        model.cdf(20000),
+        0.5,
+    )
+
+
+def test_mixed_quantile_recovers_empirical_atom():
+
+    empirical = Empirical(
+        [-1.0, 0.0, 0.0, 2.0]
+    )
+
+    model = PriceDistribution(
+        20000,
+        17.3,
+        Mixture(
+            [
+                Gaussian(),
+                empirical,
+            ],
+            [
+                0.7,
+                0.3,
+            ],
+        ),
+    )
+
+    atom_price = (
+        20000
+        + 17.3 * float(
+            empirical.ppf(0.5)
+        )
+    )
+
+    probability = 0.5 * (
+        model.cdf_left(atom_price)
+        + model.cdf(atom_price)
+    )
+
+    assert model.ppf(
+        probability
+    ) == atom_price
+
+
+def test_predictive_close_membership_is_mechanical():
+
+    for df in (
+        2.1,
+        5.0,
+        30.0,
+        200.0,
+    ):
+
+        for scale in (
+            1.0,
+            10.0,
+            50.0,
+            200.0,
+        ):
+
+            model = PriceDistribution(
+                20000,
+                scale,
+                TwoPieceStudentT(df),
+            )
+
+            assert model.cdf(
+                model.location
+            ) == pytest.approx(0.5)
+
+            assert (
+                model.ppf(0.15)
+                < model.location
+                < model.ppf(0.85)
+            )

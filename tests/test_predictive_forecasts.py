@@ -25,6 +25,8 @@ from src.predictive_forecasts import (
     build_reference_forecast,
 )
 
+from src.research_metrics import standardized_student_t_crps
+
 
 FORECAST_DATE = date(
     2025, 6, 10
@@ -696,4 +698,127 @@ def test_historical_ordering_is_reproducible():
         ordered.conditional_parameters
     ) == dict(
         shuffled.conditional_parameters
+    )
+
+
+
+@pytest.mark.parametrize(
+    "horizon",
+    [1, 15],
+)
+@pytest.mark.parametrize(
+    "policy, model",
+    [
+        ("adaptive", "C"),
+        ("dynamic", "C"),
+        ("dynamic", "C-SC"),
+    ],
+)
+def test_reference_forecast_scores_and_probabilities(
+    horizon,
+    policy,
+    model,
+):
+
+    history = synthetic_history(
+        horizon=horizon
+    )
+
+    parameters = fit_reference_parameters(
+        history,
+        session_date=FORECAST_DATE,
+        horizon_minutes=horizon,
+        shape_policy=policy,
+        parameter_reference="synthetic_score_reference",
+    )
+
+    forecast = make_forecast(
+        parameters,
+        model=model,
+        horizon_minutes=horizon,
+    )
+
+    distribution = (
+        forecast.require_distribution()
+    )
+
+    location = distribution.location
+    scale = distribution.scale
+
+    nu = (
+        parameters.degrees_of_freedom
+    )
+
+    multiplier = np.sqrt(
+        (nu - 2) / nu
+    )
+
+    reference = stats.t(
+        df=nu,
+        loc=location,
+        scale=scale * multiplier,
+    )
+
+    realised_prices = np.array([
+        location - 3 * scale,
+        location - scale,
+        location,
+        location + scale,
+        location + 3 * scale,
+    ])
+
+    innovations = (
+        realised_prices - location
+    ) / scale
+
+    expected_crps = (
+        scale * standardized_student_t_crps(
+            innovations,
+            nu,
+        )
+    )
+
+    actual_crps = np.array([
+        distribution.crps(price)
+
+        for price in realised_prices
+    ])
+
+    np.testing.assert_allclose(
+        actual_crps,
+        expected_crps,
+        rtol=1e-9,
+        atol=1e-9,
+    )
+
+    np.testing.assert_allclose(
+        [
+            distribution.cdf(price)
+
+            for price in realised_prices
+        ],
+        reference.cdf(realised_prices),
+        rtol=1e-10,
+        atol=1e-12,
+    )
+
+    np.testing.assert_allclose(
+        [
+            -distribution.logpdf(price)
+
+            for price in realised_prices
+        ],
+        -reference.logpdf(realised_prices),
+        rtol=1e-10,
+        atol=1e-12,
+    )
+
+    assert forecast.target_time == (
+        FORECAST_ORIGIN
+        + timedelta(minutes=horizon)
+    )
+
+    assert (
+        forecast.provenance.history_available_through
+        < forecast.origin_time
     )

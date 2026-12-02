@@ -237,6 +237,70 @@ class PriceDistribution:
 
             return 0.0
 
+        
+        # Evaluate mixture intervals componentwise to retain
+        # small probability contributions that may disappear
+        # when subtracting the aggregate CDF values.
+        if isinstance(self.distribution, Mixture):
+
+            return math.fsum(
+                float(weight)
+                * PriceDistribution(
+                    self.location,
+                    self.scale,
+                    component,
+                ).interval_mass(
+                    lower,
+                    upper,
+                    lower_inclusive=lower_inclusive,
+                    upper_inclusive=upper_inclusive,
+                )
+
+                for component, weight in zip(
+                    self.distribution.components,
+                    self.distribution.weights,
+                )
+
+                if weight > 0
+            )
+
+        # Count empirical observations directly rather than
+        # subtracting two separately rounded probabilities.
+        if isinstance(self.distribution, Empirical):
+
+            sample = self.distribution.sample
+
+            lower_search = (
+                bisect_left
+                if lower_inclusive
+                else bisect_right
+            )
+
+            upper_search = (
+                bisect_right
+                if upper_inclusive
+                else bisect_left
+            )
+
+            start = lower_search(
+                sample,
+                lower,
+                key=self._to_price,
+            )
+
+            stop = upper_search(
+                sample,
+                upper,
+                key=self._to_price,
+            )
+
+            return (
+                (stop - start)
+                / self.distribution.n
+            )
+
+
+        
         lower_cdf = (
             self.cdf_left(lower)
             if lower_inclusive
@@ -278,6 +342,90 @@ class PriceDistribution:
         # Correct only negligible floating-point roundoff.
         return min(1.0, max(0.0, mass))
 
+    
+    def partition_masses(self, boundaries):
+        """Terminal probability masses across ordered price zones.
+
+        The partition uses the convention (lower, upper], with
+        implicit infinite outer endpoints.
+
+        Coincident boundaries retain their empty intermediate
+        zones. An empty boundary sequence represents the
+        entire real line.
+        """
+
+        boundaries = tuple(
+            self._endpoint(value)
+            for value in boundaries
+        )
+
+        if not all(
+            math.isfinite(value)
+            for value in boundaries
+        ):
+
+            raise ValueError(
+                "Partition boundaries must be finite."
+            )
+
+        if any(
+            left > right
+
+            for left, right in zip(
+                boundaries[:-1],
+                boundaries[1:],
+            )
+        ):
+
+            raise ValueError(
+                "Partition boundaries must be ordered."
+            )
+
+        edges = (
+            -math.inf,
+            *boundaries,
+            math.inf,
+        )
+
+        masses = tuple(
+            self.interval_mass(
+                lower,
+                upper,
+            )
+
+            for lower, upper in zip(
+                edges[:-1],
+                edges[1:],
+            )
+        )
+
+        if any(
+            not math.isfinite(mass)
+            or mass < 0
+            or mass > 1
+
+            for mass in masses
+        ):
+
+            raise ArithmeticError(
+                "Invalid partition probability."
+            )
+
+        if not math.isclose(
+            math.fsum(masses),
+            1.0,
+            rel_tol=0.0,
+            abs_tol=1e-12,
+        ):
+
+            raise ArithmeticError(
+                "Partition probabilities do not sum to one."
+            )
+
+        return masses
+
+
+    
     def ppf(self, probability):
         """Generalised quantile for an interior probability."""
 
