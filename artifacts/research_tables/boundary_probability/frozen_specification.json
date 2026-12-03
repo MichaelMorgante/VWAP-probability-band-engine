@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "research_title": "Probability Zones and Stochastic Boundary Interactions",
+  "provenance": {
+    "reference_commit": "de54a22ab9a61e1c992624d86759eba752ce82a0",
+    "research_notebook": "notebooks/probability_zone_research.ipynb",
+    "notebook_source_sha256": "15320b7beb13115a653ff42de8a9770ea5c05371b2fa6d966a1179799db09e5c",
+    "executed_notebook_blob": "4a9fda542c9f5cb10c2c8d08b813e0df00bc1fe5",
+    "source_blobs": {
+      "src/research_config.py": "fbedbd1cb4ad8b16433a75cbdb82f1204bc832ec",
+      "src/research_sessions.py": "d4f055d657a50cbbea7d1ce0fb5194b77007438f",
+      "src/adaptive_distribution.py": "b5958032a864d979e4d0a30e53202db605ddd002",
+      "src/dynamic_distribution.py": "1e948b728d328b608bef60356f287559056b5b10",
+      "src/predictive_estimators.py": "e298cfc65f80afc81b3cf86c7422abd600836fe4",
+      "src/predictive_forecasts.py": "0d82096156bb75629fc632b8199d36e2980058fb",
+      "src/price_probability.py": "eb150e433dbe72f6de1ff106ea8afb31d777d961",
+      "src/boundary_probability.py": "e59b4f9f26b941195f337bc1f0de68a9a26f893b",
+      "tests/test_boundary_probability.py": "d93928d1e51cdac5c83c0998d728779dbed0c7ad",
+      "artifacts/research_tables/phase3_frozen_specification.json": "86d9d40d61f1d232ba9442317a9c8f840c5abb50",
+      "artifacts/research_tables/dynamic_distribution/frozen_specification.json": "d99dc216a7a635057018b3e54a987e839b3f2221"
+    }
+  },
+  "data": {
+    "instrument": "US100.cash",
+    "timeframe": "M1",
+    "timezone": "America/New_York",
+    "partitions_end_exclusive": true,
+    "extended_development": [
+      "2022-01-01",
+      "2025-01-01"
+    ],
+    "canonical_development": [
+      "2025-01-01",
+      "2026-01-01"
+    ],
+    "chronological_evaluation": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "protected_retrospective_holdout": [
+      "2026-07-01",
+      "2026-11-28"
+    ],
+    "evaluation_previously_examined": true,
+    "allow_protected_holdout_access": false,
+    "require_committed_specification_before_evaluation": true
+  },
+  "estimation_tracks": {
+    "principal": {
+      "history": "canonical_development",
+      "append_completed_evaluation_sessions": true
+    },
+    "secondary": {
+      "history": "extended_development",
+      "exclude_canonical_development": true,
+      "append_completed_evaluation_sessions": true,
+      "interpretation": "Historical transportability and sensitivity with an intervening historical gap; not an independent replication."
+    },
+    "allow_track_pooling": false,
+    "allow_retrospective_track_selection": false
+  },
+  "session": {
+    "context_start": "07:30",
+    "estimation_start": "09:00",
+    "evaluation_start": "09:30",
+    "evaluation_end": "14:00",
+    "period_boundary": "12:30",
+    "timestamp_convention": "UTC candle opening time",
+    "availability_delay_minutes": 1,
+    "require_complete_context_window": true,
+    "target_must_finish_by_session_end": true,
+    "allow_cross_session_labels": false
+  },
+  "parameters": {
+    "forecast_horizons_minutes": [
+      1,
+      15
+    ],
+    "dispersion_lookback": 20,
+    "seasonal_bucket_minutes": 15,
+    "seasonal_minimum_training_sessions": 20,
+    "shape_minimum_training_sessions": 40,
+    "reach_minimum_training_sessions": 40,
+    "student_t_df_bounds": [
+      2.1,
+      200
+    ],
+    "boundary_quantile_levels": [
+      0.005,
+      0.05,
+      0.15,
+      0.85,
+      0.95,
+      0.995
+    ],
+    "structural_multipliers": [
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3
+    ],
+    "probability_consistency_tolerance": 1e-12,
+    "preserve_inherited_estimation_policies": true,
+    "allow_evaluation_driven_parameter_selection": false,
+    "allow_distribution_family_reselection": false
+  },
+  "training": {
+    "estimation": "expanding_previous_completed_sessions",
+    "refit_frequency": "once_before_each_eligible_session",
+    "retain_original_forecast_time_scale": true,
+    "append_session_only_after_all_targets_complete": true
+  },
+  "boundary_systems": {
+    "practical_systems": [
+      "Structural VWAP",
+      "Descriptive occupancy"
+    ],
+    "research_comparator": "Predictive quantiles",
+    "preserve_independent_geometry": true
+  },
+  "predictive_references": {
+    "1": "C",
+    "15": "C-SC",
+    "retain_inherited_additional_comparators": true
+  },
+  "reach_candidates": [
+    "brownian",
+    "empirical",
+    "conditional"
+  ],
+  "conditional_reach": {
+    "conditioning_variables": [
+      "forecast_horizon",
+      "direction",
+      "standardised_distance"
+    ],
+    "unsupported_conditioning": "brownian_conditional_reference",
+    "retain_original_terminal_marginal": true,
+    "allow_arbitrary_monotonicity_correction": false
+  },
+  "categorical_zone_reference": {
+    "estimation": "expanding_completed_session_frequencies",
+    "number_of_zones": 7,
+    "interval_convention": "(lower, upper]",
+    "conditioning_variables": [
+      "estimation_track",
+      "boundary_system",
+      "forecast_horizon",
+      "nonempty_zone_pattern"
+    ],
+    "minimum_training_sessions": 40,
+    "require_complete_terminal_observation": true,
+    "require_inherited_geometry_readiness": true,
+    "smoothing": null,
+    "insufficient_support": "unavailable",
+    "update_frequency": "once_before_each_eligible_session",
+    "matched_scoring_origins": true
+  },
+  "interaction_episodes": {
+    "separation_scale": 0.25,
+    "sensitivity_thresholds": [
+      0.125,
+      0.25,
+      0.5
+    ],
+    "sensitivity_role": "development_diagnostic",
+    "initially_armed": false,
+    "reset_on_direction_change": true,
+    "reset_on_unavailable_observation": true,
+    "post_horizons_minutes": [
+      1,
+      15
+    ],
+    "persistence_resolution": "completed_candle_closes",
+    "recross_resolution": "completed_candle_closes",
+    "require_complete_persistence_followup": true,
+    "preserve_ambiguity_and_censoring": true,
+    "preserve_geometry_common_support": true,
+    "initial_response_associations": "descriptive",
+    "fit_new_initial_response_estimator": false
+  },
+  "evaluation": {
+    "terminal_metrics": [
+      "ranked_probability_score",
+      "multiclass_brier_score",
+      "nested_interval_calibration"
+    ],
+    "retain_inherited_terminal_distribution_metrics": true,
+    "reach_primary_metric": "binary_brier_score",
+    "reach_supplementary_metrics": [
+      "binary_logarithmic_score",
+      "marginal_calibration",
+      "relative_calibration_discrepancy",
+      "conditional_reliability",
+      "historical_support",
+      "exact_probability_failures"
+    ],
+    "reach_comparisons": [
+      [
+        "empirical",
+        "brownian"
+      ],
+      [
+        "conditional",
+        "empirical"
+      ]
+    ],
+    "matched_forecast_origins_required": true,
+    "retain_infinite_logarithmic_losses": true,
+    "allow_score_driven_probability_clipping": false,
+    "interaction_metrics": [
+      "terminal_rejection",
+      "terminal_continuation",
+      "completed_close_persistence",
+      "completed_close_recrossing",
+      "forward_reach",
+      "backward_reach",
+      "competing_transitions",
+      "moving_minus_frozen_rejection"
+    ]
+  },
+  "uncertainty": {
+    "bootstrap_method": "paired_circular_session_block",
+    "bootstrap_replications": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "block_lengths": [
+      1,
+      5,
+      10
+    ],
+    "principal_block_length": 10,
+    "simultaneous_interval_method": "bootstrap_maximum_absolute_centred_standardised_deviation",
+    "reach_contrasts_per_track": 12,
+    "terminal_rps_contrasts_per_track": 6,
+    "terminal_brier_contrasts_per_track": 6,
+    "preserve_existing_other_comparison_families": true,
+    "minimum_contributing_sessions": "max(10, 2 * block_length)",
+    "probability_bin_edges": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "minimum_bin_observations": 200,
+    "minimum_bin_sessions": 20,
+    "reliability_role": "diagnostic",
+    "insufficient_support": "inconclusive"
+  },
+  "acceptance": {
+    "report_probability_bounds": true,
+    "report_terminal_reach_consistency": true,
+    "report_distance_monotonicity": true,
+    "report_horizon_monotonicity": true,
+    "report_violation_frequency_and_magnitude": true,
+    "illustrative_relative_brier_improvement_percent": 0.5,
+    "illustrative_marginal_calibration_percentage_points": 1.0,
+    "illustrative_thresholds_are_mandatory": false,
+    "require_favourable_simultaneous_interval_for_superiority": true,
+    "report_block_length_sensitivity": true,
+    "interpret_calibration_relative_to_prevalence": true,
+    "distinguish_statistical_and_mathematical_acceptance": true,
+    "require_final_model_selection": false,
+    "establish_production_suitability": false,
+    "establish_trading_profitability": false
+  }
+}
