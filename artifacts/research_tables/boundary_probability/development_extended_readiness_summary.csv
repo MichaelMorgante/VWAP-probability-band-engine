@@ -1,0 +1,7 @@
+horizon,model,readiness_reason,observations,ready_origins,sessions
+1,C,insufficient_shape_history,10800,0,40
+1,C,ready,184140,184140,682
+15,C,insufficient_shape_history,10240,0,40
+15,C,ready,174592,174592,682
+15,C-SC,insufficient_shape_history,10240,0,40
+15,C-SC,ready,174592,174592,682

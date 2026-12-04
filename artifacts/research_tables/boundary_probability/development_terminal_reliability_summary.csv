@@ -1,0 +1,13 @@
+horizon,boundary_system,interval,nonempty_bins,supported_bins,available_intervals,observations
+1,Descriptive occupancy,Green,10,10,10,48360
+1,Descriptive occupancy,Orange,10,10,10,48360
+1,Descriptive occupancy,Red,7,6,6,48360
+1,Structural VWAP,Green,10,10,10,48360
+1,Structural VWAP,Orange,10,7,7,48360
+1,Structural VWAP,Red,9,1,1,48360
+15,Descriptive occupancy,Green,8,6,6,45756
+15,Descriptive occupancy,Orange,9,6,6,45756
+15,Descriptive occupancy,Red,8,6,6,45756
+15,Structural VWAP,Green,10,10,10,45756
+15,Structural VWAP,Orange,8,7,7,45756
+15,Structural VWAP,Red,7,5,5,45756

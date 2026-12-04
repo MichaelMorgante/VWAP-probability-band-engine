@@ -1,0 +1,4 @@
+year,candidate_dates,complete_sessions,missing_window_minutes,excluded_dates,seasonal_ready_sessions,complete_session_rate
+2022,310,247,20812,63,227,0.79677419354838708
+2023,310,246,21081,64,246,0.79354838709677422
+2024,313,249,21615,64,249,0.79552715654952078
