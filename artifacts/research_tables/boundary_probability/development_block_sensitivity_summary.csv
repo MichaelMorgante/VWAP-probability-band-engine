@@ -1,0 +1,7 @@
+family,block_length,diagnostics,pointwise_exclusions,simultaneous_exclusions,degenerate_diagnostics,critical_value
+Disjoint zones,1,42,21,12,0,3.2563570512085778
+Disjoint zones,5,42,20,12,0,3.162641421678134
+Disjoint zones,10,42,21,11,0,3.1712313711717806
+Nested intervals,1,18,12,8,0,2.9337691763947746
+Nested intervals,5,18,12,9,0,2.8635720529813917
+Nested intervals,10,18,14,9,0,2.8262119075105558

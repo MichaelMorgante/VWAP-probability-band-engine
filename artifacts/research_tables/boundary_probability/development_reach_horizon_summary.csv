@@ -1,0 +1,13 @@
+estimation_track,boundary_system,benchmark,observations,sessions,horizon_violations,maximum_shortfall,violation_rate
+canonical,Descriptive occupancy,brownian,215496,146,0,0,0
+canonical,Descriptive occupancy,empirical,215496,146,0,0,0
+canonical,Predictive quantiles,brownian,215496,146,0,0,0
+canonical,Predictive quantiles,empirical,215496,146,0,0,0
+canonical,Structural VWAP,brownian,215496,146,0,0,0
+canonical,Structural VWAP,empirical,215496,146,0,0,0
+extended,Descriptive occupancy,brownian,947592,642,0,0,0
+extended,Descriptive occupancy,empirical,947592,642,0,0,0
+extended,Predictive quantiles,brownian,947592,642,0,0,0
+extended,Predictive quantiles,empirical,947592,642,0,0,0
+extended,Structural VWAP,brownian,947592,642,0,0,0
+extended,Structural VWAP,empirical,947592,642,0,0,0
