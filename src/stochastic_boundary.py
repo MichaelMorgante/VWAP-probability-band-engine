@@ -1,7 +1,7 @@
 """Analytical stochastic boundary probability models."""
 
 import numpy as np
-from scipy import stats
+from scipy import stats, special
 
 
 def student_process_probabilities(
@@ -90,3 +90,86 @@ def student_first_passage(
     )
 
     return np.diff(np.r_[0.0, reach, 1.0])
+
+def drifted_brownian_probabilities(
+    distance,
+    horizon,
+    drift,
+    variance_rate,
+):
+    """Directional terminal and continuous reach probabilities.
+
+    X(u) = drift * u + sqrt(variance_rate) * W(u).
+
+    Drift is expressed in common-scale units per minute.
+    Variance rate is expressed in squared common-scale
+    units per minute.
+
+    For lower-boundary probabilities, reverse the drift.
+    """
+
+    b, h, mu, v = np.broadcast_arrays(
+        np.asarray(distance, dtype=float),
+        np.asarray(horizon, dtype=float),
+        np.asarray(drift, dtype=float),
+        np.asarray(variance_rate, dtype=float),
+    )
+
+    if (
+        not all(
+            np.isfinite(x).all()
+            for x in (b, h, mu, v)
+        )
+        or (b <= 0).any()
+        or (h < 0).any()
+        or (v <= 0).any()
+    ):
+        raise ValueError(
+            "Positive distance and variance rate, "
+            "nonnegative horizon and finite drift required."
+        )
+
+    terminal = np.zeros(b.shape)
+    reach = np.zeros(b.shape)
+
+    active = h > 0
+
+    b, h, mu, v = (
+        x[active] for x in (b, h, mu, v)
+    )
+
+    sd = np.sqrt(v * h)
+
+    z_minus = (b - mu * h) / sd
+    z_plus = (b + mu * h) / sd
+
+    tail = stats.norm.sf(z_minus)
+
+    reflected = np.empty_like(tail)
+
+    positive = z_plus >= 0
+
+    # Stable evaluation using the scaled complementary
+    # error function, avoiding exponential overflow.
+    reflected[positive] = (
+        0.5
+        * np.exp(-0.5 * z_minus[positive]**2)
+        * special.erfcx(
+            z_plus[positive] / np.sqrt(2.0)
+        )
+    )
+
+    negative = ~positive
+
+    reflected[negative] = np.exp(
+        2 * b[negative] * mu[negative] / v[negative]
+        + special.log_ndtr(-z_plus[negative])
+    )
+
+    terminal[active] = tail
+
+    reach[active] = np.minimum(
+        tail + reflected, 1.0
+    )
+
+    return terminal, reach
