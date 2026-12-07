@@ -41,3 +41,9 @@ research_outputs/experiment_snapshots/
 !artifacts/research_tables/
 !artifacts/research_tables/*.csv
 !artifacts/research_tables/experiment_metadata.json
+
+# Curated stochastic boundary research artifacts
+!artifacts/research_figures/stochastic_boundary/
+!artifacts/research_figures/stochastic_boundary/*.png
+!artifacts/research_tables/stochastic_boundary/
+!artifacts/research_tables/stochastic_boundary/*.csv
