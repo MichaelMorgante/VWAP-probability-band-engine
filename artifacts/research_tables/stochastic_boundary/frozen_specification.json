@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "research_title": "Conditional Stochastic Boundary Dynamics",
+  "status": "proposed_pending_explicit_evaluation_approval",
+  "provenance": {
+    "development_commit": "afdc239114d2b56cc080b9d2aa9926ecca7dad88",
+    "prospective_interaction_checkpoint": "c831176b3bb13a504f21111a8f8fe6b25d9d7fce",
+    "research_notebook": "notebooks/stochastic_boundary_research.ipynb",
+    "planned_evaluation_notebook": "notebooks/stochastic_boundary_evaluation.ipynb",
+    "mathematical_module": "src/stochastic_boundary.py",
+    "inherited_specification": "artifacts/research_tables/boundary_probability/frozen_specification.json",
+    "parameter_and_source_policy": "Use the pinned development implementation and inherited frozen specification; any extraction must demonstrate numerical parity; no silent methodological changes."
+  },
+  "data": {
+    "instrument": "US100.cash",
+    "timeframe": "M1",
+    "timezone": "America/New_York",
+    "partition_end_exclusive": true,
+    "canonical_seed": [
+      "2025-01-01",
+      "2026-01-01"
+    ],
+    "extended_seed": [
+      "2022-01-01",
+      "2025-01-01"
+    ],
+    "chronological_evaluation": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "evaluation_previously_examined": true,
+    "protected_period": [
+      "2026-07-01",
+      "2026-11-28"
+    ],
+    "allow_chronological_evaluation": false,
+    "allow_protected_holdout_access": false,
+    "require_explicit_master_approval": true,
+    "require_committed_specification_before_evaluation": true,
+    "access_policy": "Do not access 2026 observations until approval. After approval use an independently supplied and verified partition containing only authorised observations, with exact NY-local date bounds and provenance. Do not load a full-year file containing protected observations and then filter it. If partition-safe input is unavailable, stop. Record raw/validated provenance, row counts, hashes, corrected UTC clock, coverage and source consistency before scoring."
+  },
+  "estimation": {
+    "tracks_independent": true,
+    "canonical_history": "2025 plus completed eligible evaluation sessions",
+    "extended_history": "2022\u20132024 plus completed eligible evaluation sessions, excluding 2025",
+    "extended_interpretation": "Transportability and sensitivity with intervening gap; not independent replication.",
+    "update": "Expanding previous completed sessions; parameters fixed within current session. Append only after required outcomes available. Reconstruct seasonal profiles separately per track using prior sessions only. Refit retained estimators as in development, not freeze numerical coefficients.",
+    "minimum_seasonal_sessions": 20,
+    "minimum_shape_sessions": 40,
+    "minimum_reach_sessions": 40,
+    "minimum_interaction_contributing_sessions": 40,
+    "no_pooling_or_retrospective_track_selection": true
+  },
+  "session": {
+    "context_start": "07:30",
+    "estimation_start": "09:00",
+    "evaluation_start": "09:30",
+    "period_boundary": "12:30",
+    "evaluation_end": "14:00",
+    "timezone": "America/New_York",
+    "timestamp_convention": "UTC candle opening time; available one minute later",
+    "require_complete_context_window": true,
+    "target_must_finish_by_session_end": true,
+    "allow_cross_session_labels": false,
+    "horizons_minutes": [
+      1,
+      15
+    ]
+  },
+  "geometry": {
+    "practical_systems": [
+      "Structural VWAP",
+      "Descriptive occupancy"
+    ],
+    "structural_multipliers": [
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3
+    ],
+    "structural_ewma_halflife": 15,
+    "occupancy_quantiles": [
+      0.005,
+      0.05,
+      0.15,
+      0.85,
+      0.95,
+      0.995
+    ],
+    "occupancy_residual_lookback": 20,
+    "predictive_dispersion_lookback": 20,
+    "seasonal_bucket_minutes": 15,
+    "preserve_independent_geometry": true,
+    "frozen_at_origin": true,
+    "zone_interval_convention": "(lower, upper]",
+    "predictive_quantile_comparator": "Inherited supplementary research context only; no new primary geometry comparison proposed. Any additional evaluation must be separately authorised."
+  },
+  "actual_boundary_forecasts": {
+    "cohort": "Common M1/M15 origins with complete scheduled 15-minute follow-up, both geometries ready, prior joint and inherited reference/reach histories ready. Report per-track per-session readiness and exclusion counts. Use matching events and origins for all candidate contrasts. No future outcome-driven inclusion.",
+    "terminal_models": [
+      "Joint empirical",
+      "ST-C",
+      "ST-V",
+      "ST-VC",
+      "Terminal reference"
+    ],
+    "reach_models": [
+      "Joint empirical",
+      "ST-C",
+      "ST-V",
+      "ST-VC",
+      "Horizon-specific empirical",
+      "Brownian"
+    ],
+    "terminal_reference_by_horizon": {
+      "1": "C",
+      "15": "C-SC"
+    },
+    "joint_empirical": "Equal-weight common-scale complete 15-candle OHLC paths from strictly prior completed sessions; common_scale=base_scale_1; use inclusive directional terminal and reach tails; CDF right-inclusive for seven zones.",
+    "student_process": "Common latent inverse-chi-square variance multiplier (df>2); fit df and RMS c to prior normalised M1 increments using inherited shape fit. ST-C A=c^2*h; ST-V A=c^2*Q(h); ST-VC A=c_t^2*Q(h), conditional multiplier fitted to prior common-scale M1 innovations and scales. Q is cumulative predetermined seasonal variance relative to first future minute. Preserve original estimator bounds and clipping from inherited code, not probability clipping.",
+    "reach_reference": "Horizon-specific empirical on prior ready sessions using each original forecast-origin fitted scale; Brownian 2*normal.sf(distance/reference_scale).",
+    "directional_event": "Direction determined by sign(boundary-origin_close); inclusive terminal and OHLC reach on that side. Exclude exact initial coincidence only from directional scoring; retain zone scoring and report coincidences/equalities.",
+    "coherence": "Report counts and maximum magnitude for terminal-reach nesting, within-origin distance monotonicity and horizon monotonicity for coherent candidates. Zone probabilities nonnegative and sum to one; no arbitrary correction. Tolerance 1e-12. Continuous theoretical reach distinct from observed OHLC reach."
+  },
+  "prospective_response": {
+    "contact_scale_horizons": [
+      1,
+      15
+    ],
+    "forecast_horizons": [
+      1,
+      15
+    ],
+    "rearm_separation_scale": 0.25,
+    "episode_selection": "Preserve causal inherited boundary-specific directional rearming, availability and scheduled horizon-specific contact support; no future response information in episode selection. Freeze pre-contact geometry; forecast origin is contact completion.",
+    "target_states": [
+      -1,
+      0,
+      1
+    ],
+    "principal_model": "Terminal",
+    "comparative_models": [
+      "R0",
+      "R1"
+    ],
+    "terminal_model": "Inherited C/C-SC evaluated at completed-contact origin, symmetric displacement-tail probability, continuous exact equality probability zero.",
+    "R0": "Expanding complete prior-session outcome frequencies pooled by track/contact-scale/boundary system/forecast horizon.",
+    "R1": "As R0 conditional on initial state; minimum 40 contributing sessions for state.",
+    "R2": "Development evidence only; excluded from new evaluation forecasts.",
+    "score": "Half-sum multiclass Brier on identical complete outcomes and common readiness."
+  },
+  "event_laws": {
+    "models": [
+      "E0",
+      "E1"
+    ],
+    "event_families": [
+      "Persistence exit",
+      "Strict close recross",
+      "Neighbour competition"
+    ],
+    "horizons": [
+      1,
+      15
+    ],
+    "timing_partition_horizon": 15,
+    "definitions": "As in approved Block C Cells 89\u201394: first loss of strict close side (recross/equality), first strict opposite close, and first OHLC reach of contacted vs immediately adjacent enclosing frozen boundary. Initial equality ineligible for strict-side targets. Non-enclosing pairs ineligible. Opening at or beyond one boundary resolves same-candle observed order; otherwise ambiguous. Explicit censoring after consecutive observed prefix.",
+    "E0": "Expanding unconditional observed risk-set cause counts",
+    "E1": "Same conditional on completed-contact initial state",
+    "risk_support": "40 contributing historical sessions; no forecast if positive survival remains and risk denominator vanishes. Preserve ambiguity mass. Retain observed early events in training and support even if later truncated.",
+    "scoring": "Common readiness and full observed follow-up through scored horizon, even if earlier event known; half-sum multiclass Brier for cause-or-survival and exact time-and-cause partition at M15.",
+    "interpretation": "Report censoring and ineligibility. Persistence exit and strict recross coincide in development; do not treat duplicate outcomes as independent evidence. No continuous latent ordering claim."
+  },
+  "scores": {
+    "directional": "Binary Brier principal; binary log loss supplementary with exact 0/1 failures retained as infinite",
+    "zones": "Normalised RPS (mean squared CDF discrepancy over six thresholds); half-sum multiclass Brier",
+    "aggregate": "Sum losses divided by matched observation counts; no unweighted session means.",
+    "conditional_calibration": "Track, geometry, horizon, model, overall, direction and historical common-scale terciles; thresholds from prior eligible joint origins only. Fixed deciles, upper endpoint 1 in final bin. Report observed frequency, predicted mean, Brier, support, exact probability failures, and extreme bins. No post-hoc feature searches.",
+    "calibration_role": "Descriptive diagnostics; not independent hypothesis tests; no threshold-driven model selection."
+  },
+  "inference": {
+    "method": "Paired circular session-block bootstrap",
+    "replications": 2000,
+    "seed": 42,
+    "block_lengths": [
+      1,
+      5,
+      10
+    ],
+    "principal_block_length": 10,
+    "confidence_level": 0.95,
+    "simultaneous_method": "Maximum absolute centred standardised deviation within predeclared families, shared draws within family, observation-weighted ratios.",
+    "calendar": "Chronological eligible evaluation sessions within first-to-last requested comparison dates; preserve zero-contribution sessions; do not collapse time over missing support.",
+    "minimum_contributing_sessions": "max(10, 2*block_length)",
+    "degenerate_or_inadequate_support": "Inconclusive; do not report artificial zero-width intervals.",
+    "actual_families": {
+      "separate_by": [
+        "track",
+        "target"
+      ],
+      "terminal_and_zone_contrasts": "Each of Joint empirical, ST-C, ST-V, ST-VC minus Terminal reference; ST-C, ST-V, ST-VC minus Joint empirical; crossed with two geometries and two horizons. 28 contrasts per target per track.",
+      "reach_contrasts": "Each of four coherent models minus Horizon-specific empirical and Brownian; three Student-t models minus Joint empirical; crossed with two geometries and two horizons. 44 contrasts per track."
+    },
+    "interaction_terminal_family": "Per track R1 minus R0 and R1 minus Terminal, crossed with two contact scales, two geometries and two response horizons; 16 contrasts.",
+    "event_families": "Per track E1 minus E0, separate cause-or-survival (24 contrasts) and first event time and cause (12 contrasts); retain duplicate definitions transparently, not independent evidence.",
+    "reliability_bin_edges": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "minimum_bin_observations": 200,
+    "minimum_bin_sessions": 20,
+    "report_block_sensitivity": true
+  },
+  "candidate_retention": {
+    "joint_empirical": "Principal coherent empirical benchmark",
+    "ST-C": "Analytical comparator",
+    "ST-V": "Deterministic variance-time comparator",
+    "ST-VC": "Conditional stochastic candidate, no universal promotion",
+    "C_C-SC": "Principal prospective terminal reference and marginal comparison",
+    "horizon_specific_empirical": "Reach benchmark",
+    "Brownian": "Analytical reach benchmark",
+    "R0_R1": "Comparative benchmarks",
+    "E0_E1": "Comparative event laws",
+    "excluded_new_forecasts": [
+      "R2-distance",
+      "R2-geometry",
+      "Conditional Brownian drift",
+      "OU",
+      "Conditional reach extension from inherited research (historical context only)"
+    ],
+    "no_additional_geometry_features": true,
+    "no_evolving_boundary_model": true
+  },
+  "verification": {
+    "required_before_evaluation": [
+      "Successful clean-kernel development execution",
+      "Focused pytest suite passes",
+      "Numerical parity for extracted functions and causal prefix checks",
+      "Verify pinned source and development artifact provenance",
+      "Review approved specification and enforce partition-safe data access"
+    ],
+    "no_test_pass_claim_without_actual_result": true
+  },
+  "decision_policy": {
+    "no_arbitrary_acceptance_thresholds": true,
+    "superiority_requires_favourable_simultaneous_interval": true,
+    "no_evaluation_driven_reselection_or_tuning": true,
+    "no_forced_final_winner": true,
+    "distinguish_mathematical_consistency_from_predictive_performance": true,
+    "distinguish_score_uncertainty_from_parameter_and_simulation_error": true,
+    "no_trading_edge_or_production_claim": true,
+    "no_operational_changes": true,
+    "require_final_master_approval_before_integration": true
+  }
+}
