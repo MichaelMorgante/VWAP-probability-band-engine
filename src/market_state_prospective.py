@@ -117,13 +117,16 @@ def cell_predictions(hist_codes, current_codes, history_y, history_dates, mean):
 
 
 def walk_state(sessions, *, task, horizon, models, category_models=None,
-               deterministic=False, min_sessions=MIN_SESSIONS):
+                deterministic=False, min_sessions=MIN_SESSIONS, prediction_sink=None):
     """Each frame: eligible, target, date-local clock, covariates, optional labels.
 
     All candidates share a finite-feature population per task, both training
     and evaluation. Forecasts for the entire session precede its update.
     Category labels are descriptive, not latent truth. No 2026 dates accepted.
     """
+    if prediction_sink is not None and task != "log_variance_change":
+        raise ValueError("Prediction capture is restricted to scalar volatility transitions")
+
     category_models = category_models or {}
     cols = list(dict.fromkeys(c for fs in models.values() for c in fs))
     if deterministic:
@@ -185,6 +188,10 @@ def walk_state(sessions, *, task, horizon, models, category_models=None,
                 predictions['Observable cells'],fallbacks['Observable cells']=cell_predictions(hc,cc,hy,hd,mu)
             for m,c in category_models.items():
                 predictions[m],fallbacks[m]=cell_predictions(np.concatenate(hist_cat[m]),forecast_frame[c].to_numpy(str),hy,hd,mu)
+            if prediction_sink is not None:
+                prediction_sink(date, forecast_frame.index.copy(),
+                                {m: v.copy() for m, v in predictions.items()},
+                                latest_target, training_sessions, ntrain)
             # Score only defined outcomes, after forming every eligible forecast.
             # A fixed minute phase; diagnostic only, no claim of independence.
             nonoverlap=(sample.index.hour*60+sample.index.minute)%horizon==0
