@@ -86,3 +86,28 @@ def synthetic_responses(seed=42):
             rows.extend(dict(half_life=h,scenario=name,minute=i+1,variance=np.nan,
                              displacement_rms=float(a),return_rms=float(b)) for i,(a,b) in enumerate(zip(d,r)))
     return pd.DataFrame(rows),pd.DataFrame(metrics)
+
+def isolated_correction(frame):
+    """Combine the three already approved *output* corrections, not new rules."""
+    out=pd.DataFrame(index=frame.index)
+    out['health_L']=frame['ath_trend_health']
+    zero=frame['zero_only_health'].ne(out['health_L'])
+    # Zero decay precedes healthy-expanding classification; other precedence
+    # (NO_TREND, BUILDING, strong compression) was preserved in Block A.
+    out['health_C']=frame['spread_only_health'].where(~zero,frame['zero_only_health'])
+    out['spread_L']=frame['ath_spread_state']; out['spread_C']=frame['spread_only_state']
+    active=frame['ath_direction'].isin(['UP','DOWN'])
+    out['orange_L']=frame['ath_orange_pressure']
+    out['orange_C']=frame['orange_only_pressure'].where(active,out['orange_L'])
+    # Missing prior same-anchor geometry is not silently replaced by zero.
+    for suffix in ('L','C'):
+        cols=[f'{k}_{suffix}' for k in ('health','spread','orange')]
+        ready=out[cols].notna().all(axis=1)
+        labels = out[cols].astype("string").fillna("")
+
+        out[f"ATH_{suffix}"] = (
+            labels[cols[0]] + "|" +
+            labels[cols[1]] + "|" +
+            labels[cols[2]]
+        ).where(ready)
+    return out
