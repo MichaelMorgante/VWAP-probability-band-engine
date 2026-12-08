@@ -1,0 +1,311 @@
+track,task,horizon,phase,candidate,benchmark,observations,sessions,delta_loss
+canonical,RV MSE,15,0,Continuous level,Historical mean,374,22,-107901.6928270834
+canonical,RV MSE,30,0,Continuous level,Historical mean,176,22,-555013.1925257528
+canonical,RV MSE,30,15,Continuous level,Historical mean,176,22,-250130.22268491983
+canonical,RV QLIKE,15,0,Continuous level,Historical mean,374,22,-0.018187990882537974
+canonical,RV QLIKE,30,0,Continuous level,Historical mean,176,22,-0.020016379263273265
+canonical,RV QLIKE,30,15,Continuous level,Historical mean,176,22,-0.021345499800185408
+canonical,log_variance_change,15,0,Continuous level,Historical mean,374,22,-0.032156458343180205
+canonical,log_variance_change,30,0,Continuous level,Historical mean,176,22,-0.04941022050218635
+canonical,log_variance_change,30,15,Continuous level,Historical mean,176,22,-0.030521878830113425
+extended,RV MSE,15,0,Continuous level,Historical mean,10880,640,-20103.594705528114
+extended,RV MSE,30,0,Continuous level,Historical mean,5120,640,151749.7994637813
+extended,RV MSE,30,15,Continuous level,Historical mean,5120,640,-124553.68725530198
+extended,RV QLIKE,15,0,Continuous level,Historical mean,10880,640,-0.0072523339748142845
+extended,RV QLIKE,30,0,Continuous level,Historical mean,5120,640,-0.00892617804639606
+extended,RV QLIKE,30,15,Continuous level,Historical mean,5120,640,-0.00804368715366266
+extended,log_variance_change,15,0,Continuous level,Historical mean,10880,640,-0.034415482529554786
+extended,log_variance_change,30,0,Continuous level,Historical mean,5120,640,-0.050875356959524054
+extended,log_variance_change,30,15,Continuous level,Historical mean,5120,640,-0.03280941362757528
+canonical,RV MSE,15,0,Continuous dynamics,Continuous level,374,22,-69529.66508468823
+canonical,RV MSE,30,0,Continuous dynamics,Continuous level,176,22,-289997.10950603895
+canonical,RV MSE,30,15,Continuous dynamics,Continuous level,176,22,-198214.52058950625
+canonical,RV QLIKE,15,0,Continuous dynamics,Continuous level,374,22,-0.022213119511671486
+canonical,RV QLIKE,30,0,Continuous dynamics,Continuous level,176,22,-0.013577312846107858
+canonical,RV QLIKE,30,15,Continuous dynamics,Continuous level,176,22,-0.012817475342210116
+canonical,log_variance_change,15,0,Continuous dynamics,Continuous level,374,22,-0.006323188147236203
+canonical,log_variance_change,30,0,Continuous dynamics,Continuous level,176,22,-0.007803067709337419
+canonical,log_variance_change,30,15,Continuous dynamics,Continuous level,176,22,-0.013465614454750918
+extended,RV MSE,15,0,Continuous dynamics,Continuous level,10880,640,19463.59805374511
+extended,RV MSE,30,0,Continuous dynamics,Continuous level,5120,640,26747.28964198893
+extended,RV MSE,30,15,Continuous dynamics,Continuous level,5120,640,179333.77997701988
+extended,RV QLIKE,15,0,Continuous dynamics,Continuous level,10880,640,0.0005864086042315364
+extended,RV QLIKE,30,0,Continuous dynamics,Continuous level,5120,640,1.099141899807421e-05
+extended,RV QLIKE,30,15,Continuous dynamics,Continuous level,5120,640,0.0013129850060131787
+extended,log_variance_change,15,0,Continuous dynamics,Continuous level,10880,640,-0.012852118056966955
+extended,log_variance_change,30,0,Continuous dynamics,Continuous level,5120,640,-0.008608562009557452
+extended,log_variance_change,30,15,Continuous dynamics,Continuous level,5120,640,-0.014193602988738646
+canonical,RV MSE,15,0,Continuous measurements,Continuous dynamics,374,22,394.8581432539504
+canonical,RV MSE,30,0,Continuous measurements,Continuous dynamics,176,22,-1123.2340762240347
+canonical,RV MSE,30,15,Continuous measurements,Continuous dynamics,176,22,6297.329713128973
+canonical,RV QLIKE,15,0,Continuous measurements,Continuous dynamics,374,22,0.000924507625385651
+canonical,RV QLIKE,30,0,Continuous measurements,Continuous dynamics,176,22,0.0002612860516997273
+canonical,RV QLIKE,30,15,Continuous measurements,Continuous dynamics,176,22,0.0008082166148906111
+canonical,log_variance_change,15,0,Continuous measurements,Continuous dynamics,374,22,-0.00981475222142869
+canonical,log_variance_change,30,0,Continuous measurements,Continuous dynamics,176,22,-0.02208467368376693
+canonical,log_variance_change,30,15,Continuous measurements,Continuous dynamics,176,22,-0.0018417414273554367
+extended,RV MSE,15,0,Continuous measurements,Continuous dynamics,10880,640,2781.156611437211
+extended,RV MSE,30,0,Continuous measurements,Continuous dynamics,5120,640,17538.87363092415
+extended,RV MSE,30,15,Continuous measurements,Continuous dynamics,5120,640,33625.679908888415
+extended,RV QLIKE,15,0,Continuous measurements,Continuous dynamics,10880,640,8.012306138382996e-05
+extended,RV QLIKE,30,0,Continuous measurements,Continuous dynamics,5120,640,-3.292275364685793e-05
+extended,RV QLIKE,30,15,Continuous measurements,Continuous dynamics,5120,640,0.00014696094427613104
+extended,log_variance_change,15,0,Continuous measurements,Continuous dynamics,10880,640,-0.01077427721089097
+extended,log_variance_change,30,0,Continuous measurements,Continuous dynamics,5120,640,-0.007755283346847219
+extended,log_variance_change,30,15,Continuous measurements,Continuous dynamics,5120,640,-0.013851101890171275
+canonical,RV MSE,15,0,Continuous + structure,Continuous measurements,374,22,26433.704239135375
+canonical,RV MSE,30,0,Continuous + structure,Continuous measurements,176,22,29711.949732386507
+canonical,RV MSE,30,15,Continuous + structure,Continuous measurements,176,22,90309.6535408129
+canonical,RV QLIKE,15,0,Continuous + structure,Continuous measurements,374,22,0.001723694144092569
+canonical,RV QLIKE,30,0,Continuous + structure,Continuous measurements,176,22,0.00015016471616746685
+canonical,RV QLIKE,30,15,Continuous + structure,Continuous measurements,176,22,0.011467741301219192
+canonical,log_variance_change,15,0,Continuous + structure,Continuous measurements,374,22,0.001817627026137969
+canonical,log_variance_change,30,0,Continuous + structure,Continuous measurements,176,22,-0.001358981879855392
+canonical,log_variance_change,30,15,Continuous + structure,Continuous measurements,176,22,0.008687714130690749
+extended,RV MSE,15,0,Continuous + structure,Continuous measurements,10880,640,33104.47402187879
+extended,RV MSE,30,0,Continuous + structure,Continuous measurements,5120,640,42872.21220778162
+extended,RV MSE,30,15,Continuous + structure,Continuous measurements,5120,640,110901.76520885993
+extended,RV QLIKE,15,0,Continuous + structure,Continuous measurements,10880,640,-0.0008638368301019383
+extended,RV QLIKE,30,0,Continuous + structure,Continuous measurements,5120,640,-0.0006845012052902888
+extended,RV QLIKE,30,15,Continuous + structure,Continuous measurements,5120,640,-0.0021254681421734034
+extended,log_variance_change,15,0,Continuous + structure,Continuous measurements,10880,640,-0.0023666445616880583
+extended,log_variance_change,30,0,Continuous + structure,Continuous measurements,5120,640,-0.002719258006214198
+extended,log_variance_change,30,15,Continuous + structure,Continuous measurements,5120,640,-0.005267319222013733
+canonical,log_variance_change,15,0,Continuous measurements,Zero mean,374,22,-0.06672368136627638
+canonical,log_variance_change,30,0,Continuous measurements,Zero mean,176,22,-0.10262585175193545
+canonical,log_variance_change,30,15,Continuous measurements,Zero mean,176,22,-0.058056186613444916
+extended,log_variance_change,15,0,Continuous measurements,Zero mean,10880,640,-0.07216099308883306
+extended,log_variance_change,30,0,Continuous measurements,Zero mean,5120,640,-0.07223863385113344
+extended,log_variance_change,30,15,Continuous measurements,Zero mean,5120,640,-0.0783296677900771
+canonical,RV MSE,15,0,Continuous measurements,Local H15,374,22,-142339.3907893527
+canonical,RV MSE,30,0,Continuous measurements,Local H15,176,22,-758008.1681947287
+canonical,RV MSE,30,15,Continuous measurements,Local H15,176,22,-393598.05761654116
+canonical,RV QLIKE,15,0,Continuous measurements,Local H15,374,22,-0.04187609543781967
+canonical,RV QLIKE,30,0,Continuous measurements,Local H15,176,22,-0.033410814130665045
+canonical,RV QLIKE,30,15,Continuous measurements,Local H15,176,22,-0.03332589890597859
+extended,RV MSE,15,0,Continuous measurements,Local H15,10880,640,56257.30014403933
+extended,RV MSE,30,0,Continuous measurements,Local H15,5120,640,329770.74705215334
+extended,RV MSE,30,15,Continuous measurements,Local H15,5120,640,422273.6887050851
+extended,RV QLIKE,15,0,Continuous measurements,Local H15,10880,640,-0.012548063114314445
+extended,RV QLIKE,30,0,Continuous measurements,Local H15,5120,640,-0.016196466650946206
+extended,RV QLIKE,30,15,Continuous measurements,Local H15,5120,640,-0.013939837214893558
+canonical,RV MSE,15,0,Local H15,Inherited scale,374,22,-21539.009918481344
+canonical,RV QLIKE,15,0,Local H15,Inherited scale,374,22,-0.031972895886040575
+extended,RV MSE,15,0,Local H15,Inherited scale,10880,640,-42386.75259433838
+extended,RV QLIKE,15,0,Local H15,Inherited scale,10880,640,-0.03751337316297754
+canonical,RV MSE,15,0,Block cell,Continuous measurements,374,22,-2493.630700972164
+canonical,RV MSE,30,0,Block cell,Continuous measurements,176,22,17384.262615070445
+canonical,RV MSE,30,15,Block cell,Continuous measurements,176,22,7564.6579284274485
+canonical,RV QLIKE,15,0,Block cell,Continuous measurements,374,22,3.991017666038488e-05
+canonical,RV QLIKE,30,0,Block cell,Continuous measurements,176,22,0.0008405216566362839
+canonical,RV QLIKE,30,15,Block cell,Continuous measurements,176,22,0.0005689558784904847
+canonical,log_variance_change,15,0,Block cell,Continuous measurements,374,22,-0.0013369902591655047
+canonical,log_variance_change,30,0,Block cell,Continuous measurements,176,22,-0.007585429820951339
+canonical,log_variance_change,30,15,Block cell,Continuous measurements,176,22,0.0016549206496336843
+extended,RV MSE,15,0,Block cell,Continuous measurements,10880,640,6419.580185338971
+extended,RV MSE,30,0,Block cell,Continuous measurements,5120,640,56214.70659333281
+extended,RV MSE,30,15,Block cell,Continuous measurements,5120,640,124737.12064111838
+extended,RV QLIKE,15,0,Block cell,Continuous measurements,10880,640,0.000300946997235485
+extended,RV QLIKE,30,0,Block cell,Continuous measurements,5120,640,0.0005390785033014822
+extended,RV QLIKE,30,15,Block cell,Continuous measurements,5120,640,0.0011191000768224768
+extended,log_variance_change,15,0,Block cell,Continuous measurements,10880,640,0.00013000809502494715
+extended,log_variance_change,30,0,Block cell,Continuous measurements,5120,640,9.717146488041895e-05
+extended,log_variance_change,30,15,Block cell,Continuous measurements,5120,640,0.0001095397888573324
+canonical,RV MSE,15,0,Block mixture,Continuous measurements,374,22,276.9460955057293
+canonical,RV MSE,30,0,Block mixture,Continuous measurements,176,22,-42956.43029453186
+canonical,RV MSE,30,15,Block mixture,Continuous measurements,176,22,-11989.64171277103
+canonical,RV QLIKE,15,0,Block mixture,Continuous measurements,374,22,-0.0008672040865222996
+canonical,RV QLIKE,30,0,Block mixture,Continuous measurements,176,22,-0.0011858671804496623
+canonical,RV QLIKE,30,15,Block mixture,Continuous measurements,176,22,-0.000899364699908034
+canonical,log_variance_change,15,0,Block mixture,Continuous measurements,374,22,0.0010878508510106522
+canonical,log_variance_change,30,0,Block mixture,Continuous measurements,176,22,0.00418907461777418
+canonical,log_variance_change,30,15,Block mixture,Continuous measurements,176,22,0.003254736764733923
+extended,RV MSE,15,0,Block mixture,Continuous measurements,10880,640,-37421.60976515792
+extended,RV MSE,30,0,Block mixture,Continuous measurements,5120,640,-140005.29002221092
+extended,RV MSE,30,15,Block mixture,Continuous measurements,5120,640,-229015.88932609325
+extended,RV QLIKE,15,0,Block mixture,Continuous measurements,10880,640,-0.0018109133574277791
+extended,RV QLIKE,30,0,Block mixture,Continuous measurements,5120,640,-0.0016406068855214784
+extended,RV QLIKE,30,15,Block mixture,Continuous measurements,5120,640,-0.002536457761477706
+extended,log_variance_change,15,0,Block mixture,Continuous measurements,10880,640,-0.0002954482893378074
+extended,log_variance_change,30,0,Block mixture,Continuous measurements,5120,640,-6.045740454113657e-05
+extended,log_variance_change,30,15,Block mixture,Continuous measurements,5120,640,-0.000533030870929263
+canonical,RV MSE,15,0,Block HMM,Continuous measurements,374,22,3184.5770476177568
+canonical,RV MSE,30,0,Block HMM,Continuous measurements,176,22,-31810.678957501892
+canonical,RV MSE,30,15,Block HMM,Continuous measurements,176,22,6806.191980649717
+canonical,RV QLIKE,15,0,Block HMM,Continuous measurements,374,22,0.0010387930899939946
+canonical,RV QLIKE,30,0,Block HMM,Continuous measurements,176,22,-0.0011728617487314352
+canonical,RV QLIKE,30,15,Block HMM,Continuous measurements,176,22,-1.9502511303670644e-06
+canonical,log_variance_change,15,0,Block HMM,Continuous measurements,374,22,-0.0005166657304614963
+canonical,log_variance_change,30,0,Block HMM,Continuous measurements,176,22,-0.0023900478668557046
+canonical,log_variance_change,30,15,Block HMM,Continuous measurements,176,22,0.0007953415282522802
+extended,RV MSE,15,0,Block HMM,Continuous measurements,10880,640,40265.39377661783
+extended,RV MSE,30,0,Block HMM,Continuous measurements,5120,640,161821.8734152019
+extended,RV MSE,30,15,Block HMM,Continuous measurements,5120,640,299543.3344679349
+extended,RV QLIKE,15,0,Block HMM,Continuous measurements,10880,640,0.0004593909936909668
+extended,RV QLIKE,30,0,Block HMM,Continuous measurements,5120,640,0.0008452246240970851
+extended,RV QLIKE,30,15,Block HMM,Continuous measurements,5120,640,0.0020238480565080152
+extended,log_variance_change,15,0,Block HMM,Continuous measurements,10880,640,-0.0006134616559143047
+extended,log_variance_change,30,0,Block HMM,Continuous measurements,5120,640,-0.0007965290084236409
+extended,log_variance_change,30,15,Block HMM,Continuous measurements,5120,640,-0.0006568008722912799
+canonical,RV MSE,15,0,Block HMM,Block mixture,374,22,2907.6309521120274
+canonical,RV MSE,30,0,Block HMM,Block mixture,176,22,11145.751337029971
+canonical,RV MSE,30,15,Block HMM,Block mixture,176,22,18795.833693420747
+canonical,RV QLIKE,15,0,Block HMM,Block mixture,374,22,0.0019059971765162942
+canonical,RV QLIKE,30,0,Block HMM,Block mixture,176,22,1.30054317182271e-05
+canonical,RV QLIKE,30,15,Block HMM,Block mixture,176,22,0.000897414448777667
+canonical,log_variance_change,15,0,Block HMM,Block mixture,374,22,-0.0016045165814721485
+canonical,log_variance_change,30,0,Block HMM,Block mixture,176,22,-0.006579122484629885
+canonical,log_variance_change,30,15,Block HMM,Block mixture,176,22,-0.002459395236481643
+extended,RV MSE,15,0,Block HMM,Block mixture,10880,640,77687.00354177575
+extended,RV MSE,30,0,Block HMM,Block mixture,5120,640,301827.1634374128
+extended,RV MSE,30,15,Block HMM,Block mixture,5120,640,528559.2237940282
+extended,RV QLIKE,15,0,Block HMM,Block mixture,10880,640,0.002270304351118746
+extended,RV QLIKE,30,0,Block HMM,Block mixture,5120,640,0.0024858315096185635
+extended,RV QLIKE,30,15,Block HMM,Block mixture,5120,640,0.004560305817985721
+extended,log_variance_change,15,0,Block HMM,Block mixture,10880,640,-0.00031801336657649726
+extended,log_variance_change,30,0,Block HMM,Block mixture,5120,640,-0.0007360716038825044
+extended,log_variance_change,30,15,Block HMM,Block mixture,5120,640,-0.00012377000136201688
+canonical,RV MSE,15,0,Block HMM,Block cell,374,22,5678.207748589921
+canonical,RV MSE,30,0,Block HMM,Block cell,176,22,-49194.94157257234
+canonical,RV MSE,30,15,Block HMM,Block cell,176,22,-758.4659477777313
+canonical,RV QLIKE,15,0,Block HMM,Block cell,374,22,0.0009988829133336097
+canonical,RV QLIKE,30,0,Block HMM,Block cell,176,22,-0.002013383405367719
+canonical,RV QLIKE,30,15,Block HMM,Block cell,176,22,-0.0005709061296208517
+canonical,log_variance_change,15,0,Block HMM,Block cell,374,22,0.0008203245287040084
+canonical,log_variance_change,30,0,Block HMM,Block cell,176,22,0.005195381954095635
+canonical,log_variance_change,30,15,Block HMM,Block cell,176,22,-0.0008595791213814041
+extended,RV MSE,15,0,Block HMM,Block cell,10880,640,33845.81359127886
+extended,RV MSE,30,0,Block HMM,Block cell,5120,640,105607.16682186909
+extended,RV MSE,30,15,Block HMM,Block cell,5120,640,174806.21382681653
+extended,RV QLIKE,15,0,Block HMM,Block cell,10880,640,0.0001584439964554818
+extended,RV QLIKE,30,0,Block HMM,Block cell,5120,640,0.0003061461207956029
+extended,RV QLIKE,30,15,Block HMM,Block cell,5120,640,0.0009047479796855384
+extended,log_variance_change,15,0,Block HMM,Block cell,10880,640,-0.0007434697509392518
+extended,log_variance_change,30,0,Block HMM,Block cell,5120,640,-0.0008937004733040599
+extended,log_variance_change,30,15,Block HMM,Block cell,5120,640,-0.0007663406611486123
+canonical,RV MSE,15,0,Block HMM,Continuous + structure,374,22,-23249.12719151762
+canonical,RV MSE,30,0,Block HMM,Continuous + structure,176,22,-61522.6286898884
+canonical,RV MSE,30,15,Block HMM,Continuous + structure,176,22,-83503.46156016318
+canonical,RV QLIKE,15,0,Block HMM,Continuous + structure,374,22,-0.0006849010540985745
+canonical,RV QLIKE,30,0,Block HMM,Continuous + structure,176,22,-0.001323026464898902
+canonical,RV QLIKE,30,15,Block HMM,Continuous + structure,176,22,-0.011469691552349559
+canonical,log_variance_change,15,0,Block HMM,Continuous + structure,374,22,-0.0023342927565994653
+canonical,log_variance_change,30,0,Block HMM,Continuous + structure,176,22,-0.0010310659870003125
+canonical,log_variance_change,30,15,Block HMM,Continuous + structure,176,22,-0.007892372602438469
+extended,RV MSE,15,0,Block HMM,Continuous + structure,10880,640,7160.919754739036
+extended,RV MSE,30,0,Block HMM,Continuous + structure,5120,640,118949.66120742029
+extended,RV MSE,30,15,Block HMM,Continuous + structure,5120,640,188641.56925907498
+extended,RV QLIKE,15,0,Block HMM,Continuous + structure,10880,640,0.0013232278237929052
+extended,RV QLIKE,30,0,Block HMM,Continuous + structure,5120,640,0.001529725829387374
+extended,RV QLIKE,30,15,Block HMM,Continuous + structure,5120,640,0.004149316198681419
+extended,log_variance_change,15,0,Block HMM,Continuous + structure,10880,640,0.0017531829057737536
+extended,log_variance_change,30,0,Block HMM,Continuous + structure,5120,640,0.001922728997790557
+extended,log_variance_change,30,15,Block HMM,Continuous + structure,5120,640,0.004610518349722453
+canonical,RV MSE,15,0,Recursive cell,Continuous measurements,374,22,-2663.6470746805426
+canonical,RV MSE,30,0,Recursive cell,Continuous measurements,176,22,63239.66575405677
+canonical,RV MSE,30,15,Recursive cell,Continuous measurements,176,22,5485.752441481687
+canonical,RV QLIKE,15,0,Recursive cell,Continuous measurements,374,22,-7.325619710751852e-05
+canonical,RV QLIKE,30,0,Recursive cell,Continuous measurements,176,22,0.0009004093661051371
+canonical,RV QLIKE,30,15,Recursive cell,Continuous measurements,176,22,0.005440074822120167
+canonical,log_variance_change,15,0,Recursive cell,Continuous measurements,374,22,-0.003140956173731002
+canonical,log_variance_change,30,0,Recursive cell,Continuous measurements,176,22,-0.003409495472306845
+canonical,log_variance_change,30,15,Recursive cell,Continuous measurements,176,22,0.0003170939965035924
+extended,RV MSE,15,0,Recursive cell,Continuous measurements,10880,640,11651.069828802836
+extended,RV MSE,30,0,Recursive cell,Continuous measurements,5120,640,72810.85529388348
+extended,RV MSE,30,15,Recursive cell,Continuous measurements,5120,640,108972.76505743712
+extended,RV QLIKE,15,0,Recursive cell,Continuous measurements,10880,640,0.0004318950913981823
+extended,RV QLIKE,30,0,Recursive cell,Continuous measurements,5120,640,0.000578397316031598
+extended,RV QLIKE,30,15,Recursive cell,Continuous measurements,5120,640,0.0008337840669803143
+extended,log_variance_change,15,0,Recursive cell,Continuous measurements,10880,640,0.00016291240806293183
+extended,log_variance_change,30,0,Recursive cell,Continuous measurements,5120,640,0.0002769171237650414
+extended,log_variance_change,30,15,Recursive cell,Continuous measurements,5120,640,0.00011299274289222616
+canonical,RV MSE,15,0,Recursive mixture,Continuous measurements,374,22,42053.931562906015
+canonical,RV MSE,30,0,Recursive mixture,Continuous measurements,176,22,277369.7662278048
+canonical,RV MSE,30,15,Recursive mixture,Continuous measurements,176,22,158145.08693745406
+canonical,RV QLIKE,15,0,Recursive mixture,Continuous measurements,374,22,0.04906492504089588
+canonical,RV QLIKE,30,0,Recursive mixture,Continuous measurements,176,22,1.7347548662565409
+canonical,RV QLIKE,30,15,Recursive mixture,Continuous measurements,176,22,0.12902702892959894
+canonical,log_variance_change,15,0,Recursive mixture,Continuous measurements,374,22,0.00965417468816021
+canonical,log_variance_change,30,0,Recursive mixture,Continuous measurements,176,22,0.0052578547459237734
+canonical,log_variance_change,30,15,Recursive mixture,Continuous measurements,176,22,0.013586783612398012
+extended,RV MSE,15,0,Recursive mixture,Continuous measurements,10880,640,-16117.713620579336
+extended,RV MSE,30,0,Recursive mixture,Continuous measurements,5120,640,-63458.716707831714
+extended,RV MSE,30,15,Recursive mixture,Continuous measurements,5120,640,-84333.8651397517
+extended,RV QLIKE,15,0,Recursive mixture,Continuous measurements,10880,640,-0.0012534003857860299
+extended,RV QLIKE,30,0,Recursive mixture,Continuous measurements,5120,640,-0.0013145830888543486
+extended,RV QLIKE,30,15,Recursive mixture,Continuous measurements,5120,640,-0.0014395527993720236
+extended,log_variance_change,15,0,Recursive mixture,Continuous measurements,10880,640,-0.0003180339155992029
+extended,log_variance_change,30,0,Recursive mixture,Continuous measurements,5120,640,-0.0003743129550096147
+extended,log_variance_change,30,15,Recursive mixture,Continuous measurements,5120,640,-0.0004372630233884789
+canonical,RV MSE,15,0,Recursive HMM,Continuous measurements,374,22,-5444.197405558545
+canonical,RV MSE,30,0,Recursive HMM,Continuous measurements,176,22,-65672.64809326688
+canonical,RV MSE,30,15,Recursive HMM,Continuous measurements,176,22,-48070.91406652238
+canonical,RV QLIKE,15,0,Recursive HMM,Continuous measurements,374,22,-0.001953450399957646
+canonical,RV QLIKE,30,0,Recursive HMM,Continuous measurements,176,22,-0.0038311837730926612
+canonical,RV QLIKE,30,15,Recursive HMM,Continuous measurements,176,22,-0.0031717096033148096
+canonical,log_variance_change,15,0,Recursive HMM,Continuous measurements,374,22,-0.0032541277826981796
+canonical,log_variance_change,30,0,Recursive HMM,Continuous measurements,176,22,-0.006448815276164199
+canonical,log_variance_change,30,15,Recursive HMM,Continuous measurements,176,22,-0.001778172540326084
+extended,RV MSE,15,0,Recursive HMM,Continuous measurements,10880,640,30112.332248672028
+extended,RV MSE,30,0,Recursive HMM,Continuous measurements,5120,640,157886.11265107943
+extended,RV MSE,30,15,Recursive HMM,Continuous measurements,5120,640,209044.35625754017
+extended,RV QLIKE,15,0,Recursive HMM,Continuous measurements,10880,640,0.0007101989005162679
+extended,RV QLIKE,30,0,Recursive HMM,Continuous measurements,5120,640,0.0011619539846261517
+extended,RV QLIKE,30,15,Recursive HMM,Continuous measurements,5120,640,0.0019325556720399817
+extended,log_variance_change,15,0,Recursive HMM,Continuous measurements,10880,640,-0.0002080606683546038
+extended,log_variance_change,30,0,Recursive HMM,Continuous measurements,5120,640,-0.00028948949791890444
+extended,log_variance_change,30,15,Recursive HMM,Continuous measurements,5120,640,-0.00011779923949870041
+canonical,RV MSE,15,0,Recursive HMM,Recursive mixture,374,22,-47498.12896846456
+canonical,RV MSE,30,0,Recursive HMM,Recursive mixture,176,22,-343042.4143210717
+canonical,RV MSE,30,15,Recursive HMM,Recursive mixture,176,22,-206216.00100397645
+canonical,RV QLIKE,15,0,Recursive HMM,Recursive mixture,374,22,-0.051018375440853525
+canonical,RV QLIKE,30,0,Recursive HMM,Recursive mixture,176,22,-1.7385860500296335
+canonical,RV QLIKE,30,15,Recursive HMM,Recursive mixture,176,22,-0.13219873853291375
+canonical,log_variance_change,15,0,Recursive HMM,Recursive mixture,374,22,-0.01290830247085839
+canonical,log_variance_change,30,0,Recursive HMM,Recursive mixture,176,22,-0.011706670022087973
+canonical,log_variance_change,30,15,Recursive HMM,Recursive mixture,176,22,-0.015364956152724096
+extended,RV MSE,15,0,Recursive HMM,Recursive mixture,10880,640,46230.045869251364
+extended,RV MSE,30,0,Recursive HMM,Recursive mixture,5120,640,221344.82935891114
+extended,RV MSE,30,15,Recursive HMM,Recursive mixture,5120,640,293378.22139729187
+extended,RV QLIKE,15,0,Recursive HMM,Recursive mixture,10880,640,0.0019635992863022977
+extended,RV QLIKE,30,0,Recursive HMM,Recursive mixture,5120,640,0.0024765370734805003
+extended,RV QLIKE,30,15,Recursive HMM,Recursive mixture,5120,640,0.0033721084714120053
+extended,log_variance_change,15,0,Recursive HMM,Recursive mixture,10880,640,0.00010997324724459911
+extended,log_variance_change,30,0,Recursive HMM,Recursive mixture,5120,640,8.482345709071026e-05
+extended,log_variance_change,30,15,Recursive HMM,Recursive mixture,5120,640,0.0003194637838897785
+canonical,RV MSE,15,0,Recursive HMM,Recursive cell,374,22,-2780.5503308780026
+canonical,RV MSE,30,0,Recursive HMM,Recursive cell,176,22,-128912.31384732365
+canonical,RV MSE,30,15,Recursive HMM,Recursive cell,176,22,-53556.66650800407
+canonical,RV QLIKE,15,0,Recursive HMM,Recursive cell,374,22,-0.0018801942028501273
+canonical,RV QLIKE,30,0,Recursive HMM,Recursive cell,176,22,-0.004731593139197798
+canonical,RV QLIKE,30,15,Recursive HMM,Recursive cell,176,22,-0.008611784425434976
+canonical,log_variance_change,15,0,Recursive HMM,Recursive cell,374,22,-0.00011317160896717748
+canonical,log_variance_change,30,0,Recursive HMM,Recursive cell,176,22,-0.0030393198038573543
+canonical,log_variance_change,30,15,Recursive HMM,Recursive cell,176,22,-0.0020952665368296763
+extended,RV MSE,15,0,Recursive HMM,Recursive cell,10880,640,18461.262419869192
+extended,RV MSE,30,0,Recursive HMM,Recursive cell,5120,640,85075.25735719595
+extended,RV MSE,30,15,Recursive HMM,Recursive cell,5120,640,100071.59120010305
+extended,RV QLIKE,15,0,Recursive HMM,Recursive cell,10880,640,0.0002783038091180856
+extended,RV QLIKE,30,0,Recursive HMM,Recursive cell,5120,640,0.0005835566685945537
+extended,RV QLIKE,30,15,Recursive HMM,Recursive cell,5120,640,0.0010987716050596674
+extended,log_variance_change,15,0,Recursive HMM,Recursive cell,10880,640,-0.00037097307641753563
+extended,log_variance_change,30,0,Recursive HMM,Recursive cell,5120,640,-0.0005664066216839458
+extended,log_variance_change,30,15,Recursive HMM,Recursive cell,5120,640,-0.00023079198239092658
+canonical,RV MSE,15,0,Recursive HMM,Continuous + structure,374,22,-31877.90164469392
+canonical,RV MSE,30,0,Recursive HMM,Continuous + structure,176,22,-95384.59782565339
+canonical,RV MSE,30,15,Recursive HMM,Continuous + structure,176,22,-138380.56760733528
+canonical,RV QLIKE,15,0,Recursive HMM,Continuous + structure,374,22,-0.003677144544050215
+canonical,RV QLIKE,30,0,Recursive HMM,Continuous + structure,176,22,-0.003981348489260128
+canonical,RV QLIKE,30,15,Recursive HMM,Continuous + structure,176,22,-0.014639450904534002
+canonical,log_variance_change,15,0,Recursive HMM,Continuous + structure,374,22,-0.005071754808836149
+canonical,log_variance_change,30,0,Recursive HMM,Continuous + structure,176,22,-0.005089833396308807
+canonical,log_variance_change,30,15,Recursive HMM,Continuous + structure,176,22,-0.010465886671016833
+extended,RV MSE,15,0,Recursive HMM,Continuous + structure,10880,640,-2992.141773206764
+extended,RV MSE,30,0,Recursive HMM,Continuous + structure,5120,640,115013.90044329781
+extended,RV MSE,30,15,Recursive HMM,Continuous + structure,5120,640,98142.59104868025
+extended,RV QLIKE,15,0,Recursive HMM,Continuous + structure,10880,640,0.0015740357306182062
+extended,RV QLIKE,30,0,Recursive HMM,Continuous + structure,5120,640,0.0018464551899164405
+extended,RV QLIKE,30,15,Recursive HMM,Continuous + structure,5120,640,0.004058023814213385
+extended,log_variance_change,15,0,Recursive HMM,Continuous + structure,10880,640,0.0021585838933334545
+extended,log_variance_change,30,0,Recursive HMM,Continuous + structure,5120,640,0.0024297685082952936
+extended,log_variance_change,30,15,Recursive HMM,Continuous + structure,5120,640,0.005149519982515033

@@ -65,3 +65,24 @@ def test_em_and_causal_monthly_walk():
     q,_,_=walk_emissions(changed,min_sessions=2)
     for d in dates[:-1]: pd.testing.assert_frame_equal(p[d],q[d])
     pd.testing.assert_frame_equal(p[dates[-1]].iloc[:12],q[dates[-1]].iloc[:12])
+
+def test_outcomes_common_support_prior_updates_and_positive_rv():
+    from src.market_state_latent import walk_outcomes
+    sessions={}
+    for i,d in enumerate(pd.date_range('2025-02-01',periods=5)):
+        date=d.strftime('%Y-%m-%d'); ix=pd.date_range(date+' 09:30',periods=4,freq='15min',tz='UTC')
+        z=pd.DataFrame({'x':[0.,1.,2.,3.],'p':[.1,.5,.9,.2],'scheduled':[True,True,True,False],
+                        'emission_ready':True,'log_variance_change':[0.,1.,-1.,np.nan],
+                        'RV':[0.,1.,5.,np.nan],'scale':2.,'inherited_scale':3.},index=ix)
+        if i==3: z.loc[ix[1],'RV']=np.nan
+        sessions[date]=z
+    models={'Base':['x'],'Augmented':['x','p']}
+    s,r,p=walk_outcomes(sessions,15,models,min_sessions=2)
+    assert r.loc[r.training_sessions.lt(2),'matched'].eq(0).all()
+    assert s.groupby(['session_date','task']).observations.nunique().eq(1).all()
+    assert np.isfinite(s.loss_sum).all()
+    assert (s.clipped_n<=s.observations).all()
+    assert p.groupby(['session_date','task','model']).observations.sum().eq(s.set_index(['session_date','task','model']).observations.sort_index()).all()
+    d=list(sessions)[-1]; changed={k:v.copy() for k,v in sessions.items()}; changed[d].loc[changed[d].index[0],'RV']=30
+    a,b,c=walk_outcomes(changed,15,models,min_sessions=2)
+    pd.testing.assert_frame_equal(s.loc[s.session_date.ne(d)],a.loc[a.session_date.ne(d)])

@@ -224,3 +224,88 @@ def walk_emissions(sessions,features=('block_level','recursive_level'),min_sessi
             for f in features: history[f].extend(s.to_numpy(float) for s in pieces[f])
             history_dates.append(date); latest=pieces[features[0]][-1].index[-1]
     return predictions,pd.DataFrame(fit_rows),pd.DataFrame(ready_rows)
+
+# Prospective outcome forecasts use only archived, originally filtered values.
+from .market_state_prospective import RidgeMoments
+
+RATIO_FLOOR = 1e-3  # positive variance multiplier for QLIKE; report all clipping
+
+
+def walk_outcomes(sessions, horizon, models, min_sessions=MIN_SESSIONS):
+    """Matched expanding ridge fits for two distinct independent outcomes.
+
+    For RV, fit the normalized realized-variance ratio RV / Local H15 variance;
+    multiply the positive predicted ratio by the known scale. For log variance
+    change, fit the original target directly. Train on previously scored
+    *historically filtered* rows, never post-hoc states. No same-day update.
+    """
+    cols=list(dict.fromkeys(c for fs in models.values() for c in fs))
+    score_rows=[]; ready_rows=[]; phase_rows=[]
+    for task in ('log_variance_change','RV'):
+        moments={m:RidgeMoments(len(fs),1) for m,fs in models.items()}
+        training_sessions=0; ntrain=0; ysum=0.; latest=None
+        for date,z in sorted(sessions.items()):
+            assert str(date)[:4] in ('2022','2023','2024','2025')
+            assert z.index.is_unique and z.index.is_monotonic_increasing and z.index.tz is not None
+            assert (z.index.minute%CADENCE==0).all()
+            # scheduled follows the known session end, not observed target readiness.
+            sched=z['scheduled'].astype(bool)
+            finite=np.isfinite(z[cols].to_numpy(float)).all(axis=1)
+            if task=='RV':
+                finite &= np.isfinite(z['scale']) & z['scale'].gt(0)
+                if horizon==15: finite &= np.isfinite(z['inherited_scale']) & z['inherited_scale'].gt(0)
+            feature_ready=finite & sched
+            frame=z.loc[feature_ready]
+            y=frame[task].to_numpy(float)
+            ok=np.isfinite(y)
+            if task=='RV': ok &= y>=0
+            sample=frame.loc[ok]
+            outcome=y[ok]
+            train_y=outcome/sample.scale.to_numpy(float) if task=='RV' else outcome
+            assert np.isfinite(train_y).all()
+            assert not z.loc[~sched,task].notna().any()
+            can=training_sessions>=min_sessions and ntrain>0 and len(frame)>0
+            ready_rows.append(dict(session_date=date,task=task,horizon=horizon,scheduled=int(sched.sum()),
+                emission_ready=int(z['emission_ready'].sum()),feature_ready=len(frame),defined=len(sample),
+                forecast_ready=len(frame) if can else 0,matched=len(sample) if can else 0,
+                training_sessions=training_sessions,training_observations=ntrain,latest_training_target=latest))
+            if can:
+                assert latest < frame.index.min()
+                # All forecasts formed before using this session's observed outcomes.
+                predictions={m:a.predict(frame[models[m]].to_numpy(float)).ravel() for m,a in moments.items()}
+                predictions['Historical mean']=np.full(len(frame),ysum/ntrain)
+                if task=='log_variance_change': predictions['Zero mean']=np.zeros(len(frame))
+                else: predictions['Local H15']=np.ones(len(frame))
+                if task=='RV' and horizon==15:
+                    predictions['Inherited scale']=frame.inherited_scale.to_numpy(float)/frame.scale.to_numpy(float)
+                if len(sample):
+                    phases=(sample.index.hour*60+sample.index.minute)%horizon
+                    fixed=phases==0
+                    for model,full in predictions.items():
+                        assert np.isfinite(full).all()
+                        if task=='RV':
+                            # Local H15 and inherited scale are unmodified controls.
+                            clipped=(full<RATIO_FLOOR) if model not in ('Local H15','Inherited scale') else np.zeros(len(full),bool)
+                            scale=frame.scale.to_numpy(float)
+                            pred=(np.where(clipped,RATIO_FLOOR,full)*scale)[ok]
+                            assert (pred>0).all() and np.isfinite(pred).all()
+                            losses={'RV QLIKE':np.log(pred)+outcome/pred,'RV MSE':(outcome-pred)**2}
+                        else:
+                            clipped=np.zeros(len(full),bool)
+                            losses={'log_variance_change':(outcome-full[ok])**2}
+                        for name,loss in losses.items():
+                            assert np.isfinite(loss).all()
+                            score_rows.append(dict(session_date=date,task=name,horizon=horizon,model=model,
+                                observations=len(loss),loss_sum=float(loss.sum()),nonoverlap_n=int(fixed.sum()),
+                                nonoverlap_loss_sum=float(loss[fixed].sum()),fallback_n=0,
+                                clipped_n=int(clipped[ok].sum()),forecast_clipped_n=int(clipped.sum()),forecast_n=len(full)))
+                            for phase in sorted(set(phases)):
+                                mask=phases==phase
+                                phase_rows.append(dict(session_date=date,task=name,horizon=horizon,model=model,
+                                    phase=int(phase),observations=int(mask.sum()),loss_sum=float(loss[mask].sum())))
+            # No training on the current session until all its forecasts are formed.
+            if len(sample):
+                for model,a in moments.items(): a.update(sample[models[model]].to_numpy(float),train_y[:,None])
+                training_sessions+=1; ntrain+=len(sample); ysum+=float(train_y.sum())
+                latest=sample.index.max()+pd.Timedelta(minutes=horizon)
+    return tuple(pd.DataFrame(a) for a in (score_rows,ready_rows,phase_rows))
