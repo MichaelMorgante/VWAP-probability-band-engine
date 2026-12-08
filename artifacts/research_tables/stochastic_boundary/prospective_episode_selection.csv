@@ -1,0 +1,9 @@
+track,contact_horizon,boundary_system,eligible_minutes,one_minute_contacts,separated_minutes,episodes,contact_retention_rate,inherited_episodes,episode_count_difference
+canonical,1,Descriptive occupancy,290160,65232,203645,18685,0.28643917095903854,18685,0
+canonical,1,Structural VWAP,290160,13919,271321,4925,0.35383289029384296,4925,0
+canonical,15,Descriptive occupancy,274536,61695,143514,11454,0.18565523948456114,11454,0
+canonical,15,Structural VWAP,274536,13359,242972,3062,0.22920877311175986,3062,0
+extended,1,Descriptive occupancy,1063920,234671,756129,68827,0.293291459106579,68827,0
+extended,1,Structural VWAP,1063920,50738,995892,17849,0.35178761480547127,17849,0
+extended,15,Descriptive occupancy,1006632,222129,544198,42643,0.19197403310688835,42643,0
+extended,15,Structural VWAP,1006632,48666,894628,11451,0.23529774380470966,11451,0

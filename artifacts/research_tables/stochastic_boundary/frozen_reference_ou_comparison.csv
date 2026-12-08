@@ -1,0 +1,19 @@
+track,reference,horizon,model,sessions,observations,squared_error_sum,mse
+canonical,Descriptive occupancy,1,Constant drift,96,24576,27064.325462275363,1.1012502222605536
+canonical,Descriptive occupancy,1,OU conditional mean,96,24576,27064.7139427012,1.1012660295695476
+canonical,Descriptive occupancy,1,Zero displacement,96,24576,27063.825822634648,1.101229891871527
+canonical,Descriptive occupancy,15,Constant drift,96,24576,401921.802636494,16.35424001613338
+canonical,Descriptive occupancy,15,OU conditional mean,96,24576,402085.35136428504,16.360894830903526
+canonical,Descriptive occupancy,15,Zero displacement,96,24576,401800.6564885262,16.349310566753182
+canonical,Structural VWAP,1,Constant drift,85,21760,24154.416119037676,1.1100375054704814
+canonical,Structural VWAP,1,OU conditional mean,85,21760,24154.92936513006,1.1100610921475211
+canonical,Structural VWAP,1,Zero displacement,85,21760,24154.163277868836,1.1100258859314722
+canonical,Structural VWAP,15,Constant drift,85,21760,339386.2242066584,15.59679339185011
+canonical,Structural VWAP,15,OU conditional mean,85,21760,339587.08043657517,15.606023917122021
+canonical,Structural VWAP,15,Zero displacement,85,21760,339308.9154241995,15.593240598538578
+extended,Structural VWAP,1,Constant drift,163,41728,47436.132716132655,1.1367938246772589
+extended,Structural VWAP,1,OU conditional mean,163,41728,47438.50250800395,1.1368506160852174
+extended,Structural VWAP,1,Zero displacement,163,41728,47432.6139210934,1.1367094977255894
+extended,Structural VWAP,15,Constant drift,163,41728,739399.9295239302,17.719515182226086
+extended,Structural VWAP,15,OU conditional mean,163,41728,739848.2011708126,17.73025788848765
+extended,Structural VWAP,15,Zero displacement,163,41728,738565.730196009,17.699523825632884

@@ -1,0 +1,97 @@
+track,contact_horizon,boundary_system,event_family,initial_state,forecast_horizon,episodes,eligible,ineligible,full_followup,known_event,known_no_event,right_censored,observed_event_with_incomplete_followup,recross_events,equality_events,contacted_events,neighbour_events,ambiguous_events
+canonical,1,Descriptive occupancy,Neighbour competition,-1,1,8774,5593,3181,5574,4737,837,19,0,0,0,2587,1001,1149
+canonical,1,Descriptive occupancy,Neighbour competition,-1,15,8774,5593,3181,5259,5552,9,32,302,0,0,3064,1332,1156
+canonical,1,Descriptive occupancy,Neighbour competition,1,1,9911,4237,5674,4223,3671,552,14,0,0,0,1838,784,1049
+canonical,1,Descriptive occupancy,Neighbour competition,1,15,9911,4237,5674,3990,4199,14,24,223,0,0,2156,987,1056
+canonical,1,Descriptive occupancy,Persistence exit,-1,1,8774,8774,0,8746,2718,6028,28,0,2718,0,0,0,0
+canonical,1,Descriptive occupancy,Persistence exit,-1,15,8774,8774,0,8267,6590,1981,203,304,6590,0,0,0,0
+canonical,1,Descriptive occupancy,Persistence exit,1,1,9911,9911,0,9884,3042,6842,27,0,3042,0,0,0,0
+canonical,1,Descriptive occupancy,Persistence exit,1,15,9911,9911,0,9320,7449,2211,251,340,7449,0,0,0,0
+canonical,1,Descriptive occupancy,Strict close recross,-1,1,8774,8774,0,8746,2718,6028,28,0,2718,0,0,0,0
+canonical,1,Descriptive occupancy,Strict close recross,-1,15,8774,8774,0,8267,6590,1981,203,304,6590,0,0,0,0
+canonical,1,Descriptive occupancy,Strict close recross,1,1,9911,9911,0,9884,3042,6842,27,0,3042,0,0,0,0
+canonical,1,Descriptive occupancy,Strict close recross,1,15,9911,9911,0,9320,7449,2211,251,340,7449,0,0,0,0
+canonical,1,Structural VWAP,Neighbour competition,-1,1,2347,2324,23,2317,1481,836,7,0,0,0,1397,69,15
+canonical,1,Structural VWAP,Neighbour competition,-1,15,2347,2324,23,2217,2190,110,24,83,0,0,1937,236,17
+canonical,1,Structural VWAP,Neighbour competition,1,1,2578,2502,76,2497,1615,882,5,0,0,0,1477,107,31
+canonical,1,Structural VWAP,Neighbour competition,1,15,2578,2502,76,2382,2339,138,25,95,0,0,2032,273,34
+canonical,1,Structural VWAP,Persistence exit,-1,1,2347,2347,0,2340,699,1641,7,0,699,0,0,0,0
+canonical,1,Structural VWAP,Persistence exit,-1,15,2347,2347,0,2238,1762,543,42,67,1762,0,0,0,0
+canonical,1,Structural VWAP,Persistence exit,1,1,2578,2578,0,2573,803,1770,5,0,803,0,0,0,0
+canonical,1,Structural VWAP,Persistence exit,1,15,2578,2578,0,2458,1931,596,51,69,1931,0,0,0,0
+canonical,1,Structural VWAP,Strict close recross,-1,1,2347,2347,0,2340,699,1641,7,0,699,0,0,0,0
+canonical,1,Structural VWAP,Strict close recross,-1,15,2347,2347,0,2238,1762,543,42,67,1762,0,0,0,0
+canonical,1,Structural VWAP,Strict close recross,1,1,2578,2578,0,2573,803,1770,5,0,803,0,0,0,0
+canonical,1,Structural VWAP,Strict close recross,1,15,2578,2578,0,2458,1931,596,51,69,1931,0,0,0,0
+canonical,15,Descriptive occupancy,Neighbour competition,-1,1,5393,3437,1956,3437,2895,542,0,0,0,0,1590,599,706
+canonical,15,Descriptive occupancy,Neighbour competition,-1,15,5393,3437,1956,3416,3433,4,0,21,0,0,1900,822,711
+canonical,15,Descriptive occupancy,Neighbour competition,1,1,6061,2340,3721,2340,2111,229,0,0,0,0,989,454,668
+canonical,15,Descriptive occupancy,Neighbour competition,1,15,6061,2340,3721,2328,2331,9,0,12,0,0,1127,533,671
+canonical,15,Descriptive occupancy,Persistence exit,-1,1,5393,5393,0,5393,1672,3721,0,0,1672,0,0,0,0
+canonical,15,Descriptive occupancy,Persistence exit,-1,15,5393,5393,0,5359,4064,1322,7,27,4064,0,0,0,0
+canonical,15,Descriptive occupancy,Persistence exit,1,1,6061,6061,0,6061,1877,4184,0,0,1877,0,0,0,0
+canonical,15,Descriptive occupancy,Persistence exit,1,15,6061,6061,0,6032,4620,1437,4,25,4620,0,0,0,0
+canonical,15,Descriptive occupancy,Strict close recross,-1,1,5393,5393,0,5393,1672,3721,0,0,1672,0,0,0,0
+canonical,15,Descriptive occupancy,Strict close recross,-1,15,5393,5393,0,5359,4064,1322,7,27,4064,0,0,0,0
+canonical,15,Descriptive occupancy,Strict close recross,1,1,6061,6061,0,6061,1877,4184,0,0,1877,0,0,0,0
+canonical,15,Descriptive occupancy,Strict close recross,1,15,6061,6061,0,6032,4620,1437,4,25,4620,0,0,0,0
+canonical,15,Structural VWAP,Neighbour competition,-1,1,1484,1469,15,1469,941,528,0,0,0,0,883,45,13
+canonical,15,Structural VWAP,Neighbour competition,-1,15,1484,1469,15,1458,1396,72,1,10,0,0,1232,150,14
+canonical,15,Structural VWAP,Neighbour competition,1,1,1578,1512,66,1512,984,528,0,0,0,0,885,77,22
+canonical,15,Structural VWAP,Neighbour competition,1,15,1578,1512,66,1506,1424,87,1,5,0,0,1225,175,24
+canonical,15,Structural VWAP,Persistence exit,-1,1,1484,1484,0,1484,435,1049,0,0,435,0,0,0,0
+canonical,15,Structural VWAP,Persistence exit,-1,15,1484,1484,0,1473,1120,361,3,8,1120,0,0,0,0
+canonical,15,Structural VWAP,Persistence exit,1,1,1578,1578,0,1578,476,1102,0,0,476,0,0,0,0
+canonical,15,Structural VWAP,Persistence exit,1,15,1578,1578,0,1572,1183,394,1,5,1183,0,0,0,0
+canonical,15,Structural VWAP,Strict close recross,-1,1,1484,1484,0,1484,435,1049,0,0,435,0,0,0,0
+canonical,15,Structural VWAP,Strict close recross,-1,15,1484,1484,0,1473,1120,361,3,8,1120,0,0,0,0
+canonical,15,Structural VWAP,Strict close recross,1,1,1578,1578,0,1578,476,1102,0,0,476,0,0,0,0
+canonical,15,Structural VWAP,Strict close recross,1,15,1578,1578,0,1572,1183,394,1,5,1183,0,0,0,0
+extended,1,Descriptive occupancy,Neighbour competition,-1,1,32716,20948,11768,20859,17745,3114,89,0,0,0,9711,3700,4334
+extended,1,Descriptive occupancy,Neighbour competition,-1,15,32716,20948,11768,19740,20805,19,124,1084,0,0,11425,5012,4368
+extended,1,Descriptive occupancy,Neighbour competition,1,1,36111,15745,20366,15679,13671,2008,66,0,0,0,6899,3032,3740
+extended,1,Descriptive occupancy,Neighbour competition,1,15,36111,15745,20366,14814,15598,53,94,837,0,0,8057,3777,3764
+extended,1,Descriptive occupancy,Persistence exit,-1,1,32716,32716,0,32583,10025,22558,133,0,10025,0,0,0,0
+extended,1,Descriptive occupancy,Persistence exit,-1,15,32716,32716,0,30800,24367,7497,852,1064,24367,0,0,0,0
+extended,1,Descriptive occupancy,Persistence exit,1,1,36111,36111,0,35981,11002,24979,130,0,11002,0,0,0,0
+extended,1,Descriptive occupancy,Persistence exit,1,15,36111,36111,0,34085,26458,8765,888,1138,26458,0,0,0,0
+extended,1,Descriptive occupancy,Strict close recross,-1,1,32716,32716,0,32583,10025,22558,133,0,10025,0,0,0,0
+extended,1,Descriptive occupancy,Strict close recross,-1,15,32716,32716,0,30800,24367,7497,852,1064,24367,0,0,0,0
+extended,1,Descriptive occupancy,Strict close recross,1,1,36111,36111,0,35981,11002,24979,130,0,11002,0,0,0,0
+extended,1,Descriptive occupancy,Strict close recross,1,15,36111,36111,0,34085,26458,8765,888,1138,26458,0,0,0,0
+extended,1,Structural VWAP,Neighbour competition,-1,1,8576,8504,72,8475,5426,3049,29,0,0,0,5083,267,76
+extended,1,Structural VWAP,Neighbour competition,-1,15,8576,8504,72,8123,7980,425,99,282,0,0,7016,879,85
+extended,1,Structural VWAP,Neighbour competition,1,1,9273,8951,322,8935,5806,3129,16,0,0,0,5280,411,115
+extended,1,Structural VWAP,Neighbour competition,1,15,9273,8951,322,8554,8408,466,77,320,0,0,7295,990,123
+extended,1,Structural VWAP,Persistence exit,-1,1,8576,8576,0,8547,2594,5953,29,0,2594,0,0,0,0
+extended,1,Structural VWAP,Persistence exit,-1,15,8576,8576,0,8195,6362,2048,166,215,6362,0,0,0,0
+extended,1,Structural VWAP,Persistence exit,1,1,9273,9273,0,9257,2937,6320,16,0,2937,0,0,0,0
+extended,1,Structural VWAP,Persistence exit,1,15,9273,9273,0,8876,6957,2172,144,253,6957,0,0,0,0
+extended,1,Structural VWAP,Strict close recross,-1,1,8576,8576,0,8547,2594,5953,29,0,2594,0,0,0,0
+extended,1,Structural VWAP,Strict close recross,-1,15,8576,8576,0,8195,6362,2048,166,215,6362,0,0,0,0
+extended,1,Structural VWAP,Strict close recross,1,1,9273,9273,0,9257,2937,6320,16,0,2937,0,0,0,0
+extended,1,Structural VWAP,Strict close recross,1,15,9273,9273,0,8876,6957,2172,144,253,6957,0,0,0,0
+extended,15,Descriptive occupancy,Neighbour competition,-1,1,20341,13059,7282,13059,10988,2071,0,0,0,0,6063,2260,2665
+extended,15,Descriptive occupancy,Neighbour competition,-1,15,20341,13059,7282,13012,13048,11,0,47,0,0,7207,3158,2683
+extended,15,Descriptive occupancy,Neighbour competition,1,1,22302,8779,13523,8779,7919,860,0,0,0,0,3728,1781,2410
+extended,15,Descriptive occupancy,Neighbour competition,1,15,22302,8779,13523,8750,8741,38,0,29,0,0,4229,2089,2423
+extended,15,Descriptive occupancy,Persistence exit,-1,1,20341,20341,0,20341,6240,14101,0,0,6240,0,0,0,0
+extended,15,Descriptive occupancy,Persistence exit,-1,15,20341,20341,0,20254,15341,4974,26,61,15341,0,0,0,0
+extended,15,Descriptive occupancy,Persistence exit,1,1,22302,22302,0,22302,6835,15467,0,0,6835,0,0,0,0
+extended,15,Descriptive occupancy,Persistence exit,1,15,22302,22302,0,22224,16516,5768,18,60,16516,0,0,0,0
+extended,15,Descriptive occupancy,Strict close recross,-1,1,20341,20341,0,20341,6240,14101,0,0,6240,0,0,0,0
+extended,15,Descriptive occupancy,Strict close recross,-1,15,20341,20341,0,20254,15341,4974,26,61,15341,0,0,0,0
+extended,15,Descriptive occupancy,Strict close recross,1,1,22302,22302,0,22302,6835,15467,0,0,6835,0,0,0,0
+extended,15,Descriptive occupancy,Strict close recross,1,15,22302,22302,0,22224,16516,5768,18,60,16516,0,0,0,0
+extended,15,Structural VWAP,Neighbour competition,-1,1,5485,5435,50,5435,3491,1944,0,0,0,0,3255,181,55
+extended,15,Structural VWAP,Neighbour competition,-1,15,5485,5435,50,5413,5134,299,2,20,0,0,4488,584,62
+extended,15,Structural VWAP,Neighbour competition,1,1,5966,5685,281,5685,3755,1930,0,0,0,0,3360,310,85
+extended,15,Structural VWAP,Neighbour competition,1,15,5966,5685,281,5665,5390,295,0,20,0,0,4596,703,91
+extended,15,Structural VWAP,Persistence exit,-1,1,5485,5485,0,5485,1675,3810,0,0,1675,0,0,0,0
+extended,15,Structural VWAP,Persistence exit,-1,15,5485,5485,0,5463,4095,1383,7,15,4095,0,0,0,0
+extended,15,Structural VWAP,Persistence exit,1,1,5966,5966,0,5966,1884,4082,0,0,1884,0,0,0,0
+extended,15,Structural VWAP,Persistence exit,1,15,5966,5966,0,5946,4494,1471,1,19,4494,0,0,0,0
+extended,15,Structural VWAP,Strict close recross,-1,1,5485,5485,0,5485,1675,3810,0,0,1675,0,0,0,0
+extended,15,Structural VWAP,Strict close recross,-1,15,5485,5485,0,5463,4095,1383,7,15,4095,0,0,0,0
+extended,15,Structural VWAP,Strict close recross,1,1,5966,5966,0,5966,1884,4082,0,0,1884,0,0,0,0
+extended,15,Structural VWAP,Strict close recross,1,15,5966,5966,0,5946,4494,1471,1,19,4494,0,0,0,0
