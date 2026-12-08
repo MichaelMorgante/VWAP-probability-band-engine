@@ -148,3 +148,31 @@ def forward_targets(frame, features):
         assert y["return"+suffix].tail(h).isna().all()
     y.replace([np.inf, -np.inf], np.nan, inplace=True)
     return y
+
+def decompose_boundaries(frame):
+    """Geometry at completed origins; first post-anchor shift unavailable."""
+    check_clock(frame.index)
+    v, d = frame["reference"], frame["sigma"]
+    a = pd.DataFrame(index=frame.index)
+    a["delta_v"] = v.diff()
+    a["delta_d"] = d.diff()
+    for k, col in zip(MULTIPLIERS, STRUCTURAL):
+        a[f"delta_{col}"] = frame[col].diff()
+        a[f"error_{col}"] = a[f"delta_{col}"] - (a["delta_v"] + k*a["delta_d"])
+    a["width_error"] = (frame[STRUCTURAL[-1]]-frame[STRUCTURAL[0]]).diff() - 6*a["delta_d"]
+    a["outward_up"] = a["delta_v"] + 3*a["delta_d"]
+    a["outward_down"] = -a["delta_v"] + 3*a["delta_d"]
+    a["both_outward"] = ((a["outward_up"] > 0) & (a["outward_down"] > 0)).where(a["delta_v"].notna())
+    # Each independent descriptive pair has its own midpoint and half-width.
+    for k in (1, 2, 3):
+        lo, hi = frame[OCCUPANCY[3-k]], frame[OCCUPANCY[2+k]]
+        m, w = (hi+lo)/2, (hi-lo)/2
+        a[f"occ_mid_{k}"] = m
+        a[f"occ_halfwidth_{k}"] = w
+        a[f"occ_translation_{k}"] = m.diff()
+        a[f"occ_widening_{k}"] = w.diff()
+        a[f"occ_upper_error_{k}"] = hi.diff() - m.diff() - w.diff()
+        a[f"occ_lower_error_{k}"] = lo.diff() - m.diff() + w.diff()
+        if "occupancy_median" in frame:
+            a[f"occ_asymmetry_{k}"] = m - frame["occupancy_median"]
+    return a
