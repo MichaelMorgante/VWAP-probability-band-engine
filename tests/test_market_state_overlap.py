@@ -58,3 +58,26 @@ def test_composition_decomposition():
     np.testing.assert_allclose(result.standardized_delta,0.)
     np.testing.assert_allclose(result.observed_common_delta,[-.8,.8])
     np.testing.assert_allclose(result.composition_component,[-.8,.8])
+
+
+def test_nonoverlapping_measurements_and_gaps():
+    from src.market_state_overlap import emission_probes, exact_lag_correlation, contiguous_support
+    ix=clock(n=100)
+    rng=np.random.default_rng(7)
+    r=rng.normal(size=len(ix)-1)
+    x=pd.DataFrame({'close':np.r_[100,100+np.cumsum(r)],'seasonal_variance':1.,
+                    'seasonal_level':1.,'eligible_origin':True},index=ix)
+    f=pd.DataFrame({c:np.ones(len(ix)) for c in ('volatility_log_level','volatility_log_ratio',
+        'structural_change_20','structural_scale_ratio','reference_weight','activity_log_ratio','surprise_1')},index=ix)
+    for L in (5,15,30):
+        p=emission_probes(x,f,L)
+        assert (p.index[1:]-p.index[:-1]==pd.Timedelta(minutes=L)).all()
+        for t,v in p.block_level.dropna().items():
+            i=ix.get_loc(t)
+            np.testing.assert_allclose(v,np.log(np.mean(r[i-L:i]**2)))
+        n=len(x)//2
+        pp=emission_probes(x.iloc[:n],f.iloc[:n],L)
+        pd.testing.assert_frame_equal(pp,p.loc[pp.index],check_freq=False)
+    a=pd.Series([1.,2.,np.nan,4.,5.],index=pd.date_range('2025-01-02',periods=5,freq='5min',tz='UTC'))
+    assert contiguous_support(a,5)==(2,2,2)
+    assert exact_lag_correlation(a,5)[0]==2

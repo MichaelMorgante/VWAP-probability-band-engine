@@ -149,3 +149,57 @@ def standardize_phase_context(context):
                          'observed_common_delta':observed.to_numpy(),
                          'standardized_delta':standardized.to_numpy(),
                          'composition_component':(observed-standardized).to_numpy()})
+
+def emission_probes(frame, features, cadence):
+    """Predeclared measurement probes only, not a fitted emission specification.
+
+    At grid time t, the single block uses the L completed increments ending
+    at t; the adjacent-block log change uses two such blocks. Sampling a
+    recursive feature does not discard its earlier history.
+    """
+    if cadence not in (5,15,30):
+        raise ValueError('Only predeclared cadences are supported')
+    if not frame.index.equals(features.index):
+        raise ValueError('Feature/observation clock mismatch')
+    ix=frame.index
+    if ix.tz is None or not ix.is_unique or not (ix[1:]-ix[:-1]==MINUTE).all():
+        raise ValueError('Continuous availability clock required')
+    r2=frame.close.diff().pow(2)
+    profile=frame.seasonal_variance.where(frame.seasonal_variance.gt(0))
+    scaled=r2/profile
+    block=scaled.rolling(cadence,min_periods=cadence).mean()
+    level=frame.seasonal_level.where(frame.seasonal_level.gt(0))
+    positive=(block.gt(0)&level.notna())
+    log_block=np.log((block/level).where(positive))
+    out=pd.DataFrame({'recursive_level':features.volatility_log_level,
+                      'recursive_ratio':features.volatility_log_ratio,
+                      'block_level':log_block,
+                      'block_change':log_block-log_block.shift(cadence),
+                      'block_zero':block.eq(0).where(block.notna()),
+                      'block_defined':block.notna(),
+                      'structural_expansion':features.structural_change_20,
+                      'relative_width':np.log(features.structural_scale_ratio.where(features.structural_scale_ratio.gt(0))),
+                      'reference_weight':np.log(features.reference_weight.where(features.reference_weight.gt(0))),
+                      'activity':features.activity_log_ratio,
+                      'surprise':features.surprise_1},index=ix)
+    out=out.replace([np.inf,-np.inf],np.nan)
+    return out.loc[(minute_phase(ix,cadence)==0)&frame.eligible_origin].copy()
+
+
+def exact_lag_correlation(series, lag_minutes):
+    """Within-session clock lag, including gaps in readiness."""
+    a=series.to_numpy(float)
+    b=series.reindex(series.index-lag_minutes*MINUTE).to_numpy(float)
+    ok=np.isfinite(a)&np.isfinite(b)
+    a,b=a[ok],b[ok]
+    corr=np.corrcoef(a,b)[0,1] if len(a)>2 and a.std()>0 and b.std()>0 else np.nan
+    return int(ok.sum()),float(corr)
+
+
+def contiguous_support(series, cadence):
+    """No artificial transition across an unavailable scheduled observation."""
+    ix=series.index[series.notna()]
+    if not len(ix): return 0,0,0
+    starts=np.r_[True, (ix[1:]-ix[:-1])!=cadence*MINUTE]
+    lengths=np.diff(np.r_[np.flatnonzero(starts),len(ix)])
+    return int(len(ix)-len(lengths)),int(len(lengths)),int(lengths.max())
