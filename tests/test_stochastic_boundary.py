@@ -211,3 +211,45 @@ def test_drifted_probability_coherence():
     )
 
     assert (positive > negative).all()
+
+import pytest
+from src.stochastic_boundary import (
+    zone_probabilities_from_cdf,
+    discrete_competing_risk_law,
+)
+
+
+def test_terminal_zone_partition_with_repeated_thresholds():
+    cdf = np.array([[0.0, 0.1, 0.4, 0.4, 0.9, 1.0],
+                    [0.0, 0.0, 0.0, 1.0, 1.0, 1.0]])
+    p = zone_probabilities_from_cdf(cdf)
+    expected = np.array([[0.0, 0.1, 0.3, 0.0, 0.5, 0.1, 0.0],
+                         [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]])
+    np.testing.assert_allclose(p, expected, atol=1e-12)
+    np.testing.assert_allclose(p.sum(axis=1), 1, atol=1e-12)
+    np.testing.assert_allclose(zone_probabilities_from_cdf(cdf[0]), expected[0], atol=1e-12)
+    with pytest.raises(ValueError):
+        zone_probabilities_from_cdf([0.6, 0.4])
+
+
+def test_competing_risk_probability_conservation_and_ambiguity():
+    # Three causes include an explicit ambiguous observation category.
+    risk = [10, 5, 2, 0]
+    events = [[2, 1, 1], [1, 1, 0], [1, 0, 1], [0, 0, 0]]
+    law, mass = discrete_competing_risk_law(risk, events)
+    np.testing.assert_allclose(law[0], [0.6, 0.2, 0.1, 0.1])
+    np.testing.assert_allclose(law[1], [0.36, 0.32, 0.22, 0.10])
+    np.testing.assert_allclose(law[2], [0.0, 0.50, 0.22, 0.28])
+    np.testing.assert_allclose(law[3], law[2])
+    np.testing.assert_allclose(law.sum(axis=1), 1, atol=1e-12)
+    np.testing.assert_allclose(np.cumsum(mass, axis=0), law[:,1:])
+    assert (np.diff(law[:,0]) <= 1e-12).all()
+    assert (np.diff(law[:,1:],axis=0) >= -1e-12).all()
+
+
+def test_competing_risk_censoring_and_invalid_counts():
+    law, mass = discrete_competing_risk_law([5, 0, 0], [[1, 1], [0, 0], [0, 0]])
+    np.testing.assert_allclose(law[0], [0.6, 0.2, 0.2])
+    assert np.isnan(law[1:]).all() and np.isnan(mass[1:]).all()
+    with pytest.raises(ValueError):
+        discrete_competing_risk_law([2], [[2, 1]])

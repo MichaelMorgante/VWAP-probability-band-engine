@@ -173,3 +173,57 @@ def drifted_brownian_probabilities(
     )
 
     return terminal, reach
+
+def zone_probabilities_from_cdf(cdf):
+    """Convert ordered inclusive terminal CDF thresholds into zone masses.
+
+    The final axis contains CDF values at nondecreasing boundaries.
+    Repeated boundaries are permitted and produce zero-width zone masses.
+    No normalisation, clipping or reordering is performed.
+    """
+    cdf = np.asarray(cdf, dtype=float)
+    if cdf.ndim < 1 or cdf.shape[-1] == 0:
+        raise ValueError('At least one CDF threshold is required.')
+    if not np.isfinite(cdf).all() or ((cdf < 0) | (cdf > 1)).any():
+        raise ValueError('Finite CDF probabilities in [0, 1] are required.')
+    if (np.diff(cdf, axis=-1) < 0).any():
+        raise ValueError('CDF thresholds must be nondecreasing.')
+    shape = cdf.shape[:-1] + (1,)
+    return np.diff(np.concatenate([np.zeros(shape), cdf, np.ones(shape)], axis=-1), axis=-1)
+
+
+def discrete_competing_risk_law(risk, events):
+    """Estimate survival, cumulative cause incidence and first-event masses.
+
+    Risk is the number under observation before each event-time step.
+    Events has one column per mutually exclusive observed cause.
+    A zero risk set with positive remaining survival leaves the suffix
+    unavailable. If survival is exhausted, subsequent mass is zero.
+    No independent cause extrapolation or probability clipping is used.
+    """
+    risk = np.asarray(risk, dtype=float)
+    events = np.asarray(events, dtype=float)
+    if risk.ndim != 1 or risk.size == 0 or events.ndim != 2 or events.shape[0] != risk.size or events.shape[1] == 0:
+        raise ValueError('Risk and event-count arrays have incompatible shapes.')
+    if not np.isfinite(risk).all() or not np.isfinite(events).all() or (risk < 0).any() or (events < 0).any():
+        raise ValueError('Finite nonnegative risk and event counts are required.')
+    if (events.sum(axis=1) > risk).any():
+        raise ValueError('Events exceed the corresponding risk set.')
+    n, causes = events.shape
+    law = np.full((n, causes+1), np.nan)
+    mass = np.full((n, causes), np.nan)
+    survival = 1.0
+    cumulative = np.zeros(causes)
+    for k in range(n):
+        if risk[k] == 0 and survival > 0:
+            break
+        if risk[k] > 0:
+            hazard = events[k] / risk[k]
+            mass[k] = survival * hazard
+            # Preserve the original protection against floating-point roundoff.
+            survival *= max(0.0, 1.0 - hazard.sum())
+        else:
+            mass[k] = 0.0
+        cumulative += mass[k]
+        law[k] = np.r_[survival, cumulative]
+    return law, mass
