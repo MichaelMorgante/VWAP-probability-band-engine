@@ -1,0 +1,113 @@
+track,field,definition,classification,observations,sessions,fraction
+canonical,ath_trend_state,Active lane classification; actual config 3/7/11/16,BUILDING_DOWN_TREND,5393,222,0.08119542306534176
+canonical,ath_trend_state,Active lane classification; actual config 3/7/11/16,BUILDING_UP_TREND,5915,220,0.08905450165612767
+canonical,ath_trend_state,Active lane classification; actual config 3/7/11/16,CONFIRMED_DOWN_TREND,3307,207,0.04978922011442337
+canonical,ath_trend_state,Active lane classification; actual config 3/7/11/16,CONFIRMED_UP_TREND,3745,207,0.056383619391749476
+canonical,ath_trend_state,Active lane classification; actual config 3/7/11/16,ESTABLISHED_DOWN_TREND,2772,184,0.04173441734417344
+canonical,ath_trend_state,Active lane classification; actual config 3/7/11/16,ESTABLISHED_UP_TREND,3329,200,0.05012044564890093
+canonical,ath_trend_state,Active lane classification; actual config 3/7/11/16,EXTENDED_DOWN_TREND,7071,163,0.10645889792231256
+canonical,ath_trend_state,Active lane classification; actual config 3/7/11/16,EXTENDED_UP_TREND,10368,187,0.15609756097560976
+canonical,ath_trend_state,Active lane classification; actual config 3/7/11/16,NO_TREND,24520,246,0.36916591388136105
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,BUILDING_DOWN_TREND,5393,222,0.08119542306534176
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,BUILDING_UP_TREND,5915,220,0.08905450165612767
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,DECAYING_DOWN_TREND,1387,189,0.020882264378199338
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,DECAYING_UP_TREND,1570,201,0.02363745859680819
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,EXTREME_EVENT_DOWN_TREND,2,1,3.0111412225233363e-05
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,EXTREME_EVENT_UP_TREND,22,2,0.000331225534477567
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,HEALTHY_DOWN_TREND,1577,146,0.023742848539596507
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,HEALTHY_UP_TREND,1568,143,0.023607347184582957
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,MINIMUM_VALID_DOWN_TREND,1822,173,0.027431496537187593
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,MINIMUM_VALID_UP_TREND,2280,175,0.03432700993676603
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,NO_TREND,24520,246,0.36916591388136105
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,STRONG_DOWN_TREND,1021,111,0.015371875940981631
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,STRONG_UP_TREND,634,85,0.009545317675398976
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,VERY_HIGH_VOL_DOWN_TREND,174,22,0.0026196928635953028
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,VERY_HIGH_VOL_UP_TREND,58,9,0.0008732309545317676
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,VERY_STRONG_DOWN_TREND,710,71,0.010689551339957843
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,VERY_STRONG_UP_TREND,274,42,0.004125263474856971
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAKENING_DOWN_TREND,990,175,0.014905149051490514
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAKENING_UP_TREND,1327,189,0.019978922011442336
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAK_COMPRESSING_DOWN_TREND,1341,173,0.02018970189701897
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAK_COMPRESSING_UP_TREND,1756,190,0.026437819933754894
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAK_DOWN_TREND,4126,192,0.06211984342065643
+canonical,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAK_UP_TREND,7953,207,0.11973803071364048
+canonical,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",EXTREME_EVENT_SHIFT,41,4,0.0006172839506172839
+canonical,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",GOOD_SHIFT,4181,224,0.06294790725685034
+canonical,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",MINIMUM_SHIFT,6185,243,0.09311954230653417
+canonical,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",STRONG_SHIFT,2215,172,0.03334838903944595
+canonical,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",VERY_HIGH_VOL_SHIFT,298,31,0.004486600421559771
+canonical,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",VERY_STRONG_SHIFT,1254,108,0.018879855465221317
+canonical,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",WEAK_SHIFT,52246,246,0.7866004215597712
+canonical,ath_spread_state,Current one-bar window; counts 2 and 3 unreachable,MIXED_EXPANSION,26241,246,0.39507678410117436
+canonical,ath_spread_state,Current one-bar window; counts 2 and 3 unreachable,NOT_EXPANDING,40179,246,0.6049232158988257
+canonical,ath_compression_state,Last three width changes with 0.25-point tolerance,MILD_COMPRESSION,14526,246,0.2186991869918699
+canonical,ath_compression_state,Last three width changes with 0.25-point tolerance,NONE,25625,246,0.38580246913580246
+canonical,ath_compression_state,Last three width changes with 0.25-point tolerance,STRONG_COMPRESSION,26269,246,0.39549834387232763
+canonical,ath_orange_pressure,Same-candle high/low against updated orange geometry,EXTENDED_ORANGE_PRESSURE,3804,228,0.05727190605239386
+canonical,ath_orange_pressure,Same-candle high/low against updated orange geometry,NO_ORANGE_PRESSURE,57320,246,0.8629930743751882
+canonical,ath_orange_pressure,Same-candle high/low against updated orange geometry,ORANGE_IMPULSE,2081,243,0.031330924420355316
+canonical,ath_orange_pressure,Same-candle high/low against updated orange geometry,STRONG_ORANGE_PRESSURE,3215,243,0.048404095152062634
+canonical,legacy_trend_bin,Operational k-1 elapsed slope intervals divided by k,flat,66420,246,1.0
+canonical,legacy_volume_bin,"Operational EMA tick-activity ratio, not seasonal",high,527,153,0.007934357121348991
+canonical,legacy_volume_bin,"Operational EMA tick-activity ratio, not seasonal",low,13,9,0.00019572417946401687
+canonical,legacy_volume_bin,"Operational EMA tick-activity ratio, not seasonal",normal,65880,246,0.991869918699187
+canonical,legacy_time_bin,"Operational fixed UTC time labels, not NY cash clock",ny_open,34254,246,0.5157181571815718
+canonical,legacy_time_bin,"Operational fixed UTC time labels, not NY cash clock",overlap,32166,246,0.4842818428184282
+canonical,legacy_z_velocity_bin,Signed z velocity; not side-aligned extension,extending,13991,246,0.21064438422162
+canonical,legacy_z_velocity_bin,Signed z velocity; not side-aligned extension,neutral,38978,246,0.586841312857573
+canonical,legacy_z_velocity_bin,Signed z velocity; not side-aligned extension,reverting,13451,246,0.202514302920807
+extended,ath_trend_state,Active lane classification; actual config 3/7/11/16,BUILDING_DOWN_TREND,15552,670,0.07762803234501348
+extended,ath_trend_state,Active lane classification; actual config 3/7/11/16,BUILDING_UP_TREND,17248,674,0.08609364081062194
+extended,ath_trend_state,Active lane classification; actual config 3/7/11/16,CONFIRMED_DOWN_TREND,9463,617,0.04723470100828591
+extended,ath_trend_state,Active lane classification; actual config 3/7/11/16,CONFIRMED_UP_TREND,10634,646,0.05307976440051912
+extended,ath_trend_state,Active lane classification; actual config 3/7/11/16,ESTABLISHED_DOWN_TREND,8496,580,0.042407906558849955
+extended,ath_trend_state,Active lane classification; actual config 3/7/11/16,ESTABLISHED_UP_TREND,9384,613,0.04684037136867326
+extended,ath_trend_state,Active lane classification; actual config 3/7/11/16,EXTENDED_DOWN_TREND,24465,526,0.12211740041928722
+extended,ath_trend_state,Active lane classification; actual config 3/7/11/16,EXTENDED_UP_TREND,32116,568,0.16030747728860936
+extended,ath_trend_state,Active lane classification; actual config 3/7/11/16,NO_TREND,72982,742,0.3642907058001398
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,BUILDING_DOWN_TREND,15552,670,0.07762803234501348
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,BUILDING_UP_TREND,17248,674,0.08609364081062194
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,DECAYING_DOWN_TREND,4267,585,0.021298792053509034
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,DECAYING_UP_TREND,4652,617,0.02322052510731756
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,HEALTHY_DOWN_TREND,4293,412,0.02142857142857143
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,HEALTHY_UP_TREND,3663,387,0.018283917340521115
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,MINIMUM_VALID_DOWN_TREND,5881,486,0.02935509633622841
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,MINIMUM_VALID_UP_TREND,6460,520,0.03224518318857941
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,NO_TREND,72982,742,0.3642907058001398
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,STRONG_DOWN_TREND,1996,265,0.009963062793251473
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,STRONG_UP_TREND,1325,187,0.006613756613756613
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,VERY_HIGH_VOL_DOWN_TREND,27,9,0.00013477088948787063
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,VERY_HIGH_VOL_UP_TREND,34,6,0.00016971149046620746
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,VERY_STRONG_DOWN_TREND,512,89,0.002555655385844065
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,VERY_STRONG_UP_TREND,319,56,0.0015922931017270639
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAKENING_DOWN_TREND,3403,539,0.016986123589897175
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAKENING_UP_TREND,3971,582,0.019821303783567935
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAK_COMPRESSING_DOWN_TREND,4639,564,0.023155635419786363
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAK_COMPRESSING_UP_TREND,5282,593,0.026365179195367874
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAK_DOWN_TREND,17406,605,0.08688230008984726
+extended,ath_trend_health,Legacy decision order; fixed point classes and decay,WEAK_UP_TREND,26428,643,0.13191574323649796
+extended,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",GOOD_SHIFT,10542,640,0.05262054507337526
+extended,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",MINIMUM_SHIFT,17653,728,0.08811520415294
+extended,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",STRONG_SHIFT,4279,417,0.021358690226614754
+extended,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",VERY_HIGH_VOL_SHIFT,88,15,0.0004392532694419487
+extended,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",VERY_STRONG_SHIFT,1088,146,0.005430767694918639
+extended,ath_shift_class,"Median of up to seven qualifying lane shifts, includes current",WEAK_SHIFT,166690,742,0.8320355395827094
+extended,ath_spread_state,Current one-bar window; counts 2 and 3 unreachable,MIXED_EXPANSION,78791,742,0.3932864130977339
+extended,ath_spread_state,Current one-bar window; counts 2 and 3 unreachable,NOT_EXPANDING,121549,742,0.6067135869022662
+extended,ath_compression_state,Last three width changes with 0.25-point tolerance,MILD_COMPRESSION,44269,742,0.22096935210142757
+extended,ath_compression_state,Last three width changes with 0.25-point tolerance,NONE,77742,742,0.38805031446540883
+extended,ath_compression_state,Last three width changes with 0.25-point tolerance,STRONG_COMPRESSION,78329,742,0.39098033343316363
+extended,ath_orange_pressure,Same-candle high/low against updated orange geometry,EXTENDED_ORANGE_PRESSURE,10982,677,0.054816811420585004
+extended,ath_orange_pressure,Same-candle high/low against updated orange geometry,NO_ORANGE_PRESSURE,172794,742,0.862503743635819
+extended,ath_orange_pressure,Same-candle high/low against updated orange geometry,ORANGE_IMPULSE,6676,727,0.03332335030448238
+extended,ath_orange_pressure,Same-candle high/low against updated orange geometry,STRONG_ORANGE_PRESSURE,9888,718,0.04935609463911351
+extended,legacy_trend_bin,Operational k-1 elapsed slope intervals divided by k,flat,200336,742,0.9999800339422981
+extended,legacy_trend_bin,Operational k-1 elapsed slope intervals divided by k,up,4,1,1.9966057701906758e-05
+extended,legacy_volume_bin,"Operational EMA tick-activity ratio, not seasonal",high,2486,636,0.01240890486173505
+extended,legacy_volume_bin,"Operational EMA tick-activity ratio, not seasonal",low,72,40,0.00035938903863432165
+extended,legacy_volume_bin,"Operational EMA tick-activity ratio, not seasonal",normal,197782,742,0.9872317060996306
+extended,legacy_time_bin,"Operational fixed UTC time labels, not NY cash clock",ny_open,103418,742,0.5162124388539483
+extended,legacy_time_bin,"Operational fixed UTC time labels, not NY cash clock",overlap,96922,742,0.4837875611460517
+extended,legacy_z_velocity_bin,Signed z velocity; not side-aligned extension,extending,42531,742,0.21229410002994908
+extended,legacy_z_velocity_bin,Signed z velocity; not side-aligned extension,neutral,116398,742,0.5810022960966357
+extended,legacy_z_velocity_bin,Signed z velocity; not side-aligned extension,reverting,41411,742,0.2067036038734152
