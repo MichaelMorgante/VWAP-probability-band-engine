@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "research_title": "Conditional Stochastic Boundary Dynamics",
-  "status": "proposed_pending_explicit_evaluation_approval",
+  "status": "approved_frozen_for_chronological_evaluation",
   "provenance": {
     "development_commit": "afdc239114d2b56cc080b9d2aa9926ecca7dad88",
     "prospective_interaction_checkpoint": "c831176b3bb13a504f21111a8f8fe6b25d9d7fce",
@@ -33,7 +33,7 @@
       "2026-07-01",
       "2026-11-28"
     ],
-    "allow_chronological_evaluation": false,
+    "allow_chronological_evaluation": true,
     "allow_protected_holdout_access": false,
     "require_explicit_master_approval": true,
     "require_committed_specification_before_evaluation": true,
@@ -42,7 +42,7 @@
   "estimation": {
     "tracks_independent": true,
     "canonical_history": "2025 plus completed eligible evaluation sessions",
-    "extended_history": "2022\u20132024 plus completed eligible evaluation sessions, excluding 2025",
+    "extended_history": "2022–2024 plus completed eligible evaluation sessions, excluding 2025",
     "extended_interpretation": "Transportability and sensitivity with intervening gap; not independent replication.",
     "update": "Expanding previous completed sessions; parameters fixed within current session. Append only after required outcomes available. Reconstruct seasonal profiles separately per track using prior sessions only. Refit retained estimators as in development, not freeze numerical coefficients.",
     "minimum_seasonal_sessions": 20,
@@ -166,7 +166,7 @@
       15
     ],
     "timing_partition_horizon": 15,
-    "definitions": "As in approved Block C Cells 89\u201394: first loss of strict close side (recross/equality), first strict opposite close, and first OHLC reach of contacted vs immediately adjacent enclosing frozen boundary. Initial equality ineligible for strict-side targets. Non-enclosing pairs ineligible. Opening at or beyond one boundary resolves same-candle observed order; otherwise ambiguous. Explicit censoring after consecutive observed prefix.",
+    "definitions": "As in approved Block C Cells 89–94: first loss of strict close side (recross/equality), first strict opposite close, and first OHLC reach of contacted vs immediately adjacent enclosing frozen boundary. Initial equality ineligible for strict-side targets. Non-enclosing pairs ineligible. Opening at or beyond one boundary resolves same-candle observed order; otherwise ambiguous. Explicit censoring after consecutive observed prefix.",
     "E0": "Expanding unconditional observed risk-set cause counts",
     "E1": "Same conditional on completed-contact initial state",
     "risk_support": "40 contributing historical sessions; no forecast if positive survival remains and risk denominator vanishes. Preserve ambiguity mass. Retain observed early events in training and support even if later truncated.",
@@ -262,5 +262,291 @@
     "no_trading_edge_or_production_claim": true,
     "no_operational_changes": true,
     "require_final_master_approval_before_integration": true
+  },
+  "approval": {
+    "approved_proposal_commit": "6945af37ad664bce2a3c184805f4fc13f63d87c7",
+    "clean_kernel_development_execution_confirmed": true,
+    "full_regression_exit_code": 0,
+    "full_regression_summary": "307 passed, 2 warnings, 48 subtests passed in 9.41s",
+    "full_regression_log_sha256": "6989d80b41acb493d15b81c10ca89055b619f0588baaf891a6163dac32637356",
+    "live_2025_mt5_test_enabled": true,
+    "verification_source": "Operator-confirmed local clean-kernel run and full repository pytest; test log retained outside repository."
+  },
+  "frozen_source_identity": {
+    "approved_proposal_blob": "f1d5e659fb2a6a5cab7c90b11082bd98cb8ac33d",
+    "pinned_paths": [
+      "src",
+      "tests",
+      "requirements.txt",
+      "notebooks/stochastic_boundary_research.ipynb",
+      "artifacts/research_tables/boundary_probability/frozen_specification.json",
+      "artifacts/research_tables/phase3_frozen_specification.json",
+      "artifacts/research_tables/dynamic_distribution/frozen_specification.json",
+      "artifacts/research_tables/stochastic_boundary/historical_dataset_inventory.csv",
+      "artifacts/research_tables/stochastic_boundary/interaction_reference_parameters.csv",
+      "artifacts/research_tables/stochastic_boundary/prospective_episode_selection.csv"
+    ],
+    "pinned_git_blobs": [
+      {
+        "path": "artifacts/research_tables/boundary_probability/frozen_specification.json",
+        "blob": "ea6bd9ead037f6c5e3aea36ca3f2ab9f17cbba6b"
+      },
+      {
+        "path": "artifacts/research_tables/dynamic_distribution/frozen_specification.json",
+        "blob": "d99dc216a7a635057018b3e54a987e839b3f2221"
+      },
+      {
+        "path": "artifacts/research_tables/phase3_frozen_specification.json",
+        "blob": "86d9d40d61f1d232ba9442317a9c8f840c5abb50"
+      },
+      {
+        "path": "artifacts/research_tables/stochastic_boundary/historical_dataset_inventory.csv",
+        "blob": "01cf78a365159577795fa68214370129165a12f0"
+      },
+      {
+        "path": "artifacts/research_tables/stochastic_boundary/interaction_reference_parameters.csv",
+        "blob": "9f88df0c06eabb61cb0d595d15634836a6fe0f81"
+      },
+      {
+        "path": "artifacts/research_tables/stochastic_boundary/prospective_episode_selection.csv",
+        "blob": "95b37b56d64b2fb233902c26b46c7af7afd44859"
+      },
+      {
+        "path": "notebooks/stochastic_boundary_research.ipynb",
+        "blob": "a00121d8f29d071aece823beeecd061db03fe4b9"
+      },
+      {
+        "path": "requirements.txt",
+        "blob": "21c4a93b13c1cc4f214fb089ca5f14af37b5a18a"
+      },
+      {
+        "path": "src/__init__.py",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "src/adaptive_distribution.py",
+        "blob": "b5958032a864d979e4d0a30e53202db605ddd002"
+      },
+      {
+        "path": "src/adaptive_trend_health.py",
+        "blob": "1cda7f3866bdb90fd69111f376ccebe14942cba6"
+      },
+      {
+        "path": "src/boundary_probability.py",
+        "blob": "e59b4f9f26b941195f337bc1f0de68a9a26f893b"
+      },
+      {
+        "path": "src/calibration.py",
+        "blob": "147753ba3145a08cd9353e79253f69fd90119d35"
+      },
+      {
+        "path": "src/config.py",
+        "blob": "17b18d2dd5085ce1a6a19cfb6ae4c4f76b630ebd"
+      },
+      {
+        "path": "src/context.py",
+        "blob": "6f20bcb17fa221b73bc824998c790eded995191c"
+      },
+      {
+        "path": "src/context_overlay.py",
+        "blob": "64daf8af8e6a4953b385e742c60bc8a58f3c07db"
+      },
+      {
+        "path": "src/dynamic_distribution.py",
+        "blob": "1e948b728d328b608bef60356f287559056b5b10"
+      },
+      {
+        "path": "src/engine.py",
+        "blob": "adc334c1ad403e296a2a478f8c42b966a179d611"
+      },
+      {
+        "path": "src/evaluation.py",
+        "blob": "44d441faea0d2c73b17bebc08a1bbc2dfafff7bd"
+      },
+      {
+        "path": "src/exports.py",
+        "blob": "a5e715d76b9b64336ed84ac4906210f34944031b"
+      },
+      {
+        "path": "src/labelling.py",
+        "blob": "7742dc8aecb516279a6ba1f56c78e5f133526dbf"
+      },
+      {
+        "path": "src/live_runner.py",
+        "blob": "f2b30d7b1dcdd97f7c3d364353b65f7239c1fe2a"
+      },
+      {
+        "path": "src/loaders.py",
+        "blob": "c669cf61c8fafc081efa0e86275dce797fbcc9e9"
+      },
+      {
+        "path": "src/lookup.py",
+        "blob": "ab4eb95ac57c8599c57eba184b25355663477f3f"
+      },
+      {
+        "path": "src/mql5_overlay.py",
+        "blob": "b166c5c1ac3db39909cb4309146bb26fafac3cb9"
+      },
+      {
+        "path": "src/mt5_clock.py",
+        "blob": "cf59241a5da56a5806b3ca6ea7ab97989a567b2f"
+      },
+      {
+        "path": "src/plotting.py",
+        "blob": "59216a946a31cee0acd1ee5094aecd593158bd05"
+      },
+      {
+        "path": "src/predictive_estimators.py",
+        "blob": "e298cfc65f80afc81b3cf86c7422abd600836fe4"
+      },
+      {
+        "path": "src/predictive_forecasts.py",
+        "blob": "0d82096156bb75629fc632b8199d36e2980058fb"
+      },
+      {
+        "path": "src/price_probability.py",
+        "blob": "eb150e433dbe72f6de1ff106ea8afb31d777d961"
+      },
+      {
+        "path": "src/reference.py",
+        "blob": "f7457c25260778e125d4546de86fd0f508576bc5"
+      },
+      {
+        "path": "src/replay.py",
+        "blob": "f56280b312587346b62ef04e2cb199155aee50ba"
+      },
+      {
+        "path": "src/research_config.py",
+        "blob": "fbedbd1cb4ad8b16433a75cbdb82f1204bc832ec"
+      },
+      {
+        "path": "src/research_data_diagnostics.py",
+        "blob": "84467c9a73e63d14825ae02ab11af1beb369ae0f"
+      },
+      {
+        "path": "src/research_data_exports.py",
+        "blob": "0fafce27279ce8ba43d6129016014557a401f470"
+      },
+      {
+        "path": "src/research_data_fetcher.py",
+        "blob": "61d7af4274ec8b2bf2c475eac8ba312bf13f12ec"
+      },
+      {
+        "path": "src/research_dataset_registry.py",
+        "blob": "0773dd137aaf6624974884f9147f93762eed5694"
+      },
+      {
+        "path": "src/research_metrics.py",
+        "blob": "bb7edf4ba9f39b056c0c1664693e68822d74ce87"
+      },
+      {
+        "path": "src/research_runner.py",
+        "blob": "3d9bc618e2cc98d5d8845107b763c25035106af8"
+      },
+      {
+        "path": "src/research_sessions.py",
+        "blob": "d4f055d657a50cbbea7d1ce0fb5194b77007438f"
+      },
+      {
+        "path": "src/session_times.py",
+        "blob": "2e5cb26dc57c85b6689890ed508bfb02d8900d9a"
+      },
+      {
+        "path": "src/sigma.py",
+        "blob": "c2dbd6a173b50ec99c379e394866f0f749c12c29"
+      },
+      {
+        "path": "src/signals.py",
+        "blob": "f8c7897ea4098de2976ac358357083ad906ad924"
+      },
+      {
+        "path": "src/splits.py",
+        "blob": "71e7df8ce137361b1b9c8711fe0ae50ef33768a0"
+      },
+      {
+        "path": "src/startup.py",
+        "blob": "058b36d1bd17fbac7d467f145595516c41d83c15"
+      },
+      {
+        "path": "src/stochastic_boundary.py",
+        "blob": "515f948025cd724f18d6138a4c93821f2887949c"
+      },
+      {
+        "path": "src/walk_forward.py",
+        "blob": "cdd9243a4ccf528a5908392b57a3a171aed4845d"
+      },
+      {
+        "path": "src/zones.py",
+        "blob": "0104bc0af7a4f0c153fac5de8a720db9dacc3d80"
+      },
+      {
+        "path": "tests/test_adaptive_distribution.py",
+        "blob": "71b97bf2ee32e14fcb391ea0774e66c53def2b49"
+      },
+      {
+        "path": "tests/test_boundary_probability.py",
+        "blob": "d93928d1e51cdac5c83c0998d728779dbed0c7ad"
+      },
+      {
+        "path": "tests/test_dynamic_distribution.py",
+        "blob": "3e61ec9746de20fd289455c4179a25afb38fe045"
+      },
+      {
+        "path": "tests/test_predictive_estimators.py",
+        "blob": "e53eaca86152789b5fb3e9c52d1870778f061669"
+      },
+      {
+        "path": "tests/test_predictive_forecasts.py",
+        "blob": "3b053011c04dfab7636c78504de16aacf2826670"
+      },
+      {
+        "path": "tests/test_price_probability.py",
+        "blob": "76a0e3e85aaa3e65cff158c83e331f55582686b6"
+      },
+      {
+        "path": "tests/test_research_data_diagnostics.py",
+        "blob": "d9aa825d077ffcb4307264b797401e1a9bf4da16"
+      },
+      {
+        "path": "tests/test_research_data_exports.py",
+        "blob": "9c6dc09cc31e571cbaa328588c626d7b5bac0181"
+      },
+      {
+        "path": "tests/test_research_data_fetcher.py",
+        "blob": "677a416556efedbb48a20abbd3dc08210336ddcb"
+      },
+      {
+        "path": "tests/test_research_dataset_registry.py",
+        "blob": "e31922437daa3bd7b9f215e3b465b15717c3f705"
+      },
+      {
+        "path": "tests/test_research_metrics.py",
+        "blob": "964baf72751ccdc4f865fd07f195bbd4ab125583"
+      },
+      {
+        "path": "tests/test_research_mt5_integration.py",
+        "blob": "3673db01d8f27cd430dc5125f046e259b18c0977"
+      },
+      {
+        "path": "tests/test_research_runner.py",
+        "blob": "9e3713a8f93e0422322eea372dc077080f4107ec"
+      },
+      {
+        "path": "tests/test_research_sessions.py",
+        "blob": "3e7b6ce249660e4ead5323b4ff248cc899d3f897"
+      },
+      {
+        "path": "tests/test_stochastic_boundary.py",
+        "blob": "cef3bb6f0c12ef00274d2f13c1d345d05c98387a"
+      }
+    ],
+    "evaluation_notebook_source_sha256": "178a8653eb2c1c85b783cd642b352dcd9489ed25e8d4d4439c6db29e499d37df",
+    "evaluation_notebook_frozen_cell_count": 39,
+    "evaluation_notebook_stage_sha256": {
+      "4": "808c61c291376c138c3056a1903d0a9a30279a98119d369af1c5d4a6a7e23967",
+      "18": "5421a09b4fd5ee458a734eec8650c40d6156d7b7ca48429fb209b336c6fa086e",
+      "27": "687fe76e44f24387ed87b1fd9800beea8bdc0eefc7aa9ed1d7ffc7baef093f9f",
+      "39": "178a8653eb2c1c85b783cd642b352dcd9489ed25e8d4d4439c6db29e499d37df"
+    }
   }
 }

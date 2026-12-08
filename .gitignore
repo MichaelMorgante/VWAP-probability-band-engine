@@ -47,3 +47,9 @@ research_outputs/experiment_snapshots/
 !artifacts/research_figures/stochastic_boundary/*.png
 !artifacts/research_tables/stochastic_boundary/
 !artifacts/research_tables/stochastic_boundary/*.csv
+# Curated chronological stochastic boundary evaluation outputs
+!artifacts/research_tables/stochastic_boundary_evaluation/
+!artifacts/research_tables/stochastic_boundary_evaluation/*.csv
+!artifacts/research_tables/stochastic_boundary_evaluation/evaluation_dataset_provenance.json
+!artifacts/research_figures/stochastic_boundary_evaluation/
+!artifacts/research_figures/stochastic_boundary_evaluation/*.png
