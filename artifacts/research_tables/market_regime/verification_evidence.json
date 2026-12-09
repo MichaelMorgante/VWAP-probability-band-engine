@@ -1,0 +1,312 @@
+{
+  "reference_commit": "adc1c008d99557a25fafc5482224b5bc2dc1cc66",
+  "notebook_blob": "41cd74cc2e047572bd87f95d94e487e7f9945d27",
+  "fresh_execution": {
+    "dataset_manifests": [
+      {
+        "year": 2022,
+        "track": "extended",
+        "rows": 349790,
+        "broker": "FTMO-Server",
+        "raw_label": "us100_cash_m1_raw_2022",
+        "validated_label": "us100_cash_m1_utc_2022",
+        "raw_sha256": "086bd71da5ca35a07b29d44e3d361e06273c0a947a5a748535862fc451a5b991",
+        "validated_sha256": "f9a034e7f8866506e10084b74afa121f287beaffb16348872b982293ea0447d9",
+        "raw_manifest_sha256": "72c323d09bf74f2c9a295364f58bd655b0a62ba9bcdb95e49102b7aed825726e",
+        "validated_manifest_sha256": "319d74370bbf231e1c99f8bc5d7858427ef1238d91d6b401919a6fb65460c822",
+        "first_timestamp": "2022-01-02 23:05:00+00:00",
+        "last_timestamp": "2022-12-30 21:49:00+00:00"
+      },
+      {
+        "year": 2023,
+        "track": "extended",
+        "rows": 349646,
+        "broker": "FTMO-Server",
+        "raw_label": "us100_cash_m1_raw_2023",
+        "validated_label": "us100_cash_m1_utc_2023",
+        "raw_sha256": "5f43092f22fc845822656929993adda3e455e670aabceee25d5fb46bf39234e7",
+        "validated_sha256": "5bd10dbe60f59ab3fb35498a170df7df18740e66bbfd883b442d72795991ec09",
+        "raw_manifest_sha256": "94638cde306688cd3836abdf95920f978dc1f92d8df24a0631362f10a0bb704e",
+        "validated_manifest_sha256": "246d49099133ff5633f2c980626363843b6c11465b554c02f17e140832c9b3fa",
+        "first_timestamp": "2023-01-02 23:05:00+00:00",
+        "last_timestamp": "2023-12-29 21:49:00+00:00"
+      },
+      {
+        "year": 2024,
+        "track": "extended",
+        "rows": 351242,
+        "broker": "FTMO-Server",
+        "raw_label": "us100_cash_m1_raw_2024",
+        "validated_label": "us100_cash_m1_utc_2024",
+        "raw_sha256": "06e6e12584dac9b13837d5f76977f757926ca9e7e1f57c417e6841b74bc46b5f",
+        "validated_sha256": "de83b27cf3e7d83497d99fa38efc5c1db52588c75cc2a2f69cedfff01862c11c",
+        "raw_manifest_sha256": "1071fe0d056800f78fea24e388f57de1d418e7abb32283d64ef9e6bce1e0197f",
+        "validated_manifest_sha256": "e2fdd9adf060dc70f94da4f6cfa91181638592dcfe3943ced9e5e69740fd48c8",
+        "first_timestamp": "2024-01-01 23:05:00+00:00",
+        "last_timestamp": "2024-12-31 21:49:00+00:00"
+      },
+      {
+        "year": 2025,
+        "track": "canonical",
+        "rows": 348815,
+        "broker": "FTMO-Server",
+        "raw_label": "us100_cash_m1_raw_2025",
+        "validated_label": "us100_cash_m1_utc_2025",
+        "raw_sha256": "9fccfda5fca6ceb90d958ad30b2a35eafc9702679799b8df1b6014a96fbd93be",
+        "validated_sha256": "95618e3e598378ee47d4e214f3f5dfdab1c8e3923452757575edc9abef7b1f86",
+        "raw_manifest_sha256": "010f031c31b9bbdf3453a705c384632068978f35940df2240a50e6dbd6c0d7fc",
+        "validated_manifest_sha256": "e21a62e5dd11e926d93054daf61c6175e5a9ee64b27d7a5aae31d8f52678eb50",
+        "first_timestamp": "2025-01-01 23:05:00+00:00",
+        "last_timestamp": "2025-12-31 21:49:00+00:00"
+      }
+    ],
+    "reconstruction_archive_rows": {
+      "historical_dataset_inventory.csv": 4,
+      "session_coverage.csv": 1245,
+      "market_state_readiness.csv": 988,
+      "feature_target_support.csv": 710
+    },
+    "causal_prefix_and_future_perturbation": "executed in approved cell 9 on first and last sessions of each track",
+    "scale_checks": 496752,
+    "direct_probability_spot_checks": [
+      {
+        "track": "canonical",
+        "date": "2025-05-30",
+        "law": "Uniform",
+        "scale": "Inherited scale",
+        "origins": 3,
+        "prior_paths": 20480,
+        "prior_sessions": 80,
+        "fallback": 0,
+        "max_crps_error": 2.815845334680489e-10,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "canonical",
+        "date": "2025-05-30",
+        "law": "Uniform",
+        "scale": "Local H15",
+        "origins": 3,
+        "prior_paths": 20480,
+        "prior_sessions": 80,
+        "fallback": 0,
+        "max_crps_error": 2.787530206660449e-10,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "canonical",
+        "date": "2025-05-30",
+        "law": "Level",
+        "scale": "Inherited scale",
+        "origins": 3,
+        "prior_paths": 20480,
+        "prior_sessions": 80,
+        "fallback": 0,
+        "max_crps_error": 4.924061158817494e-12,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "canonical",
+        "date": "2025-05-30",
+        "law": "Level",
+        "scale": "Local H15",
+        "origins": 3,
+        "prior_paths": 20480,
+        "prior_sessions": 80,
+        "fallback": 0,
+        "max_crps_error": 4.913403017781093e-12,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "canonical",
+        "date": "2025-12-31",
+        "law": "Uniform",
+        "scale": "Inherited scale",
+        "origins": 3,
+        "prior_paths": 57600,
+        "prior_sessions": 225,
+        "fallback": 0,
+        "max_crps_error": 7.601830276371402e-10,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "canonical",
+        "date": "2025-12-31",
+        "law": "Uniform",
+        "scale": "Local H15",
+        "origins": 3,
+        "prior_paths": 57600,
+        "prior_sessions": 225,
+        "fallback": 0,
+        "max_crps_error": 7.694271886293791e-10,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "canonical",
+        "date": "2025-12-31",
+        "law": "Level",
+        "scale": "Inherited scale",
+        "origins": 3,
+        "prior_paths": 57600,
+        "prior_sessions": 225,
+        "fallback": 0,
+        "max_crps_error": 3.5988989566249074e-12,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "canonical",
+        "date": "2025-12-31",
+        "law": "Level",
+        "scale": "Local H15",
+        "origins": 3,
+        "prior_paths": 57600,
+        "prior_sessions": 225,
+        "fallback": 0,
+        "max_crps_error": 3.6415315207705135e-12,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "extended",
+        "date": "2022-05-26",
+        "law": "Uniform",
+        "scale": "Inherited scale",
+        "origins": 3,
+        "prior_paths": 20480,
+        "prior_sessions": 80,
+        "fallback": 0,
+        "max_crps_error": 1.0973622011078987e-10,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "extended",
+        "date": "2022-05-26",
+        "law": "Uniform",
+        "scale": "Local H15",
+        "origins": 3,
+        "prior_paths": 20480,
+        "prior_sessions": 80,
+        "fallback": 0,
+        "max_crps_error": 9.675460432845284e-11,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "extended",
+        "date": "2022-05-26",
+        "law": "Level",
+        "scale": "Inherited scale",
+        "origins": 3,
+        "prior_paths": 20480,
+        "prior_sessions": 80,
+        "fallback": 0,
+        "max_crps_error": 7.993605777301127e-14,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "extended",
+        "date": "2022-05-26",
+        "law": "Level",
+        "scale": "Local H15",
+        "origins": 3,
+        "prior_paths": 20480,
+        "prior_sessions": 80,
+        "fallback": 0,
+        "max_crps_error": 8.08242361927114e-14,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "extended",
+        "date": "2024-12-31",
+        "law": "Uniform",
+        "scale": "Inherited scale",
+        "origins": 3,
+        "prior_paths": 184576,
+        "prior_sessions": 721,
+        "fallback": 0,
+        "max_crps_error": 3.6150531457224133e-09,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "extended",
+        "date": "2024-12-31",
+        "law": "Uniform",
+        "scale": "Local H15",
+        "origins": 3,
+        "prior_paths": 184576,
+        "prior_sessions": 721,
+        "fallback": 0,
+        "max_crps_error": 3.1786449028459174e-09,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "extended",
+        "date": "2024-12-31",
+        "law": "Level",
+        "scale": "Inherited scale",
+        "origins": 3,
+        "prior_paths": 184576,
+        "prior_sessions": 721,
+        "fallback": 0,
+        "max_crps_error": 1.1269207789155189e-11,
+        "quantile_threshold_boundary_checks": 0
+      },
+      {
+        "track": "extended",
+        "date": "2024-12-31",
+        "law": "Level",
+        "scale": "Local H15",
+        "origins": 3,
+        "prior_paths": 184576,
+        "prior_sessions": 721,
+        "fallback": 0,
+        "max_crps_error": 1.0443201858834072e-11,
+        "quantile_threshold_boundary_checks": 0
+      }
+    ]
+  },
+  "deterministic_inference_reproduction": {
+    "predictive_scale_inference.csv": 9072,
+    "path_weighting_inference.csv": 2160,
+    "interaction_state_inference.csv": 1056
+  },
+  "archived_output_verification": {
+    "predictive_scale_joint_coherence.csv": {
+      "rows": 18912,
+      "violations": 0
+    },
+    "path_weighting_coherence.csv": {
+      "rows": 28368,
+      "violations": 0
+    },
+    "interaction_state_coherence.csv": {
+      "rows": 96,
+      "violations": 0
+    },
+    "predictive_scale_reference_parity.csv": {
+      "rows": 25216,
+      "maximum_recorded_absolute_error": 5.684341886080802e-14
+    },
+    "path_weighting_uniform_parity.csv": {
+      "rows": 31520,
+      "maximum_recorded_absolute_error": 0.0
+    },
+    "interaction_state_reference_parity.csv": {
+      "rows": 6,
+      "maximum_recorded_absolute_error": 5.684341886080802e-14
+    }
+  },
+  "historical_cache_reused": false,
+  "price_years_read": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "versions": {
+    "numpy": "2.4.3",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "pytest": "9.2.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "regression_report_sha256": "19c708e2431edfc9ca798f227e9da3ca674efa12a53a83e9066f2ef03292995e"
+}
