@@ -1,0 +1,721 @@
+track,horizon,law,boundary_system,task,model,observations,loss_sum,fallback_n,events,probability_sum,exact_zero,exact_one,impossible,finite_log_loss_sum,view,mean_loss,fallback_fraction,binary_mean_log_loss
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,215496,19172.96605147827,0,48061.0,49954.87040795821,0.0,0.0,0.0,60858.763991744454,All minutes,0.08897133149329114,0.0,0.28241249949764474
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,215496,19158.084811366538,0,48061.0,50066.11413569466,0.0,0.0,0.0,60787.10908502333,All minutes,0.08890227573303698,0.0,0.2820799879581214
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,215496,19174.134919869033,0,48061.0,49886.274650277366,0.0,0.0,0.0,60870.35915251841,All minutes,0.08897675557722201,0.0,0.28246630634683895
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,215496,19326.31161742742,0,48061.0,52314.148448867774,0.0,0.0,0.0,61294.259940085365,All minutes,0.08968292505395654,0.0,0.28443339987788807
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,215496,19368.3321763027,0,48061.0,52481.4119162499,0.0,0.0,0.0,61431.60205393614,All minutes,0.0898779196658068,0.0,0.2850707301014225
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,215496,19323.880954275515,0,48061.0,52242.22768874077,0.0,0.0,0.0,61288.964824295326,All minutes,0.08967164566523515,0.0,0.2844088281188297
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,215496,17402.069068620727,0,25367.0,26000.177260862136,12.0,0.0,0.0,55029.30024767495,All minutes,0.08075355954922935,0.0,0.2553611215413509
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,215496,17396.648008896216,0,25367.0,26064.537012774483,12.0,0.0,0.0,54993.03415464393,All minutes,0.08072840335271289,0.0,0.2551928302829005
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,215496,17402.41651720462,0,25367.0,25975.346196696548,12.0,0.0,0.0,55034.59590222621,All minutes,0.0807551718695689,0.0,0.25538569580050774
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,215496,17430.27047515073,0,25367.0,27228.74240959319,14.0,0.0,0.0,55177.85606092859,All minutes,0.08088442697382192,0.0,0.2560504884588512
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,215496,17442.514354606785,0,25367.0,27326.50175829516,14.0,0.0,0.0,55245.772615934125,All minutes,0.08094124417440131,0.0,0.2563656523366286
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,215496,17429.926608289396,0,25367.0,27202.676807512486,14.0,0.0,0.0,55176.60002358205,All minutes,0.08088283127431319,0.0,0.2560446598710976
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,35916,9466.341568153253,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26356892661079334,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,35916,9463.744488328353,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26349661678161135,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,35916,9466.4452126433,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26357181235781546,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,35916,9484.148613947815,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26406472363146827,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,35916,9491.23773175081,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2642621041249251,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,35916,9483.900324514883,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2640578105723044,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,35916,2900.344844770121,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.08075355954922935,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,35916,2899.441334816036,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.08072840335271289,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,35916,2900.4027528674364,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.08075517186956889,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,35916,2905.0450791917883,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.08088442697382192,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,35916,2907.0857257677976,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.08094124417440131,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,35916,2904.9877680482327,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.0808828312743132,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,35916,176032.2407611013,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.901220647096038,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,35916,175969.61886666203,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.899477081709044,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,35916,176042.920602971,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.901518003201108,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,35916,176402.03988263893,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.911516869435319,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,35916,176544.34762549834,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.91547910751471,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,35916,176415.76752439933,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.911899084653061,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,35916,50193.555368392204,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.3975263216503009,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,35916,50147.07400165078,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.3962321528469421,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,35916,50207.93174154771,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.3979265993303183,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,35916,50382.56795732535,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.4027889508109297,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,35916,50456.95053330843,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.4048599658455405,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,35916,50398.11842004793,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.4032219183664087,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,215496,4839.368836006376,0,10493.0,10878.186591287635,71611.0,0.0,0.0,15653.048726638432,All minutes,0.02245688474963051,0.0,0.07263730522440524
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,215496,4834.548136195708,0,10493.0,10872.574193369159,71611.0,0.0,0.0,15625.341887683135,All minutes,0.02243451449769698,0.0,0.07250873281955644
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,215496,4838.996670847088,0,10493.0,10860.414246036029,71611.0,0.0,0.0,15655.115542896978,All minutes,0.022455157733076662,0.0,0.07264689619713116
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,215496,4873.466814649072,0,10493.0,11375.405545232066,67464.0,0.0,0.0,15750.80982182388,All minutes,0.022615114965702714,0.0,0.0730909614184202
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,215496,4884.044454417489,0,10493.0,11392.218010441602,67464.0,0.0,0.0,15787.121866262414,All minutes,0.02266420005205428,0.0,0.07325946591241793
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,215496,4872.817413020435,0,10493.0,11357.057799217,67464.0,0.0,0.0,15749.956167049506,All minutes,0.022612101445133252,0.0,0.0730870000698366
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,215496,3904.8421703278177,0,5366.0,5655.577047525844,91186.0,0.0,0.0,12851.068801551357,All minutes,0.018120253602516137,0.0,0.059634836848718106
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,215496,3903.625022978596,0,5366.0,5652.354266737812,91186.0,0.0,0.0,12838.346912146744,All minutes,0.018114605482137006,0.0,0.059575801463353124
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,215496,3904.580679061609,0,5366.0,5648.9542586039315,91186.0,0.0,0.0,12851.863101929393,All minutes,0.018119040163444376,0.0,0.05963852276575618
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,215496,3916.4611779839297,0,5366.0,5913.31584219726,86583.0,0.0,0.0,12901.335523084166,All minutes,0.018174171112150247,0.0,0.059868097426792916
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,215496,3919.9554077453204,0,5366.0,5923.189738672135,86583.0,0.0,0.0,12920.152579594562,All minutes,0.018190385936376174,0.0,0.05995541717523556
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,215496,3916.13313501865,0,5366.0,5906.621883736847,86583.0,0.0,0.0,12901.126268483134,All minutes,0.01817264884275648,0.0,0.05986712638973871
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,35916,3778.441644381947,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.10520218410685897,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,35916,3777.143509805557,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.10516604047793622,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,35916,3778.1561734532243,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.10519423581281948,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,35916,3791.516347992189,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.1055662197347196,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,35916,3795.3258619311955,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.1056722870567768,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,35916,3791.142906640407,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.10555582210269537,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,35916,650.8070283879696,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.018120253602516137,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,35916,650.6041704964327,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.018114605482137006,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,35916,650.7634465102681,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.018119040163444372,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,35916,652.7435296639883,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.018174171112150247,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,35916,653.3259012908867,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.018190385936376174,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,35916,652.6888558364417,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.01817264884275648,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,215496,37286.82094597618,0,125211.0,127531.17467963908,0.0,0.0,0.0,111417.33360165045,All minutes,0.17302790281943134,0.0,0.5170273861308351
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,215496,37236.44799844084,0,125211.0,127730.74887171297,0.0,0.0,0.0,111292.26065617791,All minutes,0.1727941493041209,0.0,0.5164469904600453
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,215496,37291.678313212986,0,125211.0,127479.8169124578,0.0,0.0,0.0,111429.6041712489,All minutes,0.17305044322499252,0.0,0.5170843271858823
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,215496,37410.662961216745,0,125211.0,130550.03315868822,0.0,0.0,0.0,111699.79688295879,All minutes,0.17360258641096235,0.0,0.5183381449444945
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,215496,37476.33884474292,0,125211.0,130680.30259486797,0.0,0.0,0.0,111861.0323038747,All minutes,0.1739073525482743,0.0,0.5190863510407372
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,215496,37411.600005053115,0,125211.0,130500.71812167253,0.0,0.0,0.0,111703.20930922468,All minutes,0.17360693472293273,0.0,0.5183539801630874
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,215496,40466.919517808645,0,62855.0,63985.29331300779,0.0,0.0,0.0,119483.68974831192,All minutes,0.1877850146536764,0.0,0.5544589679080444
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,215496,40455.983954100106,0,62855.0,64085.84221786996,0.0,0.0,0.0,119440.83985473166,All minutes,0.1877342686365413,0.0,0.5542601248038556
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,215496,40459.01029512769,0,62855.0,64000.97850744255,0.0,0.0,0.0,119464.8426199031,All minutes,0.18774831224304717,0.0,0.5543715086122392
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,215496,40505.13796526343,0,62855.0,65525.97372290208,0.0,0.0,0.0,119583.83082871702,All minutes,0.1879623657295886,0.0,0.5549236683219968
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,215496,40525.3432209374,0,62855.0,65599.08254626079,0.0,0.0,0.0,119640.48555343166,All minutes,0.18805612735706184,0.0,0.5551865721564746
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,215496,40496.958077367686,0,62855.0,65542.91984960572,0.0,0.0,0.0,119564.97839510078,All minutes,0.1879244073085704,0.0,0.5548361844076029
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,35916,12881.952244205379,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.35866890088554904,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,35916,12875.68058233322,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.3584942806084536,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,35916,12881.215384906645,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.3586483847005971,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,35916,12886.384451350763,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.35879230569525455,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,35916,12891.044887981083,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.3589220650401237,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,35916,12885.841977982096,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.35877720174802585,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,35916,6744.486586301441,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.1877850146536764,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,35916,6742.663992350017,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.1877342686365413,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,35916,6743.168382521282,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.18774831224304717,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,35916,6750.856327543905,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.1879623657295886,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,35916,6754.223870156234,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.18805612735706187,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,35916,6749.4930128946135,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.18792440730857038,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,35916,661582.2363303128,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,18.42026496075044,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,35916,661162.281149486,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,18.40857225608325,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,35916,661518.3447164341,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,18.418486042889914,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,35916,662737.9004334606,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,18.452441820733394,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,35916,663298.8324598265,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,18.468059707646354,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,35916,662642.5587089782,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,18.44978724548887,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,35916,189564.1181373115,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,5.277985247168713,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,35916,189304.08833744825,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,5.270745303971719,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,35916,189601.35427930357,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,5.279022003544481,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,35916,190110.60156271944,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,5.29320084538143,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,35916,190389.264682934,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,5.300959591350206,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,35916,190131.51654094784,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,5.293783175769792,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,215496,15456.983084677522,0,37623.0,39039.64701104434,11441.0,0.0,0.0,48922.444936138105,All minutes,0.07172747097244275,0.0,0.22702251984323654
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,215496,15419.103974472893,0,37623.0,39023.8432522725,11441.0,0.0,0.0,48773.19717947296,All minutes,0.07155169457657169,0.0,0.22632994199183726
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,215496,15458.882591821191,0,37623.0,38993.55856197578,11441.0,0.0,0.0,48942.22756208758,All minutes,0.07173628555435456,0.0,0.22711432027549272
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,215496,15476.9110109635,0,37623.0,40483.141506490014,9378.0,0.0,0.0,48996.60125011733,All minutes,0.07181994566471536,0.0,0.22736663905648982
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,215496,15505.81793508537,0,37623.0,40531.48854354619,9378.0,0.0,0.0,49083.12827761873,All minutes,0.07195408701361218,0.0,0.22776816403839853
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,215496,15477.589515545058,0,37623.0,40434.03319041566,9378.0,0.0,0.0,49004.21808055737,All minutes,0.071823094236297,0.0,0.22740198463339167
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,215496,13267.309256124125,0,18927.0,19418.635540004907,16710.0,0.0,0.0,42289.211040202084,All minutes,0.06156638293111763,0.0,0.1962412807671701
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,215496,13259.207278552807,0,18927.0,19407.613633255583,16710.0,0.0,0.0,42234.06567123305,All minutes,0.06152878604963808,0.0,0.19598538103367605
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,215496,13264.663478811468,0,18927.0,19405.25690036977,16710.0,0.0,0.0,42287.21729529671,All minutes,0.06155410531430499,0.0,0.19623202887894303
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,215496,13268.033365802108,0,18927.0,20139.068839582254,14086.0,0.0,0.0,42305.66230004464,All minutes,0.06156974313120479,0.0,0.19631762213704496
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,215496,13276.417928016142,0,18927.0,20160.276307366752,14086.0,0.0,0.0,42347.54728749665,All minutes,0.061608651334670445,0.0,0.1965119876354858
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,215496,13264.920444213752,0,18927.0,20124.25092020997,14086.0,0.0,0.0,42298.22932174269,All minutes,0.06155529775129818,0.0,0.19628312971815112
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,35916,9687.64669291484,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2697306685854449,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,35916,9682.020003388834,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26957400610838717,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,35916,9686.80714971289,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26970729339884425,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,35916,9693.19137850346,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2698850478478522,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,35916,9699.49642607275,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2700605976743721,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,35916,9692.486738887663,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26986542874728986,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,35916,2211.2182093540205,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.06156638293111762,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,35916,2209.8678797588013,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.06152878604963808,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,35916,2210.777246468578,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.061554105314305,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,35916,2211.338894300351,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.061569743131204786,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,35916,2212.7363213360236,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.061608651334670445,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,35916,2210.8200740356256,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.061555297751298185,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,947592,82625.41324134999,0,209076.0,211397.8082849907,690.0,0.0,0.0,261193.85183474465,All minutes,0.08719513592490227,0.0,0.27563957044249493
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,947592,82354.76352669159,0,209076.0,211421.82549765104,690.0,0.0,0.0,260093.54801322788,All minutes,0.0869095175209284,0.0,0.2744784126641296
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,947592,82685.64982505454,0,209076.0,211241.09643832457,690.0,0.0,0.0,261408.41060013356,All minutes,0.08725870398341748,0.0,0.27586599570293285
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,947592,82222.31502879754,0,209076.0,215602.7640632185,503.0,0.0,0.0,259583.94066902017,All minutes,0.08676974375975899,0.0,0.2739406207196981
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,947592,82239.52120297638,0,209076.0,215940.3854466919,503.0,0.0,0.0,259586.0964007782,All minutes,0.08678790154726547,0.0,0.27394289567744157
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,947592,82283.88286676489,0,209076.0,215443.59541746756,503.0,0.0,0.0,259789.57336466736,All minutes,0.08683471669955518,0.0,0.2741576262406894
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,947592,75088.62547586657,0,110001.0,111237.98615819642,995.0,0.0,0.0,236195.1452113137,All minutes,0.0792415147825927,0.0,0.24925827277067947
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,947592,75000.29302975281,0,110001.0,111251.8819537287,995.0,0.0,0.0,235639.1375988797,All minutes,0.07914829697776343,0.0,0.24867151432143758
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,947592,75106.01195531106,0,110001.0,111182.53481046487,995.0,0.0,0.0,236278.69116208213,All minutes,0.07925986284741857,0.0,0.24934643935584316
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,947592,74955.00796083739,0,110001.0,113450.53056221582,758.0,0.0,0.0,235376.6025974261,All minutes,0.0791005073500382,0.0,0.24839445942708055
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,947592,74953.59857474365,0,110001.0,113644.92497568452,758.0,0.0,0.0,235353.63546465934,All minutes,0.07909902001572792,0.0,0.24837022206251144
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,947592,74972.62283711195,0,110001.0,113394.448052508,758.0,0.0,0.0,235455.0197401748,All minutes,0.07911909644352416,0.0,0.2484772135477872
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,157932,41209.37100016554,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2609311032606789,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,157932,41155.45054698615,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2605896876312979,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,157932,41218.98142342415,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26099195491366,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,157932,41127.766972864265,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2604143996964786,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,157932,41126.464551574856,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2604061529745388,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,157932,41137.46921871411,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26047583275532576,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,157932,12514.770912644428,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.07924151478259268,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,157932,12500.048838292136,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.07914829697776345,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,157932,12517.668659218509,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.07925986284741857,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,157932,12492.501326806232,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.0791005073500382,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,157932,12492.266429123942,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.07909902001572792,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,157932,12495.437139518659,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.07911909644352418,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,157932,631067.91294731,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,3.9958204350436266,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,157932,630198.5580396499,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,3.9903158197176625,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,157932,631266.2042477636,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,3.997075983637031,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,157932,629916.564943041,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,3.988530284825374,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,157932,629956.6309775764,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,3.9887839765061948,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,157932,630141.9059349253,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,3.9899571077104405,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,157932,179641.44069845966,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.137460683702224,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,157932,179109.92488413566,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.1340952111296991,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,157932,179753.64660042393,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.1381711534104801,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,157932,178951.35004920655,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.133091140802412,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,157932,178965.73468057436,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.1331822219725853,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,157932,179077.6253135576,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,1.1338906954484056,0.0,
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,947592,20725.115456828044,0,45751.0,46308.95313463425,241248.0,0.0,1.0,66883.16386508966,All minutes,0.02187134912159246,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,947592,20659.847944838915,0,45751.0,46122.44127362902,241248.0,0.0,1.0,66596.08224753613,All minutes,0.021802471891741292,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,947592,20742.632597952135,0,45751.0,46263.09292444773,241248.0,0.0,1.0,66958.70856682477,All minutes,0.021889835074538552,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,947592,20633.059836909335,0,45751.0,47083.57975978754,233456.0,0.0,1.0,66488.17512716354,All minutes,0.021774202227234227,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,947592,20649.345312746034,0,45751.0,47018.51848272199,233456.0,0.0,1.0,66541.60175226607,All minutes,0.02179138839579274,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,947592,20653.28719778504,0,45751.0,47041.298396414,233456.0,0.0,1.0,66570.00926257383,All minutes,0.02179554829270935,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,947592,17043.169852969557,0,23825.0,24343.025515409656,304300.0,0.0,1.0,55580.297663336714,All minutes,0.01798576798133538,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,947592,17021.42818198575,0,23825.0,24237.04480950899,304300.0,0.0,1.0,55434.01455761508,All minutes,0.017962823854555283,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,947592,17047.129783879354,0,23825.0,24326.03117913197,304300.0,0.0,1.0,55607.75153266933,All minutes,0.017989946922176796,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,947592,17013.798331470025,0,23825.0,24750.167944704714,296194.0,0.0,1.0,55392.07448967969,All minutes,0.017954772023687435,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,947592,17016.592458829145,0,23825.0,24712.961719181072,296194.0,0.0,1.0,55412.26890946348,All minutes,0.017957720684460343,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,947592,17018.444386561594,0,23825.0,24735.083893717085,296194.0,0.0,1.0,55421.62727614057,All minutes,0.01795967503583989,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,157932,16526.445451372616,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.10464279215974354,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,157932,16503.453539777543,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.104497211076777,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,157932,16530.849999404847,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.1046706810488365,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,157932,16496.34512912845,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.10445220176486368,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,157932,16500.203606824605,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.10447663302449539,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,157932,16501.463072398037,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.10448460775775674,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,157932,2840.52830882826,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.017985767981335384,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,157932,2836.904696997625,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.017962823854555283,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,157932,2841.188297313226,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.017989946922176796,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,157932,2835.633055245004,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.017954772023687435,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,157932,2836.098743138191,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.017957720684460343,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,157932,2836.4073977602657,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.01795967503583989,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,947592,164650.19007775886,0,550945.0,553905.8064421184,0.0,0.0,0.0,491716.43311375857,All minutes,0.17375641634559902,0.0,0.5189115496054827
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,947592,163852.5661062576,0,550945.0,553901.9021702402,0.0,0.0,0.0,489736.1979941301,All minutes,0.17291467858134896,0.0,0.5168217946058326
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,947592,164764.20913888767,0,550945.0,553734.9071557829,0.0,0.0,0.0,492018.422540686,All minutes,0.1738767414022994,0.0,0.5192302410116231
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,947592,163460.5915359198,0,550945.0,559608.5185277364,0.0,0.0,0.0,488735.33649613283,All minutes,0.1725010252681743,0.0,0.5157655789581728
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,947592,163324.80072955228,0,550945.0,559398.3358125249,0.0,0.0,0.0,488392.66923560534,All minutes,0.17235772434713703,0.0,0.5154039599696972
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,947592,163566.78675779127,0,550945.0,559433.0526927701,0.0,0.0,0.0,489007.78764177323,All minutes,0.17261309377642622,0.0,0.5160530984239771
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,947592,180746.55955814433,0,281684.0,280412.4973077246,0.0,0.0,0.0,532236.6267277322,All minutes,0.19074301973649455,0.0,0.5616727734380749
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,947592,180488.29906908952,0,281684.0,280421.95286380616,0.0,0.0,0.0,531374.6577811341,All minutes,0.19047047576287002,0.0,0.5607631320031555
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,947592,180786.89708924084,0,281684.0,280323.8491441104,0.0,0.0,0.0,532363.6669097857,All minutes,0.19078558819538455,0.0,0.5618068397683662
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,947592,180338.38623354415,0,281684.0,283304.21916559385,0.0,0.0,0.0,530849.8387247545,All minutes,0.1903122717726027,0.0,0.5602092870399439
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,947592,180255.49042415878,0,281684.0,283217.8032785484,0.0,0.0,0.0,530601.5110442184,All minutes,0.19022479128586858,0.0,0.5599472252237444
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,947592,180375.35220030532,0,281684.0,283213.2336437984,0.0,0.0,0.0,530959.6734392428,All minutes,0.19035128219772363,0.0,0.5603251963284227
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,157932,56477.98125997345,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.3576094854745932,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,157932,56382.773555729975,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.357006645617924,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,157932,56488.83370191511,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.35767820138993434,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,157932,56309.47040901111,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.35654250189329023,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,157932,56276.69672098767,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.3563349841766562,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,157932,56319.6724348942,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.35660709947885294,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,157932,30124.426593024058,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.19074301973649455,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,157932,30081.383178181586,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.19047047576287002,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,157932,30131.149514873472,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.19078558819538455,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,157932,30056.397705590694,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.19031227177260274,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,157932,30042.581737359797,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.19022479128586858,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,157932,30062.558700050886,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.19035128219772363,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,157932,2423523.4101179247,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,15.34536009243171,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,157932,2418323.9648219333,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,15.312438041827706,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,157932,2424426.5215871185,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,15.351078448871151,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,157932,2416122.1610168875,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,15.29849657458202,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,157932,2414984.5894536786,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,15.291293654570818,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,157932,2417103.4714279054,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,15.304710074132572,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,157932,689815.113503746,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.367798251802966,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,157932,686807.4279316458,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.348754070939681,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,157932,690525.8579801684,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.372298571411547,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,157932,685434.5573268008,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.34006127527544,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,157932,684745.0277984861,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.33569528530308,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,157932,686221.6444238359,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,4.345044984068054,0.0,
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,947592,68801.72631921968,0,167499.0,170413.6801387659,76510.0,0.0,4.0,217697.77759209235,All minutes,0.0726069092174899,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,947592,68459.04751270337,0,167499.0,169635.83593686737,76510.0,0.0,4.0,216414.12315840545,All minutes,0.0722452780444573,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,947592,68873.34146680353,0,167499.0,170369.50974594636,76510.0,0.0,4.0,218084.25802277713,All minutes,0.07268248514846425,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,947592,68310.34608102754,0,167499.0,172639.40723672614,71027.0,0.0,2.0,215839.587711594,All minutes,0.07208835245657154,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,947592,68310.53296095693,0,167499.0,172194.47917000798,71027.0,0.0,2.0,215768.83763173313,All minutes,0.07208854967217634,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,947592,68388.20770544352,0,167499.0,172593.56876351818,71027.0,0.0,2.0,216227.56906284473,All minutes,0.07217052033516906,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,947592,59124.75207490621,0,84073.0,86177.96456102407,84169.0,0.0,3.0,188865.55451129147,All minutes,0.062394735365965744,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,947592,59028.34755194308,0,84073.0,85776.77629116013,84169.0,0.0,3.0,188270.77005805817,All minutes,0.062292999045942855,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,947592,59145.292533728905,0,84073.0,86148.05326081796,84169.0,0.0,3.0,189055.32312139968,All minutes,0.06241641184574047,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,947592,58988.40553612616,0,84073.0,87303.28710541973,78687.0,0.0,2.0,187979.889606896,All minutes,0.06225084797689951,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,947592,58980.75728869647,0,84073.0,87072.4903509131,78687.0,0.0,2.0,187902.83660944714,All minutes,0.062242776731648713,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,947592,59009.830601314716,0,84073.0,87272.06168882025,78687.0,0.0,2.0,188165.39436167406,All minutes,0.06227345798752492,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,157932,42661.0697224753,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2701230258749038,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,157932,42587.73049069377,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26965865366546216,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,157932,42677.10556881061,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2702245622724376,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,157932,42553.31805961809,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26944075969162734,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,157932,42546.68204870777,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.2693987415388127,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,157932,42569.226295585046,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.26954148808085154,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,157932,9854.125345817702,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.062394735365965744,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,157932,9838.057925323847,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.062292999045942855,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,157932,9857.548755621483,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.06241641184574046,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,157932,9831.400922687693,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.06225084797689951,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,157932,9830.126214782744,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.06224277673164871,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,157932,9834.971766885787,0,0.0,0.0,0.0,0.0,0.0,0.0,All minutes,0.06227345798752493,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,14892,1491.0221723615516,0,3640.0,3309.2046324974763,0.0,0.0,0.0,4702.877023537907,M15 grid,0.10012235914326831,0.0,0.31579888688812163
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,14892,1489.502419070064,0,3640.0,3320.2525336976773,0.0,0.0,0.0,4695.172117513359,M15 grid,0.10002030748523126,0.0,0.31528150131032495
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,14892,1491.6635848433657,0,3640.0,3304.317100715964,0.0,0.0,0.0,4706.093529516896,M15 grid,0.10016543008617819,0.0,0.31601487573978615
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,14892,1485.7786036676207,0,3640.0,3492.0241515858643,0.0,0.0,0.0,4669.819698666226,M15 grid,0.09977025273083674,0.0,0.31357908263941886
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,14892,1488.0581176863918,0,3640.0,3507.1312090457036,0.0,0.0,0.0,4678.83383802842,M15 grid,0.09992332243395056,0.0,0.314184383429252
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,14892,1486.1316642150505,0,3640.0,3486.9163391250113,0.0,0.0,0.0,4671.759324889452,M15 grid,0.0997939607987544,0.0,0.3137093288268501
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,14892,1328.3212516721817,0,1952.0,1721.7657245899786,2.0,0.0,0.0,4187.581092140685,M15 grid,0.08919696828311723,0.0,0.2811966889699627
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,14892,1328.0100145560493,0,1952.0,1728.1677036370563,2.0,0.0,0.0,4184.96034054797,M15 grid,0.08917606866478978,0.0,0.2810207051133474
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,14892,1328.3709905410465,0,1952.0,1719.949194645934,2.0,0.0,0.0,4188.719513590749,M15 grid,0.08920030825550944,0.0,0.2812731341385139
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,14892,1326.471085762585,0,1952.0,1816.9937853399701,0.0,0.0,0.0,4175.646487698342,M15 grid,0.0890727293689622,0.0,0.2803952785185564
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,14892,1327.345013170795,0,1952.0,1825.7754835496564,0.0,0.0,0.0,4181.711591799136,M15 grid,0.08913141372352908,0.0,0.28080255115492453
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,14892,1326.4565423710824,0,1952.0,1815.089936245611,0.0,0.0,0.0,4176.444183323293,M15 grid,0.08907175277807429,0.0,0.2804488438976157
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,2482,681.0008085018902,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2743758293722362,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,2482,680.7859186758974,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.27428925007086924,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,2482,681.0320601945308,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.274388420706902,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,2482,679.972447324897,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.27396150174250483,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,2482,680.418700901705,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2741412977041519,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,2482,679.9784253691046,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2739639103018149,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,2482,221.38687527869692,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.08919696828311721,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,2482,221.3350024260083,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.0891760686647898,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,2482,221.3951650901744,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.08920030825550943,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,2482,221.07851429376416,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.0890727293689622,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,2482,221.22416886179923,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.0891314137235291,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,2482,221.07609039518042,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.0890717527780743,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,2482,13915.000926871777,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.606366207442295,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,2482,13913.86189258611,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.6059072895189805,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,2482,13914.923173145138,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.606334880396913,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,2482,13907.083106384769,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.6031761105498665,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,2482,13918.600978904678,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.607816671597372,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,2482,13907.364795685897,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.603289603418975,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,2482,3990.215332453459,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.607661294300346,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,2482,3989.475258664631,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.6073631179148393,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,2482,3990.248309325205,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.6076745807112027,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,2482,3986.9234857230317,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.6063350063348234,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,2482,3995.2469462445165,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.6096885359566948,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,2482,3987.2500396261735,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.6064665751918508,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,14892,409.16596426001826,0,834.0,723.09012332605,5159.0,0.0,0.0,1337.9383890091706,M15 grid,0.02747555494628111,0.0,0.08984276047603885
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,14892,408.96091963420724,0,834.0,723.8008306872574,5159.0,0.0,0.0,1337.4483471052718,M15 grid,0.02746178616936659,0.0,0.089809854089798
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,14892,409.3375027368857,0,834.0,721.901594541702,5159.0,0.0,0.0,1339.300764125941,M15 grid,0.027487073780344193,0.0,0.0899342441663941
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,14892,408.38808728919287,0,834.0,764.915090563807,4835.0,0.0,0.0,1332.72317622425,M15 grid,0.027423320392774165,0.0,0.08949255816708636
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,14892,409.08388556843533,0,834.0,767.1109180606127,4835.0,0.0,0.0,1337.29710528372,M15 grid,0.027470043350015804,0.0,0.08979969817913779
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,14892,408.58960831529953,0,834.0,763.7220307466702,4835.0,0.0,0.0,1333.8093780700342,M15 grid,0.027436852559447993,0.0,0.08956549678149571
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,14892,322.6931112467579,0,438.0,375.582640057842,6495.0,0.0,0.0,1074.3028738216003,M15 grid,0.021668890091777995,0.0,0.07213959668423317
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,14892,322.7329892553704,0,438.0,375.987652190374,6495.0,0.0,0.0,1074.1554732317934,M15 grid,0.021671567905947514,0.0,0.07212969871285209
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,14892,322.7481989763057,0,438.0,375.1643612007143,6495.0,0.0,0.0,1075.4198914577016,M15 grid,0.021672589240955255,0.0,0.07221460458351475
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,14892,322.75788927579464,0,438.0,397.2851273627419,6156.0,0.0,0.0,1072.4914694055176,M15 grid,0.021673239945997493,0.0,0.07201796061009384
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,14892,323.0916145557036,0,438.0,398.5663785424473,6156.0,0.0,0.0,1074.9231452178888,M15 grid,0.02169564964784472,0.0,0.07218124800012683
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,14892,322.8081749853484,0,438.0,396.8617602350816,6156.0,0.0,0.0,1073.5260699158387,M15 grid,0.02167661663882275,0.0,0.07208743418720377
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,2482,302.8033553003381,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.12199974024993478,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,2482,302.8580363453666,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.12202177129144505,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,2482,302.8614710350998,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.122023155130983,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,2482,302.9737963969398,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.1220684111188315,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,2482,303.3472585868061,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.12221887936615879,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,2482,303.0284465996299,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.1220904297339363,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,2482,53.78218520779299,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.021668890091777998,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,2482,53.788831542561745,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.02167156790594752,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,2482,53.79136649605094,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.021672589240955255,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,2482,53.79298154596578,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.021673239945997493,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,2482,53.84860242595062,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.02169564964784473,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,2482,53.80136249755806,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.021676616638822747,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,14892,2663.1318152634994,0,8781.0,8645.080673604449,0.0,0.0,0.0,7916.39981552715,M15 grid,0.17882969482027258,0.0,0.5315874171049657
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,14892,2657.2669146761104,0,8781.0,8668.545439222913,0.0,0.0,0.0,7902.300201052409,M15 grid,0.17843586587940574,0.0,0.5306406259100462
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,14892,2663.7686085436408,0,8781.0,8640.893135044662,0.0,0.0,0.0,7918.315973768728,M15 grid,0.17887245558310777,0.0,0.5317160874139624
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,14892,2657.7374794296,0,8781.0,8903.07646752237,0.0,0.0,0.0,7904.328054711792,M15 grid,0.17846746437211927,0.0,0.5307767965828493
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,14892,2660.4847425201338,0,8781.0,8921.884364689397,0.0,0.0,0.0,7913.124586704533,M15 grid,0.17865194349450267,0.0,0.5313674850056764
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,14892,2658.064882118975,0,8781.0,8899.093932748101,0.0,0.0,0.0,7905.316267899263,M15 grid,0.17848944951107812,0.0,0.5308431552443771
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,14892,2842.143493122743,0,4395.0,4335.363795176341,0.0,0.0,0.0,8370.31085902802,M15 grid,0.19085035543397416,0.0,0.5620676107324752
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,14892,2841.270218468896,0,4395.0,4347.315410661145,0.0,0.0,0.0,8367.356095246147,M15 grid,0.19079171491195918,0.0,0.5618691979080142
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,14892,2841.208248078608,0,4395.0,4336.523115430595,0.0,0.0,0.0,8368.444655936246,M15 grid,0.19078755359109642,0.0,0.5619422949191677
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,14892,2842.666639470797,0,4395.0,4466.951938918194,0.0,0.0,0.0,8372.537145294958,M15 grid,0.19088548478853054,0.0,0.5622171061841901
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,14892,2844.0970270391895,0,4395.0,4477.061155067018,0.0,0.0,0.0,8377.768364532374,M15 grid,0.19098153552505973,0.0,0.5625683833287922
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,14892,2841.7320131274964,0,4395.0,4468.205768211255,0.0,0.0,0.0,8370.524916973436,M15 grid,0.19082272449150528,0.0,0.5620819847551327
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,2482,895.5469544764015,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.36081666175519805,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,2482,894.9146227810437,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.36056189475465095,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,2482,895.3306681242187,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.36072951979219126,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,2482,894.7727194685383,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.360504721784262,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,2482,894.9747701318908,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.36058612817562075,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,2482,894.5926995635774,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.36043219160498685,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,2482,473.6905821871238,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.19085035543397413,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,2482,473.54503641148267,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.19079171491195918,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,2482,473.5347080131014,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.19078755359109645,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,2482,473.7777732451328,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.19088548478853054,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,2482,474.01617117319825,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.19098153552505973,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,2482,473.62200218791605,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.19082272449150525,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,2482,46489.97969433374,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,18.730854026725925,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,2482,46460.66870347033,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,18.71904460252632,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,2482,46484.749124278685,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,18.72874662541446,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,2482,46526.68288965376,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,18.74564177665341,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,2482,46559.24082971814,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,18.758759399564116,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,2482,46518.74002672604,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,18.742441590139418,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,2482,13309.526326745221,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.362419954369549,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,2482,13288.53612927002,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.353962985201458,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,2482,13306.363543410238,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.361145666160451,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,2482,13317.465061702082,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.365618477720419,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,2482,13331.835218047563,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.371408226449462,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,2482,13316.635268708656,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,5.365284153387855,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,14892,1102.322350916765,0,2662.0,2626.4826909785174,898.0,0.0,0.0,3473.8779712235932,M15 grid,0.07402110871049992,0.0,0.233271418964786
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,14892,1098.837172399068,0,2662.0,2629.164589017786,898.0,0.0,0.0,3458.766943678108,M15 grid,0.07378707845817004,0.0,0.23225671123274966
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,14892,1102.6942144048853,0,2662.0,2623.130223579213,898.0,0.0,0.0,3476.520602599817,M15 grid,0.07404607939866273,0.0,0.23344887205209622
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,14892,1095.3389745725303,0,2662.0,2744.104516646817,719.0,0.0,0.0,3445.949182123908,M15 grid,0.07355217395732812,0.0,0.23139599665081306
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,14892,1096.1811386277404,0,2662.0,2751.24768317697,719.0,0.0,0.0,3448.00625507511,M15 grid,0.07360872539804865,0.0,0.2315341294033783
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,14892,1095.6353183618505,0,2662.0,2740.5005817175634,719.0,0.0,0.0,3447.520698350454,M15 grid,0.07357207348655993,0.0,0.2315015241975862
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,14892,953.028119555752,0,1378.0,1305.5135860788655,1269.0,0.0,0.0,3009.592026781896,M15 grid,0.0639959790193226,0.0,0.20209454920641257
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,14892,952.4149024947585,0,1378.0,1306.6146171032808,1269.0,0.0,0.0,3004.1126521375286,M15 grid,0.06395480140308613,0.0,0.20172660838957351
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,14892,952.7282862950325,0,1378.0,1304.760705649465,1269.0,0.0,0.0,3007.995758866412,M15 grid,0.0639758451715708,0.0,0.20198735958007064
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,14892,951.6524152982629,0,1378.0,1364.1521790751376,1065.0,0.0,0.0,2999.300583638437,M15 grid,0.06390360027519897,0.0,0.20140347727897104
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,14892,952.1493186929387,0,1378.0,1367.5214721232417,1065.0,0.0,0.0,3001.381120175204,M15 grid,0.06393696741155913,0.0,0.2015431856147733
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,14892,951.3098146355894,0,1378.0,1363.312215807493,1065.0,0.0,0.0,2997.5064914724767,M15 grid,0.06388059459008792,0.0,0.201283003724985
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,2482,690.0676944742246,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2780288857672138,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,2482,689.4300962500494,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.277771996877538,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,2482,689.9353296688192,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.27797555586979017,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,2482,688.5933857629955,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2774348854806589,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,2482,688.7743981078038,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2775078155148283,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,2482,688.4572450695501,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2773800342745972,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,2482,158.8380199259586,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06399597901932257,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,2482,158.73581708245973,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06395480140308611,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,2482,158.78804771583876,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06397584517157082,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,2482,158.60873588304378,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06390360027519894,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,2482,158.69155311548977,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06393696741155913,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,2482,158.55163577259825,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06388059459008794,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,65484,6307.344011466061,0,16172.0,14374.305260796584,57.0,0.0,0.0,20010.698302999197,M15 grid,0.09631885668966558,0.0,0.3055814901807953
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,65484,6287.156414949961,0,16172.0,14417.968850118457,57.0,0.0,0.0,19923.375140840948,M15 grid,0.09601057380352393,0.0,0.304247986391194
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,65484,6314.410143153581,0,16172.0,14359.189913779424,57.0,0.0,0.0,20036.27441323885,M15 grid,0.09642676292153168,0.0,0.30597206055278925
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,65484,6241.299588604278,0,16172.0,14782.306720110415,41.0,0.0,0.0,19737.091117487573,M15 grid,0.09531029852489582,0.0,0.30140326060545436
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,65484,6239.976058890419,0,16172.0,14846.443853142733,41.0,0.0,0.0,19733.454244941135,M15 grid,0.09529008702721915,0.0,0.301347722267136
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,65484,6248.330507290327,0,16172.0,14766.801393335956,41.0,0.0,0.0,19761.649637417708,M15 grid,0.09541766702233105,0.0,0.30177829145161733
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,65484,5796.417164234243,0,8548.0,7563.860495321363,85.0,0.0,0.0,18226.218321316723,M15 grid,0.08851654089906302,0.0,0.2783308643533798
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,65484,5790.70816732947,0,8548.0,7589.013460369102,85.0,0.0,0.0,18186.096891452664,M15 grid,0.08842935934471734,0.0,0.2777181737745505
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,65484,5798.3980133827345,0,8548.0,7558.076929069153,85.0,0.0,0.0,18237.27238595715,M15 grid,0.08854679025995257,0.0,0.27849966993398617
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,65484,5778.610487377503,0,8548.0,7778.674821758906,63.0,0.0,0.0,18098.153758879875,M15 grid,0.08824461681292381,0.0,0.2763752024751065
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,65484,5778.518985005061,0,8548.0,7815.720498173483,63.0,0.0,0.0,18098.96187422429,M15 grid,0.08824321948880735,0.0,0.27638754312846325
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,65484,5780.629510909095,0,8548.0,7772.791860071062,63.0,0.0,0.0,18108.941302272873,M15 grid,0.08827544913122434,0.0,0.276539938034831
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,10914,3024.817107259545,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2771501839160294,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,10914,3021.433184563931,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.27684013052629014,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,10914,3025.9919536691723,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.27725782972962915,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,10914,3014.952375710198,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.276246323594484,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,10914,3015.0842356213157,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2762584053162283,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,10914,3016.1616076253276,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.27635711999499063,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,10914,966.0695273723736,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.08851654089906301,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,10914,965.118027888245,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.08842935934471734,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,10914,966.3996688971224,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.08854679025995257,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,10914,963.1017478962505,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.08824461681292381,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,10914,963.0864975008435,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.08824321948880735,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,10914,963.4382518181825,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.08827544913122434,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,10914,50367.114246467536,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.614908763649216,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,10914,50323.22245916538,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.610887159535036,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,10914,50374.45162325578,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.615581053990817,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,10914,50220.2852041189,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.601455488740966,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,10914,50227.731235703955,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.6021377346256145,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,10914,50229.78589114415,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.602325993324551,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,10914,14567.779577709614,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.3347791440085774,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,10914,14536.611362979778,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.3319233427689003,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,10914,14570.800659572673,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.3350559519491179,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,10914,14459.728897483628,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.324878953406966,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,10914,14465.622188089093,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.3254189287235747,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,10914,14463.551932326101,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,1.3252292406382722,0.0,
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,65484,1725.9952345834547,0,3664.0,3071.528237211565,17429.0,0.0,1.0,5708.153694534398,M15 grid,0.026357510759627615,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,65484,1721.778199679325,0,3664.0,3071.470667194883,17429.0,0.0,1.0,5690.37131724987,M15 grid,0.026293112816555574,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,65484,1727.9341035764855,0,3664.0,3067.3155822165227,17429.0,0.0,1.0,5718.287057931811,M15 grid,0.026387119045514714,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,65484,1708.1105245970891,0,3664.0,3161.730087648882,16728.0,0.0,1.0,5618.26419211184,M15 grid,0.02608439503691114,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,65484,1708.8032829440424,0,3664.0,3169.570608429814,16728.0,0.0,1.0,5626.299932436628,M15 grid,0.026094974084418215,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,65484,1710.1845055528167,0,3664.0,3157.7359969410722,16728.0,0.0,1.0,5628.826581845585,M15 grid,0.02611606660486251,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,65484,1403.7659319584693,0,1945.0,1614.5070863944143,21900.0,0.0,1.0,4660.051415799023,M15 grid,0.021436777410641827,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,65484,1402.5252833677464,0,1945.0,1614.4501152157438,21900.0,0.0,1.0,4652.273874227023,M15 grid,0.021417831582794977,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,65484,1404.094438504887,0,1945.0,1612.8343814660254,21900.0,0.0,1.0,4664.874498424499,M15 grid,0.021441794003189893,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,65484,1398.4875950012083,0,1945.0,1661.9603342185787,21160.0,0.0,1.0,4615.047226763869,M15 grid,0.02135617242381663,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,65484,1398.703987078598,0,1945.0,1666.3959717719547,21160.0,0.0,1.0,4619.992461187133,M15 grid,0.021359476926861493,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,65484,1398.8825541431704,0,1945.0,1660.4108714765555,21160.0,0.0,1.0,4619.8563700832565,M15 grid,0.021362203807696083,0.0,inf
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,10914,1314.755686255348,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.12046506196219059,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,10914,1313.3205840106123,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.1203335700944303,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,10914,1315.0468043773042,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.12049173578681548,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,10914,1308.5746716195838,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.11989872380608245,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,10914,1308.7517631214141,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.11991494989201155,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,10914,1308.9367834922994,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.11993190246401864,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,10914,233.96098865974494,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.02143677741064183,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,10914,233.7542138946245,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.021417831582794988,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,10914,234.01573975081448,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.021441794003189893,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,10914,233.08126583353473,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.021356172423816634,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,10914,233.11733117976644,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.021359476926861503,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,10914,233.14709235719508,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.021362203807696087,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,65484,11158.350811846867,0,38519.0,37698.136355683404,0.0,0.0,0.0,33477.242258173275,M15 grid,0.17039812491367154,0.0,0.5112278153163105
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,65484,11102.558229538232,0,38519.0,37776.36998535306,0.0,0.0,0.0,33336.040209831925,M15 grid,0.16954612164098454,0.0,0.5090715321274193
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,65484,11166.281235665481,0,38519.0,37680.05312911244,0.0,0.0,0.0,33498.94381327507,M15 grid,0.17051922966931587,0.0,0.5115592177215056
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,65484,11065.9069491874,0,38519.0,38284.878726864634,0.0,0.0,0.0,33238.70657910137,M15 grid,0.16898642338872702,0.0,0.5075851594145343
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,65484,11056.274541776293,0,38519.0,38350.29969173912,0.0,0.0,0.0,33212.570301133135,M15 grid,0.16883932780184918,0.0,0.5071860347738858
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,65484,11073.315395359712,0,38519.0,38266.58179206559,0.0,0.0,0.0,33257.68516877778,M15 grid,0.16909955707286836,0.0,0.5078749796710308
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,65484,12494.977227676362,0,19553.0,19086.769310632848,0.0,0.0,0.0,36784.07521347104,M15 grid,0.1908096210933413,0.0,0.561726150104927
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,65484,12476.391805686724,0,19553.0,19128.05079144157,0.0,0.0,0.0,36722.87669297391,M15 grid,0.19052580486358078,0.0,0.5607915932590237
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,65484,12497.584821446813,0,19553.0,19078.69854309318,0.0,0.0,0.0,36793.29673929347,M15 grid,0.1908494414123574,0.0,0.5618669711577404
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,65484,12463.4991378881,0,19553.0,19384.36591554458,0.0,0.0,0.0,36679.75794683846,M15 grid,0.19032892214721306,0.0,0.560133130945551
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,65484,12457.066813015601,0,19553.0,19419.71744663377,0.0,0.0,0.0,36662.495935409745,M15 grid,0.190230694719559,0.0,0.5598695243938938
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,65484,12465.963872825647,0,19553.0,19376.117917160365,0.0,0.0,0.0,36687.640023361666,M15 grid,0.19036656088243917,0.0,0.560253497394198
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,10914,3878.072029531437,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.3553300375234961,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,10914,3871.3470110409244,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.3547138547774349,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,10914,3878.6168776368627,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.35537995946828504,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,10914,3865.2820173680916,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.35415814709255006,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,10914,3862.9526834395465,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.3539447208575725,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,10914,3865.811451255281,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.3542066567028845,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,10914,2082.496204612727,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.19080962109334132,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,10914,2079.398634281121,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.1905258048635808,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,10914,2082.930803574469,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.1908494414123574,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,10914,2077.2498563146833,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.19032892214721306,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,10914,2076.177802169267,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.19023069471955903,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,10914,2077.6606454709413,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.1903665608824392,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,10914,165800.4076803168,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,15.191534513497967,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,10914,165475.0110617647,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,15.161719906703748,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,10914,165846.677853454,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,15.195774038249404,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,10914,165321.2766470693,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,15.147633924048863,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,10914,165252.74242244638,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,15.141354445890267,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,10914,165375.59432777792,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,15.152610805183976,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,10914,47198.22361591989,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.324557780458117,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,10914,47002.35866226661,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.30661156883513,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,10914,47232.08087614129,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.327659966661288,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,10914,46898.17321112265,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.297065531530388,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,10914,46853.44043426543,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.292966871382209,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,10914,46942.82492771399,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,4.301156764496426,0.0,
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,65484,4721.249137615703,0,11592.0,11366.886495733695,5728.0,0.0,0.0,14992.375150142476,M15 grid,0.07209775116999119,0.0,0.22894714968759508
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,65484,4700.586862251769,0,11592.0,11357.894938182015,5728.0,0.0,0.0,14906.738255126302,M15 grid,0.07178221950784572,0.0,0.22763939672479233
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,65484,4726.096543449494,0,11592.0,11360.494691137583,5728.0,0.0,0.0,15023.570145954372,M15 grid,0.07217177544819335,0.0,0.22942352553225784
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,65484,4685.688583880279,0,11592.0,11628.64053182787,5224.0,0.0,0.0,14844.419804695235,M15 grid,0.07155470930120761,0.0,0.22668773753428678
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,65484,4687.322848275094,0,11592.0,11642.450754299933,5224.0,0.0,0.0,14841.39832109563,M15 grid,0.07157966599894774,0.0,0.22664159674264905
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,65484,4691.079826617937,0,11592.0,11622.034419875039,5224.0,0.0,0.0,14875.000316952573,M15 grid,0.07163703846157744,0.0,0.22715472965842914
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,65484,4094.860982886142,0,5836.0,5748.730503516021,6272.0,0.0,1.0,13080.898630835432,M15 grid,0.06253223662094774,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,65484,4087.862696099199,0,5836.0,5743.647978059621,6272.0,0.0,1.0,13036.382802524296,M15 grid,0.06242536644217212,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,65484,4096.295309880877,0,5836.0,5745.249679730465,6272.0,0.0,1.0,13095.484524737629,M15 grid,0.06255414009347134,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,65484,4084.305819375872,0,5836.0,5881.214926619284,5810.0,0.0,0.0,13016.661900637671,M15 grid,0.06237104971253851,0.0,0.19877621862802625
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,65484,4083.0297031911628,0,5836.0,5887.746297080807,5810.0,0.0,0.0,13007.202816211235,M15 grid,0.06235156226240246,0.0,0.19863176984013248
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,65484,4085.8303647188172,0,5836.0,5877.565233054206,5810.0,0.0,0.0,13030.637571079378,M15 grid,0.062394330900965383,0.0,0.1989896397758136
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,10914,2952.838519946,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2705551145268462,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,10914,2947.360173314907,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.27005315863248186,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,10914,2953.909497943908,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.27065324335201646,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,10914,2944.232274622709,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2697665635534826,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,10914,2943.2280618171826,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.2696745521181219,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,10914,2945.371482518465,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.26987094397273825,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,10914,682.4768304810237,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06253223662094776,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,10914,681.3104493498666,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06242536644217213,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,10914,682.7158849801461,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06255414009347134,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,10914,680.7176365626453,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.06237104971253851,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,10914,680.5049505318606,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.062351562262402474,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,10914,680.9717274531362,0,0.0,0.0,0.0,0.0,0.0,0.0,M15 grid,0.062394330900965383,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,200604,17681.94387911672,0,44421.0,46645.66577546073,0.0,0.0,0.0,56155.88696820655,Between grid,0.08814352594722298,0.0,0.2799340340581771
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,200604,17668.582392296474,0,44421.0,46745.861601996985,0.0,0.0,0.0,56091.93696750997,Between grid,0.0880769196640968,0.0,0.2796152467922373
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,200604,17682.471335025668,0,44421.0,46581.957549561404,0.0,0.0,0.0,56164.26562300151,Between grid,0.08814615528616412,0.0,0.27997580119539744
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,200604,17840.5330137598,0,44421.0,48822.12429728191,0.0,0.0,0.0,56624.44024141914,Between grid,0.08893408413471217,0.0,0.2822697465724469
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,200604,17880.27405861631,0,44421.0,48974.28070720419,0.0,0.0,0.0,56752.76821590772,Between grid,0.08913219107603193,0.0,0.2829094545268675
+canonical,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,200604,17837.749290060463,0,44421.0,48755.31134961576,0.0,0.0,0.0,56617.20549940587,Between grid,0.0889202074238822,0.0,0.28223368177805963
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,200604,16073.747816948546,0,23415.0,24278.411536272157,10.0,0.0,0.0,50841.71915553427,Between grid,0.08012675628077479,0.0,0.25344319732175963
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,200604,16068.637994340166,0,23415.0,24336.369309137426,10.0,0.0,0.0,50808.07381409596,Between grid,0.08010128409373775,0.0,0.25327547712954857
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,200604,16074.045526663573,0,23415.0,24255.397002050613,10.0,0.0,0.0,50845.876388635465,Between grid,0.0801282403474685,0.0,0.2534639209020531
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,200604,16103.799389388145,0,23415.0,25411.748624253218,14.0,0.0,0.0,51002.20957323025,Between grid,0.08027656173051458,0.0,0.25424323330158044
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,200604,16115.16934143599,0,23415.0,25500.726274745502,14.0,0.0,0.0,51064.06102413499,Between grid,0.0803332403214093,0.0,0.25455155941125296
+canonical,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,200604,16103.470065918313,0,23415.0,25387.586871266874,14.0,0.0,0.0,51000.155840258754,Between grid,0.08027492007097721,0.0,0.2542329955547185
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,33434,8785.340759651363,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2627666674538303,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,33434,8782.958569652455,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.26269541693044374,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,33434,8785.41315244877,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.262768832698713,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,33434,8804.176166622918,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2633300283131817,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,33434,8810.819030849107,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.26352871420856333,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,33434,8803.921899145778,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2633224232561398,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,33434,2678.957969491424,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.08012675628077479,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,33434,2678.1063323900275,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.08010128409373773,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,33434,2679.007587777262,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.0801282403474685,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,33434,2683.966564898024,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.08027656173051456,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,33434,2685.8615569059984,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.0803332403214093,0.0,
+canonical,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,33434,2683.9116776530523,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.08027492007097722,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,33434,162117.23983422952,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.848873596764657,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,33434,162055.75697407592,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.84703466453538,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,33434,162127.99742982586,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.8491953529289304,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,33434,162494.95677625417,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.860170986907166,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,33434,162625.74664659367,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.8640828691330285,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,33434,162508.40272871344,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.860573150945547,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,33434,46203.340035938745,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.3819267821959307,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,33434,46157.59874298615,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.3805586750908103,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,33434,46217.683432222504,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.3823557884854492,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,33434,46395.64447160232,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.3876785449423437,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,33434,46461.703587063916,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.3896543514704767,0.0,
+canonical,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,33434,46410.86838042176,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.3881338870736901,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,200604,4430.202871746358,0,9659.0,10155.096467961584,66452.0,0.0,0.0,14315.110337629261,Between grid,0.022084319713197933,0.0,0.07136004435419663
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,200604,4425.587216561501,0,9659.0,10148.7733626819,66452.0,0.0,0.0,14287.893540577863,Between grid,0.022061310923817575,0.0,0.0712243701051717
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,200604,4429.659168110203,0,9659.0,10138.512651494328,66452.0,0.0,0.0,14315.814778771037,Between grid,0.02208160938022274,0.0,0.07136355595487147
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,200604,4465.078727359879,0,9659.0,10610.49045466826,62629.0,0.0,0.0,14418.08664559963,Between grid,0.022258173951465968,0.0,0.07187337563358472
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,200604,4474.960568849054,0,9659.0,10625.10709238099,62629.0,0.0,0.0,14449.824760978694,Between grid,0.02230743439238028,0.0,0.07203158840790161
+canonical,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,200604,4464.227804705136,0,9659.0,10593.33576847033,62629.0,0.0,0.0,14416.146788979471,Between grid,0.0222539321484374,0.0,0.0718637055541239
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,200604,3582.14905908106,0,4928.0,5279.9944074680025,84691.0,0.0,0.0,11776.765927729757,Between grid,0.01785681770593338,0.0,0.05870653590023009
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,200604,3580.8920337232257,0,4928.0,5276.366614547438,84691.0,0.0,0.0,11764.191438914952,Between grid,0.017850551503076836,0.0,0.058643852759241846
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,200604,3581.8324800853034,0,4928.0,5273.789897403217,84691.0,0.0,0.0,11776.443210471693,Between grid,0.017855239576904266,0.0,0.058704927172298124
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,200604,3593.703288708135,0,4928.0,5516.030714834518,80427.0,0.0,0.0,11828.84405367865,Between grid,0.01791441491051093,0.0,0.05896614251798892
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,200604,3596.863793189617,0,4928.0,5524.623360129687,80427.0,0.0,0.0,11845.229434376673,Between grid,0.017930169852992048,0.0,0.05904782274718686
+canonical,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,200604,3593.324960033302,0,4928.0,5509.7601235017655,80427.0,0.0,0.0,11827.600198567296,Between grid,0.017912528962699157,0.0,0.05895994196809284
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,33434,3475.6382890816085,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10395520395649963,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,33434,3474.2854734601906,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10391474168392027,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,33434,3475.2947024181244,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10394492739182043,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,33434,3488.5425515952493,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10434116622585539,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,33434,3491.9786033443893,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10444393740935543,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,33434,3488.114460040777,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10432836214753774,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,33434,597.0248431801766,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017856817705933378,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,33434,596.815338953871,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017850551503076836,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,33434,596.9720800142171,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017855239576904262,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,33434,598.9505481180225,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017914414910510934,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,33434,599.4772988649361,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017930169852992048,0.0,
+canonical,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,33434,598.8874933388836,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017912528962699157,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,200604,34623.68913071268,0,116430.0,118886.09400603463,0.0,0.0,0.0,103500.93378612329,Between grid,0.1725972021032117,0.0,0.5159465104690001
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,200604,34579.18108376473,0,116430.0,119062.20343249006,0.0,0.0,0.0,103389.9604551255,Between grid,0.172375331916436,0.0,0.5153933144659404
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,200604,34627.90970466934,0,116430.0,118838.92377741313,0.0,0.0,0.0,103511.28819748017,Between grid,0.1726182414342154,0.0,0.5159981266449332
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,200604,34752.92548178715,0,116430.0,121646.95669116585,0.0,0.0,0.0,103795.468828247,Between grid,0.1732414382653743,0.0,0.5174147515914289
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,200604,34815.85410222278,0,116430.0,121758.41823017858,0.0,0.0,0.0,103947.90771717016,Between grid,0.17355513400641454,0.0,0.5181746511394099
+canonical,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,200604,34753.53512293414,0,116430.0,121601.62418892443,0.0,0.0,0.0,103797.89304132541,Between grid,0.1732444772932451,0.0,0.5174268361614196
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,200604,37624.7760246859,0,58460.0,59649.92951783145,0.0,0.0,0.0,111113.37888928391,Between grid,0.18755745660448397,0.0,0.5538941341612525
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,200604,37614.71373563121,0,58460.0,59738.526807208815,0.0,0.0,0.0,111073.48375948552,Between grid,0.18750729664229632,0.0,0.5536952591149006
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,200604,37617.80204704909,0,58460.0,59664.45539201196,0.0,0.0,0.0,111096.39796396685,Between grid,0.18752269170629243,0.0,0.5538094851746069
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,200604,37662.471325792634,0,58460.0,61059.02178398389,0.0,0.0,0.0,111211.29368342206,Between grid,0.18774536562477634,0.0,0.5543822340702182
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,200604,37681.24619389821,0,58460.0,61122.021391193775,0.0,0.0,0.0,111262.71718889929,Between grid,0.1878389573183895,0.0,0.5546385774406257
+canonical,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,200604,37655.22606424019,0,58460.0,61074.714081394464,0.0,0.0,0.0,111194.45347812735,Between grid,0.18770924839105993,0.0,0.5542982865652099
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,33434,11986.405289728977,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.35850946012229995,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,33434,11980.765959552176,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.35834078960196736,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,33434,11985.884716782426,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.3584938899558062,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,33434,11991.611731882225,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.3586651831034942,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,33434,11996.070117849193,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.35879853196892963,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,33434,11991.249278418518,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.3586543422389938,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,33434,6270.796004114317,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.18755745660448397,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,33434,6269.118955938535,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.18750729664229632,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,33434,6269.633674508181,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.18752269170629243,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,33434,6277.078554298771,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.1877453656247763,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,33434,6280.207698983036,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.18783895731838954,0.0,
+canonical,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,33434,6275.871010706697,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.18770924839105993,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,33434,615092.256635979,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,18.397208130525186,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,33434,614701.6124460156,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,18.385524090626774,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,33434,615033.5955921555,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,18.39545359789901,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,33434,616211.2175438069,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,18.43067588514108,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,33434,616739.5916301083,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,18.44647938117211,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,33434,616123.8186822522,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,18.42806181378992,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,33434,176254.5918105663,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,5.271717168468214,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,33434,176015.55220817824,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,5.264567572177372,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,33434,176294.99073589334,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,5.2729254871057405,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,33434,176793.13650101738,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,5.2878248639414185,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,33434,177057.42946488643,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,5.2957297800109595,0.0,
+canonical,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,33434,176814.88127223917,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,5.288475242933516,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,200604,14354.660733760757,0,34961.0,36413.16432006582,10543.0,0.0,0.0,45448.56696491451,Between grid,0.07155720092201928,0.0,0.22655862776871105
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,200604,14320.266802073826,0,34961.0,36394.678663254716,10543.0,0.0,0.0,45314.430235794855,Between grid,0.07138574904824344,0.0,0.2258899634892368
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,200604,14356.188377416307,0,34961.0,36370.42833839657,10543.0,0.0,0.0,45465.70695948776,Between grid,0.07156481614233169,0.0,0.22664406970692388
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,200604,14381.57203639097,0,34961.0,37739.036989843196,8659.0,0.0,0.0,45550.652067993426,Between grid,0.07169135229801485,0.0,0.22706751644031736
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,200604,14409.63679645763,0,34961.0,37780.240860369224,8659.0,0.0,0.0,45635.12202254362,Between grid,0.07183125359642693,0.0,0.22748859455715548
+canonical,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,200604,14381.954197183208,0,34961.0,37693.5326086981,8659.0,0.0,0.0,45556.69738220692,Between grid,0.0716932573487229,0.0,0.2270976520019886
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,200604,12314.281136568372,0,17549.0,18113.121953926042,15441.0,0.0,0.0,39279.61901342019,Between grid,0.0613860199027356,0.0,0.19580675865595995
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,200604,12306.792376058049,0,17549.0,18100.999016152302,15441.0,0.0,0.0,39229.95301909553,Between grid,0.06134868883999346,0.0,0.19555917638280157
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,200604,12311.935192516436,0,17549.0,18100.49619472031,15441.0,0.0,0.0,39279.2215364303,Between grid,0.061374325499573466,0.0,0.19580477725484186
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,200604,12316.380950503844,0,17549.0,18774.916660507115,13021.0,0.0,0.0,39306.3617164062,Between grid,0.061396487360689936,0.0,0.1959400695719238
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,200604,12324.268609323204,0,17549.0,18792.75483524351,13021.0,0.0,0.0,39346.16616732145,Between grid,0.06143580690974858,0.0,0.1961384925889885
+canonical,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,200604,12313.610629578163,0,17549.0,18760.938704402477,13021.0,0.0,0.0,39300.72283027021,Between grid,0.061382677461955706,0.0,0.19591196003205427
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,33434,8997.578998440615,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2691146437291564,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,33434,8992.589907138785,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2689654216408083,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,33434,8996.87182004407,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2690934922547129,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,33434,9004.597992740464,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.269324579551967,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,33434,9010.722027964946,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.26950774744167455,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,33434,9004.029493818112,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.26930757593521903,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,33434,2052.380189428062,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.061386019902735595,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,33434,2051.132062676342,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.061348688839993476,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,33434,2051.9891987527394,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.06137432549957347,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,33434,2052.7301584173074,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.061396487360689936,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,33434,2054.044768220534,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.06143580690974858,0.0,
+canonical,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,33434,2052.2684382630273,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.06138267746195571,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,882108,76318.06922988393,0,192904.0,197023.5030241941,633.0,0.0,0.0,241183.15353174545,Between grid,0.08651782914323862,0.0,0.2734168078418351
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,882108,76067.60711174163,0,192904.0,197003.85664753258,633.0,0.0,0.0,240170.17287238693,Between grid,0.08623389325540821,0.0,0.27226844430884534
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,882108,76371.23968190096,0,192904.0,196881.90652454516,633.0,0.0,0.0,241372.1361868947,Between grid,0.08657810572163609,0.0,0.27363104765731033
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,882108,75981.01544019327,0,192904.0,200820.45734310808,462.0,0.0,0.0,239846.8495515326,Between grid,0.08613572877719425,0.0,0.27190190946180354
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,882108,75999.54514408596,0,192904.0,201093.94159354916,462.0,0.0,0.0,239852.64215583706,Between grid,0.08615673493958331,0.0,0.2719084762362852
+extended,1,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,882108,76035.55235947456,0,192904.0,200676.7940241316,462.0,0.0,0.0,240027.92372724967,Between grid,0.08619755444851941,0.0,0.27210718384511834
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,882108,69292.20831163233,0,101453.0,103674.12566287506,910.0,0.0,0.0,217968.92688999698,Between grid,0.0785529757259115,0.0,0.24710004544794625
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,882108,69209.58486242333,0,101453.0,103662.86849335961,910.0,0.0,0.0,217453.04070742702,Between grid,0.07845930981515113,0.0,0.24651521209129384
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,882108,69307.61394192833,0,101453.0,103624.45788139572,910.0,0.0,0.0,218041.41877612498,Between grid,0.0785704402884095,0.0,0.24718222573213822
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,882108,69176.39747345989,0,101453.0,105671.85574045691,695.0,0.0,0.0,217278.44883854623,Between grid,0.07842168699689821,0.0,0.24631728636237993
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,882108,69175.07958973858,0,101453.0,105829.20447751104,695.0,0.0,0.0,217254.67359043506,Between grid,0.07842019298060848,0.0,0.2462903335991002
+extended,1,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,882108,69191.99332620285,0,101453.0,105621.65619243693,695.0,0.0,0.0,217346.07843790192,Between grid,0.07843936720469925,0.0,0.24639395452473156
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,147018,38184.553892906,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.25972706670547824,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,147018,38134.017362422215,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2593833228749011,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,147018,38192.989469754975,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.25978444455614264,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,147018,38112.814597154065,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.25923910403592804,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,147018,38111.38031595354,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2592293482155487,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,147018,38121.307611088785,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2592968725672284,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,147018,11548.701385272054,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.07855297572591148,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,147018,11534.93081040389,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.07845930981515113,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,147018,11551.268990321387,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.0785704402884095,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,147018,11529.39957890998,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.07842168699689821,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,147018,11529.179931623097,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.07842019298060848,0.0,
+extended,1,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,147018,11531.998887700476,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.07843936720469927,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,147018,580700.7987008425,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,3.9498619128327315,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,147018,579875.3355804845,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,3.9442472049713944,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,147018,580891.7526245079,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,3.95116076007365,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,147018,579696.279738922,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,3.943029287154784,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,147018,579728.8997418724,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,3.943251164768072,0.0,
+extended,1,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,147018,579912.1200437811,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,3.9444974087783886,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,147018,165073.66112075004,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.1228125883956388,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,147018,164573.31352115588,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.1194092799599769,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,147018,165182.84594085126,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.1235552513355593,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,147018,164491.6211517229,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.1188536175959605,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,147018,164500.11249248526,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.1189113747465294,0.0,
+extended,1,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,147018,164614.0733812315,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,1.1196865239714286,0.0,
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,882108,18999.12022224459,0,42087.0,43237.42489742269,223819.0,0.0,0.0,61175.010170555266,Between grid,0.02153831528820121,0.0,0.06935093001146715
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,882108,18938.06974515959,0,42087.0,43050.97060643414,223819.0,0.0,0.0,60905.71093028627,Between grid,0.021469105534877353,0.0,0.06904563945717108
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,882108,19014.69849437565,0,42087.0,43195.77734223121,223819.0,0.0,0.0,61240.42150889296,Between grid,0.02155597556577613,0.0,0.06942508344657679
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,882108,18924.949312312245,0,42087.0,43921.84967213866,216728.0,0.0,0.0,60869.9109350517,Between grid,0.021454231581974365,0.0,0.06900505486295522
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,882108,18940.542029801993,0,42087.0,43848.94787429218,216728.0,0.0,0.0,60915.301819829445,Between grid,0.021471908235501765,0.0,0.06905651215024627
+extended,1,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,882108,18943.102692232223,0,42087.0,43883.562399472925,216728.0,0.0,0.0,60941.18268072825,Between grid,0.021474811125431606,0.0,0.06908585193732315
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,882108,15639.403921011088,0,21880.0,22728.518429015243,282400.0,0.0,0.0,50920.24624753769,Between grid,0.017729579508417435,0.0,0.057725637050721326
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,882108,15618.902898618004,0,21880.0,22622.594694293246,282400.0,0.0,0.0,50781.74068338806,Between grid,0.01770633856468596,0.0,0.05756862049022122
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,882108,15643.035345374468,0,21880.0,22713.196797665943,282400.0,0.0,0.0,50942.87703424483,Between grid,0.017733696265507703,0.0,0.05775129239758038
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,882108,15615.310736468817,0,21880.0,23088.207610486133,275034.0,0.0,0.0,50777.02726291582,Between grid,0.017702266317127627,0.0,0.05756327713036932
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,882108,15617.888471750548,0,21880.0,23046.565747409117,275034.0,0.0,0.0,50792.276448276345,Between grid,0.017705188561662005,0.0,0.0575805643393738
+extended,1,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,882108,15619.561832418423,0,21880.0,23074.673022240528,275034.0,0.0,0.0,50801.77090605731,Between grid,0.01770708556369336,0.0,0.057591327712771354
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,147018,15211.689765117268,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10346821317877584,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,147018,15190.13295576693,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10332158617153635,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,147018,15215.803195027544,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10349619226916122,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,147018,15187.770457508866,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10330551672250246,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,147018,15191.451843703191,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10333055709983262,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,147018,15192.526288905738,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.10333786535598184,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,147018,2606.567320168515,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.01772957950841744,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,147018,2603.150483103,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017706338564685956,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,147018,2607.1725575624114,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017733696265507703,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,147018,2602.551789411469,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017702266317127624,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,147018,2602.9814119584244,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.017705188561662002,0.0,
+extended,1,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,147018,2603.2603054030706,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.01770708556369336,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level,882108,153491.83926591199,0,512426.0,516207.670086435,0.0,0.0,0.0,458239.1908555853,Between grid,0.17400572182307833,0.0,0.519481957827823
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Level + dynamics,882108,152750.00787671938,0,512426.0,516125.5321848871,0.0,0.0,0.0,456400.1577842982,Between grid,0.1731647461271402,0.0,0.5173971416020466
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Inherited scale / Uniform,882108,153597.92790322218,0,512426.0,516054.85402667045,0.0,0.0,0.0,458519.4787274109,Between grid,0.1741259889981977,0.0,0.5197997056226799
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level,882108,152394.68458673242,0,512426.0,521323.6398008718,0.0,0.0,0.0,455496.62991703145,Between grid,0.17276193457800226,0.0,0.5163728590116305
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Level + dynamics,882108,152268.526187776,0,512426.0,521048.03612078575,0.0,0.0,0.0,455180.0989344722,Between grid,0.17261891535704926,0.0,0.5160140242855434
+extended,15,Common-path empirical,Descriptive occupancy,Directional reach,Local H15 / Uniform,882108,152493.47136243156,0,512426.0,521166.47090070456,0.0,0.0,0.0,455750.10247299547,Between grid,0.17287392401206153,0.0,0.5166602076763792
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level,882108,168251.58233046797,0,262131.0,261325.72799709177,0.0,0.0,0.0,495452.5515142612,Between grid,0.19073807553096442,0.0,0.5616688109780903
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Level + dynamics,882108,168011.9072634028,0,262131.0,261293.90207236458,0.0,0.0,0.0,494651.78108816023,Between grid,0.19046636836238057,0.0,0.5607610191588335
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Inherited scale / Uniform,882108,168289.31226779404,0,262131.0,261245.15060101723,0.0,0.0,0.0,495570.3701704922,Between grid,0.19078084800023812,0.0,0.5618023758660983
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level,882108,167874.88709565604,0,262131.0,263919.8532500493,0.0,0.0,0.0,494170.08077791607,Between grid,0.19031103571859234,0.0,0.5602149405491347
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Level + dynamics,882108,167798.42361114317,0,262131.0,263798.0858319146,0.0,0.0,0.0,493939.0151088087,Between grid,0.19022435303969942,0.0,0.5599529934076198
+extended,15,Common-path empirical,Descriptive occupancy,Directional terminal,Local H15 / Uniform,882108,167909.38832747968,0,262131.0,263837.115726638,0.0,0.0,0.0,494272.0334158811,Between grid,0.19035014797222072,0.0,0.5603305189567276
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level,147018,52599.90923044201,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.3577787021347183,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Level + dynamics,147018,52511.42654468905,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.3571768527982223,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Inherited scale / Uniform,147018,52610.21682427824,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.35784881323564627,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level,147018,52444.18839164302,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.3567195063981487,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Level + dynamics,147018,52413.744037548124,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.35651242730514715,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone Brier,Local H15 / Uniform,147018,52453.86098363892,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.3567852982875493,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level,147018,28041.930388411332,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.19073807553096445,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Level + dynamics,147018,28001.984543900464,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.19046636836238054,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Inherited scale / Uniform,147018,28048.218711299003,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.1907808480002381,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level,147018,27979.14784927601,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.19031103571859234,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Level + dynamics,147018,27966.40393519053,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.19022435303969942,0.0,
+extended,15,Common-path empirical,Descriptive occupancy,Zone RPS,Local H15 / Uniform,147018,27984.898054579946,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.19035014797222072,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level,147018,2257723.002437608,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,15.356779458553428,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Level + dynamics,147018,2252848.9537601685,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,15.323626724347825,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Inherited scale / Uniform,147018,2258579.8437336646,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,15.362607597257918,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level,147018,2250800.884369818,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,15.309695985320287,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Level + dynamics,147018,2249731.847031232,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,15.302424512857147,0.0,
+extended,15,Common-path empirical,Displacement,Terminal CRPS,Local H15 / Uniform,147018,2251727.8771001273,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,15.316001286237926,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level,147018,642616.889887826,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.371008243125509,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Level + dynamics,147018,639805.0692693791,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.351882553628665,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Inherited scale / Uniform,147018,643293.7771040271,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.375612354296937,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level,147018,638536.3841156781,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.3432530990469065,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Level + dynamics,147018,637891.5873642206,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.3388672636290835,0.0,
+extended,15,Common-path empirical,Displacement,Terminal pinball,Local H15 / Uniform,147018,639278.819496122,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,4.348303061503502,0.0,
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level,882108,64080.47718160398,0,155907.0,159046.7936430322,70782.0,0.0,4.0,202705.40244194987,Between grid,0.07264470697647452,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Level + dynamics,882108,63758.460650451605,0,155907.0,158277.94099868534,70782.0,0.0,4.0,201507.38490327913,Between grid,0.07227965356900924,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Inherited scale / Uniform,882108,64147.24492335403,0,155907.0,159009.01505480878,70782.0,0.0,4.0,203060.68787682275,Between grid,0.07272039809564593,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level,882108,63624.657497147266,0,155907.0,161010.76670489827,65803.0,0.0,2.0,200995.16790689877,Between grid,0.07212796788731908,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Level + dynamics,882108,63623.21011268184,0,155907.0,160552.02841570805,65803.0,0.0,2.0,200927.4393106375,Between grid,0.07212632706276538,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional reach,Local H15 / Uniform,882108,63697.12787882559,0,155907.0,160971.53434364314,65803.0,0.0,2.0,201352.56874589215,Between grid,0.07221012379303395,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level,882108,55029.891092020065,0,78237.0,80429.23405750805,77897.0,0.0,2.0,175784.65588045603,Between grid,0.06238452784922035,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Level + dynamics,882108,54940.48485584388,0,78237.0,80033.1283131005,77897.0,0.0,2.0,175234.3872555339,Between grid,0.06228317264534942,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Inherited scale / Uniform,882108,55048.997223848026,0,78237.0,80402.8035810875,77897.0,0.0,2.0,175959.83859666204,Between grid,0.06240618747800499,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level,882108,54904.099716750294,0,78237.0,81422.07217880044,72877.0,0.0,2.0,174963.22770625833,Between grid,0.06224192470394815,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Level + dynamics,882108,54897.72758550531,0,78237.0,81184.74405383228,72877.0,0.0,2.0,174895.6337932359,Between grid,0.062234700949889706,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Directional terminal,Local H15 / Uniform,882108,54924.0002365959,0,78237.0,81394.49645576604,72877.0,0.0,2.0,175134.7567905947,Between grid,0.06226448488914725,0.0,inf
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level,147018,39708.2312025293,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.27009094942475953,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Level + dynamics,147018,39640.37031737887,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2696293672705306,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Inherited scale / Uniform,147018,39723.1960708667,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2701927387861806,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level,147018,39609.08578499538,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.26941657337873853,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Level + dynamics,147018,39603.453986890585,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.2693782665176413,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone Brier,Local H15 / Uniform,147018,39623.85481306658,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.269517030656563,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level,147018,9171.648515336678,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.06238452784922035,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Level + dynamics,147018,9156.74747597398,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.06228317264534941,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Inherited scale / Uniform,147018,9174.832870641338,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.06240618747800499,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level,147018,9150.683286125048,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.06224192470394814,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Level + dynamics,147018,9149.621264250884,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.0622347009498897,0.0,
+extended,15,Common-path empirical,Structural VWAP,Zone RPS,Local H15 / Uniform,147018,9154.00003943265,0,0.0,0.0,0.0,0.0,0.0,0.0,Between grid,0.06226448488914725,0.0,
