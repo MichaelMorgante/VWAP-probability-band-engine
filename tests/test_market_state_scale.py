@@ -70,3 +70,92 @@ def test_scale_screen():
         rows.append(dict(track=track,task='RV QLIKE',horizon=15,block=10,candidate='Continuous + structure',benchmark='Continuous measurements',conclusion='candidate' if track=='extended' else 'inconclusive interval'))
     screen=select_scale_candidates(pd.DataFrame(rows)).set_index('model').screen_pass
     assert screen.to_dict()=={'Continuous level':True,'Continuous dynamics':False,'Continuous measurements':True,'Continuous + structure':True}
+
+from scipy import stats, integrate
+from src.market_state_scale import (future_observations, student_terminal_scores,
+    boundary_scores, inherited_reference_scale)
+
+
+def test_future_windows():
+    x=session()
+    for h in (1,15):
+        ob=future_observations(x,h)
+        for i in (0,80,180):
+            w=x.iloc[i+1:i+h+1]
+            np.testing.assert_allclose(ob.iloc[i],[w.close.iloc[-1],w.high.max(),w.low.min()])
+        assert ob.tail(h).isna().all().all()
+
+
+
+def test_student_crps_and_boundary_conventions():
+    nu=6.; y=np.array([-1.3,0.,2.]); rms=np.array([2.,1.,4.]); sc=student_terminal_scores(y,rms,nu)
+    for v,s,a in zip(y,rms*np.sqrt((nu-2)/nu),sc['crps']):
+        cdf=lambda t:stats.t.cdf(t/s,nu)
+        numerical=integrate.quad(lambda t:cdf(t)**2,-np.inf,v)[0]+integrate.quad(lambda t:(1-cdf(t))**2,v,np.inf)[0]
+        np.testing.assert_allclose(a,numerical,rtol=1e-9)
+    c=np.array([100.,100.]); b=np.array([[97.,98.,99.,100.,101.,102.],[97.,98.,99.,100.,101.,102.]])
+    ob={'terminal':np.array([101.,99.]),'upper':np.array([102.,101.]),'lower':np.array([98.,98.])}
+    k=np.array([0.,1.,1.,2.,3.]); a=boundary_scores(c,ob,b,np.ones(2),nu,k,k)
+    assert not a['active'][:,3].any()
+    assert a['p_reach'][0,4]==.8 and a['p_reach'][0,5]==.4
+    assert a['y_term'][0,4] and a['y_reach'][0,5]
+    assert np.isfinite(a['rps']).all() and np.isfinite(a['zone_brier']).all()
+
+
+
+def test_reference_scale():
+    x=session(); par={'scale_correction':1.2,'conditional_alpha':.2,'conditional_beta':0.,'conditional_median_scale':1.,'conditional_clip_lower':-1.,'conditional_clip_upper':1.}
+    np.testing.assert_allclose(inherited_reference_scale(x,1,par),1.2*x.base_scale_1,equal_nan=True)
+    np.testing.assert_allclose(inherited_reference_scale(x,15,par),np.exp(.1)*x.base_scale_15,equal_nan=True)
+
+
+
+def test_joint_path_law_and_empirical_crps():
+    from src.market_state_scale import (joint_path_statistics, prepare_empirical_terminal,
+        empirical_terminal_scores, joint_boundary_scores, joint_coherence)
+    x=session(); ix,paths=joint_path_statistics(x)
+    assert len(ix)>0 and len(paths[1])==len(paths[15])==len(ix)
+    assert (paths[15][:,1]>=paths[1][:,1]).all() and (paths[15][:,2]>=paths[1][:,2]).all()
+    for h in (1,15):
+        a=np.sort(paths[h][:,0]); y=np.array([-1.,0.,2.]); s=np.array([1.,2.,3.]); sc=empirical_terminal_scores(y,s,prepare_empirical_terminal(a))
+        for i in range(len(y)):
+            p=a*s[i]
+            brute=np.abs(p-y[i]).mean()-.5*np.abs(p[:,None]-p[None,:]).mean()
+            np.testing.assert_allclose(sc['crps'][i],brute,atol=1e-12)
+        c=x.close.loc[ix]; b=c.to_numpy()[:,None]+np.array([-3,-2,-1,1,2,3]); scale=x.base_scale_1.loc[ix]*1.4
+        result=joint_boundary_scores(c,future_observations(x,h).loc[ix],b,scale,np.sort(paths[h],axis=0))
+        coh=joint_coherence(result,c,b,prior if h==15 else None)
+        assert all(v==0 for k,v in coh.items() if k.endswith('_violations'))
+        prior=result['p_reach']
+
+
+
+def test_vectorized_session_bootstrap_parity():
+    from src.market_state_scale import paired_scale_intervals
+    from src.market_state_prospective import paired_intervals
+    rng=np.random.default_rng(19); dates=pd.date_range('2025-01-01',periods=80).strftime('%Y-%m-%d').tolist()
+    rows=[]
+    for d in dates[5:-5]:
+        n=int(rng.integers(1,30)); k=n//2
+        for m in ('baseline','candidate','alternative'):
+            x=rng.uniform(size=n)
+            rows.append(dict(track='canonical',task='synthetic',horizon=15,model=m,session_date=d,
+                observations=n,loss_sum=x.sum(),nonoverlap_n=k,nonoverlap_loss_sum=x[:k].sum()))
+    scores=pd.DataFrame(rows); calendar={'canonical':dates}; contrasts=[('candidate','baseline'),('alternative','baseline')]
+    a=paired_intervals(scores,calendar,contrasts); b=paired_scale_intervals(scores,calendar,contrasts)
+    pd.testing.assert_frame_equal(a,b,rtol=1e-10,atol=1e-12)
+
+
+
+def test_compact_clock_partition():
+    from src.market_state_scale import compact_session_scores, expand_session_scores
+    rows=[]
+    for h in (1,15):
+        key=dict(track='canonical',session_date='2025-01-02',horizon=h,law='Uniform joint empirical',boundary_system='Structural VWAP',task='Directional reach',model='Inherited scale')
+        rows.extend([{**key,'view':'All minutes','observations':12,'loss_sum':3.1},
+                     {**key,'view':'M15 grid','observations':2,'loss_sum':.2}])
+    t=expand_session_scores(compact_session_scores(pd.DataFrame(rows)))
+    b=t.loc[t.view.eq('Between grid')].set_index('horizon')
+    assert b.observations.eq(10).all()
+    np.testing.assert_allclose(b.loss_sum,2.9)
+    assert b.loc[1,'nonoverlap_n']==10 and b.loc[15,'nonoverlap_n']==0
