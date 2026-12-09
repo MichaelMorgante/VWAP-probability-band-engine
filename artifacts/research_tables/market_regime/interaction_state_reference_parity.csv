@@ -1,0 +1,7 @@
+track,task,session_model_rows,numeric_checks,max_absolute_error
+canonical,Terminal response,3504,14016,2.842170943040401e-14
+extended,Terminal response,15408,61632,2.842170943040401e-14
+canonical,Cause or survival,7008,49056,4.263256414560601e-14
+extended,Cause or survival,30816,215712,5.684341886080802e-14
+canonical,First event time and cause,3504,3504,7.105427357601002e-15
+extended,First event time and cause,15408,15408,1.4210854715202004e-14
