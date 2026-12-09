@@ -94,3 +94,88 @@ def test_source_hash_normalises_cell_source_and_ignores_outputs():
     b={'cells':[{'cell_type':'code','source':'x=1\nx','outputs':[]}]}
     assert source_hash(a)==source_hash(b)
     b['cells'][0]['source']='x=2\nx'; assert source_hash(a)!=source_hash(b)
+
+@pytest.mark.parametrize('start,end,raw_first,raw_last,error', [
+    ('07:00', '07:00', '07:00', '06:59', None),
+    ('00:00', '00:00', '07:00', '06:59', 'Wrong acquisition bounds'),
+    ('00:00', '07:00', '07:00', '06:59', 'Wrong acquisition bounds'),
+    ('07:00', '00:00', '07:00', '06:59', 'Wrong acquisition bounds'),
+    ('07:00', 'full-year', '07:00', '06:59', 'Wrong acquisition bounds'),
+    ('07:00', '07:00', '06:59', '06:59', 'Raw clock outside admission'),
+    ('07:00', '07:00', '07:00', '07:00', 'Raw clock outside admission'),
+])
+def test_broker_clock_partition_admission(monkeypatch, tmp_path, start, end,
+                                          raw_first, raw_last, error):
+    from pathlib import Path
+    from src import market_state_evaluation_protocol as p
+    from src import research_dataset_registry as registry
+
+    admission = {}
+    for kind in ('raw', 'validated'):
+        label = 'synthetic_' + kind
+        folder = tmp_path / kind / label
+        folder.mkdir(parents=True)
+        admission[kind + '_label'] = label
+        for suffix in ('csv', 'json'):
+            admission[kind + '_' + suffix + '_path'] = str(folder / f'{label}.{suffix}')
+
+    source = dict(provider='MetaTrader5', broker_company='FTMO Global Markets Ltd',
+                  broker_server='FTMO-Server')
+    raw_times = pd.to_datetime([f'2026-01-01T{raw_first}:00Z',
+                                f'2026-07-01T{raw_last}:00Z'], utc=True)
+    corrected = raw_times - pd.to_timedelta([2, 3], unit='h')
+    frame = pd.DataFrame(dict(datetime=corrected.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                              mt5_time_raw=[int(t.timestamp()) for t in raw_times],
+                              open=[100., 101.], high=[101., 102.],
+                              low=[99., 100.], close=[100., 101.], tick_volume=[10, 10]))
+    validated_csv = Path(admission['validated_csv_path'])
+    frame.to_csv(validated_csv, index=False)
+    admission['raw_sha256'] = 'a' * 64
+    admission['validated_sha256'] = p.digest(validated_csv)
+
+    raw = dict(symbol='US100.cash', timeframe='M1', rows=2, source=source,
+               dataset_label=admission['raw_label'], filename=admission['raw_label']+'.csv',
+               sha256=admission['raw_sha256'], dataset_id='sha256:'+admission['raw_sha256'],
+               requested_start=f'2026-01-01T{start}:00Z',
+               requested_end_exclusive=('2027-01-01T07:00:00Z' if end=='full-year'
+                                        else f'2026-07-01T{end}:00Z'))
+    val = dict(symbol='US100.cash', timeframe='M1', rows=2,
+               broker_server='FTMO-Server', sha256=admission['validated_sha256'],
+               dataset_id='sha256:'+admission['validated_sha256'],
+               source_sha256=raw['sha256'], source_dataset_id=raw['dataset_id'],
+               structural_integrity_passed=True, timestamp_correction_applied=True,
+               raw_timestamps_preserved=True)
+    for kind, manifest in [('raw', raw), ('validated', val)]:
+        path = Path(admission[kind+'_json_path'])
+        path.write_text(json.dumps(manifest), encoding='utf-8')
+        admission[kind+'_manifest_sha256'] = p.digest(path)
+
+    monkeypatch.setattr(p, 'verify_freeze', lambda *args: None)
+    calls = []
+
+    def verify_synthetic_raw(path):
+        assert path == Path(admission['raw_csv_path']).parent
+        calls.append(path)
+        return dict(sha256=raw['sha256'], rows=2)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Incorrect manifest reached price access or hashing')
+
+    if error == 'Wrong acquisition bounds':
+        monkeypatch.setattr(p, 'digest', forbidden)
+        monkeypatch.setattr(registry, 'verify_raw_dataset', forbidden)
+        monkeypatch.setattr(pd, 'read_csv', forbidden)
+    else:
+        monkeypatch.setattr(registry, 'verify_raw_dataset', verify_synthetic_raw)
+
+    args = (tmp_path, {'admission': admission}, tmp_path/'raw',
+            tmp_path/'validated', source)
+    if error:
+        with pytest.raises(ValueError, match=error):
+            read_partition(*args)
+    else:
+        result = admitted_frame(read_partition(*args))
+        assert len(calls) == 1
+        assert len(result) == 2
+        assert result.index.tz_convert('America/New_York').strftime('%Y-%m-%d %H:%M').tolist() == [
+            '2026-01-01 00:00', '2026-06-30 23:59']

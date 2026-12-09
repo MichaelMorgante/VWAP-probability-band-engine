@@ -49,10 +49,10 @@
   "notebook_cells": 4,
   "notebook_hash_convention": "SHA256 of UTF-8 JSON array of cell_type/source, sorted keys, compact separators, ensure_ascii=False; excludes outputs and metadata",
   "bound_blobs": {
-    "src/market_state_evaluation_protocol.py": "08e69a56e49f97a0aa43a1761ad01d3df9b5a962",
+    "src/market_state_evaluation_protocol.py": "73d03b89383e86e7cf762676a781cf30bb2cb677",
     "src/market_state_evaluation.py": "9049a9b558c3d72dbddcf6abde4acbc4a9b0098f",
     "src/market_state_evaluation_diagnostics.py": "86a384edb4abe567c47b8a82a753b9722c207465",
-    "tests/test_market_state_evaluation_protocol.py": "ae4b9ccdbfba34085566b24395075415e4d77c4e",
+    "tests/test_market_state_evaluation_protocol.py": "33c3fdfe62b90dba74009c808c8b68e5e742a32d",
     "tests/test_market_state_evaluation.py": "3734d07afb67cf1bf861b8a71ab7eaaeeea370ed",
     "notebooks/market_regime_chronological_evaluation.ipynb": "1a9ff63bf890ce505ad23d965ac704308dd01f2b",
     "artifacts/research_tables/market_regime/chronological_executable_verification.json": "23957c16565abdb8421b5aa7ba0e2f1034dde9cc",
@@ -126,5 +126,44 @@
   ],
   "approval_contract": "Separate master approval must identify exact final freeze commit/blob and exact raw and validated January\u2013June manifests, allowed absolute paths, declared acquisition bounds and hashes; no discovery or automatic acquisition; no protected/full-year access.",
   "no_operational_changes": true,
-  "no_cache": true
+  "no_cache": true,
+  "pre_evaluation_timestamp_boundary_correction": {
+    "previous_freeze_commit": "07dac119133ef4ff09f992efc587885f2343beb3",
+    "previous_specification_blob": "c6186f71fef385cb5a5258000950ae478a4050ff",
+    "original_executable_source_commit": "199014e1fae66374e845fc6151da13e9f9b22165",
+    "previous_blobs": {
+      "src/market_state_evaluation_protocol.py": "08e69a56e49f97a0aa43a1761ad01d3df9b5a962",
+      "tests/test_market_state_evaluation_protocol.py": "ae4b9ccdbfba34085566b24395075415e4d77c4e"
+    },
+    "corrected_blobs": {
+      "src/market_state_evaluation_protocol.py": "73d03b89383e86e7cf762676a781cf30bb2cb677",
+      "tests/test_market_state_evaluation_protocol.py": "33c3fdfe62b90dba74009c808c8b68e5e742a32d"
+    },
+    "acquisition_clock": "FTMO broker-clock labels encoded as UTC; seven hours ahead of New York",
+    "requested_start": "2026-01-01T07:00:00Z",
+    "requested_end_exclusive": "2026-07-01T07:00:00Z",
+    "corrected_local_start": "2026-01-01",
+    "corrected_local_end_exclusive": "2026-07-01",
+    "local_timezone": "America/New_York",
+    "targeted_test_evidence": {
+      "command": [
+        "C:\\GitHub Projects\\VWAP-probability-band-engine-adaptive\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs",
+        "tests/test_market_state_evaluation_protocol.py::test_no_authorisation_stops_before_path_access",
+        "tests/test_market_state_evaluation_protocol.py::test_full_year_manifest_rejected_before_price_hash",
+        "tests/test_market_state_evaluation_protocol.py::test_broker_clock_partition_admission"
+      ],
+      "exit_code": 0,
+      "passed": 9,
+      "summary": "9 passed, 1 warning in 4.75s",
+      "synthetic_only": true
+    },
+    "original_verification_evidence_preserved": true,
+    "historical_verification_repeated": false,
+    "forecasting_scoring_inference_changed": false,
+    "evaluation_price_data_accessed": false
+  }
 }

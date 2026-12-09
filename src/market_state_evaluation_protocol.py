@@ -149,7 +149,7 @@ def read_partition(root, approval, raw_dir, validated_dir, canonical_source):
     paths=permitted_paths(raw_dir,validated_dir,admission)
     raw=json.loads(paths['raw_json'].read_text(encoding='utf-8'))
     val=json.loads(paths['validated_json'].read_text(encoding='utf-8'))
-    validate_manifest_pair(raw,val,admission,start='2026-01-01T00:00:00Z',end='2026-07-01T00:00:00Z',canonical_source=canonical_source)
+    validate_manifest_pair(raw,val,admission,start='2026-01-01T07:00:00Z',end='2026-07-01T07:00:00Z',canonical_source=canonical_source)
     for k in ('raw','validated'):
         require(digest(paths[k+'_json'])==admission[k+'_manifest_sha256'], 'Manifest hash mismatch')
     # The exact named, bounded, manifest-approved files alone may now be opened.
@@ -164,7 +164,7 @@ def read_partition(root, approval, raw_dir, validated_dir, canonical_source):
     require(pd.DatetimeIndex(ftmo_us100_utc_from_raw(f.mt5_time_raw)).equals(ix), 'Timestamp correction mismatch')
     raw_clock=pd.to_datetime(f.mt5_time_raw,unit='s',utc=True)
     local=ix.tz_convert('America/New_York').strftime('%Y-%m-%d')
-    require(((raw_clock>=pd.Timestamp('2026-01-01T00:00Z')) & (raw_clock<pd.Timestamp('2026-07-01T00:00Z'))).all(), 'Raw clock outside admission')
+    require(((raw_clock>=pd.Timestamp('2026-01-01T07:00Z')) & (raw_clock<pd.Timestamp('2026-07-01T07:00Z'))).all(), 'Raw clock outside admission')
     require(((local>='2026-01-01') & (local<'2026-07-01')).all(), 'Local date outside admission')
     a=f[['open','high','low','close','tick_volume']].to_numpy(float)
     require(np.isfinite(a).all() and (a[:,:4]>0).all() and (a[:,4]>0).all(), 'Invalid OHLCV')
