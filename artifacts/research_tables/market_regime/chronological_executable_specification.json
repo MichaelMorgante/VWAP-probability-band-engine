@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "status": "Executable specification; separate master approval still required",
+  "approved_historical_development_commit": "adc1c008d99557a25fafc5482224b5bc2dc1cc66",
+  "verified_historical_head": "d3f6a25f789a36f0953155fc1427ba5bb344701c",
+  "executable_source_commit": "199014e1fae66374e845fc6151da13e9f9b22165",
+  "definition_commit": "2b7d7063e6a2a071742642cc877e63688b2b1cd0",
+  "proposal": {
+    "git_blob": "8d6b3187e484c0023da14e79764fb1ae359e7561",
+    "path": "artifacts/research_tables/market_regime/chronological_evaluation_proposal.md",
+    "sha256": "111524ea7f0bd585eb6afdc4ec742d1e8b828fc2a5ee8092ba29f378789f05ba"
+  },
+  "bound_provenance": {
+    "path": "artifacts/research_tables/market_regime/chronological_evaluation_provenance.json",
+    "git_blob": "42068d1407ac9a5b28b102ee0a4c02315c4e79de"
+  },
+  "evaluation_access_authorised": false,
+  "protected_partition_access_authorised": false,
+  "executable_evaluation_notebook_bound": true,
+  "evaluation_window": {
+    "start": "2026-01-01",
+    "end_exclusive": "2026-07-01",
+    "timezone": "America/New_York"
+  },
+  "method_clarifications": {
+    "simultaneous_families": "Per track, task and fixed clock view; encode both horizons, both applicable geometries and declared contrast members in one family; separate marginal/common-path/cross-law/diagnostic/interaction families; inherited observation-weighted paired ratio and circular session draws.",
+    "promotion": "Block 10, principal all-minute only; identical favourable context in both tracks; no adverse principal scale or weighting contrast respectively; calibration and assigned-zero review still required.",
+    "historical_mt5": "Existing five dates in 2025 only; actual test if terminal available, otherwise recorded operator limitation."
+  },
+  "retained_probability_ids": [
+    "M-I",
+    "M-H",
+    "U-I",
+    "U-H",
+    "L-I",
+    "L-H"
+  ],
+  "bootstrap": {
+    "replications": 2000,
+    "seed": 42,
+    "blocks": [
+      1,
+      5,
+      10
+    ],
+    "principal_block": 10
+  },
+  "notebook_cell_source_sha256": "72b0e34171e8ff30a4959706e5af76584e0af1cc4ca78ff32b9b7e7dba371083",
+  "notebook_cells": 4,
+  "notebook_hash_convention": "SHA256 of UTF-8 JSON array of cell_type/source, sorted keys, compact separators, ensure_ascii=False; excludes outputs and metadata",
+  "bound_blobs": {
+    "src/market_state_evaluation_protocol.py": "08e69a56e49f97a0aa43a1761ad01d3df9b5a962",
+    "src/market_state_evaluation.py": "9049a9b558c3d72dbddcf6abde4acbc4a9b0098f",
+    "src/market_state_evaluation_diagnostics.py": "86a384edb4abe567c47b8a82a753b9722c207465",
+    "tests/test_market_state_evaluation_protocol.py": "ae4b9ccdbfba34085566b24395075415e4d77c4e",
+    "tests/test_market_state_evaluation.py": "3734d07afb67cf1bf861b8a71ab7eaaeeea370ed",
+    "notebooks/market_regime_chronological_evaluation.ipynb": "1a9ff63bf890ce505ad23d965ac704308dd01f2b",
+    "artifacts/research_tables/market_regime/chronological_executable_verification.json": "23957c16565abdb8421b5aa7ba0e2f1034dde9cc",
+    "artifacts/research_tables/market_regime/chronological_executable_regression.json": "f2add344e5e864d4d956833e6da246fc57dcda18"
+  },
+  "verification_evidence": {
+    "path": "artifacts/research_tables/market_regime/chronological_executable_verification.json",
+    "git_blob": "23957c16565abdb8421b5aa7ba0e2f1034dde9cc"
+  },
+  "regression_evidence": {
+    "path": "artifacts/research_tables/market_regime/chronological_executable_regression.json",
+    "git_blob": "f2add344e5e864d4d956833e6da246fc57dcda18"
+  },
+  "development_dataset_manifests": [
+    {
+      "broker": "FTMO-Server",
+      "first_timestamp": "2022-01-02 23:05:00+00:00",
+      "last_timestamp": "2022-12-30 21:49:00+00:00",
+      "raw_label": "us100_cash_m1_raw_2022",
+      "raw_manifest_sha256": "72c323d09bf74f2c9a295364f58bd655b0a62ba9bcdb95e49102b7aed825726e",
+      "raw_sha256": "086bd71da5ca35a07b29d44e3d361e06273c0a947a5a748535862fc451a5b991",
+      "rows": 349790,
+      "track": "extended",
+      "validated_label": "us100_cash_m1_utc_2022",
+      "validated_manifest_sha256": "319d74370bbf231e1c99f8bc5d7858427ef1238d91d6b401919a6fb65460c822",
+      "validated_sha256": "f9a034e7f8866506e10084b74afa121f287beaffb16348872b982293ea0447d9",
+      "year": 2022
+    },
+    {
+      "broker": "FTMO-Server",
+      "first_timestamp": "2023-01-02 23:05:00+00:00",
+      "last_timestamp": "2023-12-29 21:49:00+00:00",
+      "raw_label": "us100_cash_m1_raw_2023",
+      "raw_manifest_sha256": "94638cde306688cd3836abdf95920f978dc1f92d8df24a0631362f10a0bb704e",
+      "raw_sha256": "5f43092f22fc845822656929993adda3e455e670aabceee25d5fb46bf39234e7",
+      "rows": 349646,
+      "track": "extended",
+      "validated_label": "us100_cash_m1_utc_2023",
+      "validated_manifest_sha256": "246d49099133ff5633f2c980626363843b6c11465b554c02f17e140832c9b3fa",
+      "validated_sha256": "5bd10dbe60f59ab3fb35498a170df7df18740e66bbfd883b442d72795991ec09",
+      "year": 2023
+    },
+    {
+      "broker": "FTMO-Server",
+      "first_timestamp": "2024-01-01 23:05:00+00:00",
+      "last_timestamp": "2024-12-31 21:49:00+00:00",
+      "raw_label": "us100_cash_m1_raw_2024",
+      "raw_manifest_sha256": "1071fe0d056800f78fea24e388f57de1d418e7abb32283d64ef9e6bce1e0197f",
+      "raw_sha256": "06e6e12584dac9b13837d5f76977f757926ca9e7e1f57c417e6841b74bc46b5f",
+      "rows": 351242,
+      "track": "extended",
+      "validated_label": "us100_cash_m1_utc_2024",
+      "validated_manifest_sha256": "e2fdd9adf060dc70f94da4f6cfa91181638592dcfe3943ced9e5e69740fd48c8",
+      "validated_sha256": "de83b27cf3e7d83497d99fa38efc5c1db52588c75cc2a2f69cedfff01862c11c",
+      "year": 2024
+    },
+    {
+      "broker": "FTMO-Server",
+      "first_timestamp": "2025-01-01 23:05:00+00:00",
+      "last_timestamp": "2025-12-31 21:49:00+00:00",
+      "raw_label": "us100_cash_m1_raw_2025",
+      "raw_manifest_sha256": "010f031c31b9bbdf3453a705c384632068978f35940df2240a50e6dbd6c0d7fc",
+      "raw_sha256": "9fccfda5fca6ceb90d958ad30b2a35eafc9702679799b8df1b6014a96fbd93be",
+      "rows": 348815,
+      "track": "canonical",
+      "validated_label": "us100_cash_m1_utc_2025",
+      "validated_manifest_sha256": "e21a62e5dd11e926d93054daf61c6175e5a9ee64b27d7a5aae31d8f52678eb50",
+      "validated_sha256": "95618e3e598378ee47d4e214f3f5dfdab1c8e3923452757575edc9abef7b1f86",
+      "year": 2025
+    }
+  ],
+  "approval_contract": "Separate master approval must identify exact final freeze commit/blob and exact raw and validated January\u2013June manifests, allowed absolute paths, declared acquisition bounds and hashes; no discovery or automatic acquisition; no protected/full-year access.",
+  "no_operational_changes": true,
+  "no_cache": true
+}
