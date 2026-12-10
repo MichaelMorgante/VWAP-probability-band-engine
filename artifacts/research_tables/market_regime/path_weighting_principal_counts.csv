@@ -1,0 +1,13 @@
+track,candidate,benchmark,adverse,favourable,inconclusive interval
+canonical,Inherited scale / Level,Inherited scale / Uniform,0,2,18
+canonical,Inherited scale / Level + dynamics,Inherited scale / Level,0,16,4
+canonical,Inherited scale / Level + dynamics,Inherited scale / Uniform,0,11,9
+canonical,Local H15 / Level,Local H15 / Uniform,0,1,19
+canonical,Local H15 / Level + dynamics,Local H15 / Level,17,0,3
+canonical,Local H15 / Level + dynamics,Local H15 / Uniform,19,0,1
+extended,Inherited scale / Level,Inherited scale / Uniform,0,17,3
+extended,Inherited scale / Level + dynamics,Inherited scale / Level,0,20,0
+extended,Inherited scale / Level + dynamics,Inherited scale / Uniform,0,20,0
+extended,Local H15 / Level,Local H15 / Uniform,0,17,3
+extended,Local H15 / Level + dynamics,Local H15 / Level,1,6,13
+extended,Local H15 / Level + dynamics,Local H15 / Uniform,0,16,4

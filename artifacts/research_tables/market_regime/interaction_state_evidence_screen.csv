@@ -1,0 +1,13 @@
+task,candidate,benchmark,replicated_favourable,adverse_track_contrasts,screen_pass
+Cause or survival,E0 + level,E0,0,0,False
+Cause or survival,E1,E0,0,0,False
+Cause or survival,E1 + level,E0,0,0,False
+Cause or survival,E1 + level,E1,0,0,False
+First event time and cause,E0 + level,E0,0,0,False
+First event time and cause,E1,E0,0,2,False
+First event time and cause,E1 + level,E0,0,2,False
+First event time and cause,E1 + level,E1,0,0,False
+Terminal response,R1,R0,6,0,True
+Terminal response,R1,Terminal,0,14,False
+Terminal response,R1 + level,R1,0,0,False
+Terminal response,R1 + level,Terminal,0,14,False

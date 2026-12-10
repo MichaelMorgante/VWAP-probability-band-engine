@@ -1,0 +1,4 @@
+weighting,benchmark_weighting,replicated_favourable,adverse_track_contrasts,screen_pass
+Level,Uniform,3,0,True
+Level + dynamics,Uniform,11,19,False
+Level + dynamics,Level,16,18,False

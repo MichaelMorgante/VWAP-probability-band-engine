@@ -1,0 +1,13 @@
+track,cadence,feature_a,feature_b,observations,contributing_sessions,median_correlation
+canonical,5,recursive_level,block_level,11978,226,0.4726035924524321
+canonical,5,recursive_ratio,block_change,11978,226,0.24374137348143787
+canonical,15,recursive_level,block_level,3842,226,0.7187667270091006
+canonical,15,recursive_ratio,block_change,3842,226,0.594447852993176
+canonical,30,recursive_level,block_level,1808,226,0.865806822812095
+canonical,30,recursive_ratio,block_change,1582,226,0.6824581829539993
+extended,5,recursive_level,block_level,38266,722,0.3954714773185789
+extended,5,recursive_ratio,block_change,38266,722,0.2820679877012604
+extended,15,recursive_level,block_level,12274,722,0.6607383403861481
+extended,15,recursive_ratio,block_change,12274,722,0.5962686584113115
+extended,30,recursive_level,block_level,5776,722,0.8255656278850483
+extended,30,recursive_ratio,block_change,5054,722,0.5828544594872
