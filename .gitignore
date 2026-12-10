@@ -60,3 +60,9 @@ research_outputs/experiment_snapshots/
 !artifacts/research_tables/market_regime/*.csv
 !artifacts/research_figures/market_regime/
 !artifacts/research_figures/market_regime/*.png
+
+# Curated high-frequency research artifacts
+!artifacts/research_figures/high_frequency/
+!artifacts/research_figures/high_frequency/*.png
+!artifacts/research_tables/high_frequency/
+!artifacts/research_tables/high_frequency/*.csv
