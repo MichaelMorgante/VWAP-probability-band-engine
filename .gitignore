@@ -66,3 +66,10 @@ research_outputs/experiment_snapshots/
 !artifacts/research_figures/high_frequency/*.png
 !artifacts/research_tables/high_frequency/
 !artifacts/research_tables/high_frequency/*.csv
+
+
+# Curated reference estimation research artifacts
+!artifacts/research_figures/reference_estimation/
+!artifacts/research_figures/reference_estimation/*.png
+!artifacts/research_tables/reference_estimation/
+!artifacts/research_tables/reference_estimation/*.csv
