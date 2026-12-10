@@ -1,0 +1,721 @@
+track,contact_horizon,boundary_system,event_family,task,forecast_horizon,model,state,observations,abs_error_mass,supported_n,supported_error_mass,all_bin_ece,supported_bin_ece,supported_fraction
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,ambiguous,6557,111.89746151132954,6557,111.89746151132954,0.017065344137765677,0.017065344137765677,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,contacted,6557,83.3096206059522,6557,83.3096206059522,0.012705447705650786,0.012705447705650786,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,equality,6557,0.0,6557,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,neighbour,6557,43.16329534200895,6557,43.16329534200895,0.006582781049566715,0.006582781049566715,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,none,6557,14.575454436629798,6557,14.575454436629798,0.0022228846174515474,0.0022228846174515474,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,recross,6557,0.0,6557,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,ambiguous,6557,112.22617930934734,6557,112.22617930934734,0.017115476484573334,0.017115476484573334,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,contacted,6557,83.5487076592799,6557,83.5487076592799,0.012741910577898414,0.012741910577898414,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,equality,6557,0.0,6557,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,neighbour,6557,43.214477309995345,6557,43.214477309995345,0.006590586748512329,0.006590586748512329,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,none,6557,14.537005659928354,6557,14.537005659928354,0.0022170208418374796,0.0022170208418374796,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,recross,6557,0.0,6557,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,ambiguous,6202,129.5599805812651,6202,129.5599805812651,0.02089003234138425,0.02089003234138425,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,contacted,6202,76.74652774118977,6202,76.74652774118977,0.012374480448434338,0.012374480448434338,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,equality,6202,0.0,6202,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,neighbour,6202,57.89375255675327,6202,57.89375255675327,0.00933469083469095,0.00933469083469095,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,none,6202,5.080299716677917,6202,5.080299716677917,0.0008191389417410379,0.0008191389417410379,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,recross,6202,0.0,6202,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,ambiguous,6202,129.74453289033363,6202,129.74453289033363,0.020919789243846118,0.020919789243846118,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,contacted,6202,76.84278650516717,6202,76.84278650516717,0.012390001048882162,0.012390001048882162,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,equality,6202,0.0,6202,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,neighbour,6202,57.966248038539106,6202,57.966248038539106,0.009346379883672864,0.009346379883672864,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,none,6202,5.064501653371746,6202,5.064501653371746,0.0008165916887087626,0.0008165916887087626,1.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,recross,6202,0.0,6202,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,ambiguous,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,contacted,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,equality,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,neighbour,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,none,12150,58.49016248540647,12150,58.49016248540647,0.0048140051428318086,0.0048140051428318086,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,recross,12150,58.490162485410565,12150,58.490162485410565,0.004814005142832145,0.004814005142832145,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,ambiguous,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,contacted,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,equality,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,neighbour,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,none,12150,58.77509608758555,12150,58.77509608758555,0.0048374564681140375,0.0048374564681140375,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,recross,12150,58.7750960875851,12150,58.7750960875851,0.004837456468114,0.004837456468114,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,ambiguous,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,contacted,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,equality,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,neighbour,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,none,11486,74.92170727686698,11486,74.92170727686698,0.006522871955151226,0.006522871955151226,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,recross,11486,74.92170727686243,11486,74.92170727686243,0.00652287195515083,0.00652287195515083,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,ambiguous,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,contacted,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,equality,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,neighbour,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,none,11486,75.12727190125815,11486,75.12727190125815,0.006540768927499404,0.006540768927499404,1.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,recross,11486,75.12727190126316,11486,75.12727190126316,0.00654076892749984,0.00654076892749984,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,ambiguous,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,contacted,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,equality,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,neighbour,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,none,12150,58.49016248540647,12150,58.49016248540647,0.0048140051428318086,0.0048140051428318086,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,recross,12150,58.490162485410565,12150,58.490162485410565,0.004814005142832145,0.004814005142832145,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,ambiguous,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,contacted,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,equality,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,neighbour,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,none,12150,58.77509608758555,12150,58.77509608758555,0.0048374564681140375,0.0048374564681140375,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,recross,12150,58.7750960875851,12150,58.7750960875851,0.004837456468114,0.004837456468114,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,ambiguous,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,contacted,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,equality,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,neighbour,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,none,11486,74.92170727686698,11486,74.92170727686698,0.006522871955151226,0.006522871955151226,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,recross,11486,74.92170727686243,11486,74.92170727686243,0.00652287195515083,0.00652287195515083,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,ambiguous,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,contacted,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,equality,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,neighbour,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,none,11486,75.12727190125815,11486,75.12727190125815,0.006540768927499404,0.006540768927499404,1.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,recross,11486,75.12727190126316,11486,75.12727190126316,0.00654076892749984,0.00654076892749984,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,R0,continuation,12150,34.48167604973605,12150,34.48167604973605,0.0028379980287848603,0.0028379980287848603,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,R0,equality,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,R0,rejection,12150,34.48167604973787,12150,34.48167604973787,0.00283799802878501,0.00283799802878501,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,R1,continuation,12150,58.923218835491525,12150,58.923218835491525,0.004849647640781196,0.004849647640781196,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,R1,equality,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,R1,rejection,12150,58.9232188354913,12150,58.9232188354913,0.004849647640781177,0.004849647640781177,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,continuation,12150,132.84309085320936,12150,132.84309085320936,0.01093358772454398,0.01093358772454398,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,equality,12150,0.0,12150,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,rejection,12150,132.84309085321092,12150,132.84309085321092,0.010933587724544109,0.010933587724544109,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,R0,continuation,11486,5.562077988473902,11486,5.562077988473902,0.00048424847540256855,0.00048424847540256855,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,R0,equality,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,R0,rejection,11486,5.562077988473902,11486,5.562077988473902,0.00048424847540256855,0.00048424847540256855,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,R1,continuation,11486,13.362769832338927,11486,13.362769832338927,0.0011633962939525445,0.0011633962939525445,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,R1,equality,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,R1,rejection,11486,13.362769832336653,11486,13.362769832336653,0.0011633962939523465,0.0011633962939523465,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,continuation,11486,142.93150706342882,11200,130.13371186816397,0.012443975889206758,0.011619081416800355,0.9751001218875153
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,equality,11486,0.0,11486,0.0,0.0,0.0,1.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,rejection,11486,142.9315070634291,11200,130.1337118681642,0.012443975889206782,0.011619081416800375,0.9751001218875153
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,ambiguous,3111,0.8892622974753266,3111,0.8892622974753266,0.00028584451863559193,0.00028584451863559193,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,contacted,3111,8.837497183437335,3111,8.837497183437335,0.002840725549160185,0.002840725549160185,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,equality,3111,0.0,3111,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,neighbour,3111,1.5889942147574914,3111,1.5889942147574914,0.0005107663821142691,0.0005107663821142691,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,none,3111,9.537229100720879,3111,9.537229100720879,0.0030656474126393054,0.0030656474126393054,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,recross,3111,0.0,3111,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,ambiguous,3111,0.9233199492704998,3111,0.9233199492704998,0.00029679201198023136,0.00029679201198023136,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,contacted,3111,12.885099192491452,3111,12.885099192491452,0.004141786947120364,0.004141786947120364,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,equality,3111,0.0,3111,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,neighbour,3111,1.5280364181540165,3111,1.5280364181540165,0.0004911721048389638,0.0004911721048389638,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,none,3111,9.387395955187685,3111,9.387395955187685,0.0030174850386331356,0.0030174850386331356,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,recross,3111,0.0,3111,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,ambiguous,2987,0.6253100047751161,2987,0.6253100047751161,0.00020934382483264684,0.00020934382483264684,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,contacted,2987,23.040029872985542,2987,23.040029872985542,0.007713434841977082,0.007713434841977082,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,equality,2987,0.0,2987,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,neighbour,2987,48.86922266722635,2658,38.71175572450193,0.016360636982667008,0.014564242183785525,0.8898560428523602
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,none,2987,6.139568913566535,2987,6.139568913566535,0.0020554298338019868,0.0020554298338019868,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,recross,2987,0.0,2987,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,ambiguous,2987,0.6590766300151714,2987,0.6590766300151714,0.0002206483528674829,0.0002206483528674829,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,contacted,2987,23.2358216597504,2987,23.2358216597504,0.007778982812102578,0.007778982812102578,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,equality,2987,0.0,2987,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,neighbour,2987,28.668241396331453,2987,28.668241396331453,0.00959767037038214,0.00959767037038214,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,none,2987,6.091496366596573,2987,6.091496366596573,0.002039335911147162,0.002039335911147162,1.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,recross,2987,0.0,2987,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,ambiguous,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,contacted,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,equality,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,neighbour,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,none,3172,5.245204770484634,3172,5.245204770484634,0.001653595450972457,0.001653595450972457,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,recross,3172,5.245204770484406,3172,5.245204770484406,0.0016535954509723854,0.0016535954509723854,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,ambiguous,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,contacted,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,equality,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,neighbour,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,none,3172,24.314224447232732,3172,24.314224447232732,0.007665266219178036,0.007665266219178036,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,recross,3172,24.314224447232277,3172,24.314224447232277,0.007665266219177893,0.007665266219177893,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,ambiguous,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,contacted,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,equality,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,neighbour,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,none,3048,9.11985572297499,3048,9.11985572297499,0.0029920786492700097,0.0029920786492700097,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,recross,3048,9.11985572297408,3048,9.11985572297408,0.0029920786492697114,0.0029920786492697114,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,ambiguous,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,contacted,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,equality,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,neighbour,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,none,3048,9.250758822898433,3048,9.250758822898433,0.003035025860530982,0.003035025860530982,1.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,recross,3048,9.250758822897296,3048,9.250758822897296,0.0030350258605306092,0.0030350258605306092,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,ambiguous,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,contacted,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,equality,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,neighbour,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,none,3172,5.245204770484634,3172,5.245204770484634,0.001653595450972457,0.001653595450972457,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,recross,3172,5.245204770484406,3172,5.245204770484406,0.0016535954509723854,0.0016535954509723854,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,ambiguous,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,contacted,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,equality,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,neighbour,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,none,3172,24.314224447232732,3172,24.314224447232732,0.007665266219178036,0.007665266219178036,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,recross,3172,24.314224447232277,3172,24.314224447232277,0.007665266219177893,0.007665266219177893,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,ambiguous,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,contacted,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,equality,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,neighbour,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,none,3048,9.11985572297499,3048,9.11985572297499,0.0029920786492700097,0.0029920786492700097,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,recross,3048,9.11985572297408,3048,9.11985572297408,0.0029920786492697114,0.0029920786492697114,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,ambiguous,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,contacted,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,equality,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,neighbour,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,none,3048,9.250758822898433,3048,9.250758822898433,0.003035025860530982,0.003035025860530982,1.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,recross,3048,9.250758822897296,3048,9.250758822897296,0.0030350258605306092,0.0030350258605306092,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,R0,continuation,3172,15.225481237677002,3172,15.225481237677002,0.004799962559166772,0.004799962559166772,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,R0,equality,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,R0,rejection,3172,23.225481237677457,3172,23.225481237677457,0.007322030655005503,0.007322030655005503,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,R1,continuation,3172,24.314224447232462,3096,13.444664662817104,0.007665266219177951,0.0043425919453543614,0.9760403530895334
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,R1,equality,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,R1,rejection,3172,24.314224447232128,3096,13.444664662816763,0.0076652662191778465,0.004342591945354251,0.9760403530895334
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,Terminal,continuation,3172,61.460795757482174,2879,53.24555089226781,0.019376039015599675,0.01849446019182626,0.9076292559899117
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,Terminal,equality,3172,0.0,3172,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,Terminal,rejection,3172,61.46079575748243,2879,53.245550892268106,0.01937603901559976,0.018494460191826365,0.9076292559899117
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,R0,continuation,3048,13.948195009005985,3048,13.948195009005985,0.0045761794648969765,0.0045761794648969765,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,R0,equality,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,R0,rejection,3048,13.948195009005758,3048,13.948195009005758,0.004576179464896902,0.004576179464896902,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,R1,continuation,3048,12.607479387404055,3048,12.607479387404055,0.004136312134975084,0.004136312134975084,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,R1,equality,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,R1,rejection,3048,12.607479387403373,3048,12.607479387403373,0.00413631213497486,0.00413631213497486,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,Terminal,continuation,3048,59.44573449780283,2971,55.0493493647603,0.019503193732874943,0.01852889578080118,0.9747375328083989
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,Terminal,equality,3048,0.0,3048,0.0,0.0,0.0,1.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,Terminal,rejection,3048,59.44573449780312,2971,55.0493493647606,0.01950319373287504,0.018528895780801278,0.9747375328083989
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,ambiguous,4055,85.17012026186273,4055,85.17012026186273,0.02100372879454075,0.02100372879454075,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,contacted,4055,51.70695007688096,4055,51.70695007688096,0.01275140569096941,0.01275140569096941,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,equality,4055,0.0,4055,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,neighbour,4055,36.69752484117669,4055,36.69752484117669,0.0090499444737797,0.0090499444737797,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,none,4055,3.234354656195478,4055,3.234354656195478,0.0007976213702085026,0.0007976213702085026,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,recross,4055,0.0,4055,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,ambiguous,4055,84.71426723506272,4055,84.71426723506272,0.020891311278683777,0.020891311278683777,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,contacted,4055,51.41271179490241,4055,51.41271179490241,0.01267884384584523,0.01267884384584523,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,equality,4055,0.0,4055,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,neighbour,4055,36.86447608583944,4055,36.86447608583944,0.009091116174066447,0.009091116174066447,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,none,4055,25.092954808200744,4055,25.092954808200744,0.006188151617312144,0.006188151617312144,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,recross,4055,0.0,4055,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,ambiguous,4034,86.7201584522079,4034,86.7201584522079,0.021497312457166063,0.021497312457166063,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,contacted,4034,44.013645132937654,4034,44.013645132937654,0.010910670583276563,0.010910670583276563,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,equality,4034,0.0,4034,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,neighbour,4034,45.9600797830642,4034,45.9600797830642,0.011393177933332723,0.011393177933332723,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,none,4034,3.253566463794469,4034,3.253566463794469,0.0008065360594433487,0.0008065360594433487,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,recross,4034,0.0,4034,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,ambiguous,4034,86.36528797324888,4034,86.36528797324888,0.02140934258137057,0.02140934258137057,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,contacted,4034,43.63422696738019,4034,43.63422696738019,0.010816615510009961,0.010816615510009961,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,equality,4034,0.0,4034,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,neighbour,4034,45.96429777818048,4034,45.96429777818048,0.01139422354441757,0.01139422354441757,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,none,4034,3.233236772310798,4034,3.233236772310798,0.0008014964730567175,0.0008014964730567175,1.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,recross,4034,0.0,4034,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,ambiguous,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,contacted,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,equality,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,neighbour,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,none,7809,33.39570250733959,7809,33.39570250733959,0.004276565822427915,0.004276565822427915,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,recross,7809,33.39570250733823,7809,33.39570250733823,0.004276565822427741,0.004276565822427741,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,ambiguous,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,contacted,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,equality,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,neighbour,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,none,7809,33.47146780932508,7809,33.47146780932508,0.004286268127714826,0.004286268127714826,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,recross,7809,33.47146780932326,7809,33.47146780932326,0.0042862681277145934,0.0042862681277145934,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,ambiguous,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,contacted,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,equality,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,neighbour,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,none,7767,21.856368625305777,7767,21.856368625305777,0.00281400394300319,0.00281400394300319,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,recross,7767,21.856368625309187,7767,21.856368625309187,0.002814003943003629,0.002814003943003629,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,ambiguous,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,contacted,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,equality,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,neighbour,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,none,7767,21.722080941596687,7767,21.722080941596687,0.0027967144253375417,0.0027967144253375417,1.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,recross,7767,21.72208094159214,7767,21.72208094159214,0.0027967144253369563,0.0027967144253369563,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,ambiguous,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,contacted,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,equality,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,neighbour,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,none,7809,33.39570250733959,7809,33.39570250733959,0.004276565822427915,0.004276565822427915,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,recross,7809,33.39570250733823,7809,33.39570250733823,0.004276565822427741,0.004276565822427741,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,ambiguous,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,contacted,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,equality,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,neighbour,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,none,7809,33.47146780932508,7809,33.47146780932508,0.004286268127714826,0.004286268127714826,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,recross,7809,33.47146780932326,7809,33.47146780932326,0.0042862681277145934,0.0042862681277145934,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,ambiguous,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,contacted,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,equality,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,neighbour,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,none,7767,21.856368625305777,7767,21.856368625305777,0.00281400394300319,0.00281400394300319,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,recross,7767,21.856368625309187,7767,21.856368625309187,0.002814003943003629,0.002814003943003629,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,ambiguous,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,contacted,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,equality,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,neighbour,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,none,7767,21.722080941596687,7767,21.722080941596687,0.0027967144253375417,0.0027967144253375417,1.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,recross,7767,21.72208094159214,7767,21.72208094159214,0.0027967144253369563,0.0027967144253369563,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,R0,continuation,7809,38.66680811827018,7809,38.66680811827018,0.004951569742383171,0.004951569742383171,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,R0,equality,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,R0,rejection,7809,38.66680811827109,7809,38.66680811827109,0.004951569742383287,0.004951569742383287,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,R1,continuation,7809,42.470226580504686,7809,42.470226580504686,0.005438625506531526,0.005438625506531526,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,R1,equality,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,R1,rejection,7809,42.47022658050605,7809,42.47022658050605,0.005438625506531701,0.005438625506531701,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,continuation,7809,72.01336975749032,7809,72.01336975749032,0.009221842714494855,0.009221842714494855,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,equality,7809,0.0,7809,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,rejection,7809,72.0133697574906,7809,72.0133697574906,0.00922184271449489,0.00922184271449489,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,R0,continuation,7767,109.71411113522959,7767,109.71411113522959,0.01412567415156812,0.01412567415156812,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,R0,equality,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,R0,rejection,7767,116.71411113522936,7767,116.71411113522936,0.015026923025007,0.015026923025007,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,R1,continuation,7767,52.332716446759605,7767,52.332716446759605,0.006737828820234274,0.006737828820234274,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,R1,equality,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,R1,rejection,7767,52.33271644675938,7767,52.33271644675938,0.006737828820234245,0.006737828820234245,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,continuation,7767,86.13586597183271,7574,77.6975281071617,0.01108997888139986,0.010258453671397109,0.9751512810608987
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,equality,7767,0.0,7767,0.0,0.0,0.0,1.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,rejection,7767,86.135865971833,7574,77.69752810716199,0.011089978881399896,0.010258453671397147,0.9751512810608987
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,ambiguous,1983,3.7265202442609358,1983,3.7265202442609358,0.0018792336077967401,0.0018792336077967401,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,contacted,1983,4.626340326760783,1983,4.626340326760783,0.0023330006690674646,0.0023330006690674646,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,equality,1983,0.0,1983,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,neighbour,1983,0.7888818151239718,1983,0.7888818151239718,0.0003978223979445143,0.0003978223979445143,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,none,1983,1.6887018976240142,1983,1.6887018976240142,0.0008515894592153374,0.0008515894592153374,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,recross,1983,0.0,1983,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,ambiguous,1983,3.8493886138497615,1983,3.8493886138497615,0.0019411944598334652,0.0019411944598334652,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,contacted,1983,6.418927396493757,1983,6.418927396493757,0.0032369780113432967,0.0032369780113432967,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,equality,1983,0.0,1983,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,neighbour,1983,0.34303497110337844,1983,0.34303497110337844,0.00017298788255339307,0.00017298788255339307,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,none,1983,1.3654575733141883,1983,1.3654575733141883,0.0006885817313737712,0.0006885817313737712,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,recross,1983,0.0,1983,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,ambiguous,1976,3.442637945689359,1976,3.442637945689359,0.0017422256810168822,0.0017422256810168822,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,contacted,1976,19.62032639382096,1976,19.62032639382096,0.00992931497663004,0.00992931497663004,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,equality,1976,0.0,1976,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,neighbour,1976,17.51071981068884,1976,17.51071981068884,0.008861700309053058,0.008861700309053058,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,none,1976,1.333031362558117,1976,1.333031362558117,0.0006746110134403426,0.0006746110134403426,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,recross,1976,0.0,1976,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,ambiguous,1976,3.585006165325076,1976,3.585006165325076,0.0018142743751645124,0.0018142743751645124,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,contacted,1976,20.326382116471223,1976,20.326382116471223,0.010286630625744546,0.010286630625744546,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,equality,1976,0.0,1976,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,neighbour,1976,17.891523347536648,1976,17.891523347536648,0.00905441464956308,0.00905441464956308,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,none,1976,1.1501473963903663,1976,1.1501473963903663,0.0005820583989829789,0.0005820583989829789,1.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,recross,1976,0.0,1976,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,ambiguous,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,contacted,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,equality,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,neighbour,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,none,2033,42.609233404131714,2033,42.609233404131714,0.020958796558844917,0.020958796558844917,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,recross,2033,39.60923340413137,2033,39.60923340413137,0.01948314481265685,0.01948314481265685,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,ambiguous,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,contacted,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,equality,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,neighbour,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,none,2033,8.15886732916033,2033,8.15886732916033,0.004013215607063615,0.004013215607063615,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,recross,2033,8.158867329160273,2033,8.158867329160273,0.004013215607063587,0.004013215607063587,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,ambiguous,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,contacted,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,equality,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,neighbour,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,none,2026,7.905730999648938,2026,7.905730999648938,0.0039021377095996733,0.0039021377095996733,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,recross,2026,7.9057309996487675,2026,7.9057309996487675,0.003902137709599589,0.003902137709599589,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,ambiguous,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,contacted,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,equality,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,neighbour,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,none,2026,8.192555934844393,2026,8.192555934844393,0.004043709740791901,0.004043709740791901,1.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,recross,2026,8.192555934844677,2026,8.192555934844677,0.004043709740792042,0.004043709740792042,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,ambiguous,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,contacted,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,equality,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,neighbour,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,none,2033,42.609233404131714,2033,42.609233404131714,0.020958796558844917,0.020958796558844917,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,recross,2033,39.60923340413137,2033,39.60923340413137,0.01948314481265685,0.01948314481265685,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,ambiguous,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,contacted,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,equality,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,neighbour,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,none,2033,8.15886732916033,2033,8.15886732916033,0.004013215607063615,0.004013215607063615,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,recross,2033,8.158867329160273,2033,8.158867329160273,0.004013215607063587,0.004013215607063587,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,ambiguous,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,contacted,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,equality,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,neighbour,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,none,2026,7.905730999648938,2026,7.905730999648938,0.0039021377095996733,0.0039021377095996733,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,recross,2026,7.9057309996487675,2026,7.9057309996487675,0.003902137709599589,0.003902137709599589,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,ambiguous,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,contacted,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,equality,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,neighbour,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,none,2026,8.192555934844393,2026,8.192555934844393,0.004043709740791901,0.004043709740791901,1.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,recross,2026,8.192555934844677,2026,8.192555934844677,0.004043709740792042,0.004043709740792042,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,R0,continuation,2033,15.792642050731558,1858,5.212301329361935,0.007768146606360825,0.0028053290254908153,0.9139203148057059
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,R0,equality,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,R0,rejection,2033,15.792642050731558,1842,2.212301329361935,0.007768146606360825,0.0012010322092084339,0.9060501721593703
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,R1,continuation,2033,8.158867329160525,2023,6.156981722623755,0.0040132156070637115,0.0030434907180542535,0.9950811608460404
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,R1,equality,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,R1,rejection,2033,8.158867329160183,2023,6.156981722623414,0.004013215607063543,0.0030434907180540848,0.9950811608460404
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,Terminal,continuation,2033,53.54894099157172,1401,41.68714904076205,0.026339862760241868,0.029755281256789473,0.6891293654697491
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,Terminal,equality,2033,0.0,2033,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,Terminal,rejection,2033,53.5489409915718,1401,41.687149040762165,0.026339862760241906,0.029755281256789553,0.6891293654697491
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,R0,continuation,2026,4.5639772866757085,2026,4.5639772866757085,0.0022527034978656016,0.0022527034978656016,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,R0,equality,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,R0,rejection,2026,4.5639772866757085,2026,4.5639772866757085,0.0022527034978656016,0.0022527034978656016,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,R1,continuation,2026,7.718068062764871,2026,7.718068062764871,0.003809510396231427,0.003809510396231427,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,R1,equality,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,R1,rejection,2026,7.7180680627647575,2026,7.7180680627647575,0.003809510396231371,0.003809510396231371,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,Terminal,continuation,2026,41.89840546462671,1593,15.38095425945653,0.020680358077308347,0.009655338518177358,0.7862783810463968
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,Terminal,equality,2026,0.0,2026,0.0,0.0,0.0,1.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,Terminal,rejection,2026,41.89840546462666,1593,15.380954259456473,0.020680358077308322,0.009655338518177322,0.7862783810463968
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,ambiguous,6565,148.405905521367,6565,148.405905521367,0.022605621556948514,0.022605621556948514,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,contacted,6565,114.56218468451334,6565,114.56218468451334,0.017450447019727852,0.017450447019727852,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,equality,6565,0.0,6565,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,neighbour,6565,61.016196394257804,6565,61.016196394257804,0.009294165482750617,0.009294165482750617,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,none,6565,27.172475557406415,6565,27.172475557406415,0.004138990945530299,0.004138990945530299,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,recross,6565,0.0,6565,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,ambiguous,6565,148.34605896362905,6565,148.34605896362905,0.022596505554246617,0.022596505554246617,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,contacted,6565,114.50915254106349,6565,114.50915254106349,0.017442369008539755,0.017442369008539755,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,equality,6565,0.0,6565,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,neighbour,6565,61.09594647387826,6565,61.09594647387826,0.0093063132481155,0.0093063132481155,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,none,6565,27.25904005131224,6565,27.25904005131224,0.004152176702408567,0.004152176702408567,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,recross,6565,0.0,6565,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,ambiguous,6210,163.39731036044736,6210,163.39731036044736,0.026311966241617933,0.026311966241617933,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,contacted,6210,87.73321718519173,6210,87.73321718519173,0.014127732235940698,0.014127732235940698,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,equality,6210,0.0,6210,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,neighbour,6210,84.08684261417034,6210,84.08684261417034,0.013540554366211004,0.013540554366211004,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,none,6210,8.422749438912227,6210,8.422749438912227,0.00135632036053337,0.00135632036053337,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,recross,6210,0.0,6210,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,ambiguous,6210,163.23725236428913,6210,163.23725236428913,0.026286192007131906,0.026286192007131906,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,contacted,6210,87.51580447155402,6210,87.51580447155402,0.014092722137126252,0.014092722137126252,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,equality,6210,0.0,6210,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,neighbour,6210,84.10296690329483,6210,84.10296690329483,0.013543150870095786,0.013543150870095786,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,none,6210,8.381519010558245,6210,8.381519010558245,0.0013496810000898946,0.0013496810000898946,1.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,recross,6210,0.0,6210,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,ambiguous,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,contacted,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,equality,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,neighbour,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,none,12165,37.82235910808231,12165,37.82235910808231,0.003109112955863733,0.003109112955863733,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,recross,12165,37.822359108083674,12165,37.822359108083674,0.003109112955863845,0.003109112955863845,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,ambiguous,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,contacted,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,equality,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,neighbour,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,none,12165,37.82513088447013,12165,37.82513088447013,0.003109340804313204,0.003109340804313204,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,recross,12165,37.82513088447149,12165,37.82513088447149,0.003109340804313316,0.003109340804313316,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,ambiguous,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,contacted,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,equality,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,neighbour,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,none,11502,36.16145587489518,11502,36.16145587489518,0.0031439276538771676,0.0031439276538771676,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,recross,11502,36.16145587489518,11502,36.16145587489518,0.0031439276538771676,0.0031439276538771676,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,ambiguous,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,contacted,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,equality,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,neighbour,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,none,11502,35.87103568270413,11502,35.87103568270413,0.0031186781153455167,0.0031186781153455167,1.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,recross,11502,35.87103568270504,11502,35.87103568270504,0.0031186781153455957,0.0031186781153455957,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,ambiguous,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,contacted,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,equality,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,neighbour,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,none,12165,37.82235910808231,12165,37.82235910808231,0.003109112955863733,0.003109112955863733,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,recross,12165,37.822359108083674,12165,37.822359108083674,0.003109112955863845,0.003109112955863845,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,ambiguous,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,contacted,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,equality,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,neighbour,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,none,12165,37.82513088447013,12165,37.82513088447013,0.003109340804313204,0.003109340804313204,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,recross,12165,37.82513088447149,12165,37.82513088447149,0.003109340804313316,0.003109340804313316,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,ambiguous,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,contacted,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,equality,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,neighbour,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,none,11502,36.16145587489518,11502,36.16145587489518,0.0031439276538771676,0.0031439276538771676,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,recross,11502,36.16145587489518,11502,36.16145587489518,0.0031439276538771676,0.0031439276538771676,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,ambiguous,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,contacted,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,equality,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,neighbour,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,none,11502,35.87103568270413,11502,35.87103568270413,0.0031186781153455167,0.0031186781153455167,1.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,recross,11502,35.87103568270504,11502,35.87103568270504,0.0031186781153455957,0.0031186781153455957,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,R0,continuation,12165,67.3195833586442,12165,67.3195833586442,0.005533874505437254,0.005533874505437254,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,R0,equality,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,R0,rejection,12165,67.3195833586451,12165,67.3195833586451,0.0055338745054373285,0.0055338745054373285,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,R1,continuation,12165,73.21911932076296,12165,73.21911932076296,0.0060188343050360015,0.0060188343050360015,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,R1,equality,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,R1,rejection,12165,73.21911932076159,12165,73.21911932076159,0.00601883430503589,0.00601883430503589,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,continuation,12165,113.53046480133395,12165,113.53046480133395,0.009332549511001558,0.009332549511001558,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,equality,12165,0.0,12165,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,rejection,12165,113.53046480133212,12165,113.53046480133212,0.009332549511001407,0.009332549511001407,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,R0,continuation,11502,85.30919652246394,11502,85.30919652246394,0.007416901106108845,0.007416901106108845,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,R0,equality,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,R0,rejection,11502,85.30919652246303,11502,85.30919652246303,0.007416901106108766,0.007416901106108766,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,R1,continuation,11502,119.83275956203443,11502,119.83275956203443,0.010418428061383623,0.010418428061383623,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,R1,equality,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,R1,rejection,11502,119.8327595620367,11502,119.8327595620367,0.01041842806138382,0.01041842806138382,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,continuation,11502,161.14993283921024,11186,145.3914460958477,0.01401060101192925,0.01299762614838617,0.9725265171274561
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,equality,11502,0.0,11502,0.0,0.0,0.0,1.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,rejection,11502,161.14993283920822,11186,145.39144609584565,0.014010601011929075,0.012997626148385987,0.9725265171274561
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,ambiguous,3112,6.1631408365105145,3112,6.1631408365105145,0.001980443713531656,0.001980443713531656,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,contacted,3112,13.423355132442794,3112,13.423355132442794,0.004313417459011181,0.004313417459011181,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,equality,3112,0.0,3112,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,neighbour,3112,8.17021129084415,3112,8.17021129084415,0.002625389232276398,0.002625389232276398,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,none,3112,0.9099969949115803,3112,0.9099969949115803,0.00029241548679678027,0.00029241548679678027,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E0,recross,3112,0.0,3112,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,ambiguous,3112,6.2535222185908665,3112,6.2535222185908665,0.002009486574097322,0.002009486574097322,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,contacted,3112,29.59882625657434,2902,21.548371165796425,0.009511190956482757,0.007425351883458451,0.9325192802056556
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,equality,3112,0.0,3112,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,neighbour,3112,8.470737344034234,3112,8.470737344034234,0.002721959300782209,0.002721959300782209,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,none,3112,1.2263434876063002,3112,1.2263434876063002,0.00039406924408942807,0.00039406924408942807,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,E1,recross,3112,0.0,3112,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,ambiguous,2988,5.70906201252177,2988,5.70906201252177,0.0019106633241371385,0.0019106633241371385,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,contacted,2988,39.98841457348226,2988,39.98841457348226,0.01338300353864868,0.01338300353864868,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,equality,2988,0.0,2988,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,neighbour,2988,43.42239438596903,2988,43.42239438596903,0.014532260504005698,0.014532260504005698,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,none,2988,9.143041825010158,2988,9.143041825010158,0.003059920289494698,0.003059920289494698,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E0,recross,2988,0.0,2988,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,ambiguous,2988,5.793359949580193,2988,5.793359949580193,0.0019388754851339333,0.0019388754851339333,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,contacted,2988,40.24913469995818,2988,40.24913469995818,0.013470259270400997,0.013470259270400997,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,equality,2988,0.0,2988,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,neighbour,2988,43.622706614645494,2988,43.622706614645494,0.014599299402491798,0.014599299402491798,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,none,2988,9.166931864267042,2988,9.166931864267042,0.003067915617224579,0.003067915617224579,1.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,E1,recross,2988,0.0,2988,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,ambiguous,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,contacted,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,equality,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,neighbour,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,none,3173,20.01901729844576,3173,20.01901729844576,0.006309176583184923,0.006309176583184923,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E0,recross,3173,20.019017298445306,3173,20.019017298445306,0.00630917658318478,0.00630917658318478,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,ambiguous,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,contacted,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,equality,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,neighbour,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,none,3173,20.418584373423982,3173,20.418584373423982,0.006435103805050105,0.006435103805050105,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,E1,recross,3173,20.418584373424324,3173,20.418584373424324,0.0064351038050502124,0.0064351038050502124,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,ambiguous,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,contacted,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,equality,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,neighbour,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,none,3049,22.72963391554117,3049,22.72963391554117,0.007454783179908551,0.007454783179908551,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E0,recross,3049,22.729633915540944,3049,22.729633915540944,0.0074547831799084766,0.0074547831799084766,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,ambiguous,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,contacted,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,equality,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,neighbour,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,none,3049,22.629966306532765,3049,22.629966306532765,0.00742209455773459,0.00742209455773459,1.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,E1,recross,3049,22.629966306532424,3049,22.629966306532424,0.007422094557734478,0.007422094557734478,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,ambiguous,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,contacted,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,equality,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,neighbour,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,none,3173,20.01901729844576,3173,20.01901729844576,0.006309176583184923,0.006309176583184923,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E0,recross,3173,20.019017298445306,3173,20.019017298445306,0.00630917658318478,0.00630917658318478,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,ambiguous,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,contacted,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,equality,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,neighbour,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,none,3173,20.418584373423982,3173,20.418584373423982,0.006435103805050105,0.006435103805050105,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,E1,recross,3173,20.418584373424324,3173,20.418584373424324,0.0064351038050502124,0.0064351038050502124,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,ambiguous,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,contacted,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,equality,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,neighbour,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,none,3049,22.72963391554117,3049,22.72963391554117,0.007454783179908551,0.007454783179908551,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E0,recross,3049,22.729633915540944,3049,22.729633915540944,0.0074547831799084766,0.0074547831799084766,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,ambiguous,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,contacted,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,equality,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,neighbour,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,none,3049,22.629966306532765,3049,22.629966306532765,0.00742209455773459,0.00742209455773459,1.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,E1,recross,3049,22.629966306532424,3049,22.629966306532424,0.007422094557734478,0.007422094557734478,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,1,R0,continuation,3173,13.765063895554306,3173,13.765063895554306,0.004338185910984654,0.004338185910984654,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,1,R0,equality,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,1,R0,rejection,3173,36.765063895554476,3173,36.765063895554476,0.01158684648457437,0.01158684648457437,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,1,R1,continuation,3173,20.418584373424494,3173,20.418584373424494,0.006435103805050266,0.006435103805050266,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,1,R1,equality,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,1,R1,rejection,3173,20.418584373424437,3173,20.418584373424437,0.006435103805050248,0.006435103805050248,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,1,Terminal,continuation,3173,55.97384636813968,2880,48.3890850346167,0.017640670144386916,0.016801765637019687,0.9076583674755752
+extended,1,Structural VWAP,Terminal response,Terminal response,1,Terminal,equality,3173,0.0,3173,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,1,Terminal,rejection,3173,55.973846368140045,2880,48.38908503461698,0.01764067014438703,0.016801765637019787,0.9076583674755752
+extended,1,Structural VWAP,Terminal response,Terminal response,15,R0,continuation,3049,29.33969586854772,3049,29.33969586854772,0.00962272740851024,0.00962272740851024,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,15,R0,equality,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,15,R0,rejection,3049,29.339695868548148,3049,29.339695868548148,0.00962272740851038,0.00962272740851038,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,15,R1,continuation,3049,26.078411260243342,3049,26.078411260243342,0.00855310306993878,0.00855310306993878,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,15,R1,equality,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,15,R1,rejection,3049,26.078411260243456,3049,26.078411260243456,0.008553103069938818,0.008553103069938818,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,15,Terminal,continuation,3049,56.74984271041832,2961,52.72206628265536,0.01861260830121952,0.01780549350984646,0.9711380780583798
+extended,1,Structural VWAP,Terminal response,Terminal response,15,Terminal,equality,3049,0.0,3049,0.0,0.0,0.0,1.0
+extended,1,Structural VWAP,Terminal response,Terminal response,15,Terminal,rejection,3049,56.74984271041842,2961,52.72206628265546,0.018612608301219555,0.01780549350984649,0.9711380780583798
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,ambiguous,4164,115.98279231028857,4164,115.98279231028857,0.02785369652024221,0.02785369652024221,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,contacted,4164,67.86355513637523,4164,67.86355513637523,0.016297683750330267,0.016297683750330267,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,equality,4164,0.0,4164,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,neighbour,4164,53.30811751149895,4164,53.30811751149895,0.012802141573366703,0.012802141573366703,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,none,4164,5.188880337586397,4164,5.188880337586397,0.0012461288034549464,0.0012461288034549464,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E0,recross,4164,0.0,4164,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,ambiguous,4164,114.44426196805227,4164,114.44426196805227,0.02748421276850439,0.02748421276850439,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,contacted,4164,66.9654680781141,4164,66.9654680781141,0.01608200482183336,0.01608200482183336,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,equality,4164,0.0,4164,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,neighbour,4164,54.00182146516079,4164,54.00182146516079,0.012968737143410371,0.012968737143410371,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,none,4164,11.706668677172985,4164,11.706668677172985,0.0028113997783796793,0.0028113997783796793,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,E1,recross,4164,0.0,4164,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,ambiguous,4146,117.21762114485989,4146,117.21762114485989,0.028272460478740928,0.028272460478740928,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,contacted,4146,52.86230649794106,4146,52.86230649794106,0.012750194524346614,0.012750194524346614,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,equality,4146,0.0,4146,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,neighbour,4146,68.77583166435022,4146,68.77583166435022,0.016588478452568795,0.016588478452568795,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,none,4146,4.420517017430985,4146,4.420517017430985,0.0010662124981743813,0.0010662124981743813,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E0,recross,4146,0.0,4146,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,ambiguous,4146,115.72774859900244,4146,115.72774859900244,0.027913108682827408,0.027913108682827408,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,contacted,4146,51.340231600198535,4146,51.340231600198535,0.01238307563921817,0.01238307563921817,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,equality,4146,0.0,4146,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,neighbour,4146,68.7338997248969,4146,68.7338997248969,0.01657836462250287,0.01657836462250287,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,none,4146,4.346382726094701,4146,4.346382726094701,0.0010483315788940427,0.0010483315788940427,1.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,E1,recross,4146,0.0,4146,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,ambiguous,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,contacted,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,equality,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,neighbour,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,none,7984,15.984470699874691,7984,15.984470699874691,0.0020020629634111588,0.0020020629634111588,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E0,recross,7984,15.98447069987833,7984,15.98447069987833,0.0020020629634116146,0.0020020629634116146,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,ambiguous,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,contacted,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,equality,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,neighbour,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,none,7984,15.971119564509536,7984,15.971119564509536,0.0020003907270177276,0.0020003907270177276,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,E1,recross,7984,15.971119564507262,7984,15.971119564507262,0.0020003907270174427,0.0020003907270174427,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,ambiguous,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,contacted,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,equality,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,neighbour,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,none,7946,39.99049277390782,7946,39.99049277390782,0.005032782881186486,0.005032782881186486,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E0,recross,7946,39.990492773909864,7946,39.990492773909864,0.005032782881186744,0.005032782881186744,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,ambiguous,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,contacted,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,equality,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,neighbour,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,none,7946,40.308673255147596,7946,40.308673255147596,0.005072825730574829,0.005072825730574829,1.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,E1,recross,7946,40.30867325514373,7946,40.30867325514373,0.005072825730574343,0.005072825730574343,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,ambiguous,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,contacted,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,equality,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,neighbour,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,none,7984,15.984470699874691,7984,15.984470699874691,0.0020020629634111588,0.0020020629634111588,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E0,recross,7984,15.98447069987833,7984,15.98447069987833,0.0020020629634116146,0.0020020629634116146,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,ambiguous,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,contacted,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,equality,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,neighbour,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,none,7984,15.971119564509536,7984,15.971119564509536,0.0020003907270177276,0.0020003907270177276,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,E1,recross,7984,15.971119564507262,7984,15.971119564507262,0.0020003907270174427,0.0020003907270174427,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,ambiguous,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,contacted,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,equality,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,neighbour,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,none,7946,39.99049277390782,7946,39.99049277390782,0.005032782881186486,0.005032782881186486,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E0,recross,7946,39.990492773909864,7946,39.990492773909864,0.005032782881186744,0.005032782881186744,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,ambiguous,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,contacted,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,equality,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,neighbour,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,none,7946,40.308673255147596,7946,40.308673255147596,0.005072825730574829,0.005072825730574829,1.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,E1,recross,7946,40.30867325514373,7946,40.30867325514373,0.005072825730574343,0.005072825730574343,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,R0,continuation,7984,51.853099582102004,7984,51.853099582102004,0.006494626701165081,0.006494626701165081,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,R0,equality,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,R0,rejection,7984,51.853099582102004,7984,51.853099582102004,0.006494626701165081,0.006494626701165081,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,R1,continuation,7984,42.57361087224285,7984,42.57361087224285,0.005332366091212782,0.005332366091212782,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,R1,equality,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,R1,rejection,7984,42.573610872241716,7984,42.573610872241716,0.00533236609121264,0.00533236609121264,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,continuation,7984,70.97368781914884,7984,70.97368781914884,0.008889489957308221,0.008889489957308221,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,equality,7984,0.0,7984,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,Terminal,rejection,7984,70.97368781914817,7984,70.97368781914817,0.008889489957308138,0.008889489957308138,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,R0,continuation,7946,26.59109611831309,7946,26.59109611831309,0.003346475725939226,0.003346475725939226,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,R0,equality,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,R0,rejection,7946,26.59109611831309,7946,26.59109611831309,0.003346475725939226,0.003346475725939226,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,R1,continuation,7946,83.24542610408525,7946,83.24542610408525,0.010476393921984049,0.010476393921984049,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,R1,equality,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,R1,rejection,7946,83.24542610408548,7946,83.24542610408548,0.010476393921984078,0.010476393921984078,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,continuation,7946,96.85491532237137,7726,86.76416833098858,0.012189141117841853,0.01123015380934359,0.9723131135162346
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,equality,7946,0.0,7946,0.0,0.0,0.0,1.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,Terminal,rejection,7946,96.85491532237106,7726,86.7641683309883,0.012189141117841815,0.011230153809343554,0.9723131135162346
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,ambiguous,2060,7.829782570081328,2060,7.829782570081328,0.003800865325282198,0.003800865325282198,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,contacted,2060,7.1135952395115964,2060,7.1135952395115964,0.003453201572578445,0.003453201572578445,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,equality,2060,0.0,2060,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,neighbour,2060,6.431295778641569,2060,6.431295778641569,0.0031219882420590143,0.0031219882420590143,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,none,2060,7.147483109210725,2060,7.147483109210725,0.003469651994762488,0.003469651994762488,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E0,recross,2060,0.0,2060,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,ambiguous,2060,7.916323128712506,2060,7.916323128712506,0.0038428753052002457,0.0038428753052002457,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,contacted,2060,7.245275657853199,2060,7.245275657853199,0.00351712410575398,0.00351712410575398,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,equality,2060,0.0,2060,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,neighbour,2060,6.810831707956595,2060,6.810831707956595,0.003306228984444949,0.003306228984444949,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,none,2060,7.481879178815575,2060,7.481879178815575,0.003631980183891056,0.003631980183891056,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,E1,recross,2060,0.0,2060,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,ambiguous,2052,8.033115979276108,2052,8.033115979276108,0.003914773869042937,0.003914773869042937,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,contacted,2052,43.173094408709176,2052,43.173094408709176,0.0210395196923534,0.0210395196923534,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,equality,2052,0.0,2052,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,neighbour,2052,34.97742595247638,2052,34.97742595247638,0.017045529216606424,0.017045529216606424,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,none,2052,0.16255247695680453,2052,0.16255247695680453,7.921660670409577e-05,7.921660670409577e-05,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E0,recross,2052,0.0,2052,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,ambiguous,2052,8.113702029932927,2052,8.113702029932927,0.003954045823554058,0.003954045823554058,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,contacted,2052,43.50924690814668,2052,43.50924690814668,0.02120333669987655,0.02120333669987655,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,equality,2052,0.0,2052,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,neighbour,2052,35.285058459086855,2052,35.285058459086855,0.01719544759214759,0.01719544759214759,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,none,2052,0.11048641912657331,2052,0.11048641912657331,5.384328417474333e-05,5.384328417474333e-05,1.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,E1,recross,2052,0.0,2052,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,ambiguous,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,contacted,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,equality,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,neighbour,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,none,2112,16.059938700695966,2112,16.059938700695966,0.0076041376423749835,0.0076041376423749835,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E0,recross,2112,16.059938700695852,2112,16.059938700695852,0.00760413764237493,0.00760413764237493,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,ambiguous,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,contacted,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,equality,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,neighbour,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,none,2112,16.293093676746366,2112,16.293093676746366,0.007714532990883696,0.007714532990883696,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,E1,recross,2112,16.29309367674614,2112,16.29309367674614,0.007714532990883588,0.007714532990883588,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,ambiguous,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,contacted,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,equality,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,neighbour,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,none,2104,18.519685003172867,2104,18.519685003172867,0.008802131655500412,0.008802131655500412,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E0,recross,2104,18.51968500317207,2104,18.51968500317207,0.008802131655500034,0.008802131655500034,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,ambiguous,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,contacted,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,equality,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,neighbour,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,none,2104,18.43141105771656,2104,18.43141105771656,0.008760176358230305,0.008760176358230305,1.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,E1,recross,2104,18.431411057716105,2104,18.431411057716105,0.008760176358230088,0.008760176358230088,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,ambiguous,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,contacted,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,equality,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,neighbour,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,none,2112,16.059938700695966,2112,16.059938700695966,0.0076041376423749835,0.0076041376423749835,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E0,recross,2112,16.059938700695852,2112,16.059938700695852,0.00760413764237493,0.00760413764237493,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,ambiguous,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,contacted,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,equality,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,neighbour,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,none,2112,16.293093676746366,2112,16.293093676746366,0.007714532990883696,0.007714532990883696,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,E1,recross,2112,16.29309367674614,2112,16.29309367674614,0.007714532990883588,0.007714532990883588,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,ambiguous,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,contacted,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,equality,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,neighbour,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,none,2104,18.519685003172867,2104,18.519685003172867,0.008802131655500412,0.008802131655500412,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E0,recross,2104,18.51968500317207,2104,18.51968500317207,0.008802131655500034,0.008802131655500034,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,ambiguous,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,contacted,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,equality,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,neighbour,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,none,2104,18.43141105771656,2104,18.43141105771656,0.008760176358230305,0.008760176358230305,1.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,E1,recross,2104,18.431411057716105,2104,18.431411057716105,0.008760176358230088,0.008760176358230088,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,1,R0,continuation,2112,11.836271614939278,2112,11.836271614939278,0.005604295272225037,0.005604295272225037,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,1,R0,equality,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,1,R0,rejection,2112,11.836271614939278,2112,11.836271614939278,0.005604295272225037,0.005604295272225037,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,1,R1,continuation,2112,16.293093676746025,2112,16.293093676746025,0.007714532990883535,0.007714532990883535,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,1,R1,equality,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,1,R1,rejection,2112,16.293093676745798,2112,16.293093676745798,0.007714532990883427,0.007714532990883427,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,1,Terminal,continuation,2112,46.15766302134329,1468,34.56536224598108,0.021854954082075422,0.02354588708854297,0.6950757575757576
+extended,15,Structural VWAP,Terminal response,Terminal response,1,Terminal,equality,2112,0.0,2112,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,1,Terminal,rejection,2112,46.1576630213433,1468,34.56536224598108,0.02185495408207543,0.02354588708854297,0.6950757575757576
+extended,15,Structural VWAP,Terminal response,Terminal response,15,R0,continuation,2104,3.4825768681673708,2104,3.4825768681673708,0.0016552171426651003,0.0016552171426651003,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,15,R0,equality,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,15,R0,rejection,2104,3.4825768681673708,2104,3.4825768681673708,0.0016552171426651003,0.0016552171426651003,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,15,R1,continuation,2104,16.94767698840792,2104,16.94767698840792,0.008054979557228099,0.008054979557228099,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,15,R1,equality,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,15,R1,rejection,2104,16.947676988407636,2104,16.947676988407636,0.008054979557227964,0.008054979557227964,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,15,Terminal,continuation,2104,35.56173648648689,1842,20.70739471297766,0.016901966010687688,0.01124179951844607,0.8754752851711026
+extended,15,Structural VWAP,Terminal response,Terminal response,15,Terminal,equality,2104,0.0,2104,0.0,0.0,0.0,1.0
+extended,15,Structural VWAP,Terminal response,Terminal response,15,Terminal,rejection,2104,35.56173648648675,1842,20.707394712977504,0.01690196601068762,0.011241799518445984,0.8754752851711026
