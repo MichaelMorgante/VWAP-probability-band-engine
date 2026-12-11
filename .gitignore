@@ -79,3 +79,10 @@ research_outputs/experiment_snapshots/
 !artifacts/research_figures/conditional_volatility/*.png
 !artifacts/research_tables/conditional_volatility/
 !artifacts/research_tables/conditional_volatility/*.csv
+
+
+# Curated adaptive boundary research artifacts
+!artifacts/research_figures/adaptive_boundary/
+!artifacts/research_figures/adaptive_boundary/*.png
+!artifacts/research_tables/adaptive_boundary/
+!artifacts/research_tables/adaptive_boundary/*.csv
