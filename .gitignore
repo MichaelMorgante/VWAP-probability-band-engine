@@ -73,3 +73,9 @@ research_outputs/experiment_snapshots/
 !artifacts/research_figures/reference_estimation/*.png
 !artifacts/research_tables/reference_estimation/
 !artifacts/research_tables/reference_estimation/*.csv
+
+# Curated conditional volatility research artifacts
+!artifacts/research_figures/conditional_volatility/
+!artifacts/research_figures/conditional_volatility/*.png
+!artifacts/research_tables/conditional_volatility/
+!artifacts/research_tables/conditional_volatility/*.csv
