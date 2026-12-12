@@ -92,3 +92,10 @@ research_outputs/experiment_snapshots/
 !artifacts/research_figures/local_stochastic_dynamics/*.png
 !artifacts/research_tables/local_stochastic_dynamics/
 !artifacts/research_tables/local_stochastic_dynamics/*.csv
+
+
+# Curated sequential boundary research artifacts
+!artifacts/research_figures/sequential_boundary/
+!artifacts/research_figures/sequential_boundary/*.png
+!artifacts/research_tables/sequential_boundary/
+!artifacts/research_tables/sequential_boundary/*.csv
