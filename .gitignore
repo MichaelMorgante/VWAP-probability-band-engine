@@ -106,3 +106,10 @@ research_outputs/experiment_snapshots/
 !artifacts/research_figures/geometry_cross_timescale/*.png
 !artifacts/research_tables/geometry_cross_timescale/
 !artifacts/research_tables/geometry_cross_timescale/*.csv
+
+
+# Curated adaptive architecture research artifacts
+!artifacts/research_figures/adaptive_architecture/
+!artifacts/research_figures/adaptive_architecture/*.png
+!artifacts/research_tables/adaptive_architecture/
+!artifacts/research_tables/adaptive_architecture/*.csv
