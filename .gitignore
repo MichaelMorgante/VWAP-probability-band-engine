@@ -99,3 +99,10 @@ research_outputs/experiment_snapshots/
 !artifacts/research_figures/sequential_boundary/*.png
 !artifacts/research_tables/sequential_boundary/
 !artifacts/research_tables/sequential_boundary/*.csv
+
+
+# Curated geometry and cross-timescale research artifacts
+!artifacts/research_figures/geometry_cross_timescale/
+!artifacts/research_figures/geometry_cross_timescale/*.png
+!artifacts/research_tables/geometry_cross_timescale/
+!artifacts/research_tables/geometry_cross_timescale/*.csv
