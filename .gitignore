@@ -113,3 +113,9 @@ research_outputs/experiment_snapshots/
 !artifacts/research_figures/adaptive_architecture/*.png
 !artifacts/research_tables/adaptive_architecture/
 !artifacts/research_tables/adaptive_architecture/*.csv
+
+# Curated structural strategy benchmark research artifacts
+!artifacts/research_figures/structural_strategy_benchmark/
+!artifacts/research_figures/structural_strategy_benchmark/*.png
+!artifacts/research_tables/structural_strategy_benchmark/
+!artifacts/research_tables/structural_strategy_benchmark/legacy_*.csv
