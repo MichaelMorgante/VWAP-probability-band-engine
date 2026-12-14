@@ -127,3 +127,7 @@ artifacts/research_tables/structural_strategy_benchmark/warmup_failed_checks.csv
 # Curated structural conditional payoff information research
 !artifacts/research_tables/structural_strategy_benchmark/structural_payoff_*.csv
 artifacts/research_tables/structural_strategy_benchmark/structural_payoff_failed_checks.csv
+
+# Curated structural first-event and distribution evidence
+!artifacts/research_tables/structural_strategy_benchmark/structural_event_*.csv
+artifacts/research_tables/structural_strategy_benchmark/structural_event_failed_checks.csv
