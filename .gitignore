@@ -119,3 +119,7 @@ research_outputs/experiment_snapshots/
 !artifacts/research_figures/structural_strategy_benchmark/*.png
 !artifacts/research_tables/structural_strategy_benchmark/
 !artifacts/research_tables/structural_strategy_benchmark/legacy_*.csv
+
+# Curated independent estimator initialisation research artifacts
+!artifacts/research_tables/structural_strategy_benchmark/warmup_*.csv
+artifacts/research_tables/structural_strategy_benchmark/warmup_failed_checks.csv

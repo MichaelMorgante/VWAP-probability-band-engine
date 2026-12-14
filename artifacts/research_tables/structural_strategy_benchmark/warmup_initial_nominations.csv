@@ -1,0 +1,12 @@
+track,model,initial_nominated,later_numeric_pass
+Structural,S30,False,False
+Structural,S60,False,False
+Structural,S90,True,True
+Ghost5,G5_0925,False,False
+Ghost5,G5_0920,True,True
+Ghost5,G5_0915,False,True
+Ghost5,G5_full,False,True
+Ghost3,G3_0925,False,False
+Ghost3,G3_0920,True,True
+Ghost3,G3_0915,False,True
+Ghost3,G3_full,False,True
