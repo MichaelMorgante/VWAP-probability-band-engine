@@ -138,3 +138,10 @@ artifacts/research_tables/structural_strategy_benchmark/structural_event_failed_
 !artifacts/research_tables/ghost_opportunity/
 !artifacts/research_tables/ghost_opportunity/ghost_*.csv
 artifacts/research_tables/ghost_opportunity/ghost_failed_checks.csv
+
+# Curated sequential executable-entry research artifacts
+!artifacts/research_figures/sequential_entry/
+!artifacts/research_figures/sequential_entry/ghost_sequential_timing.png
+!artifacts/research_tables/sequential_entry/
+!artifacts/research_tables/sequential_entry/ghost_timing_*.csv
+artifacts/research_tables/sequential_entry/ghost_timing_failed_checks.csv

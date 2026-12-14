@@ -1,0 +1,5 @@
+age_limit_s,family,original_candidates,original_ready,ready,unique_times,shared_times,spaced,cache_reused
+5,scheduled,197248,195617,195617,195617,7,48929,184
+5,raw,136490,136316,136316,135412,7,38878,184
+2,scheduled,197248,146302,146302,146302,4,36748,184
+2,raw,102381,100897,100897,100293,4,29136,184
