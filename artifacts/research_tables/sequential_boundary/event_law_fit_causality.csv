@@ -1,0 +1,729 @@
+test,session_date,age_limit_s,cutoff_ms,compared_values,finite_values,max_abs_difference,passed
+reach fit prefix Structural minimum,2025-04-03,5,300000,15145,15145,0.0,True
+reach fit future-label mutation Structural minimum,2025-04-03,5,300000,15145,15145,0.0,True
+reach fit prefix Structural maximum,2025-04-03,5,300000,15145,15145,0.0,True
+reach fit future-label mutation Structural maximum,2025-04-03,5,300000,15145,15145,0.0,True
+reach fit prefix Structural terminal,2025-04-03,5,300000,15145,15145,0.0,True
+reach fit future-label mutation Structural terminal,2025-04-03,5,300000,15145,15145,0.0,True
+reach fit prefix Structural n,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural n,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Structural zone,2025-04-03,5,300000,7,7,0.0,True
+reach fit future-label mutation Structural zone,2025-04-03,5,300000,7,7,0.0,True
+reach fit prefix Structural fixed_lower,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural fixed_lower,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Structural fixed_upper,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural fixed_upper,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Structural moving_lower,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural moving_lower,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Structural moving_lower_conditional,2025-04-03,5,300000,5,5,0.0,True
+reach fit future-label mutation Structural moving_lower_conditional,2025-04-03,5,300000,5,5,0.0,True
+reach fit prefix Structural moving_lower_counts,2025-04-03,5,300000,5,5,0.0,True
+reach fit future-label mutation Structural moving_lower_counts,2025-04-03,5,300000,5,5,0.0,True
+reach fit prefix Structural moving_upper,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural moving_upper,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Structural moving_upper_conditional,2025-04-03,5,300000,5,5,0.0,True
+reach fit future-label mutation Structural moving_upper_conditional,2025-04-03,5,300000,5,5,0.0,True
+reach fit prefix Structural moving_upper_counts,2025-04-03,5,300000,5,5,0.0,True
+reach fit future-label mutation Structural moving_upper_counts,2025-04-03,5,300000,5,5,0.0,True
+reach fit prefix Structural minimum,2025-04-03,5,900000,15145,15145,0.0,True
+reach fit future-label mutation Structural minimum,2025-04-03,5,900000,15145,15145,0.0,True
+reach fit prefix Structural maximum,2025-04-03,5,900000,15145,15145,0.0,True
+reach fit future-label mutation Structural maximum,2025-04-03,5,900000,15145,15145,0.0,True
+reach fit prefix Structural terminal,2025-04-03,5,900000,15145,15145,0.0,True
+reach fit future-label mutation Structural terminal,2025-04-03,5,900000,15145,15145,0.0,True
+reach fit prefix Structural n,2025-04-03,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural n,2025-04-03,5,900000,1,1,0.0,True
+reach fit prefix Structural zone,2025-04-03,5,900000,7,7,0.0,True
+reach fit future-label mutation Structural zone,2025-04-03,5,900000,7,7,0.0,True
+reach fit prefix Structural fixed_lower,2025-04-03,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural fixed_lower,2025-04-03,5,900000,1,1,0.0,True
+reach fit prefix Structural fixed_upper,2025-04-03,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural fixed_upper,2025-04-03,5,900000,1,1,0.0,True
+reach fit prefix Structural moving_lower,2025-04-03,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural moving_lower,2025-04-03,5,900000,1,1,0.0,True
+reach fit prefix Structural moving_lower_conditional,2025-04-03,5,900000,5,5,0.0,True
+reach fit future-label mutation Structural moving_lower_conditional,2025-04-03,5,900000,5,5,0.0,True
+reach fit prefix Structural moving_lower_counts,2025-04-03,5,900000,5,5,0.0,True
+reach fit future-label mutation Structural moving_lower_counts,2025-04-03,5,900000,5,5,0.0,True
+reach fit prefix Structural moving_upper,2025-04-03,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural moving_upper,2025-04-03,5,900000,1,1,0.0,True
+reach fit prefix Structural moving_upper_conditional,2025-04-03,5,900000,5,5,0.0,True
+reach fit future-label mutation Structural moving_upper_conditional,2025-04-03,5,900000,5,5,0.0,True
+reach fit prefix Structural moving_upper_counts,2025-04-03,5,900000,5,5,0.0,True
+reach fit future-label mutation Structural moving_upper_counts,2025-04-03,5,900000,5,5,0.0,True
+forecast prefix Structural Fixed reach Earlier base rate,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Earlier base rate,2025-04-03,5,300000,200,200,0.0,True
+forecast prefix Structural Fixed reach Brownian persistence,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Brownian persistence,2025-04-03,5,300000,200,200,0.0,True
+forecast prefix Structural Fixed reach Empirical path law,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Empirical path law,2025-04-03,5,300000,200,200,0.0,True
+forecast prefix Structural Terminal zones Earlier base rate,2025-04-03,5,300000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Earlier base rate,2025-04-03,5,300000,700,700,0.0,True
+forecast prefix Structural Terminal zones Brownian persistence,2025-04-03,5,300000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Brownian persistence,2025-04-03,5,300000,700,700,0.0,True
+forecast prefix Structural Terminal zones Empirical path law,2025-04-03,5,300000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Empirical path law,2025-04-03,5,300000,700,700,0.0,True
+forecast prefix Structural Moving reach Earlier base rate,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Moving reach Earlier base rate,2025-04-03,5,300000,200,200,0.0,True
+forecast prefix Structural Moving reach Earlier moving-distance law,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Moving reach Earlier moving-distance law,2025-04-03,5,300000,200,200,0.0,True
+forecast prefix Structural Fixed reach Earlier base rate,2025-04-03,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Earlier base rate,2025-04-03,5,900000,200,200,0.0,True
+forecast prefix Structural Fixed reach Brownian persistence,2025-04-03,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Brownian persistence,2025-04-03,5,900000,200,200,0.0,True
+forecast prefix Structural Fixed reach Empirical path law,2025-04-03,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Empirical path law,2025-04-03,5,900000,200,200,0.0,True
+forecast prefix Structural Terminal zones Earlier base rate,2025-04-03,5,900000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Earlier base rate,2025-04-03,5,900000,700,700,0.0,True
+forecast prefix Structural Terminal zones Brownian persistence,2025-04-03,5,900000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Brownian persistence,2025-04-03,5,900000,700,700,0.0,True
+forecast prefix Structural Terminal zones Empirical path law,2025-04-03,5,900000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Empirical path law,2025-04-03,5,900000,700,700,0.0,True
+forecast prefix Structural Moving reach Earlier base rate,2025-04-03,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Moving reach Earlier base rate,2025-04-03,5,900000,200,200,0.0,True
+forecast prefix Structural Moving reach Earlier moving-distance law,2025-04-03,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Moving reach Earlier moving-distance law,2025-04-03,5,900000,200,200,0.0,True
+competing fit prefix Structural base,2025-04-03,5,300000,3,3,0.0,True
+competing fit future-label mutation Structural base,2025-04-03,5,300000,3,3,0.0,True
+competing fit prefix Structural n,2025-04-03,5,300000,1,1,0.0,True
+competing fit future-label mutation Structural n,2025-04-03,5,300000,1,1,0.0,True
+"competing fit prefix Structural ('1+', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1+', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('1+', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1+', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('1-', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1-', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('1-', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1-', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('2+', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2+', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('2+', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2+', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('2-', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2-', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('2-', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2-', 1)",2025-04-03,5,300000,3,3,0.0,True
+competing fit prefix Structural base,2025-04-03,5,900000,3,3,0.0,True
+competing fit future-label mutation Structural base,2025-04-03,5,900000,3,3,0.0,True
+competing fit prefix Structural n,2025-04-03,5,900000,1,1,0.0,True
+competing fit future-label mutation Structural n,2025-04-03,5,900000,1,1,0.0,True
+"competing fit prefix Structural ('1+', -1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1+', -1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('1+', 1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1+', 1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('1-', -1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1-', -1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('1-', 1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1-', 1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('2+', -1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2+', -1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('2+', 1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2+', 1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('2-', -1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2-', -1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('2-', 1)",2025-04-03,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2-', 1)",2025-04-03,5,900000,3,3,0.0,True
+competing forecast prefix Structural Earlier base rate,2025-04-03,5,300000,180,180,0.0,True
+competing forecast future-label mutation Structural Earlier base rate,2025-04-03,5,300000,180,180,0.0,True
+competing forecast prefix Structural Earlier contact law,2025-04-03,5,300000,180,180,0.0,True
+competing forecast future-label mutation Structural Earlier contact law,2025-04-03,5,300000,180,180,0.0,True
+competing forecast prefix Structural Earlier base rate,2025-04-03,5,900000,180,180,0.0,True
+competing forecast future-label mutation Structural Earlier base rate,2025-04-03,5,900000,180,180,0.0,True
+competing forecast prefix Structural Earlier contact law,2025-04-03,5,900000,180,180,0.0,True
+competing forecast future-label mutation Structural Earlier contact law,2025-04-03,5,900000,180,180,0.0,True
+reach fit prefix Structural minimum,2025-05-01,5,300000,19947,19947,0.0,True
+reach fit future-label mutation Structural minimum,2025-05-01,5,300000,19947,19947,0.0,True
+reach fit prefix Structural maximum,2025-05-01,5,300000,19947,19947,0.0,True
+reach fit future-label mutation Structural maximum,2025-05-01,5,300000,19947,19947,0.0,True
+reach fit prefix Structural terminal,2025-05-01,5,300000,19947,19947,0.0,True
+reach fit future-label mutation Structural terminal,2025-05-01,5,300000,19947,19947,0.0,True
+reach fit prefix Structural n,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural n,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Structural zone,2025-05-01,5,300000,7,7,0.0,True
+reach fit future-label mutation Structural zone,2025-05-01,5,300000,7,7,0.0,True
+reach fit prefix Structural fixed_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural fixed_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Structural fixed_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural fixed_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Structural moving_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural moving_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Structural moving_lower_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Structural moving_lower_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Structural moving_lower_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Structural moving_lower_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Structural moving_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Structural moving_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Structural moving_upper_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Structural moving_upper_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Structural moving_upper_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Structural moving_upper_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Structural minimum,2025-05-01,5,900000,19947,19947,0.0,True
+reach fit future-label mutation Structural minimum,2025-05-01,5,900000,19947,19947,0.0,True
+reach fit prefix Structural maximum,2025-05-01,5,900000,19947,19947,0.0,True
+reach fit future-label mutation Structural maximum,2025-05-01,5,900000,19947,19947,0.0,True
+reach fit prefix Structural terminal,2025-05-01,5,900000,19947,19947,0.0,True
+reach fit future-label mutation Structural terminal,2025-05-01,5,900000,19947,19947,0.0,True
+reach fit prefix Structural n,2025-05-01,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural n,2025-05-01,5,900000,1,1,0.0,True
+reach fit prefix Structural zone,2025-05-01,5,900000,7,7,0.0,True
+reach fit future-label mutation Structural zone,2025-05-01,5,900000,7,7,0.0,True
+reach fit prefix Structural fixed_lower,2025-05-01,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural fixed_lower,2025-05-01,5,900000,1,1,0.0,True
+reach fit prefix Structural fixed_upper,2025-05-01,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural fixed_upper,2025-05-01,5,900000,1,1,0.0,True
+reach fit prefix Structural moving_lower,2025-05-01,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural moving_lower,2025-05-01,5,900000,1,1,0.0,True
+reach fit prefix Structural moving_lower_conditional,2025-05-01,5,900000,5,5,0.0,True
+reach fit future-label mutation Structural moving_lower_conditional,2025-05-01,5,900000,5,5,0.0,True
+reach fit prefix Structural moving_lower_counts,2025-05-01,5,900000,5,5,0.0,True
+reach fit future-label mutation Structural moving_lower_counts,2025-05-01,5,900000,5,5,0.0,True
+reach fit prefix Structural moving_upper,2025-05-01,5,900000,1,1,0.0,True
+reach fit future-label mutation Structural moving_upper,2025-05-01,5,900000,1,1,0.0,True
+reach fit prefix Structural moving_upper_conditional,2025-05-01,5,900000,5,5,0.0,True
+reach fit future-label mutation Structural moving_upper_conditional,2025-05-01,5,900000,5,5,0.0,True
+reach fit prefix Structural moving_upper_counts,2025-05-01,5,900000,5,5,0.0,True
+reach fit future-label mutation Structural moving_upper_counts,2025-05-01,5,900000,5,5,0.0,True
+forecast prefix Structural Fixed reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Structural Fixed reach Brownian persistence,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Brownian persistence,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Structural Fixed reach Empirical path law,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Empirical path law,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Structural Terminal zones Earlier base rate,2025-05-01,5,300000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Earlier base rate,2025-05-01,5,300000,700,700,0.0,True
+forecast prefix Structural Terminal zones Brownian persistence,2025-05-01,5,300000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Brownian persistence,2025-05-01,5,300000,700,700,0.0,True
+forecast prefix Structural Terminal zones Empirical path law,2025-05-01,5,300000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Empirical path law,2025-05-01,5,300000,700,700,0.0,True
+forecast prefix Structural Moving reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Moving reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Structural Moving reach Earlier moving-distance law,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Structural Moving reach Earlier moving-distance law,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Structural Fixed reach Earlier base rate,2025-05-01,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Earlier base rate,2025-05-01,5,900000,200,200,0.0,True
+forecast prefix Structural Fixed reach Brownian persistence,2025-05-01,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Brownian persistence,2025-05-01,5,900000,200,200,0.0,True
+forecast prefix Structural Fixed reach Empirical path law,2025-05-01,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Fixed reach Empirical path law,2025-05-01,5,900000,200,200,0.0,True
+forecast prefix Structural Terminal zones Earlier base rate,2025-05-01,5,900000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Earlier base rate,2025-05-01,5,900000,700,700,0.0,True
+forecast prefix Structural Terminal zones Brownian persistence,2025-05-01,5,900000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Brownian persistence,2025-05-01,5,900000,700,700,0.0,True
+forecast prefix Structural Terminal zones Empirical path law,2025-05-01,5,900000,700,700,0.0,True
+forecast future-label mutation Structural Terminal zones Empirical path law,2025-05-01,5,900000,700,700,0.0,True
+forecast prefix Structural Moving reach Earlier base rate,2025-05-01,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Moving reach Earlier base rate,2025-05-01,5,900000,200,200,0.0,True
+forecast prefix Structural Moving reach Earlier moving-distance law,2025-05-01,5,900000,200,200,0.0,True
+forecast future-label mutation Structural Moving reach Earlier moving-distance law,2025-05-01,5,900000,200,200,0.0,True
+competing fit prefix Structural base,2025-05-01,5,300000,3,3,0.0,True
+competing fit future-label mutation Structural base,2025-05-01,5,300000,3,3,0.0,True
+competing fit prefix Structural n,2025-05-01,5,300000,1,1,0.0,True
+competing fit future-label mutation Structural n,2025-05-01,5,300000,1,1,0.0,True
+"competing fit prefix Structural ('1+', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1+', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('1+', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1+', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('1-', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1-', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('1-', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1-', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('2+', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2+', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('2+', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2+', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('2-', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2-', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Structural ('2-', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2-', 1)",2025-05-01,5,300000,3,3,0.0,True
+competing fit prefix Structural base,2025-05-01,5,900000,3,3,0.0,True
+competing fit future-label mutation Structural base,2025-05-01,5,900000,3,3,0.0,True
+competing fit prefix Structural n,2025-05-01,5,900000,1,1,0.0,True
+competing fit future-label mutation Structural n,2025-05-01,5,900000,1,1,0.0,True
+"competing fit prefix Structural ('1+', -1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1+', -1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('1+', 1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1+', 1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('1-', -1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1-', -1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('1-', 1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('1-', 1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('2+', -1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2+', -1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('2+', 1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2+', 1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('2-', -1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2-', -1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit prefix Structural ('2-', 1)",2025-05-01,5,900000,3,3,0.0,True
+"competing fit future-label mutation Structural ('2-', 1)",2025-05-01,5,900000,3,3,0.0,True
+competing forecast prefix Structural Earlier base rate,2025-05-01,5,300000,288,288,0.0,True
+competing forecast future-label mutation Structural Earlier base rate,2025-05-01,5,300000,288,288,0.0,True
+competing forecast prefix Structural Earlier contact law,2025-05-01,5,300000,288,288,0.0,True
+competing forecast future-label mutation Structural Earlier contact law,2025-05-01,5,300000,288,288,0.0,True
+competing forecast prefix Structural Earlier base rate,2025-05-01,5,900000,288,288,0.0,True
+competing forecast future-label mutation Structural Earlier base rate,2025-05-01,5,900000,288,288,0.0,True
+competing forecast prefix Structural Earlier contact law,2025-05-01,5,900000,288,288,0.0,True
+competing forecast future-label mutation Structural Earlier contact law,2025-05-01,5,900000,288,288,0.0,True
+reach fit prefix Local Gaussian minimum,2025-04-03,5,60000,62990,62990,0.0,True
+reach fit future-label mutation Local Gaussian minimum,2025-04-03,5,60000,62990,62990,0.0,True
+reach fit prefix Local Gaussian maximum,2025-04-03,5,60000,62990,62990,0.0,True
+reach fit future-label mutation Local Gaussian maximum,2025-04-03,5,60000,62990,62990,0.0,True
+reach fit prefix Local Gaussian terminal,2025-04-03,5,60000,62990,62990,0.0,True
+reach fit future-label mutation Local Gaussian terminal,2025-04-03,5,60000,62990,62990,0.0,True
+reach fit prefix Local Gaussian n,2025-04-03,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian n,2025-04-03,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian zone,2025-04-03,5,60000,7,7,0.0,True
+reach fit future-label mutation Local Gaussian zone,2025-04-03,5,60000,7,7,0.0,True
+reach fit prefix Local Gaussian fixed_lower,2025-04-03,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian fixed_lower,2025-04-03,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian fixed_upper,2025-04-03,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian fixed_upper,2025-04-03,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_lower,2025-04-03,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower,2025-04-03,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_lower_conditional,2025-04-03,5,60000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower_conditional,2025-04-03,5,60000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_lower_counts,2025-04-03,5,60000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower_counts,2025-04-03,5,60000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_upper,2025-04-03,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper,2025-04-03,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_upper_conditional,2025-04-03,5,60000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper_conditional,2025-04-03,5,60000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_upper_counts,2025-04-03,5,60000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper_counts,2025-04-03,5,60000,5,5,0.0,True
+reach fit prefix Local Gaussian minimum,2025-04-03,5,300000,62990,62990,0.0,True
+reach fit future-label mutation Local Gaussian minimum,2025-04-03,5,300000,62990,62990,0.0,True
+reach fit prefix Local Gaussian maximum,2025-04-03,5,300000,62990,62990,0.0,True
+reach fit future-label mutation Local Gaussian maximum,2025-04-03,5,300000,62990,62990,0.0,True
+reach fit prefix Local Gaussian terminal,2025-04-03,5,300000,62990,62990,0.0,True
+reach fit future-label mutation Local Gaussian terminal,2025-04-03,5,300000,62990,62990,0.0,True
+reach fit prefix Local Gaussian n,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian n,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian zone,2025-04-03,5,300000,7,7,0.0,True
+reach fit future-label mutation Local Gaussian zone,2025-04-03,5,300000,7,7,0.0,True
+reach fit prefix Local Gaussian fixed_lower,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian fixed_lower,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian fixed_upper,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian fixed_upper,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_lower,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_lower_conditional,2025-04-03,5,300000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower_conditional,2025-04-03,5,300000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_lower_counts,2025-04-03,5,300000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower_counts,2025-04-03,5,300000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_upper,2025-04-03,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper,2025-04-03,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_upper_conditional,2025-04-03,5,300000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper_conditional,2025-04-03,5,300000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_upper_counts,2025-04-03,5,300000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper_counts,2025-04-03,5,300000,5,5,0.0,True
+forecast prefix Local Gaussian Fixed reach Earlier base rate,2025-04-03,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Earlier base rate,2025-04-03,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Brownian persistence,2025-04-03,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Brownian persistence,2025-04-03,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Empirical path law,2025-04-03,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Empirical path law,2025-04-03,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Terminal zones Earlier base rate,2025-04-03,5,60000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Earlier base rate,2025-04-03,5,60000,700,700,0.0,True
+forecast prefix Local Gaussian Terminal zones Brownian persistence,2025-04-03,5,60000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Brownian persistence,2025-04-03,5,60000,700,700,0.0,True
+forecast prefix Local Gaussian Terminal zones Empirical path law,2025-04-03,5,60000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Empirical path law,2025-04-03,5,60000,700,700,0.0,True
+forecast prefix Local Gaussian Moving reach Earlier base rate,2025-04-03,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Moving reach Earlier base rate,2025-04-03,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Moving reach Earlier moving-distance law,2025-04-03,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Moving reach Earlier moving-distance law,2025-04-03,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Earlier base rate,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Earlier base rate,2025-04-03,5,300000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Brownian persistence,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Brownian persistence,2025-04-03,5,300000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Empirical path law,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Empirical path law,2025-04-03,5,300000,200,200,0.0,True
+forecast prefix Local Gaussian Terminal zones Earlier base rate,2025-04-03,5,300000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Earlier base rate,2025-04-03,5,300000,700,700,0.0,True
+forecast prefix Local Gaussian Terminal zones Brownian persistence,2025-04-03,5,300000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Brownian persistence,2025-04-03,5,300000,700,700,0.0,True
+forecast prefix Local Gaussian Terminal zones Empirical path law,2025-04-03,5,300000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Empirical path law,2025-04-03,5,300000,700,700,0.0,True
+forecast prefix Local Gaussian Moving reach Earlier base rate,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Moving reach Earlier base rate,2025-04-03,5,300000,200,200,0.0,True
+forecast prefix Local Gaussian Moving reach Earlier moving-distance law,2025-04-03,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Moving reach Earlier moving-distance law,2025-04-03,5,300000,200,200,0.0,True
+competing fit prefix Local Gaussian base,2025-04-03,5,60000,3,3,0.0,True
+competing fit future-label mutation Local Gaussian base,2025-04-03,5,60000,3,3,0.0,True
+competing fit prefix Local Gaussian n,2025-04-03,5,60000,1,1,0.0,True
+competing fit future-label mutation Local Gaussian n,2025-04-03,5,60000,1,1,0.0,True
+"competing fit prefix Local Gaussian ('q0.05', -1)",2025-04-03,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.05', -1)",2025-04-03,5,60000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.05', 1)",2025-04-03,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.05', 1)",2025-04-03,5,60000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.95', -1)",2025-04-03,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.95', -1)",2025-04-03,5,60000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.95', 1)",2025-04-03,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.95', 1)",2025-04-03,5,60000,3,3,0.0,True
+competing fit prefix Local Gaussian base,2025-04-03,5,300000,3,3,0.0,True
+competing fit future-label mutation Local Gaussian base,2025-04-03,5,300000,3,3,0.0,True
+competing fit prefix Local Gaussian n,2025-04-03,5,300000,1,1,0.0,True
+competing fit future-label mutation Local Gaussian n,2025-04-03,5,300000,1,1,0.0,True
+"competing fit prefix Local Gaussian ('q0.05', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.05', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.05', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.05', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.95', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.95', -1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.95', 1)",2025-04-03,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.95', 1)",2025-04-03,5,300000,3,3,0.0,True
+competing forecast prefix Local Gaussian Earlier base rate,2025-04-03,5,60000,300,300,0.0,True
+competing forecast future-label mutation Local Gaussian Earlier base rate,2025-04-03,5,60000,300,300,0.0,True
+competing forecast prefix Local Gaussian Earlier contact law,2025-04-03,5,60000,300,300,0.0,True
+competing forecast future-label mutation Local Gaussian Earlier contact law,2025-04-03,5,60000,300,300,0.0,True
+competing forecast prefix Local Gaussian Earlier base rate,2025-04-03,5,300000,300,300,0.0,True
+competing forecast future-label mutation Local Gaussian Earlier base rate,2025-04-03,5,300000,300,300,0.0,True
+competing forecast prefix Local Gaussian Earlier contact law,2025-04-03,5,300000,300,300,0.0,True
+competing forecast future-label mutation Local Gaussian Earlier contact law,2025-04-03,5,300000,300,300,0.0,True
+reach fit prefix Local Gaussian minimum,2025-05-01,5,60000,82934,82934,0.0,True
+reach fit future-label mutation Local Gaussian minimum,2025-05-01,5,60000,82934,82934,0.0,True
+reach fit prefix Local Gaussian maximum,2025-05-01,5,60000,82934,82934,0.0,True
+reach fit future-label mutation Local Gaussian maximum,2025-05-01,5,60000,82934,82934,0.0,True
+reach fit prefix Local Gaussian terminal,2025-05-01,5,60000,82934,82934,0.0,True
+reach fit future-label mutation Local Gaussian terminal,2025-05-01,5,60000,82934,82934,0.0,True
+reach fit prefix Local Gaussian n,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian n,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian zone,2025-05-01,5,60000,7,7,0.0,True
+reach fit future-label mutation Local Gaussian zone,2025-05-01,5,60000,7,7,0.0,True
+reach fit prefix Local Gaussian fixed_lower,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian fixed_lower,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian fixed_upper,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian fixed_upper,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_lower,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_lower_conditional,2025-05-01,5,60000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower_conditional,2025-05-01,5,60000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_lower_counts,2025-05-01,5,60000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower_counts,2025-05-01,5,60000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_upper,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_upper_conditional,2025-05-01,5,60000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper_conditional,2025-05-01,5,60000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_upper_counts,2025-05-01,5,60000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper_counts,2025-05-01,5,60000,5,5,0.0,True
+reach fit prefix Local Gaussian minimum,2025-05-01,5,300000,82934,82934,0.0,True
+reach fit future-label mutation Local Gaussian minimum,2025-05-01,5,300000,82934,82934,0.0,True
+reach fit prefix Local Gaussian maximum,2025-05-01,5,300000,82934,82934,0.0,True
+reach fit future-label mutation Local Gaussian maximum,2025-05-01,5,300000,82934,82934,0.0,True
+reach fit prefix Local Gaussian terminal,2025-05-01,5,300000,82934,82934,0.0,True
+reach fit future-label mutation Local Gaussian terminal,2025-05-01,5,300000,82934,82934,0.0,True
+reach fit prefix Local Gaussian n,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian n,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian zone,2025-05-01,5,300000,7,7,0.0,True
+reach fit future-label mutation Local Gaussian zone,2025-05-01,5,300000,7,7,0.0,True
+reach fit prefix Local Gaussian fixed_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian fixed_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian fixed_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian fixed_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_lower_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_lower_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_lower_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local Gaussian moving_upper_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Local Gaussian moving_upper_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Local Gaussian moving_upper_counts,2025-05-01,5,300000,5,5,0.0,True
+forecast prefix Local Gaussian Fixed reach Earlier base rate,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Earlier base rate,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Brownian persistence,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Brownian persistence,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Empirical path law,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Empirical path law,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Terminal zones Earlier base rate,2025-05-01,5,60000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Earlier base rate,2025-05-01,5,60000,700,700,0.0,True
+forecast prefix Local Gaussian Terminal zones Brownian persistence,2025-05-01,5,60000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Brownian persistence,2025-05-01,5,60000,700,700,0.0,True
+forecast prefix Local Gaussian Terminal zones Empirical path law,2025-05-01,5,60000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Empirical path law,2025-05-01,5,60000,700,700,0.0,True
+forecast prefix Local Gaussian Moving reach Earlier base rate,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Moving reach Earlier base rate,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Moving reach Earlier moving-distance law,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Moving reach Earlier moving-distance law,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Brownian persistence,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Brownian persistence,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Local Gaussian Fixed reach Empirical path law,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Fixed reach Empirical path law,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Local Gaussian Terminal zones Earlier base rate,2025-05-01,5,300000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Earlier base rate,2025-05-01,5,300000,700,700,0.0,True
+forecast prefix Local Gaussian Terminal zones Brownian persistence,2025-05-01,5,300000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Brownian persistence,2025-05-01,5,300000,700,700,0.0,True
+forecast prefix Local Gaussian Terminal zones Empirical path law,2025-05-01,5,300000,700,700,0.0,True
+forecast future-label mutation Local Gaussian Terminal zones Empirical path law,2025-05-01,5,300000,700,700,0.0,True
+forecast prefix Local Gaussian Moving reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Moving reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Local Gaussian Moving reach Earlier moving-distance law,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local Gaussian Moving reach Earlier moving-distance law,2025-05-01,5,300000,200,200,0.0,True
+competing fit prefix Local Gaussian base,2025-05-01,5,60000,3,3,0.0,True
+competing fit future-label mutation Local Gaussian base,2025-05-01,5,60000,3,3,0.0,True
+competing fit prefix Local Gaussian n,2025-05-01,5,60000,1,1,0.0,True
+competing fit future-label mutation Local Gaussian n,2025-05-01,5,60000,1,1,0.0,True
+"competing fit prefix Local Gaussian ('q0.05', -1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.05', -1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.05', 1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.05', 1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.95', -1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.95', -1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.95', 1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.95', 1)",2025-05-01,5,60000,3,3,0.0,True
+competing fit prefix Local Gaussian base,2025-05-01,5,300000,3,3,0.0,True
+competing fit future-label mutation Local Gaussian base,2025-05-01,5,300000,3,3,0.0,True
+competing fit prefix Local Gaussian n,2025-05-01,5,300000,1,1,0.0,True
+competing fit future-label mutation Local Gaussian n,2025-05-01,5,300000,1,1,0.0,True
+"competing fit prefix Local Gaussian ('q0.05', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.05', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.05', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.05', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.95', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.95', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Local Gaussian ('q0.95', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local Gaussian ('q0.95', 1)",2025-05-01,5,300000,3,3,0.0,True
+competing forecast prefix Local Gaussian Earlier base rate,2025-05-01,5,60000,300,300,0.0,True
+competing forecast future-label mutation Local Gaussian Earlier base rate,2025-05-01,5,60000,300,300,0.0,True
+competing forecast prefix Local Gaussian Earlier contact law,2025-05-01,5,60000,300,300,0.0,True
+competing forecast future-label mutation Local Gaussian Earlier contact law,2025-05-01,5,60000,300,300,0.0,True
+competing forecast prefix Local Gaussian Earlier base rate,2025-05-01,5,300000,300,300,0.0,True
+competing forecast future-label mutation Local Gaussian Earlier base rate,2025-05-01,5,300000,300,300,0.0,True
+competing forecast prefix Local Gaussian Earlier contact law,2025-05-01,5,300000,300,300,0.0,True
+competing forecast future-label mutation Local Gaussian Earlier contact law,2025-05-01,5,300000,300,300,0.0,True
+reach fit prefix Local empirical minimum,2025-05-01,5,60000,19943,19943,0.0,True
+reach fit future-label mutation Local empirical minimum,2025-05-01,5,60000,19943,19943,0.0,True
+reach fit prefix Local empirical maximum,2025-05-01,5,60000,19943,19943,0.0,True
+reach fit future-label mutation Local empirical maximum,2025-05-01,5,60000,19943,19943,0.0,True
+reach fit prefix Local empirical terminal,2025-05-01,5,60000,19943,19943,0.0,True
+reach fit future-label mutation Local empirical terminal,2025-05-01,5,60000,19943,19943,0.0,True
+reach fit prefix Local empirical n,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical n,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local empirical zone,2025-05-01,5,60000,7,7,0.0,True
+reach fit future-label mutation Local empirical zone,2025-05-01,5,60000,7,7,0.0,True
+reach fit prefix Local empirical fixed_lower,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical fixed_lower,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local empirical fixed_upper,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical fixed_upper,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local empirical moving_lower,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical moving_lower,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local empirical moving_lower_conditional,2025-05-01,5,60000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_lower_conditional,2025-05-01,5,60000,5,5,0.0,True
+reach fit prefix Local empirical moving_lower_counts,2025-05-01,5,60000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_lower_counts,2025-05-01,5,60000,5,5,0.0,True
+reach fit prefix Local empirical moving_upper,2025-05-01,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical moving_upper,2025-05-01,5,60000,1,1,0.0,True
+reach fit prefix Local empirical moving_upper_conditional,2025-05-01,5,60000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_upper_conditional,2025-05-01,5,60000,5,5,0.0,True
+reach fit prefix Local empirical moving_upper_counts,2025-05-01,5,60000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_upper_counts,2025-05-01,5,60000,5,5,0.0,True
+reach fit prefix Local empirical minimum,2025-05-01,5,300000,19943,19943,0.0,True
+reach fit future-label mutation Local empirical minimum,2025-05-01,5,300000,19943,19943,0.0,True
+reach fit prefix Local empirical maximum,2025-05-01,5,300000,19943,19943,0.0,True
+reach fit future-label mutation Local empirical maximum,2025-05-01,5,300000,19943,19943,0.0,True
+reach fit prefix Local empirical terminal,2025-05-01,5,300000,19943,19943,0.0,True
+reach fit future-label mutation Local empirical terminal,2025-05-01,5,300000,19943,19943,0.0,True
+reach fit prefix Local empirical n,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical n,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local empirical zone,2025-05-01,5,300000,7,7,0.0,True
+reach fit future-label mutation Local empirical zone,2025-05-01,5,300000,7,7,0.0,True
+reach fit prefix Local empirical fixed_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical fixed_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local empirical fixed_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical fixed_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local empirical moving_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical moving_lower,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local empirical moving_lower_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_lower_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Local empirical moving_lower_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_lower_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Local empirical moving_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical moving_upper,2025-05-01,5,300000,1,1,0.0,True
+reach fit prefix Local empirical moving_upper_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_upper_conditional,2025-05-01,5,300000,5,5,0.0,True
+reach fit prefix Local empirical moving_upper_counts,2025-05-01,5,300000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_upper_counts,2025-05-01,5,300000,5,5,0.0,True
+forecast prefix Local empirical Fixed reach Earlier base rate,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Earlier base rate,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Brownian persistence,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Brownian persistence,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Empirical path law,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Empirical path law,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local empirical Terminal zones Earlier base rate,2025-05-01,5,60000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Earlier base rate,2025-05-01,5,60000,700,700,0.0,True
+forecast prefix Local empirical Terminal zones Brownian persistence,2025-05-01,5,60000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Brownian persistence,2025-05-01,5,60000,700,700,0.0,True
+forecast prefix Local empirical Terminal zones Empirical path law,2025-05-01,5,60000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Empirical path law,2025-05-01,5,60000,700,700,0.0,True
+forecast prefix Local empirical Moving reach Earlier base rate,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Moving reach Earlier base rate,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local empirical Moving reach Earlier moving-distance law,2025-05-01,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Moving reach Earlier moving-distance law,2025-05-01,5,60000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Brownian persistence,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Brownian persistence,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Empirical path law,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Empirical path law,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Local empirical Terminal zones Earlier base rate,2025-05-01,5,300000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Earlier base rate,2025-05-01,5,300000,700,700,0.0,True
+forecast prefix Local empirical Terminal zones Brownian persistence,2025-05-01,5,300000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Brownian persistence,2025-05-01,5,300000,700,700,0.0,True
+forecast prefix Local empirical Terminal zones Empirical path law,2025-05-01,5,300000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Empirical path law,2025-05-01,5,300000,700,700,0.0,True
+forecast prefix Local empirical Moving reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Moving reach Earlier base rate,2025-05-01,5,300000,200,200,0.0,True
+forecast prefix Local empirical Moving reach Earlier moving-distance law,2025-05-01,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Moving reach Earlier moving-distance law,2025-05-01,5,300000,200,200,0.0,True
+competing fit prefix Local empirical base,2025-05-01,5,60000,3,3,0.0,True
+competing fit future-label mutation Local empirical base,2025-05-01,5,60000,3,3,0.0,True
+competing fit prefix Local empirical n,2025-05-01,5,60000,1,1,0.0,True
+competing fit future-label mutation Local empirical n,2025-05-01,5,60000,1,1,0.0,True
+"competing fit prefix Local empirical ('q0.05', -1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.05', -1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.05', 1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.05', 1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.95', -1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.95', -1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.95', 1)",2025-05-01,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.95', 1)",2025-05-01,5,60000,3,3,0.0,True
+competing fit prefix Local empirical base,2025-05-01,5,300000,3,3,0.0,True
+competing fit future-label mutation Local empirical base,2025-05-01,5,300000,3,3,0.0,True
+competing fit prefix Local empirical n,2025-05-01,5,300000,1,1,0.0,True
+competing fit future-label mutation Local empirical n,2025-05-01,5,300000,1,1,0.0,True
+"competing fit prefix Local empirical ('q0.05', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.05', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.05', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.05', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.95', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.95', -1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.95', 1)",2025-05-01,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.95', 1)",2025-05-01,5,300000,3,3,0.0,True
+competing forecast prefix Local empirical Earlier base rate,2025-05-01,5,60000,300,300,0.0,True
+competing forecast future-label mutation Local empirical Earlier base rate,2025-05-01,5,60000,300,300,0.0,True
+competing forecast prefix Local empirical Earlier contact law,2025-05-01,5,60000,300,300,0.0,True
+competing forecast future-label mutation Local empirical Earlier contact law,2025-05-01,5,60000,300,300,0.0,True
+competing forecast prefix Local empirical Earlier base rate,2025-05-01,5,300000,300,300,0.0,True
+competing forecast future-label mutation Local empirical Earlier base rate,2025-05-01,5,300000,300,300,0.0,True
+competing forecast prefix Local empirical Earlier contact law,2025-05-01,5,300000,300,300,0.0,True
+competing forecast future-label mutation Local empirical Earlier contact law,2025-05-01,5,300000,300,300,0.0,True
+reach fit prefix Local empirical minimum,2025-06-02,5,60000,41979,41979,0.0,True
+reach fit future-label mutation Local empirical minimum,2025-06-02,5,60000,41979,41979,0.0,True
+reach fit prefix Local empirical maximum,2025-06-02,5,60000,41979,41979,0.0,True
+reach fit future-label mutation Local empirical maximum,2025-06-02,5,60000,41979,41979,0.0,True
+reach fit prefix Local empirical terminal,2025-06-02,5,60000,41979,41979,0.0,True
+reach fit future-label mutation Local empirical terminal,2025-06-02,5,60000,41979,41979,0.0,True
+reach fit prefix Local empirical n,2025-06-02,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical n,2025-06-02,5,60000,1,1,0.0,True
+reach fit prefix Local empirical zone,2025-06-02,5,60000,7,7,0.0,True
+reach fit future-label mutation Local empirical zone,2025-06-02,5,60000,7,7,0.0,True
+reach fit prefix Local empirical fixed_lower,2025-06-02,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical fixed_lower,2025-06-02,5,60000,1,1,0.0,True
+reach fit prefix Local empirical fixed_upper,2025-06-02,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical fixed_upper,2025-06-02,5,60000,1,1,0.0,True
+reach fit prefix Local empirical moving_lower,2025-06-02,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical moving_lower,2025-06-02,5,60000,1,1,0.0,True
+reach fit prefix Local empirical moving_lower_conditional,2025-06-02,5,60000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_lower_conditional,2025-06-02,5,60000,5,5,0.0,True
+reach fit prefix Local empirical moving_lower_counts,2025-06-02,5,60000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_lower_counts,2025-06-02,5,60000,5,5,0.0,True
+reach fit prefix Local empirical moving_upper,2025-06-02,5,60000,1,1,0.0,True
+reach fit future-label mutation Local empirical moving_upper,2025-06-02,5,60000,1,1,0.0,True
+reach fit prefix Local empirical moving_upper_conditional,2025-06-02,5,60000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_upper_conditional,2025-06-02,5,60000,5,5,0.0,True
+reach fit prefix Local empirical moving_upper_counts,2025-06-02,5,60000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_upper_counts,2025-06-02,5,60000,5,5,0.0,True
+reach fit prefix Local empirical minimum,2025-06-02,5,300000,41979,41979,0.0,True
+reach fit future-label mutation Local empirical minimum,2025-06-02,5,300000,41979,41979,0.0,True
+reach fit prefix Local empirical maximum,2025-06-02,5,300000,41979,41979,0.0,True
+reach fit future-label mutation Local empirical maximum,2025-06-02,5,300000,41979,41979,0.0,True
+reach fit prefix Local empirical terminal,2025-06-02,5,300000,41979,41979,0.0,True
+reach fit future-label mutation Local empirical terminal,2025-06-02,5,300000,41979,41979,0.0,True
+reach fit prefix Local empirical n,2025-06-02,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical n,2025-06-02,5,300000,1,1,0.0,True
+reach fit prefix Local empirical zone,2025-06-02,5,300000,7,7,0.0,True
+reach fit future-label mutation Local empirical zone,2025-06-02,5,300000,7,7,0.0,True
+reach fit prefix Local empirical fixed_lower,2025-06-02,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical fixed_lower,2025-06-02,5,300000,1,1,0.0,True
+reach fit prefix Local empirical fixed_upper,2025-06-02,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical fixed_upper,2025-06-02,5,300000,1,1,0.0,True
+reach fit prefix Local empirical moving_lower,2025-06-02,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical moving_lower,2025-06-02,5,300000,1,1,0.0,True
+reach fit prefix Local empirical moving_lower_conditional,2025-06-02,5,300000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_lower_conditional,2025-06-02,5,300000,5,5,0.0,True
+reach fit prefix Local empirical moving_lower_counts,2025-06-02,5,300000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_lower_counts,2025-06-02,5,300000,5,5,0.0,True
+reach fit prefix Local empirical moving_upper,2025-06-02,5,300000,1,1,0.0,True
+reach fit future-label mutation Local empirical moving_upper,2025-06-02,5,300000,1,1,0.0,True
+reach fit prefix Local empirical moving_upper_conditional,2025-06-02,5,300000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_upper_conditional,2025-06-02,5,300000,5,5,0.0,True
+reach fit prefix Local empirical moving_upper_counts,2025-06-02,5,300000,5,5,0.0,True
+reach fit future-label mutation Local empirical moving_upper_counts,2025-06-02,5,300000,5,5,0.0,True
+forecast prefix Local empirical Fixed reach Earlier base rate,2025-06-02,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Earlier base rate,2025-06-02,5,60000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Brownian persistence,2025-06-02,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Brownian persistence,2025-06-02,5,60000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Empirical path law,2025-06-02,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Empirical path law,2025-06-02,5,60000,200,200,0.0,True
+forecast prefix Local empirical Terminal zones Earlier base rate,2025-06-02,5,60000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Earlier base rate,2025-06-02,5,60000,700,700,0.0,True
+forecast prefix Local empirical Terminal zones Brownian persistence,2025-06-02,5,60000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Brownian persistence,2025-06-02,5,60000,700,700,0.0,True
+forecast prefix Local empirical Terminal zones Empirical path law,2025-06-02,5,60000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Empirical path law,2025-06-02,5,60000,700,700,0.0,True
+forecast prefix Local empirical Moving reach Earlier base rate,2025-06-02,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Moving reach Earlier base rate,2025-06-02,5,60000,200,200,0.0,True
+forecast prefix Local empirical Moving reach Earlier moving-distance law,2025-06-02,5,60000,200,200,0.0,True
+forecast future-label mutation Local empirical Moving reach Earlier moving-distance law,2025-06-02,5,60000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Earlier base rate,2025-06-02,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Earlier base rate,2025-06-02,5,300000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Brownian persistence,2025-06-02,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Brownian persistence,2025-06-02,5,300000,200,200,0.0,True
+forecast prefix Local empirical Fixed reach Empirical path law,2025-06-02,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Fixed reach Empirical path law,2025-06-02,5,300000,200,200,0.0,True
+forecast prefix Local empirical Terminal zones Earlier base rate,2025-06-02,5,300000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Earlier base rate,2025-06-02,5,300000,700,700,0.0,True
+forecast prefix Local empirical Terminal zones Brownian persistence,2025-06-02,5,300000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Brownian persistence,2025-06-02,5,300000,700,700,0.0,True
+forecast prefix Local empirical Terminal zones Empirical path law,2025-06-02,5,300000,700,700,0.0,True
+forecast future-label mutation Local empirical Terminal zones Empirical path law,2025-06-02,5,300000,700,700,0.0,True
+forecast prefix Local empirical Moving reach Earlier base rate,2025-06-02,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Moving reach Earlier base rate,2025-06-02,5,300000,200,200,0.0,True
+forecast prefix Local empirical Moving reach Earlier moving-distance law,2025-06-02,5,300000,200,200,0.0,True
+forecast future-label mutation Local empirical Moving reach Earlier moving-distance law,2025-06-02,5,300000,200,200,0.0,True
+competing fit prefix Local empirical base,2025-06-02,5,60000,3,3,0.0,True
+competing fit future-label mutation Local empirical base,2025-06-02,5,60000,3,3,0.0,True
+competing fit prefix Local empirical n,2025-06-02,5,60000,1,1,0.0,True
+competing fit future-label mutation Local empirical n,2025-06-02,5,60000,1,1,0.0,True
+"competing fit prefix Local empirical ('q0.05', -1)",2025-06-02,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.05', -1)",2025-06-02,5,60000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.05', 1)",2025-06-02,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.05', 1)",2025-06-02,5,60000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.95', -1)",2025-06-02,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.95', -1)",2025-06-02,5,60000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.95', 1)",2025-06-02,5,60000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.95', 1)",2025-06-02,5,60000,3,3,0.0,True
+competing fit prefix Local empirical base,2025-06-02,5,300000,3,3,0.0,True
+competing fit future-label mutation Local empirical base,2025-06-02,5,300000,3,3,0.0,True
+competing fit prefix Local empirical n,2025-06-02,5,300000,1,1,0.0,True
+competing fit future-label mutation Local empirical n,2025-06-02,5,300000,1,1,0.0,True
+"competing fit prefix Local empirical ('q0.05', -1)",2025-06-02,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.05', -1)",2025-06-02,5,300000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.05', 1)",2025-06-02,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.05', 1)",2025-06-02,5,300000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.95', -1)",2025-06-02,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.95', -1)",2025-06-02,5,300000,3,3,0.0,True
+"competing fit prefix Local empirical ('q0.95', 1)",2025-06-02,5,300000,3,3,0.0,True
+"competing fit future-label mutation Local empirical ('q0.95', 1)",2025-06-02,5,300000,3,3,0.0,True
+competing forecast prefix Local empirical Earlier base rate,2025-06-02,5,60000,300,300,0.0,True
+competing forecast future-label mutation Local empirical Earlier base rate,2025-06-02,5,60000,300,300,0.0,True
+competing forecast prefix Local empirical Earlier contact law,2025-06-02,5,60000,300,300,0.0,True
+competing forecast future-label mutation Local empirical Earlier contact law,2025-06-02,5,60000,300,300,0.0,True
+competing forecast prefix Local empirical Earlier base rate,2025-06-02,5,300000,300,300,0.0,True
+competing forecast future-label mutation Local empirical Earlier base rate,2025-06-02,5,300000,300,300,0.0,True
+competing forecast prefix Local empirical Earlier contact law,2025-06-02,5,300000,300,300,0.0,True
+competing forecast future-label mutation Local empirical Earlier contact law,2025-06-02,5,300000,300,300,0.0,True

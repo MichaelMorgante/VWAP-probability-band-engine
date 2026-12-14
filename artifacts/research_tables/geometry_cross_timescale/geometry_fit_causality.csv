@@ -1,0 +1,381 @@
+test,session_date,age_limit_s,cutoff_ms,compared_values,finite_values,max_abs_difference,passed
+fit prefix base Structural,2025-04-03,5,0,3,3,0.0,True
+fit prefix n Structural,2025-04-03,5,0,1,1,0.0,True
+fit prefix group Structural all scheduled,2025-04-03,5,0,3,3,0.0,True
+fit prefix Structural Price context mu,2025-04-03,5,0,7,7,0.0,True
+fit prefix Structural Price context sd,2025-04-03,5,0,7,7,0.0,True
+fit prefix Structural Price context beta,2025-04-03,5,0,16,16,0.0,True
+fit prefix Structural Price context iterations,2025-04-03,5,0,1,1,0.0,True
+fit prefix Structural Own geometry mu,2025-04-03,5,0,12,12,0.0,True
+fit prefix Structural Own geometry sd,2025-04-03,5,0,12,12,0.0,True
+fit prefix Structural Own geometry beta,2025-04-03,5,0,26,26,0.0,True
+fit prefix Structural Own geometry iterations,2025-04-03,5,0,1,1,0.0,True
+fit prefix Structural Cross geometry mu,2025-04-03,5,0,16,16,0.0,True
+fit prefix Structural Cross geometry sd,2025-04-03,5,0,16,16,0.0,True
+fit prefix Structural Cross geometry beta,2025-04-03,5,0,34,34,0.0,True
+fit prefix Structural Cross geometry iterations,2025-04-03,5,0,1,1,0.0,True
+probabilities prefix Structural Earlier rate,2025-04-03,5,0,300,300,0.0,True
+probabilities prefix Structural Price context,2025-04-03,5,0,300,300,0.0,True
+probabilities prefix Structural Own geometry,2025-04-03,5,0,300,300,0.0,True
+probabilities prefix Structural Cross geometry,2025-04-03,5,0,300,300,0.0,True
+fit future features and labels base Structural,2025-04-03,5,0,3,3,0.0,True
+fit future features and labels n Structural,2025-04-03,5,0,1,1,0.0,True
+fit future features and labels group Structural all scheduled,2025-04-03,5,0,3,3,0.0,True
+fit future features and labels Structural Price context mu,2025-04-03,5,0,7,7,0.0,True
+fit future features and labels Structural Price context sd,2025-04-03,5,0,7,7,0.0,True
+fit future features and labels Structural Price context beta,2025-04-03,5,0,16,16,0.0,True
+fit future features and labels Structural Price context iterations,2025-04-03,5,0,1,1,0.0,True
+fit future features and labels Structural Own geometry mu,2025-04-03,5,0,12,12,0.0,True
+fit future features and labels Structural Own geometry sd,2025-04-03,5,0,12,12,0.0,True
+fit future features and labels Structural Own geometry beta,2025-04-03,5,0,26,26,0.0,True
+fit future features and labels Structural Own geometry iterations,2025-04-03,5,0,1,1,0.0,True
+fit future features and labels Structural Cross geometry mu,2025-04-03,5,0,16,16,0.0,True
+fit future features and labels Structural Cross geometry sd,2025-04-03,5,0,16,16,0.0,True
+fit future features and labels Structural Cross geometry beta,2025-04-03,5,0,34,34,0.0,True
+fit future features and labels Structural Cross geometry iterations,2025-04-03,5,0,1,1,0.0,True
+probabilities future features and labels Structural Earlier rate,2025-04-03,5,0,300,300,0.0,True
+probabilities future features and labels Structural Price context,2025-04-03,5,0,300,300,0.0,True
+probabilities future features and labels Structural Own geometry,2025-04-03,5,0,300,300,0.0,True
+probabilities future features and labels Structural Cross geometry,2025-04-03,5,0,300,300,0.0,True
+fit prefix base Structural,2025-05-01,5,0,3,3,0.0,True
+fit prefix n Structural,2025-05-01,5,0,1,1,0.0,True
+fit prefix group Structural all scheduled,2025-05-01,5,0,3,3,0.0,True
+fit prefix Structural Price context mu,2025-05-01,5,0,7,7,0.0,True
+fit prefix Structural Price context sd,2025-05-01,5,0,7,7,0.0,True
+fit prefix Structural Price context beta,2025-05-01,5,0,16,16,0.0,True
+fit prefix Structural Price context iterations,2025-05-01,5,0,1,1,0.0,True
+fit prefix Structural Own geometry mu,2025-05-01,5,0,12,12,0.0,True
+fit prefix Structural Own geometry sd,2025-05-01,5,0,12,12,0.0,True
+fit prefix Structural Own geometry beta,2025-05-01,5,0,26,26,0.0,True
+fit prefix Structural Own geometry iterations,2025-05-01,5,0,1,1,0.0,True
+fit prefix Structural Cross geometry mu,2025-05-01,5,0,16,16,0.0,True
+fit prefix Structural Cross geometry sd,2025-05-01,5,0,16,16,0.0,True
+fit prefix Structural Cross geometry beta,2025-05-01,5,0,34,34,0.0,True
+fit prefix Structural Cross geometry iterations,2025-05-01,5,0,1,1,0.0,True
+probabilities prefix Structural Earlier rate,2025-05-01,5,0,300,300,0.0,True
+probabilities prefix Structural Price context,2025-05-01,5,0,300,300,0.0,True
+probabilities prefix Structural Own geometry,2025-05-01,5,0,300,300,0.0,True
+probabilities prefix Structural Cross geometry,2025-05-01,5,0,300,300,0.0,True
+fit future features and labels base Structural,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels n Structural,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels group Structural all scheduled,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels Structural Price context mu,2025-05-01,5,0,7,7,0.0,True
+fit future features and labels Structural Price context sd,2025-05-01,5,0,7,7,0.0,True
+fit future features and labels Structural Price context beta,2025-05-01,5,0,16,16,0.0,True
+fit future features and labels Structural Price context iterations,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels Structural Own geometry mu,2025-05-01,5,0,12,12,0.0,True
+fit future features and labels Structural Own geometry sd,2025-05-01,5,0,12,12,0.0,True
+fit future features and labels Structural Own geometry beta,2025-05-01,5,0,26,26,0.0,True
+fit future features and labels Structural Own geometry iterations,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels Structural Cross geometry mu,2025-05-01,5,0,16,16,0.0,True
+fit future features and labels Structural Cross geometry sd,2025-05-01,5,0,16,16,0.0,True
+fit future features and labels Structural Cross geometry beta,2025-05-01,5,0,34,34,0.0,True
+fit future features and labels Structural Cross geometry iterations,2025-05-01,5,0,1,1,0.0,True
+probabilities future features and labels Structural Earlier rate,2025-05-01,5,0,300,300,0.0,True
+probabilities future features and labels Structural Price context,2025-05-01,5,0,300,300,0.0,True
+probabilities future features and labels Structural Own geometry,2025-05-01,5,0,300,300,0.0,True
+probabilities future features and labels Structural Cross geometry,2025-05-01,5,0,300,300,0.0,True
+composed forecast prefix Structural Earlier rate,2025-07-09,5,18000000,534,534,0.0,True
+composed forecast prefix Structural Price context,2025-07-09,5,18000000,534,534,0.0,True
+composed forecast prefix Structural Own geometry,2025-07-09,5,18000000,534,534,0.0,True
+composed forecast prefix Structural Cross geometry,2025-07-09,5,18000000,534,534,0.0,True
+composed forecast future raw and OHLC mutation Structural Earlier rate,2025-07-09,5,18000000,534,534,0.0,True
+composed forecast future raw and OHLC mutation Structural Price context,2025-07-09,5,18000000,534,534,0.0,True
+composed forecast future raw and OHLC mutation Structural Own geometry,2025-07-09,5,18000000,534,534,0.0,True
+composed forecast future raw and OHLC mutation Structural Cross geometry,2025-07-09,5,18000000,534,534,0.0,True
+composed forecast prefix Structural Earlier rate,2025-07-09,2,18000000,279,279,0.0,True
+composed forecast prefix Structural Price context,2025-07-09,2,18000000,279,279,0.0,True
+composed forecast prefix Structural Own geometry,2025-07-09,2,18000000,279,279,0.0,True
+composed forecast prefix Structural Cross geometry,2025-07-09,2,18000000,279,279,0.0,True
+composed forecast future raw and OHLC mutation Structural Earlier rate,2025-07-09,2,18000000,279,279,0.0,True
+composed forecast future raw and OHLC mutation Structural Price context,2025-07-09,2,18000000,279,279,0.0,True
+composed forecast future raw and OHLC mutation Structural Own geometry,2025-07-09,2,18000000,279,279,0.0,True
+composed forecast future raw and OHLC mutation Structural Cross geometry,2025-07-09,2,18000000,279,279,0.0,True
+fit prefix base Local Gaussian,2025-04-03,5,0,3,3,0.0,True
+fit prefix n Local Gaussian,2025-04-03,5,0,1,1,0.0,True
+fit prefix group Local Gaussian all scheduled,2025-04-03,5,0,3,3,0.0,True
+fit prefix Local Gaussian Price context mu,2025-04-03,5,0,7,7,0.0,True
+fit prefix Local Gaussian Price context sd,2025-04-03,5,0,7,7,0.0,True
+fit prefix Local Gaussian Price context beta,2025-04-03,5,0,16,16,0.0,True
+fit prefix Local Gaussian Price context iterations,2025-04-03,5,0,1,1,0.0,True
+fit prefix Local Gaussian Own geometry mu,2025-04-03,5,0,12,12,0.0,True
+fit prefix Local Gaussian Own geometry sd,2025-04-03,5,0,12,12,0.0,True
+fit prefix Local Gaussian Own geometry beta,2025-04-03,5,0,26,26,0.0,True
+fit prefix Local Gaussian Own geometry iterations,2025-04-03,5,0,1,1,0.0,True
+fit prefix Local Gaussian Cross geometry mu,2025-04-03,5,0,16,16,0.0,True
+fit prefix Local Gaussian Cross geometry sd,2025-04-03,5,0,16,16,0.0,True
+fit prefix Local Gaussian Cross geometry beta,2025-04-03,5,0,34,34,0.0,True
+fit prefix Local Gaussian Cross geometry iterations,2025-04-03,5,0,1,1,0.0,True
+probabilities prefix Local Gaussian Earlier rate,2025-04-03,5,0,300,300,0.0,True
+probabilities prefix Local Gaussian Price context,2025-04-03,5,0,300,300,0.0,True
+probabilities prefix Local Gaussian Own geometry,2025-04-03,5,0,300,300,0.0,True
+probabilities prefix Local Gaussian Cross geometry,2025-04-03,5,0,300,300,0.0,True
+fit future features and labels base Local Gaussian,2025-04-03,5,0,3,3,0.0,True
+fit future features and labels n Local Gaussian,2025-04-03,5,0,1,1,0.0,True
+fit future features and labels group Local Gaussian all scheduled,2025-04-03,5,0,3,3,0.0,True
+fit future features and labels Local Gaussian Price context mu,2025-04-03,5,0,7,7,0.0,True
+fit future features and labels Local Gaussian Price context sd,2025-04-03,5,0,7,7,0.0,True
+fit future features and labels Local Gaussian Price context beta,2025-04-03,5,0,16,16,0.0,True
+fit future features and labels Local Gaussian Price context iterations,2025-04-03,5,0,1,1,0.0,True
+fit future features and labels Local Gaussian Own geometry mu,2025-04-03,5,0,12,12,0.0,True
+fit future features and labels Local Gaussian Own geometry sd,2025-04-03,5,0,12,12,0.0,True
+fit future features and labels Local Gaussian Own geometry beta,2025-04-03,5,0,26,26,0.0,True
+fit future features and labels Local Gaussian Own geometry iterations,2025-04-03,5,0,1,1,0.0,True
+fit future features and labels Local Gaussian Cross geometry mu,2025-04-03,5,0,16,16,0.0,True
+fit future features and labels Local Gaussian Cross geometry sd,2025-04-03,5,0,16,16,0.0,True
+fit future features and labels Local Gaussian Cross geometry beta,2025-04-03,5,0,34,34,0.0,True
+fit future features and labels Local Gaussian Cross geometry iterations,2025-04-03,5,0,1,1,0.0,True
+probabilities future features and labels Local Gaussian Earlier rate,2025-04-03,5,0,300,300,0.0,True
+probabilities future features and labels Local Gaussian Price context,2025-04-03,5,0,300,300,0.0,True
+probabilities future features and labels Local Gaussian Own geometry,2025-04-03,5,0,300,300,0.0,True
+probabilities future features and labels Local Gaussian Cross geometry,2025-04-03,5,0,300,300,0.0,True
+fit prefix base Local Gaussian,2025-05-01,5,0,3,3,0.0,True
+fit prefix n Local Gaussian,2025-05-01,5,0,1,1,0.0,True
+fit prefix group Local Gaussian all scheduled,2025-05-01,5,0,3,3,0.0,True
+fit prefix Local Gaussian Price context mu,2025-05-01,5,0,7,7,0.0,True
+fit prefix Local Gaussian Price context sd,2025-05-01,5,0,7,7,0.0,True
+fit prefix Local Gaussian Price context beta,2025-05-01,5,0,16,16,0.0,True
+fit prefix Local Gaussian Price context iterations,2025-05-01,5,0,1,1,0.0,True
+fit prefix Local Gaussian Own geometry mu,2025-05-01,5,0,12,12,0.0,True
+fit prefix Local Gaussian Own geometry sd,2025-05-01,5,0,12,12,0.0,True
+fit prefix Local Gaussian Own geometry beta,2025-05-01,5,0,26,26,0.0,True
+fit prefix Local Gaussian Own geometry iterations,2025-05-01,5,0,1,1,0.0,True
+fit prefix Local Gaussian Cross geometry mu,2025-05-01,5,0,16,16,0.0,True
+fit prefix Local Gaussian Cross geometry sd,2025-05-01,5,0,16,16,0.0,True
+fit prefix Local Gaussian Cross geometry beta,2025-05-01,5,0,34,34,0.0,True
+fit prefix Local Gaussian Cross geometry iterations,2025-05-01,5,0,1,1,0.0,True
+probabilities prefix Local Gaussian Earlier rate,2025-05-01,5,0,300,300,0.0,True
+probabilities prefix Local Gaussian Price context,2025-05-01,5,0,300,300,0.0,True
+probabilities prefix Local Gaussian Own geometry,2025-05-01,5,0,300,300,0.0,True
+probabilities prefix Local Gaussian Cross geometry,2025-05-01,5,0,300,300,0.0,True
+fit future features and labels base Local Gaussian,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels n Local Gaussian,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels group Local Gaussian all scheduled,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels Local Gaussian Price context mu,2025-05-01,5,0,7,7,0.0,True
+fit future features and labels Local Gaussian Price context sd,2025-05-01,5,0,7,7,0.0,True
+fit future features and labels Local Gaussian Price context beta,2025-05-01,5,0,16,16,0.0,True
+fit future features and labels Local Gaussian Price context iterations,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels Local Gaussian Own geometry mu,2025-05-01,5,0,12,12,0.0,True
+fit future features and labels Local Gaussian Own geometry sd,2025-05-01,5,0,12,12,0.0,True
+fit future features and labels Local Gaussian Own geometry beta,2025-05-01,5,0,26,26,0.0,True
+fit future features and labels Local Gaussian Own geometry iterations,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels Local Gaussian Cross geometry mu,2025-05-01,5,0,16,16,0.0,True
+fit future features and labels Local Gaussian Cross geometry sd,2025-05-01,5,0,16,16,0.0,True
+fit future features and labels Local Gaussian Cross geometry beta,2025-05-01,5,0,34,34,0.0,True
+fit future features and labels Local Gaussian Cross geometry iterations,2025-05-01,5,0,1,1,0.0,True
+probabilities future features and labels Local Gaussian Earlier rate,2025-05-01,5,0,300,300,0.0,True
+probabilities future features and labels Local Gaussian Price context,2025-05-01,5,0,300,300,0.0,True
+probabilities future features and labels Local Gaussian Own geometry,2025-05-01,5,0,300,300,0.0,True
+probabilities future features and labels Local Gaussian Cross geometry,2025-05-01,5,0,300,300,0.0,True
+composed forecast prefix Local Gaussian Earlier rate,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast prefix Local Gaussian Price context,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast prefix Local Gaussian Own geometry,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast prefix Local Gaussian Cross geometry,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast future raw and OHLC mutation Local Gaussian Earlier rate,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast future raw and OHLC mutation Local Gaussian Price context,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast future raw and OHLC mutation Local Gaussian Own geometry,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast future raw and OHLC mutation Local Gaussian Cross geometry,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast prefix Local Gaussian Earlier rate,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast prefix Local Gaussian Price context,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast prefix Local Gaussian Own geometry,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast prefix Local Gaussian Cross geometry,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast future raw and OHLC mutation Local Gaussian Earlier rate,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast future raw and OHLC mutation Local Gaussian Price context,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast future raw and OHLC mutation Local Gaussian Own geometry,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast future raw and OHLC mutation Local Gaussian Cross geometry,2025-07-09,2,18000000,1125,1125,0.0,True
+fit prefix base Local empirical,2025-05-01,5,0,3,3,0.0,True
+fit prefix n Local empirical,2025-05-01,5,0,1,1,0.0,True
+fit prefix group Local empirical all scheduled,2025-05-01,5,0,3,3,0.0,True
+fit prefix Local empirical Price context mu,2025-05-01,5,0,7,7,0.0,True
+fit prefix Local empirical Price context sd,2025-05-01,5,0,7,7,0.0,True
+fit prefix Local empirical Price context beta,2025-05-01,5,0,16,16,0.0,True
+fit prefix Local empirical Price context iterations,2025-05-01,5,0,1,1,0.0,True
+fit prefix Local empirical Own geometry mu,2025-05-01,5,0,12,12,0.0,True
+fit prefix Local empirical Own geometry sd,2025-05-01,5,0,12,12,0.0,True
+fit prefix Local empirical Own geometry beta,2025-05-01,5,0,26,26,0.0,True
+fit prefix Local empirical Own geometry iterations,2025-05-01,5,0,1,1,0.0,True
+fit prefix Local empirical Cross geometry mu,2025-05-01,5,0,16,16,0.0,True
+fit prefix Local empirical Cross geometry sd,2025-05-01,5,0,16,16,0.0,True
+fit prefix Local empirical Cross geometry beta,2025-05-01,5,0,34,34,0.0,True
+fit prefix Local empirical Cross geometry iterations,2025-05-01,5,0,1,1,0.0,True
+probabilities prefix Local empirical Earlier rate,2025-05-01,5,0,300,300,0.0,True
+probabilities prefix Local empirical Price context,2025-05-01,5,0,300,300,0.0,True
+probabilities prefix Local empirical Own geometry,2025-05-01,5,0,300,300,0.0,True
+probabilities prefix Local empirical Cross geometry,2025-05-01,5,0,300,300,0.0,True
+fit future features and labels base Local empirical,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels n Local empirical,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels group Local empirical all scheduled,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels Local empirical Price context mu,2025-05-01,5,0,7,7,0.0,True
+fit future features and labels Local empirical Price context sd,2025-05-01,5,0,7,7,0.0,True
+fit future features and labels Local empirical Price context beta,2025-05-01,5,0,16,16,0.0,True
+fit future features and labels Local empirical Price context iterations,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels Local empirical Own geometry mu,2025-05-01,5,0,12,12,0.0,True
+fit future features and labels Local empirical Own geometry sd,2025-05-01,5,0,12,12,0.0,True
+fit future features and labels Local empirical Own geometry beta,2025-05-01,5,0,26,26,0.0,True
+fit future features and labels Local empirical Own geometry iterations,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels Local empirical Cross geometry mu,2025-05-01,5,0,16,16,0.0,True
+fit future features and labels Local empirical Cross geometry sd,2025-05-01,5,0,16,16,0.0,True
+fit future features and labels Local empirical Cross geometry beta,2025-05-01,5,0,34,34,0.0,True
+fit future features and labels Local empirical Cross geometry iterations,2025-05-01,5,0,1,1,0.0,True
+probabilities future features and labels Local empirical Earlier rate,2025-05-01,5,0,300,300,0.0,True
+probabilities future features and labels Local empirical Price context,2025-05-01,5,0,300,300,0.0,True
+probabilities future features and labels Local empirical Own geometry,2025-05-01,5,0,300,300,0.0,True
+probabilities future features and labels Local empirical Cross geometry,2025-05-01,5,0,300,300,0.0,True
+fit prefix base Local empirical,2025-06-02,5,0,3,3,0.0,True
+fit prefix n Local empirical,2025-06-02,5,0,1,1,0.0,True
+fit prefix group Local empirical all scheduled,2025-06-02,5,0,3,3,0.0,True
+fit prefix Local empirical Price context mu,2025-06-02,5,0,7,7,0.0,True
+fit prefix Local empirical Price context sd,2025-06-02,5,0,7,7,0.0,True
+fit prefix Local empirical Price context beta,2025-06-02,5,0,16,16,0.0,True
+fit prefix Local empirical Price context iterations,2025-06-02,5,0,1,1,0.0,True
+fit prefix Local empirical Own geometry mu,2025-06-02,5,0,12,12,0.0,True
+fit prefix Local empirical Own geometry sd,2025-06-02,5,0,12,12,0.0,True
+fit prefix Local empirical Own geometry beta,2025-06-02,5,0,26,26,0.0,True
+fit prefix Local empirical Own geometry iterations,2025-06-02,5,0,1,1,0.0,True
+fit prefix Local empirical Cross geometry mu,2025-06-02,5,0,16,16,0.0,True
+fit prefix Local empirical Cross geometry sd,2025-06-02,5,0,16,16,0.0,True
+fit prefix Local empirical Cross geometry beta,2025-06-02,5,0,34,34,0.0,True
+fit prefix Local empirical Cross geometry iterations,2025-06-02,5,0,1,1,0.0,True
+probabilities prefix Local empirical Earlier rate,2025-06-02,5,0,300,300,0.0,True
+probabilities prefix Local empirical Price context,2025-06-02,5,0,300,300,0.0,True
+probabilities prefix Local empirical Own geometry,2025-06-02,5,0,300,300,0.0,True
+probabilities prefix Local empirical Cross geometry,2025-06-02,5,0,300,300,0.0,True
+fit future features and labels base Local empirical,2025-06-02,5,0,3,3,0.0,True
+fit future features and labels n Local empirical,2025-06-02,5,0,1,1,0.0,True
+fit future features and labels group Local empirical all scheduled,2025-06-02,5,0,3,3,0.0,True
+fit future features and labels Local empirical Price context mu,2025-06-02,5,0,7,7,0.0,True
+fit future features and labels Local empirical Price context sd,2025-06-02,5,0,7,7,0.0,True
+fit future features and labels Local empirical Price context beta,2025-06-02,5,0,16,16,0.0,True
+fit future features and labels Local empirical Price context iterations,2025-06-02,5,0,1,1,0.0,True
+fit future features and labels Local empirical Own geometry mu,2025-06-02,5,0,12,12,0.0,True
+fit future features and labels Local empirical Own geometry sd,2025-06-02,5,0,12,12,0.0,True
+fit future features and labels Local empirical Own geometry beta,2025-06-02,5,0,26,26,0.0,True
+fit future features and labels Local empirical Own geometry iterations,2025-06-02,5,0,1,1,0.0,True
+fit future features and labels Local empirical Cross geometry mu,2025-06-02,5,0,16,16,0.0,True
+fit future features and labels Local empirical Cross geometry sd,2025-06-02,5,0,16,16,0.0,True
+fit future features and labels Local empirical Cross geometry beta,2025-06-02,5,0,34,34,0.0,True
+fit future features and labels Local empirical Cross geometry iterations,2025-06-02,5,0,1,1,0.0,True
+probabilities future features and labels Local empirical Earlier rate,2025-06-02,5,0,300,300,0.0,True
+probabilities future features and labels Local empirical Price context,2025-06-02,5,0,300,300,0.0,True
+probabilities future features and labels Local empirical Own geometry,2025-06-02,5,0,300,300,0.0,True
+probabilities future features and labels Local empirical Cross geometry,2025-06-02,5,0,300,300,0.0,True
+composed forecast prefix Local empirical Earlier rate,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast prefix Local empirical Price context,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast prefix Local empirical Own geometry,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast prefix Local empirical Cross geometry,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast future raw and OHLC mutation Local empirical Earlier rate,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast future raw and OHLC mutation Local empirical Price context,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast future raw and OHLC mutation Local empirical Own geometry,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast future raw and OHLC mutation Local empirical Cross geometry,2025-07-09,5,18000000,2127,2127,0.0,True
+composed forecast prefix Local empirical Earlier rate,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast prefix Local empirical Price context,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast prefix Local empirical Own geometry,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast prefix Local empirical Cross geometry,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast future raw and OHLC mutation Local empirical Earlier rate,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast future raw and OHLC mutation Local empirical Price context,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast future raw and OHLC mutation Local empirical Own geometry,2025-07-09,2,18000000,1125,1125,0.0,True
+composed forecast future raw and OHLC mutation Local empirical Cross geometry,2025-07-09,2,18000000,1125,1125,0.0,True
+fit prefix base Structural close,2025-04-03,5,0,3,3,0.0,True
+fit prefix n Structural close,2025-04-03,5,0,1,1,0.0,True
+fit prefix group Structural close 1+ / -1,2025-04-03,5,0,3,3,0.0,True
+fit prefix group Structural close 1+ / 1,2025-04-03,5,0,3,3,0.0,True
+fit prefix group Structural close 1- / -1,2025-04-03,5,0,3,3,0.0,True
+fit prefix group Structural close 1- / 1,2025-04-03,5,0,3,3,0.0,True
+fit prefix Structural close Price context mu,2025-04-03,5,0,13,13,0.0,True
+fit prefix Structural close Price context sd,2025-04-03,5,0,13,13,0.0,True
+fit prefix Structural close Price context beta,2025-04-03,5,0,28,28,0.0,True
+fit prefix Structural close Price context iterations,2025-04-03,5,0,1,1,0.0,True
+fit prefix Structural close Contact close mu,2025-04-03,5,0,15,15,0.0,True
+fit prefix Structural close Contact close sd,2025-04-03,5,0,15,15,0.0,True
+fit prefix Structural close Contact close beta,2025-04-03,5,0,32,32,0.0,True
+fit prefix Structural close Contact close iterations,2025-04-03,5,0,1,1,0.0,True
+fit prefix Structural close Close and shift mu,2025-04-03,5,0,17,17,0.0,True
+fit prefix Structural close Close and shift sd,2025-04-03,5,0,17,17,0.0,True
+fit prefix Structural close Close and shift beta,2025-04-03,5,0,36,36,0.0,True
+fit prefix Structural close Close and shift iterations,2025-04-03,5,0,1,1,0.0,True
+probabilities prefix Structural close Earlier rate,2025-04-03,5,0,120,120,0.0,True
+probabilities prefix Structural close Price context,2025-04-03,5,0,120,120,0.0,True
+probabilities prefix Structural close Contact close,2025-04-03,5,0,120,120,0.0,True
+probabilities prefix Structural close Close and shift,2025-04-03,5,0,120,120,0.0,True
+fit future features and labels base Structural close,2025-04-03,5,0,3,3,0.0,True
+fit future features and labels n Structural close,2025-04-03,5,0,1,1,0.0,True
+fit future features and labels group Structural close 1+ / -1,2025-04-03,5,0,3,3,0.0,True
+fit future features and labels group Structural close 1+ / 1,2025-04-03,5,0,3,3,0.0,True
+fit future features and labels group Structural close 1- / -1,2025-04-03,5,0,3,3,0.0,True
+fit future features and labels group Structural close 1- / 1,2025-04-03,5,0,3,3,0.0,True
+fit future features and labels Structural close Price context mu,2025-04-03,5,0,13,13,0.0,True
+fit future features and labels Structural close Price context sd,2025-04-03,5,0,13,13,0.0,True
+fit future features and labels Structural close Price context beta,2025-04-03,5,0,28,28,0.0,True
+fit future features and labels Structural close Price context iterations,2025-04-03,5,0,1,1,0.0,True
+fit future features and labels Structural close Contact close mu,2025-04-03,5,0,15,15,0.0,True
+fit future features and labels Structural close Contact close sd,2025-04-03,5,0,15,15,0.0,True
+fit future features and labels Structural close Contact close beta,2025-04-03,5,0,32,32,0.0,True
+fit future features and labels Structural close Contact close iterations,2025-04-03,5,0,1,1,0.0,True
+fit future features and labels Structural close Close and shift mu,2025-04-03,5,0,17,17,0.0,True
+fit future features and labels Structural close Close and shift sd,2025-04-03,5,0,17,17,0.0,True
+fit future features and labels Structural close Close and shift beta,2025-04-03,5,0,36,36,0.0,True
+fit future features and labels Structural close Close and shift iterations,2025-04-03,5,0,1,1,0.0,True
+probabilities future features and labels Structural close Earlier rate,2025-04-03,5,0,120,120,0.0,True
+probabilities future features and labels Structural close Price context,2025-04-03,5,0,120,120,0.0,True
+probabilities future features and labels Structural close Contact close,2025-04-03,5,0,120,120,0.0,True
+probabilities future features and labels Structural close Close and shift,2025-04-03,5,0,120,120,0.0,True
+fit prefix base Structural close,2025-05-01,5,0,3,3,0.0,True
+fit prefix n Structural close,2025-05-01,5,0,1,1,0.0,True
+fit prefix group Structural close 1+ / -1,2025-05-01,5,0,3,3,0.0,True
+fit prefix group Structural close 1+ / 1,2025-05-01,5,0,3,3,0.0,True
+fit prefix group Structural close 1- / -1,2025-05-01,5,0,3,3,0.0,True
+fit prefix group Structural close 1- / 1,2025-05-01,5,0,3,3,0.0,True
+fit prefix Structural close Price context mu,2025-05-01,5,0,13,13,0.0,True
+fit prefix Structural close Price context sd,2025-05-01,5,0,13,13,0.0,True
+fit prefix Structural close Price context beta,2025-05-01,5,0,28,28,0.0,True
+fit prefix Structural close Price context iterations,2025-05-01,5,0,1,1,0.0,True
+fit prefix Structural close Contact close mu,2025-05-01,5,0,15,15,0.0,True
+fit prefix Structural close Contact close sd,2025-05-01,5,0,15,15,0.0,True
+fit prefix Structural close Contact close beta,2025-05-01,5,0,32,32,0.0,True
+fit prefix Structural close Contact close iterations,2025-05-01,5,0,1,1,0.0,True
+fit prefix Structural close Close and shift mu,2025-05-01,5,0,17,17,0.0,True
+fit prefix Structural close Close and shift sd,2025-05-01,5,0,17,17,0.0,True
+fit prefix Structural close Close and shift beta,2025-05-01,5,0,36,36,0.0,True
+fit prefix Structural close Close and shift iterations,2025-05-01,5,0,1,1,0.0,True
+probabilities prefix Structural close Earlier rate,2025-05-01,5,0,153,153,0.0,True
+probabilities prefix Structural close Price context,2025-05-01,5,0,153,153,0.0,True
+probabilities prefix Structural close Contact close,2025-05-01,5,0,153,153,0.0,True
+probabilities prefix Structural close Close and shift,2025-05-01,5,0,153,153,0.0,True
+fit future features and labels base Structural close,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels n Structural close,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels group Structural close 1+ / -1,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels group Structural close 1+ / 1,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels group Structural close 1- / -1,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels group Structural close 1- / 1,2025-05-01,5,0,3,3,0.0,True
+fit future features and labels Structural close Price context mu,2025-05-01,5,0,13,13,0.0,True
+fit future features and labels Structural close Price context sd,2025-05-01,5,0,13,13,0.0,True
+fit future features and labels Structural close Price context beta,2025-05-01,5,0,28,28,0.0,True
+fit future features and labels Structural close Price context iterations,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels Structural close Contact close mu,2025-05-01,5,0,15,15,0.0,True
+fit future features and labels Structural close Contact close sd,2025-05-01,5,0,15,15,0.0,True
+fit future features and labels Structural close Contact close beta,2025-05-01,5,0,32,32,0.0,True
+fit future features and labels Structural close Contact close iterations,2025-05-01,5,0,1,1,0.0,True
+fit future features and labels Structural close Close and shift mu,2025-05-01,5,0,17,17,0.0,True
+fit future features and labels Structural close Close and shift sd,2025-05-01,5,0,17,17,0.0,True
+fit future features and labels Structural close Close and shift beta,2025-05-01,5,0,36,36,0.0,True
+fit future features and labels Structural close Close and shift iterations,2025-05-01,5,0,1,1,0.0,True
+probabilities future features and labels Structural close Earlier rate,2025-05-01,5,0,153,153,0.0,True
+probabilities future features and labels Structural close Price context,2025-05-01,5,0,153,153,0.0,True
+probabilities future features and labels Structural close Contact close,2025-05-01,5,0,153,153,0.0,True
+probabilities future features and labels Structural close Close and shift,2025-05-01,5,0,153,153,0.0,True
+composed forecast prefix Structural close Earlier rate,2025-07-09,5,18000000,99,99,0.0,True
+composed forecast prefix Structural close Price context,2025-07-09,5,18000000,99,99,0.0,True
+composed forecast prefix Structural close Contact close,2025-07-09,5,18000000,99,99,0.0,True
+composed forecast prefix Structural close Close and shift,2025-07-09,5,18000000,99,99,0.0,True
+composed forecast future raw and OHLC mutation Structural close Earlier rate,2025-07-09,5,18000000,99,99,0.0,True
+composed forecast future raw and OHLC mutation Structural close Price context,2025-07-09,5,18000000,99,99,0.0,True
+composed forecast future raw and OHLC mutation Structural close Contact close,2025-07-09,5,18000000,99,99,0.0,True
+composed forecast future raw and OHLC mutation Structural close Close and shift,2025-07-09,5,18000000,99,99,0.0,True
+composed forecast prefix Structural close Earlier rate,2025-07-09,2,18000000,69,69,0.0,True
+composed forecast prefix Structural close Price context,2025-07-09,2,18000000,69,69,0.0,True
+composed forecast prefix Structural close Contact close,2025-07-09,2,18000000,69,69,0.0,True
+composed forecast prefix Structural close Close and shift,2025-07-09,2,18000000,69,69,0.0,True
+composed forecast future raw and OHLC mutation Structural close Earlier rate,2025-07-09,2,18000000,69,69,0.0,True
+composed forecast future raw and OHLC mutation Structural close Price context,2025-07-09,2,18000000,69,69,0.0,True
+composed forecast future raw and OHLC mutation Structural close Contact close,2025-07-09,2,18000000,69,69,0.0,True
+composed forecast future raw and OHLC mutation Structural close Close and shift,2025-07-09,2,18000000,69,69,0.0,True

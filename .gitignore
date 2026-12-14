@@ -60,3 +60,56 @@ research_outputs/experiment_snapshots/
 !artifacts/research_tables/market_regime/*.csv
 !artifacts/research_figures/market_regime/
 !artifacts/research_figures/market_regime/*.png
+
+# Curated high-frequency research artifacts
+!artifacts/research_figures/high_frequency/
+!artifacts/research_figures/high_frequency/*.png
+!artifacts/research_tables/high_frequency/
+!artifacts/research_tables/high_frequency/*.csv
+
+
+# Curated reference estimation research artifacts
+!artifacts/research_figures/reference_estimation/
+!artifacts/research_figures/reference_estimation/*.png
+!artifacts/research_tables/reference_estimation/
+!artifacts/research_tables/reference_estimation/*.csv
+
+# Curated conditional volatility research artifacts
+!artifacts/research_figures/conditional_volatility/
+!artifacts/research_figures/conditional_volatility/*.png
+!artifacts/research_tables/conditional_volatility/
+!artifacts/research_tables/conditional_volatility/*.csv
+
+
+# Curated adaptive boundary research artifacts
+!artifacts/research_figures/adaptive_boundary/
+!artifacts/research_figures/adaptive_boundary/*.png
+!artifacts/research_tables/adaptive_boundary/
+!artifacts/research_tables/adaptive_boundary/*.csv
+
+# Curated local stochastic dynamics research artifacts
+!artifacts/research_figures/local_stochastic_dynamics/
+!artifacts/research_figures/local_stochastic_dynamics/*.png
+!artifacts/research_tables/local_stochastic_dynamics/
+!artifacts/research_tables/local_stochastic_dynamics/*.csv
+
+
+# Curated sequential boundary research artifacts
+!artifacts/research_figures/sequential_boundary/
+!artifacts/research_figures/sequential_boundary/*.png
+!artifacts/research_tables/sequential_boundary/
+!artifacts/research_tables/sequential_boundary/*.csv
+
+
+# Curated geometry and cross-timescale research artifacts
+!artifacts/research_figures/geometry_cross_timescale/
+!artifacts/research_figures/geometry_cross_timescale/*.png
+!artifacts/research_tables/geometry_cross_timescale/
+!artifacts/research_tables/geometry_cross_timescale/*.csv
+
+
+# Curated adaptive architecture research artifacts
+!artifacts/research_figures/adaptive_architecture/
+!artifacts/research_figures/adaptive_architecture/*.png
+!artifacts/research_tables/adaptive_architecture/
+!artifacts/research_tables/adaptive_architecture/*.csv
