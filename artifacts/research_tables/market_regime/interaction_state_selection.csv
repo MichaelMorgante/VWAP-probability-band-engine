@@ -1,0 +1,9 @@
+track,contact_horizon,boundary_system,eligible_minutes,one_minute_contacts,separated_minutes,episodes
+canonical,1,Descriptive occupancy,290160,65232,203645,18685
+canonical,1,Structural VWAP,290160,13919,271321,4925
+canonical,15,Descriptive occupancy,274536,61695,143514,11454
+canonical,15,Structural VWAP,274536,13359,242972,3062
+extended,1,Descriptive occupancy,1063920,234671,756129,68827
+extended,1,Structural VWAP,1063920,50738,995892,17849
+extended,15,Descriptive occupancy,1006632,222129,544198,42643
+extended,15,Structural VWAP,1006632,48666,894628,11451

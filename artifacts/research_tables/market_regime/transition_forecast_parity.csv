@@ -1,0 +1,5 @@
+track,horizon,forecast_ready,matched,undefined_ready,max_session_loss_error,max_phase0_loss_error,all_origin_delta,phase0_delta,last_training_target_check
+canonical,15,47430,47430,0,0.0,0.0,-0.025234363872558885,-2.740050265640859e-05,True
+canonical,30,44640,44640,0,0.0,0.0,-0.025386897332979535,-0.0014703441238648125,True
+extended,15,173910,173910,0,0.0,0.0,-0.02898445709117015,0.0023343724198174065,True
+extended,30,163680,163680,0,0.0,0.0,-0.03140702146513719,-0.00418290818153252,True

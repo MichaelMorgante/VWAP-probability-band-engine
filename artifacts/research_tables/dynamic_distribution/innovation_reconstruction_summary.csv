@@ -1,0 +1,3 @@
+horizon_minutes,observations,sessions,first_session,last_session,corrected_observations,corrected_sessions,final_target,reference_verified
+1,61020,226,2025-02-03,2025-12-31,50220,186,2025-12-31 19:00:00+00:00,True
+15,57856,226,2025-02-03,2025-12-31,47616,186,2025-12-31 19:00:00+00:00,True

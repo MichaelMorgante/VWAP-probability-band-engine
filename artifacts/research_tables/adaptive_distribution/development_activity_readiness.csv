@@ -1,0 +1,7 @@
+horizon,model,eligible_outcomes,available,matched_observations,matched_sessions
+1,A | Seasonal rolling,42300,42300,41739,235
+1,B | Seasonal EWMA,42300,42300,41739,235
+1,C | Activity rolling,42300,41739,41739,235
+15,A | Seasonal rolling,39010,39010,38505,235
+15,B | Seasonal EWMA,39010,39010,38505,235
+15,C | Activity rolling,39010,38505,38505,235

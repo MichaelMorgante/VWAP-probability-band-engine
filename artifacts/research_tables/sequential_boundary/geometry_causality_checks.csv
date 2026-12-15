@@ -1,0 +1,515 @@
+test,session_date,age_limit_s,cutoff_ms,compared_values,finite_values,max_abs_difference,passed
+calibration prefix,2025-04-02,5,0,7,7,0.0,True
+calibration future-session mutation,2025-04-02,5,0,7,7,0.0,True
+calibration prefix,2025-04-03,5,0,7,7,0.0,True
+calibration future-session mutation,2025-04-03,5,0,7,7,0.0,True
+parameter release selection,2025-04-03,5,0,6,6,0.0,True
+calibration prefix,2025-04-04,5,0,7,7,0.0,True
+calibration future-session mutation,2025-04-04,5,0,7,7,0.0,True
+parameter release selection,2025-04-04,5,0,6,6,0.0,True
+scalar local recurrence,synthetic,5,1600000,642,278,2.842170943040401e-14,True
+local prefix,synthetic,5,299999,120,0,0.0,True
+local future mutation,synthetic,5,299999,120,0,0.0,True
+grid prefix,synthetic,5,299999,60,60,0.0,True
+grid prefix,synthetic,5,299999,60,60,0.0,True
+grid prefix,synthetic,5,299999,60,60,0.0,True
+grid prefix,synthetic,5,299999,60,60,0.0,True
+grid prefix,synthetic,5,299999,60,60,0.0,True
+local prefix,synthetic,5,300000,122,1,0.0,True
+local future mutation,synthetic,5,300000,122,1,0.0,True
+grid prefix,synthetic,5,300000,61,61,0.0,True
+grid prefix,synthetic,5,300000,61,61,0.0,True
+grid prefix,synthetic,5,300000,61,61,0.0,True
+grid prefix,synthetic,5,300000,61,61,0.0,True
+grid prefix,synthetic,5,300000,61,61,0.0,True
+local prefix,synthetic,5,599999,240,60,0.0,True
+local future mutation,synthetic,5,599999,240,60,0.0,True
+grid prefix,synthetic,5,599999,120,120,0.0,True
+grid prefix,synthetic,5,599999,120,120,0.0,True
+grid prefix,synthetic,5,599999,120,120,0.0,True
+grid prefix,synthetic,5,599999,120,120,0.0,True
+grid prefix,synthetic,5,599999,120,120,0.0,True
+local prefix,synthetic,5,600000,242,62,0.0,True
+local future mutation,synthetic,5,600000,242,62,0.0,True
+grid prefix,synthetic,5,600000,121,121,0.0,True
+grid prefix,synthetic,5,600000,121,121,0.0,True
+grid prefix,synthetic,5,600000,121,121,0.0,True
+grid prefix,synthetic,5,600000,121,121,0.0,True
+grid prefix,synthetic,5,600000,121,121,0.0,True
+local prefix,synthetic,5,700000,282,102,0.0,True
+local future mutation,synthetic,5,700000,282,102,0.0,True
+grid prefix,synthetic,5,700000,141,141,0.0,True
+grid prefix,synthetic,5,700000,141,141,0.0,True
+grid prefix,synthetic,5,700000,141,141,0.0,True
+grid prefix,synthetic,5,700000,141,141,0.0,True
+grid prefix,synthetic,5,700000,141,141,0.0,True
+local prefix,synthetic,5,720000,290,104,0.0,True
+local future mutation,synthetic,5,720000,290,104,0.0,True
+grid prefix,synthetic,5,720000,145,145,0.0,True
+grid prefix,synthetic,5,720000,145,145,0.0,True
+grid prefix,synthetic,5,720000,145,145,0.0,True
+grid prefix,synthetic,5,720000,145,145,0.0,True
+grid prefix,synthetic,5,720000,145,145,0.0,True
+local prefix,synthetic,5,1320000,530,166,0.0,True
+local future mutation,synthetic,5,1320000,530,166,0.0,True
+grid prefix,synthetic,5,1320000,265,265,0.0,True
+grid prefix,synthetic,5,1320000,265,265,0.0,True
+grid prefix,synthetic,5,1320000,265,265,0.0,True
+grid prefix,synthetic,5,1320000,265,265,0.0,True
+grid prefix,synthetic,5,1320000,265,265,0.0,True
+scalar local recurrence,synthetic,2,1600000,642,276,2.842170943040401e-14,True
+local prefix,synthetic,2,299999,120,0,0.0,True
+local future mutation,synthetic,2,299999,120,0,0.0,True
+grid prefix,synthetic,2,299999,60,60,0.0,True
+grid prefix,synthetic,2,299999,60,60,0.0,True
+grid prefix,synthetic,2,299999,60,60,0.0,True
+grid prefix,synthetic,2,299999,60,60,0.0,True
+grid prefix,synthetic,2,299999,60,60,0.0,True
+local prefix,synthetic,2,300000,122,1,0.0,True
+local future mutation,synthetic,2,300000,122,1,0.0,True
+grid prefix,synthetic,2,300000,61,61,0.0,True
+grid prefix,synthetic,2,300000,61,61,0.0,True
+grid prefix,synthetic,2,300000,61,61,0.0,True
+grid prefix,synthetic,2,300000,61,61,0.0,True
+grid prefix,synthetic,2,300000,61,61,0.0,True
+local prefix,synthetic,2,599999,240,60,0.0,True
+local future mutation,synthetic,2,599999,240,60,0.0,True
+grid prefix,synthetic,2,599999,120,120,0.0,True
+grid prefix,synthetic,2,599999,120,120,0.0,True
+grid prefix,synthetic,2,599999,120,120,0.0,True
+grid prefix,synthetic,2,599999,120,120,0.0,True
+grid prefix,synthetic,2,599999,120,120,0.0,True
+local prefix,synthetic,2,600000,242,62,0.0,True
+local future mutation,synthetic,2,600000,242,62,0.0,True
+grid prefix,synthetic,2,600000,121,121,0.0,True
+grid prefix,synthetic,2,600000,121,121,0.0,True
+grid prefix,synthetic,2,600000,121,121,0.0,True
+grid prefix,synthetic,2,600000,121,121,0.0,True
+grid prefix,synthetic,2,600000,121,121,0.0,True
+local prefix,synthetic,2,700000,282,102,0.0,True
+local future mutation,synthetic,2,700000,282,102,0.0,True
+grid prefix,synthetic,2,700000,141,141,0.0,True
+grid prefix,synthetic,2,700000,141,141,0.0,True
+grid prefix,synthetic,2,700000,141,141,0.0,True
+grid prefix,synthetic,2,700000,141,141,0.0,True
+grid prefix,synthetic,2,700000,141,141,0.0,True
+local prefix,synthetic,2,720000,290,102,0.0,True
+local future mutation,synthetic,2,720000,290,102,0.0,True
+grid prefix,synthetic,2,720000,145,145,0.0,True
+grid prefix,synthetic,2,720000,145,145,0.0,True
+grid prefix,synthetic,2,720000,145,145,0.0,True
+grid prefix,synthetic,2,720000,145,145,0.0,True
+grid prefix,synthetic,2,720000,145,145,0.0,True
+local prefix,synthetic,2,1320000,530,164,0.0,True
+local future mutation,synthetic,2,1320000,530,164,0.0,True
+grid prefix,synthetic,2,1320000,265,265,0.0,True
+grid prefix,synthetic,2,1320000,265,265,0.0,True
+grid prefix,synthetic,2,1320000,265,265,0.0,True
+grid prefix,synthetic,2,1320000,265,265,0.0,True
+grid prefix,synthetic,2,1320000,265,265,0.0,True
+structural engine recurrence,2025-07-09,0,23340000,3120,3120,0.0,True
+structural completed-prefix,2025-07-09,0,299999,32,32,0.0,True
+structural future-OHLC mutation,2025-07-09,0,299999,32,32,0.0,True
+structural completed-prefix,2025-07-09,0,300000,40,40,0.0,True
+structural future-OHLC mutation,2025-07-09,0,300000,40,40,0.0,True
+structural completed-prefix,2025-07-09,0,599999,72,72,0.0,True
+structural future-OHLC mutation,2025-07-09,0,599999,72,72,0.0,True
+structural completed-prefix,2025-07-09,0,600000,80,80,0.0,True
+structural future-OHLC mutation,2025-07-09,0,600000,80,80,0.0,True
+structural completed-prefix,2025-07-09,0,5399999,712,712,0.0,True
+structural future-OHLC mutation,2025-07-09,0,5399999,712,712,0.0,True
+structural completed-prefix,2025-07-09,0,5400000,720,720,0.0,True
+structural future-OHLC mutation,2025-07-09,0,5400000,720,720,0.0,True
+structural completed-prefix,2025-07-09,0,5400001,720,720,0.0,True
+structural future-OHLC mutation,2025-07-09,0,5400001,720,720,0.0,True
+structural completed-prefix,2025-07-09,0,5460000,728,728,0.0,True
+structural future-OHLC mutation,2025-07-09,0,5460000,728,728,0.0,True
+structural completed-prefix,2025-07-09,0,7200000,960,960,0.0,True
+structural future-OHLC mutation,2025-07-09,0,7200000,960,960,0.0,True
+structural completed-prefix,2025-07-09,0,18000000,2400,2400,0.0,True
+structural future-OHLC mutation,2025-07-09,0,18000000,2400,2400,0.0,True
+scalar local recurrence,2025-07-09,5,23340000,9338,7290,7.275957614183426e-12,True
+observed-grid prefix,2025-07-09,5,299999,60,60,0.0,True
+observed-grid prefix,2025-07-09,5,299999,60,60,0.0,True
+observed-grid prefix,2025-07-09,5,299999,60,59,0.0,True
+observed-grid prefix,2025-07-09,5,299999,60,60,0.0,True
+observed-grid prefix,2025-07-09,5,299999,60,60,0.0,True
+published local prefix,2025-07-09,5,299999,480,0,0.0,True
+published local future mutation,2025-07-09,5,299999,480,0,0.0,True
+published local prefix,2025-07-09,5,299999,480,0,0.0,True
+published local future mutation,2025-07-09,5,299999,480,0,0.0,True
+observed-grid prefix,2025-07-09,5,300000,61,61,0.0,True
+observed-grid prefix,2025-07-09,5,300000,61,61,0.0,True
+observed-grid prefix,2025-07-09,5,300000,61,60,0.0,True
+observed-grid prefix,2025-07-09,5,300000,61,61,0.0,True
+observed-grid prefix,2025-07-09,5,300000,61,61,0.0,True
+published local prefix,2025-07-09,5,300000,488,0,0.0,True
+published local future mutation,2025-07-09,5,300000,488,0,0.0,True
+published local prefix,2025-07-09,5,300000,488,0,0.0,True
+published local future mutation,2025-07-09,5,300000,488,0,0.0,True
+observed-grid prefix,2025-07-09,5,599999,120,120,0.0,True
+observed-grid prefix,2025-07-09,5,599999,120,120,0.0,True
+observed-grid prefix,2025-07-09,5,599999,120,119,0.0,True
+observed-grid prefix,2025-07-09,5,599999,120,120,0.0,True
+observed-grid prefix,2025-07-09,5,599999,120,120,0.0,True
+published local prefix,2025-07-09,5,599999,960,0,0.0,True
+published local future mutation,2025-07-09,5,599999,960,0,0.0,True
+published local prefix,2025-07-09,5,599999,960,0,0.0,True
+published local future mutation,2025-07-09,5,599999,960,0,0.0,True
+observed-grid prefix,2025-07-09,5,600000,121,121,0.0,True
+observed-grid prefix,2025-07-09,5,600000,121,121,0.0,True
+observed-grid prefix,2025-07-09,5,600000,121,120,0.0,True
+observed-grid prefix,2025-07-09,5,600000,121,121,0.0,True
+observed-grid prefix,2025-07-09,5,600000,121,121,0.0,True
+published local prefix,2025-07-09,5,600000,968,0,0.0,True
+published local future mutation,2025-07-09,5,600000,968,0,0.0,True
+published local prefix,2025-07-09,5,600000,968,0,0.0,True
+published local future mutation,2025-07-09,5,600000,968,0,0.0,True
+observed-grid prefix,2025-07-09,5,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-07-09,5,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-07-09,5,5399999,1080,1079,0.0,True
+observed-grid prefix,2025-07-09,5,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-07-09,5,5399999,1080,1080,0.0,True
+published local prefix,2025-07-09,5,5399999,8640,802,0.0,True
+published local future mutation,2025-07-09,5,5399999,8640,802,0.0,True
+published local prefix,2025-07-09,5,5399999,8640,802,0.0,True
+published local future mutation,2025-07-09,5,5399999,8640,802,0.0,True
+observed-grid prefix,2025-07-09,5,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,5,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,5,5400000,1081,1080,0.0,True
+observed-grid prefix,2025-07-09,5,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,5,5400000,1081,1081,0.0,True
+published local prefix,2025-07-09,5,5400000,8648,810,0.0,True
+published local future mutation,2025-07-09,5,5400000,8648,810,0.0,True
+published local prefix,2025-07-09,5,5400000,8648,810,0.0,True
+published local future mutation,2025-07-09,5,5400000,8648,810,0.0,True
+observed-grid prefix,2025-07-09,5,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,5,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,5,5400001,1081,1080,0.0,True
+observed-grid prefix,2025-07-09,5,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,5,5400001,1081,1081,0.0,True
+published local prefix,2025-07-09,5,5400001,8648,810,0.0,True
+published local future mutation,2025-07-09,5,5400001,8648,810,0.0,True
+published local prefix,2025-07-09,5,5400001,8648,810,0.0,True
+published local future mutation,2025-07-09,5,5400001,8648,810,0.0,True
+observed-grid prefix,2025-07-09,5,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-07-09,5,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-07-09,5,5460000,1093,1092,0.0,True
+observed-grid prefix,2025-07-09,5,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-07-09,5,5460000,1093,1093,0.0,True
+published local prefix,2025-07-09,5,5460000,8744,906,0.0,True
+published local future mutation,2025-07-09,5,5460000,8744,906,0.0,True
+published local prefix,2025-07-09,5,5460000,8744,906,0.0,True
+published local future mutation,2025-07-09,5,5460000,8744,906,0.0,True
+observed-grid prefix,2025-07-09,5,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-07-09,5,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-07-09,5,7200000,1441,1440,0.0,True
+observed-grid prefix,2025-07-09,5,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-07-09,5,7200000,1441,1441,0.0,True
+published local prefix,2025-07-09,5,7200000,11528,2675,0.0,True
+published local future mutation,2025-07-09,5,7200000,11528,2675,0.0,True
+published local prefix,2025-07-09,5,7200000,11528,2675,0.0,True
+published local future mutation,2025-07-09,5,7200000,11528,2675,0.0,True
+observed-grid prefix,2025-07-09,5,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-07-09,5,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-07-09,5,18000000,3601,3600,0.0,True
+observed-grid prefix,2025-07-09,5,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-07-09,5,18000000,3601,3601,0.0,True
+published local prefix,2025-07-09,5,18000000,28808,19878,0.0,True
+published local future mutation,2025-07-09,5,18000000,28808,19878,0.0,True
+published local prefix,2025-07-09,5,18000000,28808,19878,0.0,True
+published local future mutation,2025-07-09,5,18000000,28808,19878,0.0,True
+scalar local recurrence,2025-07-09,2,23340000,9338,2871,7.275957614183426e-12,True
+observed-grid prefix,2025-07-09,2,299999,60,60,0.0,True
+observed-grid prefix,2025-07-09,2,299999,60,60,0.0,True
+observed-grid prefix,2025-07-09,2,299999,60,59,0.0,True
+observed-grid prefix,2025-07-09,2,299999,60,60,0.0,True
+observed-grid prefix,2025-07-09,2,299999,60,60,0.0,True
+published local prefix,2025-07-09,2,299999,480,0,0.0,True
+published local future mutation,2025-07-09,2,299999,480,0,0.0,True
+published local prefix,2025-07-09,2,299999,480,0,0.0,True
+published local future mutation,2025-07-09,2,299999,480,0,0.0,True
+observed-grid prefix,2025-07-09,2,300000,61,61,0.0,True
+observed-grid prefix,2025-07-09,2,300000,61,61,0.0,True
+observed-grid prefix,2025-07-09,2,300000,61,60,0.0,True
+observed-grid prefix,2025-07-09,2,300000,61,61,0.0,True
+observed-grid prefix,2025-07-09,2,300000,61,61,0.0,True
+published local prefix,2025-07-09,2,300000,488,0,0.0,True
+published local future mutation,2025-07-09,2,300000,488,0,0.0,True
+published local prefix,2025-07-09,2,300000,488,0,0.0,True
+published local future mutation,2025-07-09,2,300000,488,0,0.0,True
+observed-grid prefix,2025-07-09,2,599999,120,120,0.0,True
+observed-grid prefix,2025-07-09,2,599999,120,120,0.0,True
+observed-grid prefix,2025-07-09,2,599999,120,119,0.0,True
+observed-grid prefix,2025-07-09,2,599999,120,120,0.0,True
+observed-grid prefix,2025-07-09,2,599999,120,120,0.0,True
+published local prefix,2025-07-09,2,599999,960,0,0.0,True
+published local future mutation,2025-07-09,2,599999,960,0,0.0,True
+published local prefix,2025-07-09,2,599999,960,0,0.0,True
+published local future mutation,2025-07-09,2,599999,960,0,0.0,True
+observed-grid prefix,2025-07-09,2,600000,121,121,0.0,True
+observed-grid prefix,2025-07-09,2,600000,121,121,0.0,True
+observed-grid prefix,2025-07-09,2,600000,121,120,0.0,True
+observed-grid prefix,2025-07-09,2,600000,121,121,0.0,True
+observed-grid prefix,2025-07-09,2,600000,121,121,0.0,True
+published local prefix,2025-07-09,2,600000,968,0,0.0,True
+published local future mutation,2025-07-09,2,600000,968,0,0.0,True
+published local prefix,2025-07-09,2,600000,968,0,0.0,True
+published local future mutation,2025-07-09,2,600000,968,0,0.0,True
+observed-grid prefix,2025-07-09,2,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-07-09,2,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-07-09,2,5399999,1080,1079,0.0,True
+observed-grid prefix,2025-07-09,2,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-07-09,2,5399999,1080,1080,0.0,True
+published local prefix,2025-07-09,2,5399999,8640,0,0.0,True
+published local future mutation,2025-07-09,2,5399999,8640,0,0.0,True
+published local prefix,2025-07-09,2,5399999,8640,0,0.0,True
+published local future mutation,2025-07-09,2,5399999,8640,0,0.0,True
+observed-grid prefix,2025-07-09,2,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,2,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,2,5400000,1081,1080,0.0,True
+observed-grid prefix,2025-07-09,2,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,2,5400000,1081,1081,0.0,True
+published local prefix,2025-07-09,2,5400000,8648,0,0.0,True
+published local future mutation,2025-07-09,2,5400000,8648,0,0.0,True
+published local prefix,2025-07-09,2,5400000,8648,0,0.0,True
+published local future mutation,2025-07-09,2,5400000,8648,0,0.0,True
+observed-grid prefix,2025-07-09,2,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,2,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,2,5400001,1081,1080,0.0,True
+observed-grid prefix,2025-07-09,2,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-07-09,2,5400001,1081,1081,0.0,True
+published local prefix,2025-07-09,2,5400001,8648,0,0.0,True
+published local future mutation,2025-07-09,2,5400001,8648,0,0.0,True
+published local prefix,2025-07-09,2,5400001,8648,0,0.0,True
+published local future mutation,2025-07-09,2,5400001,8648,0,0.0,True
+observed-grid prefix,2025-07-09,2,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-07-09,2,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-07-09,2,5460000,1093,1092,0.0,True
+observed-grid prefix,2025-07-09,2,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-07-09,2,5460000,1093,1093,0.0,True
+published local prefix,2025-07-09,2,5460000,8744,0,0.0,True
+published local future mutation,2025-07-09,2,5460000,8744,0,0.0,True
+published local prefix,2025-07-09,2,5460000,8744,0,0.0,True
+published local future mutation,2025-07-09,2,5460000,8744,0,0.0,True
+observed-grid prefix,2025-07-09,2,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-07-09,2,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-07-09,2,7200000,1441,1440,0.0,True
+observed-grid prefix,2025-07-09,2,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-07-09,2,7200000,1441,1441,0.0,True
+published local prefix,2025-07-09,2,7200000,11528,0,0.0,True
+published local future mutation,2025-07-09,2,7200000,11528,0,0.0,True
+published local prefix,2025-07-09,2,7200000,11528,0,0.0,True
+published local future mutation,2025-07-09,2,7200000,11528,0,0.0,True
+observed-grid prefix,2025-07-09,2,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-07-09,2,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-07-09,2,18000000,3601,3600,0.0,True
+observed-grid prefix,2025-07-09,2,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-07-09,2,18000000,3601,3601,0.0,True
+published local prefix,2025-07-09,2,18000000,28808,9606,0.0,True
+published local future mutation,2025-07-09,2,18000000,28808,9606,0.0,True
+published local prefix,2025-07-09,2,18000000,28808,9606,0.0,True
+published local future mutation,2025-07-09,2,18000000,28808,9606,0.0,True
+structural engine recurrence,2025-10-31,0,23340000,3120,3120,0.0,True
+structural completed-prefix,2025-10-31,0,299999,32,32,0.0,True
+structural future-OHLC mutation,2025-10-31,0,299999,32,32,0.0,True
+structural completed-prefix,2025-10-31,0,300000,40,40,0.0,True
+structural future-OHLC mutation,2025-10-31,0,300000,40,40,0.0,True
+structural completed-prefix,2025-10-31,0,599999,72,72,0.0,True
+structural future-OHLC mutation,2025-10-31,0,599999,72,72,0.0,True
+structural completed-prefix,2025-10-31,0,600000,80,80,0.0,True
+structural future-OHLC mutation,2025-10-31,0,600000,80,80,0.0,True
+structural completed-prefix,2025-10-31,0,5399999,712,712,0.0,True
+structural future-OHLC mutation,2025-10-31,0,5399999,712,712,0.0,True
+structural completed-prefix,2025-10-31,0,5400000,720,720,0.0,True
+structural future-OHLC mutation,2025-10-31,0,5400000,720,720,0.0,True
+structural completed-prefix,2025-10-31,0,5400001,720,720,0.0,True
+structural future-OHLC mutation,2025-10-31,0,5400001,720,720,0.0,True
+structural completed-prefix,2025-10-31,0,5460000,728,728,0.0,True
+structural future-OHLC mutation,2025-10-31,0,5460000,728,728,0.0,True
+structural completed-prefix,2025-10-31,0,7200000,960,960,0.0,True
+structural future-OHLC mutation,2025-10-31,0,7200000,960,960,0.0,True
+structural completed-prefix,2025-10-31,0,18000000,2400,2400,0.0,True
+structural future-OHLC mutation,2025-10-31,0,18000000,2400,2400,0.0,True
+scalar local recurrence,2025-10-31,5,23340000,9338,8626,7.275957614183426e-12,True
+observed-grid prefix,2025-10-31,5,299999,60,60,0.0,True
+observed-grid prefix,2025-10-31,5,299999,60,60,0.0,True
+observed-grid prefix,2025-10-31,5,299999,60,59,0.0,True
+observed-grid prefix,2025-10-31,5,299999,60,60,0.0,True
+observed-grid prefix,2025-10-31,5,299999,60,60,0.0,True
+published local prefix,2025-10-31,5,299999,480,0,0.0,True
+published local future mutation,2025-10-31,5,299999,480,0,0.0,True
+published local prefix,2025-10-31,5,299999,480,0,0.0,True
+published local future mutation,2025-10-31,5,299999,480,0,0.0,True
+observed-grid prefix,2025-10-31,5,300000,61,61,0.0,True
+observed-grid prefix,2025-10-31,5,300000,61,61,0.0,True
+observed-grid prefix,2025-10-31,5,300000,61,60,0.0,True
+observed-grid prefix,2025-10-31,5,300000,61,61,0.0,True
+observed-grid prefix,2025-10-31,5,300000,61,61,0.0,True
+published local prefix,2025-10-31,5,300000,488,0,0.0,True
+published local future mutation,2025-10-31,5,300000,488,0,0.0,True
+published local prefix,2025-10-31,5,300000,488,0,0.0,True
+published local future mutation,2025-10-31,5,300000,488,0,0.0,True
+observed-grid prefix,2025-10-31,5,599999,120,120,0.0,True
+observed-grid prefix,2025-10-31,5,599999,120,120,0.0,True
+observed-grid prefix,2025-10-31,5,599999,120,119,0.0,True
+observed-grid prefix,2025-10-31,5,599999,120,120,0.0,True
+observed-grid prefix,2025-10-31,5,599999,120,120,0.0,True
+published local prefix,2025-10-31,5,599999,960,24,0.0,True
+published local future mutation,2025-10-31,5,599999,960,24,0.0,True
+published local prefix,2025-10-31,5,599999,960,24,0.0,True
+published local future mutation,2025-10-31,5,599999,960,24,0.0,True
+observed-grid prefix,2025-10-31,5,600000,121,121,0.0,True
+observed-grid prefix,2025-10-31,5,600000,121,121,0.0,True
+observed-grid prefix,2025-10-31,5,600000,121,120,0.0,True
+observed-grid prefix,2025-10-31,5,600000,121,121,0.0,True
+observed-grid prefix,2025-10-31,5,600000,121,121,0.0,True
+published local prefix,2025-10-31,5,600000,968,25,0.0,True
+published local future mutation,2025-10-31,5,600000,968,25,0.0,True
+published local prefix,2025-10-31,5,600000,968,25,0.0,True
+published local future mutation,2025-10-31,5,600000,968,25,0.0,True
+observed-grid prefix,2025-10-31,5,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-10-31,5,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-10-31,5,5399999,1080,1079,0.0,True
+observed-grid prefix,2025-10-31,5,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-10-31,5,5399999,1080,1080,0.0,True
+published local prefix,2025-10-31,5,5399999,8640,6230,0.0,True
+published local future mutation,2025-10-31,5,5399999,8640,6230,0.0,True
+published local prefix,2025-10-31,5,5399999,8640,6230,0.0,True
+published local future mutation,2025-10-31,5,5399999,8640,6230,0.0,True
+observed-grid prefix,2025-10-31,5,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,5,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,5,5400000,1081,1080,0.0,True
+observed-grid prefix,2025-10-31,5,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,5,5400000,1081,1081,0.0,True
+published local prefix,2025-10-31,5,5400000,8648,6238,0.0,True
+published local future mutation,2025-10-31,5,5400000,8648,6238,0.0,True
+published local prefix,2025-10-31,5,5400000,8648,6238,0.0,True
+published local future mutation,2025-10-31,5,5400000,8648,6238,0.0,True
+observed-grid prefix,2025-10-31,5,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,5,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,5,5400001,1081,1080,0.0,True
+observed-grid prefix,2025-10-31,5,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,5,5400001,1081,1081,0.0,True
+published local prefix,2025-10-31,5,5400001,8648,6238,0.0,True
+published local future mutation,2025-10-31,5,5400001,8648,6238,0.0,True
+published local prefix,2025-10-31,5,5400001,8648,6238,0.0,True
+published local future mutation,2025-10-31,5,5400001,8648,6238,0.0,True
+observed-grid prefix,2025-10-31,5,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-10-31,5,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-10-31,5,5460000,1093,1092,0.0,True
+observed-grid prefix,2025-10-31,5,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-10-31,5,5460000,1093,1093,0.0,True
+published local prefix,2025-10-31,5,5460000,8744,6334,0.0,True
+published local future mutation,2025-10-31,5,5460000,8744,6334,0.0,True
+published local prefix,2025-10-31,5,5460000,8744,6334,0.0,True
+published local future mutation,2025-10-31,5,5460000,8744,6334,0.0,True
+observed-grid prefix,2025-10-31,5,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-10-31,5,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-10-31,5,7200000,1441,1440,0.0,True
+observed-grid prefix,2025-10-31,5,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-10-31,5,7200000,1441,1441,0.0,True
+published local prefix,2025-10-31,5,7200000,11528,8218,0.0,True
+published local future mutation,2025-10-31,5,7200000,11528,8218,0.0,True
+published local prefix,2025-10-31,5,7200000,11528,8218,0.0,True
+published local future mutation,2025-10-31,5,7200000,11528,8218,0.0,True
+observed-grid prefix,2025-10-31,5,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-10-31,5,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-10-31,5,18000000,3601,3600,0.0,True
+observed-grid prefix,2025-10-31,5,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-10-31,5,18000000,3601,3601,0.0,True
+published local prefix,2025-10-31,5,18000000,28808,25498,0.0,True
+published local future mutation,2025-10-31,5,18000000,28808,25498,0.0,True
+published local prefix,2025-10-31,5,18000000,28808,25498,0.0,True
+published local future mutation,2025-10-31,5,18000000,28808,25498,0.0,True
+scalar local recurrence,2025-10-31,2,23340000,9338,6514,1.0913936421275139e-11,True
+observed-grid prefix,2025-10-31,2,299999,60,60,0.0,True
+observed-grid prefix,2025-10-31,2,299999,60,60,0.0,True
+observed-grid prefix,2025-10-31,2,299999,60,59,0.0,True
+observed-grid prefix,2025-10-31,2,299999,60,60,0.0,True
+observed-grid prefix,2025-10-31,2,299999,60,60,0.0,True
+published local prefix,2025-10-31,2,299999,480,0,0.0,True
+published local future mutation,2025-10-31,2,299999,480,0,0.0,True
+published local prefix,2025-10-31,2,299999,480,0,0.0,True
+published local future mutation,2025-10-31,2,299999,480,0,0.0,True
+observed-grid prefix,2025-10-31,2,300000,61,61,0.0,True
+observed-grid prefix,2025-10-31,2,300000,61,61,0.0,True
+observed-grid prefix,2025-10-31,2,300000,61,60,0.0,True
+observed-grid prefix,2025-10-31,2,300000,61,61,0.0,True
+observed-grid prefix,2025-10-31,2,300000,61,61,0.0,True
+published local prefix,2025-10-31,2,300000,488,0,0.0,True
+published local future mutation,2025-10-31,2,300000,488,0,0.0,True
+published local prefix,2025-10-31,2,300000,488,0,0.0,True
+published local future mutation,2025-10-31,2,300000,488,0,0.0,True
+observed-grid prefix,2025-10-31,2,599999,120,120,0.0,True
+observed-grid prefix,2025-10-31,2,599999,120,120,0.0,True
+observed-grid prefix,2025-10-31,2,599999,120,119,0.0,True
+observed-grid prefix,2025-10-31,2,599999,120,120,0.0,True
+observed-grid prefix,2025-10-31,2,599999,120,120,0.0,True
+published local prefix,2025-10-31,2,599999,960,0,0.0,True
+published local future mutation,2025-10-31,2,599999,960,0,0.0,True
+published local prefix,2025-10-31,2,599999,960,0,0.0,True
+published local future mutation,2025-10-31,2,599999,960,0,0.0,True
+observed-grid prefix,2025-10-31,2,600000,121,121,0.0,True
+observed-grid prefix,2025-10-31,2,600000,121,121,0.0,True
+observed-grid prefix,2025-10-31,2,600000,121,120,0.0,True
+observed-grid prefix,2025-10-31,2,600000,121,121,0.0,True
+observed-grid prefix,2025-10-31,2,600000,121,121,0.0,True
+published local prefix,2025-10-31,2,600000,968,0,0.0,True
+published local future mutation,2025-10-31,2,600000,968,0,0.0,True
+published local prefix,2025-10-31,2,600000,968,0,0.0,True
+published local future mutation,2025-10-31,2,600000,968,0,0.0,True
+observed-grid prefix,2025-10-31,2,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-10-31,2,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-10-31,2,5399999,1080,1079,0.0,True
+observed-grid prefix,2025-10-31,2,5399999,1080,1080,0.0,True
+observed-grid prefix,2025-10-31,2,5399999,1080,1080,0.0,True
+published local prefix,2025-10-31,2,5399999,8640,65,0.0,True
+published local future mutation,2025-10-31,2,5399999,8640,65,0.0,True
+published local prefix,2025-10-31,2,5399999,8640,65,0.0,True
+published local future mutation,2025-10-31,2,5399999,8640,65,0.0,True
+observed-grid prefix,2025-10-31,2,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,2,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,2,5400000,1081,1080,0.0,True
+observed-grid prefix,2025-10-31,2,5400000,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,2,5400000,1081,1081,0.0,True
+published local prefix,2025-10-31,2,5400000,8648,65,0.0,True
+published local future mutation,2025-10-31,2,5400000,8648,65,0.0,True
+published local prefix,2025-10-31,2,5400000,8648,65,0.0,True
+published local future mutation,2025-10-31,2,5400000,8648,65,0.0,True
+observed-grid prefix,2025-10-31,2,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,2,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,2,5400001,1081,1080,0.0,True
+observed-grid prefix,2025-10-31,2,5400001,1081,1081,0.0,True
+observed-grid prefix,2025-10-31,2,5400001,1081,1081,0.0,True
+published local prefix,2025-10-31,2,5400001,8648,65,0.0,True
+published local future mutation,2025-10-31,2,5400001,8648,65,0.0,True
+published local prefix,2025-10-31,2,5400001,8648,65,0.0,True
+published local future mutation,2025-10-31,2,5400001,8648,65,0.0,True
+observed-grid prefix,2025-10-31,2,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-10-31,2,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-10-31,2,5460000,1093,1092,0.0,True
+observed-grid prefix,2025-10-31,2,5460000,1093,1093,0.0,True
+observed-grid prefix,2025-10-31,2,5460000,1093,1093,0.0,True
+published local prefix,2025-10-31,2,5460000,8744,65,0.0,True
+published local future mutation,2025-10-31,2,5460000,8744,65,0.0,True
+published local prefix,2025-10-31,2,5460000,8744,65,0.0,True
+published local future mutation,2025-10-31,2,5460000,8744,65,0.0,True
+observed-grid prefix,2025-10-31,2,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-10-31,2,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-10-31,2,7200000,1441,1440,0.0,True
+observed-grid prefix,2025-10-31,2,7200000,1441,1441,0.0,True
+observed-grid prefix,2025-10-31,2,7200000,1441,1441,0.0,True
+published local prefix,2025-10-31,2,7200000,11528,98,0.0,True
+published local future mutation,2025-10-31,2,7200000,11528,98,0.0,True
+published local prefix,2025-10-31,2,7200000,11528,98,0.0,True
+published local future mutation,2025-10-31,2,7200000,11528,98,0.0,True
+observed-grid prefix,2025-10-31,2,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-10-31,2,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-10-31,2,18000000,3601,3600,0.0,True
+observed-grid prefix,2025-10-31,2,18000000,3601,3601,0.0,True
+observed-grid prefix,2025-10-31,2,18000000,3601,3601,0.0,True
+published local prefix,2025-10-31,2,18000000,28808,17098,0.0,True
+published local future mutation,2025-10-31,2,18000000,28808,17098,0.0,True
+published local prefix,2025-10-31,2,18000000,28808,17098,0.0,True
+published local future mutation,2025-10-31,2,18000000,28808,17098,0.0,True

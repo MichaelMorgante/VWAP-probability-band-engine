@@ -1,0 +1,9 @@
+track,task,horizon,scored_sessions_continuous,matched_continuous,scored_sessions_latent_ready,matched_latent_ready
+canonical,RV,15,186,3162,22,374
+canonical,RV,30,186,2976,22,352
+canonical,log_variance_change,15,186,3162,22,374
+canonical,log_variance_change,30,186,2976,22,352
+extended,RV,15,682,11594,640,10880
+extended,RV,30,682,10912,640,10240
+extended,log_variance_change,15,682,11594,640,10880
+extended,log_variance_change,30,682,10912,640,10240

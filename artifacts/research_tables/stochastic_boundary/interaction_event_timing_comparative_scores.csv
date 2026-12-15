@@ -1,0 +1,49 @@
+track,contact_horizon,boundary_system,event_family,forecast_horizon,model,observations,brier_sum,first_event_events,brier
+canonical,1,Descriptive occupancy,Neighbour competition,15,E0,7289,2592.533718267174,7269,0.3556775577263238
+canonical,1,Descriptive occupancy,Neighbour competition,15,E1,7289,2592.787763096664,7269,0.3557124109063883
+canonical,1,Descriptive occupancy,Persistence exit,15,E0,13804,5655.285066494242,10557,0.40968451655275584
+canonical,1,Descriptive occupancy,Persistence exit,15,E1,13804,5656.532358101641,10557,0.40977487381205746
+canonical,1,Descriptive occupancy,Strict close recross,15,E0,13804,5655.285066494242,10557,0.40968451655275584
+canonical,1,Descriptive occupancy,Strict close recross,15,E1,13804,5656.532358101641,10557,0.40977487381205746
+canonical,1,Structural VWAP,Neighbour competition,15,E0,3593,1125.57304164961,3403,0.3132683110630699
+canonical,1,Structural VWAP,Neighbour competition,15,E1,3593,1125.8782729603386,3403,0.3133532627220536
+canonical,1,Structural VWAP,Persistence exit,15,E0,3676,1501.6059320918432,2792,0.40848910013379847
+canonical,1,Structural VWAP,Persistence exit,15,E1,3676,1501.9921050676387,2792,0.40859415262993437
+canonical,1,Structural VWAP,Strict close recross,15,E0,3676,1501.6059320918432,2792,0.40848910013379847
+canonical,1,Structural VWAP,Strict close recross,15,E1,3676,1501.9921050676387,2792,0.40859415262993437
+canonical,15,Descriptive occupancy,Neighbour competition,15,E0,4499,1602.5276797729086,4488,0.3561964169310755
+canonical,15,Descriptive occupancy,Neighbour competition,15,E1,4499,1600.169851345593,4488,0.35567233859648656
+canonical,15,Descriptive occupancy,Persistence exit,15,E0,8911,3646.4865554464054,6776,0.40921182307781456
+canonical,15,Descriptive occupancy,Persistence exit,15,E1,8911,3647.496794074485,6776,0.409325192916001
+canonical,15,Descriptive occupancy,Strict close recross,15,E0,8911,3646.4865554464054,6776,0.40921182307781456
+canonical,15,Descriptive occupancy,Strict close recross,15,E1,8911,3647.496794074485,6776,0.409325192916001
+canonical,15,Structural VWAP,Neighbour competition,15,E0,2329,728.1062485875166,2208,0.3126261264866967
+canonical,15,Structural VWAP,Neighbour competition,15,E1,2329,728.3773387935337,2208,0.3127425241706886
+canonical,15,Structural VWAP,Persistence exit,15,E0,2398,984.3816086139916,1814,0.41050108782902067
+canonical,15,Structural VWAP,Persistence exit,15,E1,2398,985.024099344255,1814,0.4107690155730838
+canonical,15,Structural VWAP,Strict close recross,15,E0,2398,984.3816086139916,1814,0.41050108782902067
+canonical,15,Structural VWAP,Strict close recross,15,E1,2398,985.024099344255,1814,0.4107690155730838
+extended,1,Descriptive occupancy,Neighbour competition,15,E0,32500,11508.784688937238,32432,0.35411645196729963
+extended,1,Descriptive occupancy,Neighbour competition,15,E1,32500,11500.859994673054,32432,0.35387261522070934
+extended,1,Descriptive occupancy,Persistence exit,15,E0,61001,24820.271055874437,45702,0.4068830192271346
+extended,1,Descriptive occupancy,Persistence exit,15,E1,61001,24820.595907867046,45702,0.40688834458233547
+extended,1,Descriptive occupancy,Strict close recross,15,E0,61001,24820.271055874437,45702,0.4068830192271346
+extended,1,Descriptive occupancy,Strict close recross,15,E1,61001,24820.595907867046,45702,0.40688834458233547
+extended,1,Structural VWAP,Neighbour competition,15,E0,15676,4936.701661556951,14841,0.3149210041819948
+extended,1,Structural VWAP,Neighbour competition,15,E1,15676,4937.2009087027745,14841,0.31495285204789325
+extended,1,Structural VWAP,Persistence exit,15,E0,16051,6534.113131651955,12082,0.4070844889198153
+extended,1,Structural VWAP,Persistence exit,15,E1,16051,6534.932829468624,12082,0.4071355572530449
+extended,1,Structural VWAP,Strict close recross,15,E0,16051,6534.113131651955,12082,0.4070844889198153
+extended,1,Structural VWAP,Strict close recross,15,E1,16051,6534.932829468624,12082,0.4071355572530449
+extended,15,Descriptive occupancy,Neighbour competition,15,E0,20433,7240.077678421187,20387,0.3543325834885326
+extended,15,Descriptive occupancy,Neighbour competition,15,E1,20433,7220.149705576369,20387,0.3533572997394592
+extended,15,Descriptive occupancy,Persistence exit,15,E0,39918,16229.489098358337,29815,0.4065706973886051
+extended,15,Descriptive occupancy,Persistence exit,15,E1,39918,16230.309587694952,29815,0.40659125175847866
+extended,15,Descriptive occupancy,Strict close recross,15,E0,39918,16229.489098358337,29815,0.4065706973886051
+extended,15,Descriptive occupancy,Strict close recross,15,E1,39918,16230.309587694952,29815,0.40659125175847866
+extended,15,Structural VWAP,Neighbour competition,15,E0,10390,3272.0642145749234,9826,0.3149243709889243
+extended,15,Structural VWAP,Neighbour competition,15,E1,10390,3272.6542069006045,9826,0.3149811556208474
+extended,15,Structural VWAP,Persistence exit,15,E0,10706,4348.555460494913,8021,0.4061792882958073
+extended,15,Structural VWAP,Persistence exit,15,E1,10706,4349.361122112855,8021,0.4062545415760186
+extended,15,Structural VWAP,Strict close recross,15,E0,10706,4348.555460494913,8021,0.4061792882958073
+extended,15,Structural VWAP,Strict close recross,15,E1,10706,4349.361122112855,8021,0.4062545415760186

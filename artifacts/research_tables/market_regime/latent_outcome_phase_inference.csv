@@ -1,0 +1,613 @@
+track,task,horizon,candidate,benchmark,block,calendar_sessions,contributing_sessions,observations,delta_loss,nonoverlap_delta,bootstrap_se,lower,upper,conclusion,phase
+canonical,RV MSE,30,Continuous level,Historical mean,1,246,22,176,-555013.1925257524,-555013.1925257526,393285.8387901553,-1724998.7611999004,614972.3761483957,inconclusive interval,0
+canonical,RV MSE,30,Continuous dynamics,Continuous level,1,246,22,176,-289997.1095060389,-289997.10950603895,244025.21705336028,-1015947.4341434459,435953.2151313681,inconclusive interval,0
+canonical,RV MSE,30,Continuous measurements,Continuous dynamics,1,246,22,176,-1123.2340762240028,-1123.2340762240028,3267.6936460106876,-10844.291972541057,8597.82382009305,inconclusive interval,0
+canonical,RV MSE,30,Continuous + structure,Continuous measurements,1,246,22,176,29711.949732386736,29711.949732386718,118469.89952623095,-322724.0118429379,382147.9113077114,inconclusive interval,0
+canonical,RV MSE,30,Continuous measurements,Local H15,1,246,22,176,-758008.1681947288,-758008.1681947288,348220.87867108383,-1793930.0412260694,277913.70483661175,inconclusive interval,0
+canonical,RV MSE,30,Block cell,Continuous measurements,1,246,22,176,17384.262615070384,17384.262615070384,17514.681124826566,-34720.14119213207,69488.66642227283,inconclusive interval,0
+canonical,RV MSE,30,Block mixture,Continuous measurements,1,246,22,176,-42956.43029453213,-42956.43029453215,63065.504889269825,-230569.92491864017,144657.06432957592,inconclusive interval,0
+canonical,RV MSE,30,Block HMM,Continuous measurements,1,246,22,176,-31810.67895750203,-31810.67895750203,28598.850533979123,-116889.365005178,53268.007090173945,inconclusive interval,0
+canonical,RV MSE,30,Block HMM,Block mixture,1,246,22,176,11145.751337030115,11145.751337030115,79063.99562994998,-224061.63414453666,246353.1368185969,inconclusive interval,0
+canonical,RV MSE,30,Block HMM,Block cell,1,246,22,176,-49194.941572572425,-49194.9415725724,40860.67057880489,-170751.3013200131,72361.41817486825,inconclusive interval,0
+canonical,RV MSE,30,Block HMM,Continuous + structure,1,246,22,176,-61522.62868988878,-61522.628689888756,104400.74996468851,-372104.29416047677,249059.03678069924,inconclusive interval,0
+canonical,RV MSE,30,Recursive cell,Continuous measurements,1,246,22,176,63239.665754056645,63239.66575405662,187836.46985860288,-495554.8224515612,622034.1539596745,inconclusive interval,0
+canonical,RV MSE,30,Recursive mixture,Continuous measurements,1,246,22,176,277369.7662278047,277369.7662278047,435298.97724942147,-1017600.6375048914,1572340.1699605007,inconclusive interval,0
+canonical,RV MSE,30,Recursive HMM,Continuous measurements,1,246,22,176,-65672.64809326694,-65672.64809326694,39640.5619851914,-183599.30825341895,52254.01206688509,inconclusive interval,0
+canonical,RV MSE,30,Recursive HMM,Recursive mixture,1,246,22,176,-343042.4143210715,-343042.41432107164,424287.8850459444,-1605255.9331045425,919171.1044623996,inconclusive interval,0
+canonical,RV MSE,30,Recursive HMM,Recursive cell,1,246,22,176,-128912.31384732352,-128912.3138473235,170096.6335682688,-634932.5844147436,377107.9567200966,inconclusive interval,0
+canonical,RV MSE,30,Recursive HMM,Continuous + structure,1,246,22,176,-95384.59782565368,-95384.59782565368,107772.9592260896,-415998.24457104615,225229.0489197388,inconclusive interval,0
+canonical,RV MSE,30,Continuous level,Historical mean,1,246,22,176,-250130.22268492013,-250130.22268492013,189584.44244655423,-814124.7524395352,313864.30706969503,inconclusive interval,15
+canonical,RV MSE,30,Continuous dynamics,Continuous level,1,246,22,176,-198214.52058950634,-198214.52058950634,102916.35397792408,-504380.25822487206,107951.2170458594,inconclusive interval,15
+canonical,RV MSE,30,Continuous measurements,Continuous dynamics,1,246,22,176,6297.329713129031,6297.329713129031,5331.361534263751,-9562.931301255587,22157.59072751365,inconclusive interval,15
+canonical,RV MSE,30,Continuous + structure,Continuous measurements,1,246,22,176,90309.65354081296,90309.65354081296,62824.07188822927,-96585.60233895562,277204.90942058153,inconclusive interval,15
+canonical,RV MSE,30,Continuous measurements,Local H15,1,246,22,176,-393598.05761654116,-393598.0576165411,184438.47559357423,-942283.8567710837,155087.74153800134,inconclusive interval,15
+canonical,RV MSE,30,Block cell,Continuous measurements,1,246,22,176,7564.657928427303,7564.657928427303,6013.376938824964,-10324.52989248756,25453.845749342167,inconclusive interval,15
+canonical,RV MSE,30,Block mixture,Continuous measurements,1,246,22,176,-11989.641712771323,-11989.641712771323,14588.585179959058,-55389.206213828315,31409.922788285672,inconclusive interval,15
+canonical,RV MSE,30,Block HMM,Continuous measurements,1,246,22,176,6806.191980649525,6806.191980649525,18320.659286452465,-47695.91528994146,61308.29925124052,inconclusive interval,15
+canonical,RV MSE,30,Block HMM,Block mixture,1,246,22,176,18795.833693420853,18795.833693420842,32440.078016473628,-77710.11537073778,115301.78275757948,inconclusive interval,15
+canonical,RV MSE,30,Block HMM,Block cell,1,246,22,176,-758.4659477777764,-758.4659477777776,21191.515898476806,-63801.081099694784,62284.149204139234,inconclusive interval,15
+canonical,RV MSE,30,Block HMM,Continuous + structure,1,246,22,176,-83503.46156016343,-83503.46156016343,55058.86034886202,-247297.99897340918,80291.07585308234,inconclusive interval,15
+canonical,RV MSE,30,Recursive cell,Continuous measurements,1,246,22,176,5485.752441481655,5485.752441481655,142016.18989523716,-416998.0400252256,427969.54490818887,inconclusive interval,15
+canonical,RV MSE,30,Recursive mixture,Continuous measurements,1,246,22,176,158145.0869374538,158145.08693745386,288927.98405539047,-701386.425234001,1017676.5991089087,inconclusive interval,15
+canonical,RV MSE,30,Recursive HMM,Continuous measurements,1,246,22,176,-48070.91406652262,-48070.91406652262,53030.29903391206,-205830.68686438524,109688.85873134,inconclusive interval,15
+canonical,RV MSE,30,Recursive HMM,Recursive mixture,1,246,22,176,-206216.00100397653,-206216.00100397647,253590.386956015,-960621.7380774096,548189.7360694564,inconclusive interval,15
+canonical,RV MSE,30,Recursive HMM,Recursive cell,1,246,22,176,-53556.66650800427,-53556.66650800427,104457.45239270963,-364307.0159634965,257193.68294748795,inconclusive interval,15
+canonical,RV MSE,30,Recursive HMM,Continuous + structure,1,246,22,176,-138380.5676073356,-138380.56760733554,68915.6891688295,-343397.7684066392,66636.633191968,inconclusive interval,15
+canonical,RV MSE,30,Continuous level,Historical mean,5,246,22,176,-555013.1925257524,-555013.1925257526,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous dynamics,Continuous level,5,246,22,176,-289997.1095060389,-289997.10950603895,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous measurements,Continuous dynamics,5,246,22,176,-1123.2340762240028,-1123.2340762240028,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous + structure,Continuous measurements,5,246,22,176,29711.949732386736,29711.949732386718,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous measurements,Local H15,5,246,22,176,-758008.1681947288,-758008.1681947288,,,,inconclusive support,0
+canonical,RV MSE,30,Block cell,Continuous measurements,5,246,22,176,17384.262615070384,17384.262615070384,,,,inconclusive support,0
+canonical,RV MSE,30,Block mixture,Continuous measurements,5,246,22,176,-42956.43029453213,-42956.43029453215,,,,inconclusive support,0
+canonical,RV MSE,30,Block HMM,Continuous measurements,5,246,22,176,-31810.67895750203,-31810.67895750203,,,,inconclusive support,0
+canonical,RV MSE,30,Block HMM,Block mixture,5,246,22,176,11145.751337030115,11145.751337030115,,,,inconclusive support,0
+canonical,RV MSE,30,Block HMM,Block cell,5,246,22,176,-49194.941572572425,-49194.9415725724,,,,inconclusive support,0
+canonical,RV MSE,30,Block HMM,Continuous + structure,5,246,22,176,-61522.62868988878,-61522.628689888756,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive cell,Continuous measurements,5,246,22,176,63239.665754056645,63239.66575405662,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive mixture,Continuous measurements,5,246,22,176,277369.7662278047,277369.7662278047,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive HMM,Continuous measurements,5,246,22,176,-65672.64809326694,-65672.64809326694,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive HMM,Recursive mixture,5,246,22,176,-343042.4143210715,-343042.41432107164,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive HMM,Recursive cell,5,246,22,176,-128912.31384732352,-128912.3138473235,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive HMM,Continuous + structure,5,246,22,176,-95384.59782565368,-95384.59782565368,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous level,Historical mean,5,246,22,176,-250130.22268492013,-250130.22268492013,,,,inconclusive support,15
+canonical,RV MSE,30,Continuous dynamics,Continuous level,5,246,22,176,-198214.52058950634,-198214.52058950634,,,,inconclusive support,15
+canonical,RV MSE,30,Continuous measurements,Continuous dynamics,5,246,22,176,6297.329713129031,6297.329713129031,,,,inconclusive support,15
+canonical,RV MSE,30,Continuous + structure,Continuous measurements,5,246,22,176,90309.65354081296,90309.65354081296,,,,inconclusive support,15
+canonical,RV MSE,30,Continuous measurements,Local H15,5,246,22,176,-393598.05761654116,-393598.0576165411,,,,inconclusive support,15
+canonical,RV MSE,30,Block cell,Continuous measurements,5,246,22,176,7564.657928427303,7564.657928427303,,,,inconclusive support,15
+canonical,RV MSE,30,Block mixture,Continuous measurements,5,246,22,176,-11989.641712771323,-11989.641712771323,,,,inconclusive support,15
+canonical,RV MSE,30,Block HMM,Continuous measurements,5,246,22,176,6806.191980649525,6806.191980649525,,,,inconclusive support,15
+canonical,RV MSE,30,Block HMM,Block mixture,5,246,22,176,18795.833693420853,18795.833693420842,,,,inconclusive support,15
+canonical,RV MSE,30,Block HMM,Block cell,5,246,22,176,-758.4659477777764,-758.4659477777776,,,,inconclusive support,15
+canonical,RV MSE,30,Block HMM,Continuous + structure,5,246,22,176,-83503.46156016343,-83503.46156016343,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive cell,Continuous measurements,5,246,22,176,5485.752441481655,5485.752441481655,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive mixture,Continuous measurements,5,246,22,176,158145.0869374538,158145.08693745386,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive HMM,Continuous measurements,5,246,22,176,-48070.91406652262,-48070.91406652262,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive HMM,Recursive mixture,5,246,22,176,-206216.00100397653,-206216.00100397647,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive HMM,Recursive cell,5,246,22,176,-53556.66650800427,-53556.66650800427,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive HMM,Continuous + structure,5,246,22,176,-138380.5676073356,-138380.56760733554,,,,inconclusive support,15
+canonical,RV MSE,30,Continuous level,Historical mean,10,246,22,176,-555013.1925257524,-555013.1925257526,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous dynamics,Continuous level,10,246,22,176,-289997.1095060389,-289997.10950603895,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous measurements,Continuous dynamics,10,246,22,176,-1123.2340762240028,-1123.2340762240028,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous + structure,Continuous measurements,10,246,22,176,29711.949732386736,29711.949732386718,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous measurements,Local H15,10,246,22,176,-758008.1681947288,-758008.1681947288,,,,inconclusive support,0
+canonical,RV MSE,30,Block cell,Continuous measurements,10,246,22,176,17384.262615070384,17384.262615070384,,,,inconclusive support,0
+canonical,RV MSE,30,Block mixture,Continuous measurements,10,246,22,176,-42956.43029453213,-42956.43029453215,,,,inconclusive support,0
+canonical,RV MSE,30,Block HMM,Continuous measurements,10,246,22,176,-31810.67895750203,-31810.67895750203,,,,inconclusive support,0
+canonical,RV MSE,30,Block HMM,Block mixture,10,246,22,176,11145.751337030115,11145.751337030115,,,,inconclusive support,0
+canonical,RV MSE,30,Block HMM,Block cell,10,246,22,176,-49194.941572572425,-49194.9415725724,,,,inconclusive support,0
+canonical,RV MSE,30,Block HMM,Continuous + structure,10,246,22,176,-61522.62868988878,-61522.628689888756,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive cell,Continuous measurements,10,246,22,176,63239.665754056645,63239.66575405662,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive mixture,Continuous measurements,10,246,22,176,277369.7662278047,277369.7662278047,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive HMM,Continuous measurements,10,246,22,176,-65672.64809326694,-65672.64809326694,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive HMM,Recursive mixture,10,246,22,176,-343042.4143210715,-343042.41432107164,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive HMM,Recursive cell,10,246,22,176,-128912.31384732352,-128912.3138473235,,,,inconclusive support,0
+canonical,RV MSE,30,Recursive HMM,Continuous + structure,10,246,22,176,-95384.59782565368,-95384.59782565368,,,,inconclusive support,0
+canonical,RV MSE,30,Continuous level,Historical mean,10,246,22,176,-250130.22268492013,-250130.22268492013,,,,inconclusive support,15
+canonical,RV MSE,30,Continuous dynamics,Continuous level,10,246,22,176,-198214.52058950634,-198214.52058950634,,,,inconclusive support,15
+canonical,RV MSE,30,Continuous measurements,Continuous dynamics,10,246,22,176,6297.329713129031,6297.329713129031,,,,inconclusive support,15
+canonical,RV MSE,30,Continuous + structure,Continuous measurements,10,246,22,176,90309.65354081296,90309.65354081296,,,,inconclusive support,15
+canonical,RV MSE,30,Continuous measurements,Local H15,10,246,22,176,-393598.05761654116,-393598.0576165411,,,,inconclusive support,15
+canonical,RV MSE,30,Block cell,Continuous measurements,10,246,22,176,7564.657928427303,7564.657928427303,,,,inconclusive support,15
+canonical,RV MSE,30,Block mixture,Continuous measurements,10,246,22,176,-11989.641712771323,-11989.641712771323,,,,inconclusive support,15
+canonical,RV MSE,30,Block HMM,Continuous measurements,10,246,22,176,6806.191980649525,6806.191980649525,,,,inconclusive support,15
+canonical,RV MSE,30,Block HMM,Block mixture,10,246,22,176,18795.833693420853,18795.833693420842,,,,inconclusive support,15
+canonical,RV MSE,30,Block HMM,Block cell,10,246,22,176,-758.4659477777764,-758.4659477777776,,,,inconclusive support,15
+canonical,RV MSE,30,Block HMM,Continuous + structure,10,246,22,176,-83503.46156016343,-83503.46156016343,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive cell,Continuous measurements,10,246,22,176,5485.752441481655,5485.752441481655,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive mixture,Continuous measurements,10,246,22,176,158145.0869374538,158145.08693745386,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive HMM,Continuous measurements,10,246,22,176,-48070.91406652262,-48070.91406652262,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive HMM,Recursive mixture,10,246,22,176,-206216.00100397653,-206216.00100397647,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive HMM,Recursive cell,10,246,22,176,-53556.66650800427,-53556.66650800427,,,,inconclusive support,15
+canonical,RV MSE,30,Recursive HMM,Continuous + structure,10,246,22,176,-138380.5676073356,-138380.56760733554,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous level,Historical mean,1,246,22,176,-0.020016379263273265,-0.020016379263273265,0.017184861999580577,-0.07456049358387809,0.03452773505733156,inconclusive interval,0
+canonical,RV QLIKE,30,Continuous dynamics,Continuous level,1,246,22,176,-0.013577312846108504,-0.013577312846108504,0.009958944108207505,-0.045186631906328,0.01803200621411099,inconclusive interval,0
+canonical,RV QLIKE,30,Continuous measurements,Continuous dynamics,1,246,22,176,0.00026128605169811243,0.00026128605169811243,0.0004592731613423507,-0.0011964299204903265,0.0017190020238865514,inconclusive interval,0
+canonical,RV QLIKE,30,Continuous + structure,Continuous measurements,1,246,22,176,0.0001501647161683954,0.0001501647161683954,0.0037510943181944824,-0.011755669460676589,0.012055998893013379,inconclusive interval,0
+canonical,RV QLIKE,30,Continuous measurements,Local H15,1,246,22,176,-0.03341081413066735,-0.03341081413066735,0.01896977852997612,-0.09362018728715972,0.026798559025825022,inconclusive interval,0
+canonical,RV QLIKE,30,Block cell,Continuous measurements,1,246,22,176,0.0008405216566386254,0.0008405216566386254,0.000744360233177862,-0.0015220501030389494,0.0032030934163162,inconclusive interval,0
+canonical,RV QLIKE,30,Block mixture,Continuous measurements,1,246,22,176,-0.00118586718044833,-0.00118586718044833,0.0011482640204093647,-0.004830414573437247,0.002458680212540587,inconclusive interval,0
+canonical,RV QLIKE,30,Block HMM,Continuous measurements,1,246,22,176,-0.0011728617487299817,-0.0011728617487299817,0.0008879853509204666,-0.003991294302730732,0.0016455708052707685,inconclusive interval,0
+canonical,RV QLIKE,30,Block HMM,Block mixture,1,246,22,176,1.3005431718348216e-05,1.3005431718348216e-05,0.0011823986017408048,-0.0037398838558096986,0.0037658947192463947,inconclusive interval,0
+canonical,RV QLIKE,30,Block HMM,Block cell,1,246,22,176,-0.0020133834053686073,-0.0020133834053686073,0.0012748259072375531,-0.006059633530911131,0.0020328667201739165,inconclusive interval,0
+canonical,RV QLIKE,30,Block HMM,Continuous + structure,1,246,22,176,-0.0013230264648983773,-0.0013230264648983773,0.0040678401665105324,-0.014234200211042741,0.011588147281245985,inconclusive interval,0
+canonical,RV QLIKE,30,Recursive cell,Continuous measurements,1,246,22,176,0.0009004093661067116,0.0009004093661067116,0.005188162783535725,-0.015566626795486357,0.017367445527699782,inconclusive interval,0
+canonical,RV QLIKE,30,Recursive mixture,Continuous measurements,1,246,22,176,1.7347548662565417,1.7347548662565417,1.7452188139508895,-3.8045048906696985,7.274014623182782,inconclusive interval,0
+canonical,RV QLIKE,30,Recursive HMM,Continuous measurements,1,246,22,176,-0.0038311837730919344,-0.0038311837730919344,0.0019905201026786685,-0.010149020718225227,0.002486653172041358,inconclusive interval,0
+canonical,RV QLIKE,30,Recursive HMM,Recursive mixture,1,246,22,176,-1.7385860500296333,-1.7385860500296333,1.746737587123122,-7.282666336648538,3.805494236589271,inconclusive interval,0
+canonical,RV QLIKE,30,Recursive HMM,Recursive cell,1,246,22,176,-0.004731593139198646,-0.004731593139198646,0.006448796728217221,-0.025199834663792053,0.015736648385394764,inconclusive interval,0
+canonical,RV QLIKE,30,Recursive HMM,Continuous + structure,1,246,22,176,-0.00398134848926033,-0.00398134848926033,0.004632846120522235,-0.018685830168176504,0.010723133189655842,inconclusive interval,0
+canonical,RV QLIKE,30,Continuous level,Historical mean,1,246,22,176,-0.021345499800184683,-0.021345499800184683,0.019366052064228687,-0.08281263045016345,0.040121630849794074,inconclusive interval,15
+canonical,RV QLIKE,30,Continuous dynamics,Continuous level,1,246,22,176,-0.012817475342211206,-0.012817475342211206,0.006987153613260486,-0.03499444164351805,0.009359490959095641,inconclusive interval,15
+canonical,RV QLIKE,30,Continuous measurements,Continuous dynamics,1,246,22,176,0.0008082166148903689,0.0008082166148903689,0.0005439574763436149,-0.0009182842307933474,0.0025347174605740855,inconclusive interval,15
+canonical,RV QLIKE,30,Continuous + structure,Continuous measurements,1,246,22,176,0.011467741301218547,0.011467741301218547,0.008609685887792852,-0.015859082233339535,0.03879456483577663,inconclusive interval,15
+canonical,RV QLIKE,30,Continuous measurements,Local H15,1,246,22,176,-0.03332589890597855,-0.03332589890597855,0.02255889073240177,-0.10492698101441712,0.038275183202460025,inconclusive interval,15
+canonical,RV QLIKE,30,Block cell,Continuous measurements,1,246,22,176,0.000568955878490525,0.000568955878490525,0.00030637292297972847,-0.0004034604106918974,0.0015413721676729474,inconclusive interval,15
+canonical,RV QLIKE,30,Block mixture,Continuous measurements,1,246,22,176,-0.000899364699906944,-0.000899364699906944,0.0009414362067870261,-0.0038874482870664678,0.0020887188872525803,inconclusive interval,15
+canonical,RV QLIKE,30,Block HMM,Continuous measurements,1,246,22,176,-1.9502511314167297e-06,-1.9502511314167297e-06,0.000497801681079639,-0.001581954315316499,0.0015780538130536655,inconclusive interval,15
+canonical,RV QLIKE,30,Block HMM,Block mixture,1,246,22,176,0.0008974144487755273,0.0008974144487755273,0.001252016317611922,-0.003076438885673948,0.0048712677832250025,inconclusive interval,15
+canonical,RV QLIKE,30,Block HMM,Block cell,1,246,22,176,-0.0005709061296219418,-0.0005709061296219418,0.0006817239075878436,-0.002734672516076969,0.0015928602568330856,inconclusive interval,15
+canonical,RV QLIKE,30,Block HMM,Continuous + structure,1,246,22,176,-0.011469691552349963,-0.011469691552349963,0.00889616781281267,-0.03970579808664638,0.016766414981946448,inconclusive interval,15
+canonical,RV QLIKE,30,Recursive cell,Continuous measurements,1,246,22,176,0.005440074822119481,0.005440074822119481,0.007930665391998697,-0.019731562854703226,0.030611712498942185,inconclusive interval,15
+canonical,RV QLIKE,30,Recursive mixture,Continuous measurements,1,246,22,176,0.12902702892959822,0.12902702892959822,0.0785748125285159,-0.12036651041800117,0.3784205682771976,inconclusive interval,15
+canonical,RV QLIKE,30,Recursive HMM,Continuous measurements,1,246,22,176,-0.0031717096033140424,-0.0031717096033140424,0.0017807141934613878,-0.008823630377705604,0.0024802111710775184,inconclusive interval,15
+canonical,RV QLIKE,30,Recursive HMM,Recursive mixture,1,246,22,176,-0.13219873853291225,-0.13219873853291225,0.07873518754388481,-0.3821013022283745,0.11770382516255001,inconclusive interval,15
+canonical,RV QLIKE,30,Recursive HMM,Recursive cell,1,246,22,176,-0.008611784425433523,-0.008611784425433523,0.008587625246373739,-0.03586858830271537,0.01864501945184833,inconclusive interval,15
+canonical,RV QLIKE,30,Recursive HMM,Continuous + structure,1,246,22,176,-0.014639450904532588,-0.014639450904532588,0.008611570055081128,-0.041972254716149245,0.01269335290708407,inconclusive interval,15
+canonical,RV QLIKE,30,Continuous level,Historical mean,5,246,22,176,-0.020016379263273265,-0.020016379263273265,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous dynamics,Continuous level,5,246,22,176,-0.013577312846108504,-0.013577312846108504,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous measurements,Continuous dynamics,5,246,22,176,0.00026128605169811243,0.00026128605169811243,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous + structure,Continuous measurements,5,246,22,176,0.0001501647161683954,0.0001501647161683954,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous measurements,Local H15,5,246,22,176,-0.03341081413066735,-0.03341081413066735,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block cell,Continuous measurements,5,246,22,176,0.0008405216566386254,0.0008405216566386254,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block mixture,Continuous measurements,5,246,22,176,-0.00118586718044833,-0.00118586718044833,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block HMM,Continuous measurements,5,246,22,176,-0.0011728617487299817,-0.0011728617487299817,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block HMM,Block mixture,5,246,22,176,1.3005431718348216e-05,1.3005431718348216e-05,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block HMM,Block cell,5,246,22,176,-0.0020133834053686073,-0.0020133834053686073,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block HMM,Continuous + structure,5,246,22,176,-0.0013230264648983773,-0.0013230264648983773,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive cell,Continuous measurements,5,246,22,176,0.0009004093661067116,0.0009004093661067116,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive mixture,Continuous measurements,5,246,22,176,1.7347548662565417,1.7347548662565417,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive HMM,Continuous measurements,5,246,22,176,-0.0038311837730919344,-0.0038311837730919344,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive HMM,Recursive mixture,5,246,22,176,-1.7385860500296333,-1.7385860500296333,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive HMM,Recursive cell,5,246,22,176,-0.004731593139198646,-0.004731593139198646,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive HMM,Continuous + structure,5,246,22,176,-0.00398134848926033,-0.00398134848926033,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous level,Historical mean,5,246,22,176,-0.021345499800184683,-0.021345499800184683,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous dynamics,Continuous level,5,246,22,176,-0.012817475342211206,-0.012817475342211206,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous measurements,Continuous dynamics,5,246,22,176,0.0008082166148903689,0.0008082166148903689,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous + structure,Continuous measurements,5,246,22,176,0.011467741301218547,0.011467741301218547,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous measurements,Local H15,5,246,22,176,-0.03332589890597855,-0.03332589890597855,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block cell,Continuous measurements,5,246,22,176,0.000568955878490525,0.000568955878490525,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block mixture,Continuous measurements,5,246,22,176,-0.000899364699906944,-0.000899364699906944,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block HMM,Continuous measurements,5,246,22,176,-1.9502511314167297e-06,-1.9502511314167297e-06,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block HMM,Block mixture,5,246,22,176,0.0008974144487755273,0.0008974144487755273,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block HMM,Block cell,5,246,22,176,-0.0005709061296219418,-0.0005709061296219418,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block HMM,Continuous + structure,5,246,22,176,-0.011469691552349963,-0.011469691552349963,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive cell,Continuous measurements,5,246,22,176,0.005440074822119481,0.005440074822119481,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive mixture,Continuous measurements,5,246,22,176,0.12902702892959822,0.12902702892959822,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive HMM,Continuous measurements,5,246,22,176,-0.0031717096033140424,-0.0031717096033140424,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive HMM,Recursive mixture,5,246,22,176,-0.13219873853291225,-0.13219873853291225,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive HMM,Recursive cell,5,246,22,176,-0.008611784425433523,-0.008611784425433523,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive HMM,Continuous + structure,5,246,22,176,-0.014639450904532588,-0.014639450904532588,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous level,Historical mean,10,246,22,176,-0.020016379263273265,-0.020016379263273265,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous dynamics,Continuous level,10,246,22,176,-0.013577312846108504,-0.013577312846108504,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous measurements,Continuous dynamics,10,246,22,176,0.00026128605169811243,0.00026128605169811243,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous + structure,Continuous measurements,10,246,22,176,0.0001501647161683954,0.0001501647161683954,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous measurements,Local H15,10,246,22,176,-0.03341081413066735,-0.03341081413066735,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block cell,Continuous measurements,10,246,22,176,0.0008405216566386254,0.0008405216566386254,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block mixture,Continuous measurements,10,246,22,176,-0.00118586718044833,-0.00118586718044833,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block HMM,Continuous measurements,10,246,22,176,-0.0011728617487299817,-0.0011728617487299817,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block HMM,Block mixture,10,246,22,176,1.3005431718348216e-05,1.3005431718348216e-05,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block HMM,Block cell,10,246,22,176,-0.0020133834053686073,-0.0020133834053686073,,,,inconclusive support,0
+canonical,RV QLIKE,30,Block HMM,Continuous + structure,10,246,22,176,-0.0013230264648983773,-0.0013230264648983773,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive cell,Continuous measurements,10,246,22,176,0.0009004093661067116,0.0009004093661067116,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive mixture,Continuous measurements,10,246,22,176,1.7347548662565417,1.7347548662565417,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive HMM,Continuous measurements,10,246,22,176,-0.0038311837730919344,-0.0038311837730919344,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive HMM,Recursive mixture,10,246,22,176,-1.7385860500296333,-1.7385860500296333,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive HMM,Recursive cell,10,246,22,176,-0.004731593139198646,-0.004731593139198646,,,,inconclusive support,0
+canonical,RV QLIKE,30,Recursive HMM,Continuous + structure,10,246,22,176,-0.00398134848926033,-0.00398134848926033,,,,inconclusive support,0
+canonical,RV QLIKE,30,Continuous level,Historical mean,10,246,22,176,-0.021345499800184683,-0.021345499800184683,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous dynamics,Continuous level,10,246,22,176,-0.012817475342211206,-0.012817475342211206,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous measurements,Continuous dynamics,10,246,22,176,0.0008082166148903689,0.0008082166148903689,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous + structure,Continuous measurements,10,246,22,176,0.011467741301218547,0.011467741301218547,,,,inconclusive support,15
+canonical,RV QLIKE,30,Continuous measurements,Local H15,10,246,22,176,-0.03332589890597855,-0.03332589890597855,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block cell,Continuous measurements,10,246,22,176,0.000568955878490525,0.000568955878490525,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block mixture,Continuous measurements,10,246,22,176,-0.000899364699906944,-0.000899364699906944,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block HMM,Continuous measurements,10,246,22,176,-1.9502511314167297e-06,-1.9502511314167297e-06,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block HMM,Block mixture,10,246,22,176,0.0008974144487755273,0.0008974144487755273,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block HMM,Block cell,10,246,22,176,-0.0005709061296219418,-0.0005709061296219418,,,,inconclusive support,15
+canonical,RV QLIKE,30,Block HMM,Continuous + structure,10,246,22,176,-0.011469691552349963,-0.011469691552349963,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive cell,Continuous measurements,10,246,22,176,0.005440074822119481,0.005440074822119481,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive mixture,Continuous measurements,10,246,22,176,0.12902702892959822,0.12902702892959822,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive HMM,Continuous measurements,10,246,22,176,-0.0031717096033140424,-0.0031717096033140424,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive HMM,Recursive mixture,10,246,22,176,-0.13219873853291225,-0.13219873853291225,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive HMM,Recursive cell,10,246,22,176,-0.008611784425433523,-0.008611784425433523,,,,inconclusive support,15
+canonical,RV QLIKE,30,Recursive HMM,Continuous + structure,10,246,22,176,-0.014639450904532588,-0.014639450904532588,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous level,Historical mean,1,246,22,176,-0.04941022050218629,-0.04941022050218629,0.029628591938104534,-0.14529013457375153,0.046469693569378946,inconclusive interval,0
+canonical,log_variance_change,30,Continuous dynamics,Continuous level,1,246,22,176,-0.007803067709337458,-0.007803067709337458,0.008858484943634419,-0.03646966033629235,0.02086352491761743,inconclusive interval,0
+canonical,log_variance_change,30,Continuous measurements,Continuous dynamics,1,246,22,176,-0.02208467368376688,-0.02208467368376688,0.008945901845641098,-0.05103415268852576,0.0068648053209919985,inconclusive interval,0
+canonical,log_variance_change,30,Continuous + structure,Continuous measurements,1,246,22,176,-0.001358981879855408,-0.001358981879855408,0.006215805749110522,-0.02147370492694682,0.018755741167236002,inconclusive interval,0
+canonical,log_variance_change,30,Continuous measurements,Zero mean,1,246,22,176,-0.10262585175193539,-0.10262585175193539,0.03566531248480203,-0.21804095833283582,0.012789254828965022,inconclusive interval,0
+canonical,log_variance_change,30,Block cell,Continuous measurements,1,246,22,176,-0.007585429820951359,-0.007585429820951359,0.005350850101194688,-0.024901104119079823,0.009730244477177102,inconclusive interval,0
+canonical,log_variance_change,30,Block mixture,Continuous measurements,1,246,22,176,0.004189074617774107,0.004189074617774107,0.002775988893723319,-0.004794193205071974,0.013172342440620188,inconclusive interval,0
+canonical,log_variance_change,30,Block HMM,Continuous measurements,1,246,22,176,-0.002390047866855726,-0.002390047866855726,0.002258407171359785,-0.009698389956852313,0.00491829422314086,inconclusive interval,0
+canonical,log_variance_change,30,Block HMM,Block mixture,1,246,22,176,-0.0065791224846298325,-0.0065791224846298325,0.004634815331726299,-0.021577664996262937,0.00841942002700327,inconclusive interval,0
+canonical,log_variance_change,30,Block HMM,Block cell,1,246,22,176,0.005195381954095634,0.005195381954095634,0.005608774674533834,-0.012954951850646036,0.023345715758837305,inconclusive interval,0
+canonical,log_variance_change,30,Block HMM,Continuous + structure,1,246,22,176,-0.0010310659870003175,-0.0010310659870003175,0.006850940068577997,-0.023201122075285834,0.021138990101285202,inconclusive interval,0
+canonical,log_variance_change,30,Recursive cell,Continuous measurements,1,246,22,176,-0.003409495472306921,-0.003409495472306921,0.004665561599260091,-0.018507534763784295,0.011688543819170453,inconclusive interval,0
+canonical,log_variance_change,30,Recursive mixture,Continuous measurements,1,246,22,176,0.005257854745923715,0.005257854745923715,0.021255914101823446,-0.06352756785711154,0.07404327734895898,inconclusive interval,0
+canonical,log_variance_change,30,Recursive HMM,Continuous measurements,1,246,22,176,-0.0064488152761642045,-0.0064488152761642045,0.0031117079680898817,-0.016518490312343106,0.0036208597600146993,inconclusive interval,0
+canonical,log_variance_change,30,Recursive HMM,Recursive mixture,1,246,22,176,-0.011706670022087922,-0.011706670022087924,0.02134047470197068,-0.08076573583749365,0.05735239579331781,inconclusive interval,0
+canonical,log_variance_change,30,Recursive HMM,Recursive cell,1,246,22,176,-0.0030393198038572837,-0.0030393198038572837,0.005834335020852431,-0.021919580520689777,0.015840940912975207,inconclusive interval,0
+canonical,log_variance_change,30,Recursive HMM,Continuous + structure,1,246,22,176,-0.005089833396308796,-0.005089833396308797,0.007468873846539128,-0.029259560533984763,0.01907989374136717,inconclusive interval,0
+canonical,log_variance_change,30,Continuous level,Historical mean,1,246,22,176,-0.030521878830113345,-0.030521878830113355,0.019299923166421318,-0.09297759655878614,0.031933838898559455,inconclusive interval,15
+canonical,log_variance_change,30,Continuous dynamics,Continuous level,1,246,22,176,-0.013465614454750948,-0.013465614454750948,0.00652707579736811,-0.034587626189146035,0.007656397279644138,inconclusive interval,15
+canonical,log_variance_change,30,Continuous measurements,Continuous dynamics,1,246,22,176,-0.001841741427355448,-0.001841741427355448,0.00848140032862098,-0.029288065451579335,0.02560458259686844,inconclusive interval,15
+canonical,log_variance_change,30,Continuous + structure,Continuous measurements,1,246,22,176,0.008687714130690794,0.008687714130690794,0.005417270519774573,-0.008842900655981322,0.02621832891736291,inconclusive interval,15
+canonical,log_variance_change,30,Continuous measurements,Zero mean,1,246,22,176,-0.05805618661344496,-0.05805618661344496,0.018401950020072222,-0.11760600897286139,0.0014936357459714791,inconclusive interval,15
+canonical,log_variance_change,30,Block cell,Continuous measurements,1,246,22,176,0.001654920649633755,0.001654920649633755,0.00356679377091696,-0.009887439546926785,0.013197280846194296,inconclusive interval,15
+canonical,log_variance_change,30,Block mixture,Continuous measurements,1,246,22,176,0.0032547367647339526,0.0032547367647339526,0.0011131049766673112,-0.00034733820860415043,0.006856811738072056,inconclusive interval,15
+canonical,log_variance_change,30,Block HMM,Continuous measurements,1,246,22,176,0.0007953415282522802,0.0007953415282522802,0.0014525038097284346,-0.0039050485799349832,0.005495731636439544,inconclusive interval,15
+canonical,log_variance_change,30,Block HMM,Block mixture,1,246,22,176,-0.0024593952364816724,-0.0024593952364816724,0.0017957056907148084,-0.008270407372435748,0.0033516168994724028,inconclusive interval,15
+canonical,log_variance_change,30,Block HMM,Block cell,1,246,22,176,-0.0008595791213814748,-0.0008595791213814748,0.002664323111100583,-0.009481489723304997,0.007762331480542046,inconclusive interval,15
+canonical,log_variance_change,30,Block HMM,Continuous + structure,1,246,22,176,-0.007892372602438514,-0.007892372602438514,0.00578990194585667,-0.026628845203337963,0.010844099998460935,inconclusive interval,15
+canonical,log_variance_change,30,Recursive cell,Continuous measurements,1,246,22,176,0.0003170939965036245,0.0003170939965036245,0.006024921199706096,-0.019179915112891407,0.019814103105898654,inconclusive interval,15
+canonical,log_variance_change,30,Recursive mixture,Continuous measurements,1,246,22,176,0.013586783612398033,0.013586783612398038,0.019634024305381727,-0.04995010559285575,0.07712367281765181,inconclusive interval,15
+canonical,log_variance_change,30,Recursive HMM,Continuous measurements,1,246,22,176,-0.0017781725403260519,-0.0017781725403260519,0.0021914328070652953,-0.008869781539969639,0.005313436459317535,inconclusive interval,15
+canonical,log_variance_change,30,Recursive HMM,Recursive mixture,1,246,22,176,-0.015364956152724086,-0.015364956152724086,0.019386930767726556,-0.07810223573739553,0.04737232343194736,inconclusive interval,15
+canonical,log_variance_change,30,Recursive HMM,Recursive cell,1,246,22,176,-0.0020952665368296763,-0.0020952665368296763,0.005199411479579392,-0.018920876303443322,0.01473034322978397,inconclusive interval,15
+canonical,log_variance_change,30,Recursive HMM,Continuous + structure,1,246,22,176,-0.010465886671016845,-0.010465886671016847,0.0054216413749938654,-0.028010645809324726,0.007078872467291034,inconclusive interval,15
+canonical,log_variance_change,30,Continuous level,Historical mean,5,246,22,176,-0.04941022050218629,-0.04941022050218629,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous dynamics,Continuous level,5,246,22,176,-0.007803067709337458,-0.007803067709337458,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous measurements,Continuous dynamics,5,246,22,176,-0.02208467368376688,-0.02208467368376688,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous + structure,Continuous measurements,5,246,22,176,-0.001358981879855408,-0.001358981879855408,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous measurements,Zero mean,5,246,22,176,-0.10262585175193539,-0.10262585175193539,,,,inconclusive support,0
+canonical,log_variance_change,30,Block cell,Continuous measurements,5,246,22,176,-0.007585429820951359,-0.007585429820951359,,,,inconclusive support,0
+canonical,log_variance_change,30,Block mixture,Continuous measurements,5,246,22,176,0.004189074617774107,0.004189074617774107,,,,inconclusive support,0
+canonical,log_variance_change,30,Block HMM,Continuous measurements,5,246,22,176,-0.002390047866855726,-0.002390047866855726,,,,inconclusive support,0
+canonical,log_variance_change,30,Block HMM,Block mixture,5,246,22,176,-0.0065791224846298325,-0.0065791224846298325,,,,inconclusive support,0
+canonical,log_variance_change,30,Block HMM,Block cell,5,246,22,176,0.005195381954095634,0.005195381954095634,,,,inconclusive support,0
+canonical,log_variance_change,30,Block HMM,Continuous + structure,5,246,22,176,-0.0010310659870003175,-0.0010310659870003175,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive cell,Continuous measurements,5,246,22,176,-0.003409495472306921,-0.003409495472306921,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive mixture,Continuous measurements,5,246,22,176,0.005257854745923715,0.005257854745923715,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive HMM,Continuous measurements,5,246,22,176,-0.0064488152761642045,-0.0064488152761642045,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive HMM,Recursive mixture,5,246,22,176,-0.011706670022087922,-0.011706670022087924,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive HMM,Recursive cell,5,246,22,176,-0.0030393198038572837,-0.0030393198038572837,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive HMM,Continuous + structure,5,246,22,176,-0.005089833396308796,-0.005089833396308797,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous level,Historical mean,5,246,22,176,-0.030521878830113345,-0.030521878830113355,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous dynamics,Continuous level,5,246,22,176,-0.013465614454750948,-0.013465614454750948,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous measurements,Continuous dynamics,5,246,22,176,-0.001841741427355448,-0.001841741427355448,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous + structure,Continuous measurements,5,246,22,176,0.008687714130690794,0.008687714130690794,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous measurements,Zero mean,5,246,22,176,-0.05805618661344496,-0.05805618661344496,,,,inconclusive support,15
+canonical,log_variance_change,30,Block cell,Continuous measurements,5,246,22,176,0.001654920649633755,0.001654920649633755,,,,inconclusive support,15
+canonical,log_variance_change,30,Block mixture,Continuous measurements,5,246,22,176,0.0032547367647339526,0.0032547367647339526,,,,inconclusive support,15
+canonical,log_variance_change,30,Block HMM,Continuous measurements,5,246,22,176,0.0007953415282522802,0.0007953415282522802,,,,inconclusive support,15
+canonical,log_variance_change,30,Block HMM,Block mixture,5,246,22,176,-0.0024593952364816724,-0.0024593952364816724,,,,inconclusive support,15
+canonical,log_variance_change,30,Block HMM,Block cell,5,246,22,176,-0.0008595791213814748,-0.0008595791213814748,,,,inconclusive support,15
+canonical,log_variance_change,30,Block HMM,Continuous + structure,5,246,22,176,-0.007892372602438514,-0.007892372602438514,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive cell,Continuous measurements,5,246,22,176,0.0003170939965036245,0.0003170939965036245,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive mixture,Continuous measurements,5,246,22,176,0.013586783612398033,0.013586783612398038,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive HMM,Continuous measurements,5,246,22,176,-0.0017781725403260519,-0.0017781725403260519,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive HMM,Recursive mixture,5,246,22,176,-0.015364956152724086,-0.015364956152724086,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive HMM,Recursive cell,5,246,22,176,-0.0020952665368296763,-0.0020952665368296763,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive HMM,Continuous + structure,5,246,22,176,-0.010465886671016845,-0.010465886671016847,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous level,Historical mean,10,246,22,176,-0.04941022050218629,-0.04941022050218629,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous dynamics,Continuous level,10,246,22,176,-0.007803067709337458,-0.007803067709337458,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous measurements,Continuous dynamics,10,246,22,176,-0.02208467368376688,-0.02208467368376688,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous + structure,Continuous measurements,10,246,22,176,-0.001358981879855408,-0.001358981879855408,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous measurements,Zero mean,10,246,22,176,-0.10262585175193539,-0.10262585175193539,,,,inconclusive support,0
+canonical,log_variance_change,30,Block cell,Continuous measurements,10,246,22,176,-0.007585429820951359,-0.007585429820951359,,,,inconclusive support,0
+canonical,log_variance_change,30,Block mixture,Continuous measurements,10,246,22,176,0.004189074617774107,0.004189074617774107,,,,inconclusive support,0
+canonical,log_variance_change,30,Block HMM,Continuous measurements,10,246,22,176,-0.002390047866855726,-0.002390047866855726,,,,inconclusive support,0
+canonical,log_variance_change,30,Block HMM,Block mixture,10,246,22,176,-0.0065791224846298325,-0.0065791224846298325,,,,inconclusive support,0
+canonical,log_variance_change,30,Block HMM,Block cell,10,246,22,176,0.005195381954095634,0.005195381954095634,,,,inconclusive support,0
+canonical,log_variance_change,30,Block HMM,Continuous + structure,10,246,22,176,-0.0010310659870003175,-0.0010310659870003175,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive cell,Continuous measurements,10,246,22,176,-0.003409495472306921,-0.003409495472306921,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive mixture,Continuous measurements,10,246,22,176,0.005257854745923715,0.005257854745923715,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive HMM,Continuous measurements,10,246,22,176,-0.0064488152761642045,-0.0064488152761642045,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive HMM,Recursive mixture,10,246,22,176,-0.011706670022087922,-0.011706670022087924,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive HMM,Recursive cell,10,246,22,176,-0.0030393198038572837,-0.0030393198038572837,,,,inconclusive support,0
+canonical,log_variance_change,30,Recursive HMM,Continuous + structure,10,246,22,176,-0.005089833396308796,-0.005089833396308797,,,,inconclusive support,0
+canonical,log_variance_change,30,Continuous level,Historical mean,10,246,22,176,-0.030521878830113345,-0.030521878830113355,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous dynamics,Continuous level,10,246,22,176,-0.013465614454750948,-0.013465614454750948,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous measurements,Continuous dynamics,10,246,22,176,-0.001841741427355448,-0.001841741427355448,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous + structure,Continuous measurements,10,246,22,176,0.008687714130690794,0.008687714130690794,,,,inconclusive support,15
+canonical,log_variance_change,30,Continuous measurements,Zero mean,10,246,22,176,-0.05805618661344496,-0.05805618661344496,,,,inconclusive support,15
+canonical,log_variance_change,30,Block cell,Continuous measurements,10,246,22,176,0.001654920649633755,0.001654920649633755,,,,inconclusive support,15
+canonical,log_variance_change,30,Block mixture,Continuous measurements,10,246,22,176,0.0032547367647339526,0.0032547367647339526,,,,inconclusive support,15
+canonical,log_variance_change,30,Block HMM,Continuous measurements,10,246,22,176,0.0007953415282522802,0.0007953415282522802,,,,inconclusive support,15
+canonical,log_variance_change,30,Block HMM,Block mixture,10,246,22,176,-0.0024593952364816724,-0.0024593952364816724,,,,inconclusive support,15
+canonical,log_variance_change,30,Block HMM,Block cell,10,246,22,176,-0.0008595791213814748,-0.0008595791213814748,,,,inconclusive support,15
+canonical,log_variance_change,30,Block HMM,Continuous + structure,10,246,22,176,-0.007892372602438514,-0.007892372602438514,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive cell,Continuous measurements,10,246,22,176,0.0003170939965036245,0.0003170939965036245,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive mixture,Continuous measurements,10,246,22,176,0.013586783612398033,0.013586783612398038,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive HMM,Continuous measurements,10,246,22,176,-0.0017781725403260519,-0.0017781725403260519,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive HMM,Recursive mixture,10,246,22,176,-0.015364956152724086,-0.015364956152724086,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive HMM,Recursive cell,10,246,22,176,-0.0020952665368296763,-0.0020952665368296763,,,,inconclusive support,15
+canonical,log_variance_change,30,Recursive HMM,Continuous + structure,10,246,22,176,-0.010465886671016845,-0.010465886671016847,,,,inconclusive support,15
+extended,RV MSE,30,Continuous level,Historical mean,1,742,640,5120,151749.79946378127,151749.7994637813,398009.4162161234,-869806.2970289055,1173305.895956468,inconclusive interval,0
+extended,RV MSE,30,Continuous dynamics,Continuous level,1,742,640,5120,26747.289641988842,26747.28964198885,23463.79787141669,-33476.375391609516,86970.9546755872,inconclusive interval,0
+extended,RV MSE,30,Continuous measurements,Continuous dynamics,1,742,640,5120,17538.87363092404,17538.87363092404,10269.665004659508,-8819.89695844003,43897.644220288115,inconclusive interval,0
+extended,RV MSE,30,Continuous + structure,Continuous measurements,1,742,640,5120,42872.21220778192,42872.21220778191,37703.340362813746,-53899.561615922095,139643.98603148595,inconclusive interval,0
+extended,RV MSE,30,Continuous measurements,Local H15,1,742,640,5120,329770.7470521532,329770.74705215305,369041.9254360938,-617435.5587050144,1276977.0528093209,inconclusive interval,0
+extended,RV MSE,30,Block cell,Continuous measurements,1,742,640,5120,56214.70659333328,56214.70659333328,41053.09182932192,-49154.75083514402,161584.16402181057,inconclusive interval,0
+extended,RV MSE,30,Block mixture,Continuous measurements,1,742,640,5120,-140005.2900222106,-140005.29002221054,93424.88205795434,-379795.4908113025,99784.91076688131,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Continuous measurements,1,742,640,5120,161821.87341520214,161821.873415202,135982.30331527544,-187198.89169002784,510842.6385204321,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Block mixture,1,742,640,5120,301827.16343741247,301827.1634374125,229049.2350608621,-286065.0645855367,889719.3914603617,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Block cell,1,742,640,5120,105607.16682186871,105607.1668218687,95193.798222989,-138723.24587918053,349937.579522918,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Continuous + structure,1,742,640,5120,118949.66120742014,118949.66120742013,106258.28257793857,-153779.55560938155,391678.87802422186,inconclusive interval,0
+extended,RV MSE,30,Recursive cell,Continuous measurements,1,742,640,5120,72810.85529388375,72810.85529388375,59953.97806887518,-81070.8100886027,226692.5206763702,inconclusive interval,0
+extended,RV MSE,30,Recursive mixture,Continuous measurements,1,742,640,5120,-63458.7167078314,-63458.71670783141,32999.029212181704,-148156.10851963566,21238.675103972848,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Continuous measurements,1,742,640,5120,157886.1126510795,157886.1126510795,143120.0163488475,-209454.75737473724,525226.9826768963,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Recursive mixture,1,742,640,5120,221344.829358911,221344.8293589109,174206.2563667264,-225783.94696622572,668473.6056840477,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Recursive cell,1,742,640,5120,85075.25735719578,85075.25735719575,83604.2205193495,-129508.61348691478,299659.12820130633,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Continuous + structure,1,742,640,5120,115013.90044329758,115013.90044329762,113814.79898958835,-177110.34848595085,407138.149372546,inconclusive interval,0
+extended,RV MSE,30,Continuous level,Historical mean,1,742,640,5120,-124553.68725530195,-124553.68725530224,252383.85164240355,-772338.0154572303,523230.6409466263,inconclusive interval,15
+extended,RV MSE,30,Continuous dynamics,Continuous level,1,742,640,5120,179333.77997702028,179333.7799770204,73796.75129792094,-10077.621156287321,368745.1811103279,inconclusive interval,15
+extended,RV MSE,30,Continuous measurements,Continuous dynamics,1,742,640,5120,33625.67990888789,33625.67990888787,13315.092956905664,-549.6783396911414,67801.03815746692,inconclusive interval,15
+extended,RV MSE,30,Continuous + structure,Continuous measurements,1,742,640,5120,110901.76520885986,110901.76520886,94392.07414521661,-131370.89185630606,353174.42227402574,inconclusive interval,15
+extended,RV MSE,30,Continuous measurements,Local H15,1,742,640,5120,422273.6887050847,422273.68870508485,403172.57162437926,-612534.4884408368,1457081.8658510062,inconclusive interval,15
+extended,RV MSE,30,Block cell,Continuous measurements,1,742,640,5120,124737.12064111915,124737.12064111899,92555.24551545847,-112821.01609239004,362295.25737462833,inconclusive interval,15
+extended,RV MSE,30,Block mixture,Continuous measurements,1,742,640,5120,-229015.88932609287,-229015.88932609296,131578.17758442077,-566732.7472704132,108700.96861822749,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Continuous measurements,1,742,640,5120,299543.3344679355,299543.33446793543,270813.8725472658,-395544.64899130014,994631.3179271711,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Block mixture,1,742,640,5120,528559.2237940285,528559.2237940284,401498.08442405815,-501951.10878266266,1559069.5563707198,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Block cell,1,742,640,5120,174806.2138268164,174806.21382681647,178723.2201324498,-283916.0868836973,633528.5145373301,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Continuous + structure,1,742,640,5120,188641.5692590754,188641.56925907545,307172.09213959,-599765.7161284096,977048.8546465603,inconclusive interval,15
+extended,RV MSE,30,Recursive cell,Continuous measurements,1,742,640,5120,108972.76505743721,108972.76505743727,109382.72878093734,-171775.8526498792,389721.38276475365,inconclusive interval,15
+extended,RV MSE,30,Recursive mixture,Continuous measurements,1,742,640,5120,-84333.86513975155,-84333.86513975154,45228.18425264492,-200419.37838171754,31751.648102214443,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Continuous measurements,1,742,640,5120,209044.35625754038,209044.35625754023,243289.07177627675,-415396.7357294543,833485.4482445351,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Recursive mixture,1,742,640,5120,293378.2213972919,293378.22139729187,284071.4860458076,-435737.58990364714,1022494.032698231,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Recursive cell,1,742,640,5120,100071.5912001031,100071.5912001031,135686.9434513376,-248191.08463042212,448334.26703062834,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Continuous + structure,1,742,640,5120,98142.59104868039,98142.59104868033,292639.42445820256,-652964.2319292367,849249.4140265974,inconclusive interval,15
+extended,RV MSE,30,Continuous level,Historical mean,5,742,640,5120,151749.79946378127,151749.7994637813,383091.01502460276,-845518.8671776463,1149018.4661052087,inconclusive interval,0
+extended,RV MSE,30,Continuous dynamics,Continuous level,5,742,640,5120,26747.289641988842,26747.28964198885,21080.916633676996,-28130.89021168377,81625.46949566145,inconclusive interval,0
+extended,RV MSE,30,Continuous measurements,Continuous dynamics,5,742,640,5120,17538.87363092404,17538.87363092404,11627.55172465225,-12730.155268131391,47807.902529979474,inconclusive interval,0
+extended,RV MSE,30,Continuous + structure,Continuous measurements,5,742,640,5120,42872.21220778192,42872.21220778191,39356.16473394233,-59580.38623235226,145324.8106479161,inconclusive interval,0
+extended,RV MSE,30,Continuous measurements,Local H15,5,742,640,5120,329770.7470521532,329770.74705215305,379699.9214990741,-658670.1706052811,1318211.6647095876,inconclusive interval,0
+extended,RV MSE,30,Block cell,Continuous measurements,5,742,640,5120,56214.70659333328,56214.70659333328,46238.76312924889,-64154.78223451985,176584.1954211864,inconclusive interval,0
+extended,RV MSE,30,Block mixture,Continuous measurements,5,742,640,5120,-140005.2900222106,-140005.29002221054,109798.98959553574,-425835.77849107655,145825.19844665538,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Continuous measurements,5,742,640,5120,161821.87341520214,161821.873415202,151371.49969632964,-232230.839254076,555874.5860844803,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Block mixture,5,742,640,5120,301827.16343741247,301827.1634374125,260858.48372521705,-377243.8198119459,980898.1466867708,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Block cell,5,742,640,5120,105607.16682186871,105607.1668218687,105347.82827206126,-168635.9871912879,379850.3208350253,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Continuous + structure,5,742,640,5120,118949.66120742014,118949.66120742013,119012.32258995133,-190865.1232911354,428764.44570597564,inconclusive interval,0
+extended,RV MSE,30,Recursive cell,Continuous measurements,5,742,640,5120,72810.85529388375,72810.85529388375,66403.5172431962,-100051.84444124425,245673.55502901174,inconclusive interval,0
+extended,RV MSE,30,Recursive mixture,Continuous measurements,5,742,640,5120,-63458.7167078314,-63458.71670783141,43939.65889199554,-177843.14055834996,50925.70714268716,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Continuous measurements,5,742,640,5120,157886.1126510795,157886.1126510795,158612.5689010912,-255016.66735905525,570788.8926612142,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Recursive mixture,5,742,640,5120,221344.829358911,221344.8293589109,201281.6678076386,-302634.8323958684,745324.4911136904,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Recursive cell,5,742,640,5120,85075.25735719578,85075.25735719575,92582.85192326621,-155937.905756136,326088.42047052755,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Continuous + structure,5,742,640,5120,115013.90044329758,115013.90044329762,126593.74714974056,-214536.9699081147,444564.77079470985,inconclusive interval,0
+extended,RV MSE,30,Continuous level,Historical mean,5,742,640,5120,-124553.68725530195,-124553.68725530224,245969.53463908247,-764865.5197533227,515758.14524271875,inconclusive interval,15
+extended,RV MSE,30,Continuous dynamics,Continuous level,5,742,640,5120,179333.77997702028,179333.7799770204,80783.82177280125,-30963.958852449054,389631.51880648965,inconclusive interval,15
+extended,RV MSE,30,Continuous measurements,Continuous dynamics,5,742,640,5120,33625.67990888789,33625.67990888787,13027.238494845411,-287.0360104348656,67538.39582821065,inconclusive interval,15
+extended,RV MSE,30,Continuous + structure,Continuous measurements,5,742,640,5120,110901.76520885986,110901.76520886,94464.22270592111,-135009.01246156584,356812.5428792856,inconclusive interval,15
+extended,RV MSE,30,Continuous measurements,Local H15,5,742,640,5120,422273.6887050847,422273.68870508485,427243.7439678052,-689934.0691571067,1534481.446567276,inconclusive interval,15
+extended,RV MSE,30,Block cell,Continuous measurements,5,742,640,5120,124737.12064111915,124737.12064111899,100097.97523647362,-135839.53185795806,385313.77314019634,inconclusive interval,15
+extended,RV MSE,30,Block mixture,Continuous measurements,5,742,640,5120,-229015.88932609287,-229015.88932609296,155484.56379232183,-633775.796332877,175744.0176806913,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Continuous measurements,5,742,640,5120,299543.3344679355,299543.33446793543,295587.31251378113,-469934.292168153,1069020.961104024,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Block mixture,5,742,640,5120,528559.2237940285,528559.2237940284,450285.7592263787,-643631.8772749287,1700750.3248629859,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Block cell,5,742,640,5120,174806.2138268164,174806.21382681647,195944.81066003983,-335280.45591586956,684892.8835695024,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Continuous + structure,5,742,640,5120,188641.5692590754,188641.56925907545,336116.23517976917,-686341.5980510165,1063624.736569167,inconclusive interval,15
+extended,RV MSE,30,Recursive cell,Continuous measurements,5,742,640,5120,108972.76505743721,108972.76505743727,118409.8424470459,-199273.63348261538,417219.1635974898,inconclusive interval,15
+extended,RV MSE,30,Recursive mixture,Continuous measurements,5,742,640,5120,-84333.86513975155,-84333.86513975154,60447.49422190186,-241691.75034261914,73024.02006311604,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Continuous measurements,5,742,640,5120,209044.35625754038,209044.35625754023,267117.1732915955,-486319.3479223362,904408.060437417,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Recursive mixture,5,742,640,5120,293378.2213972919,293378.22139729187,324113.1074624784,-550358.2115737535,1137114.6543683375,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Recursive cell,5,742,640,5120,100071.5912001031,100071.5912001031,150248.34823571084,-291057.31559631805,491200.49799652427,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Continuous + structure,5,742,640,5120,98142.59104868039,98142.59104868033,319083.54972430505,-732500.8166551918,928785.9987525526,inconclusive interval,15
+extended,RV MSE,30,Continuous level,Historical mean,10,742,640,5120,151749.79946378127,151749.7994637813,382897.0581296628,-869593.8298080426,1173093.4287356052,inconclusive interval,0
+extended,RV MSE,30,Continuous dynamics,Continuous level,10,742,640,5120,26747.289641988842,26747.28964198885,20063.212343208477,-26769.533416298167,80264.11270027584,inconclusive interval,0
+extended,RV MSE,30,Continuous measurements,Continuous dynamics,10,742,640,5120,17538.87363092404,17538.87363092404,12395.533320860868,-15525.10197267199,50602.84923452007,inconclusive interval,0
+extended,RV MSE,30,Continuous + structure,Continuous measurements,10,742,640,5120,42872.21220778192,42872.21220778191,38298.97072321785,-59286.86403819021,145031.28845375404,inconclusive interval,0
+extended,RV MSE,30,Continuous measurements,Local H15,10,742,640,5120,329770.7470521532,329770.74705215305,386590.6519260013,-701425.2130561504,1360966.7071604568,inconclusive interval,0
+extended,RV MSE,30,Block cell,Continuous measurements,10,742,640,5120,56214.70659333328,56214.70659333328,48146.7366025808,-72212.40365785653,184641.81684452307,inconclusive interval,0
+extended,RV MSE,30,Block mixture,Continuous measurements,10,742,640,5120,-140005.2900222106,-140005.29002221054,116754.61193031025,-451437.766588132,171427.1865437108,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Continuous measurements,10,742,640,5120,161821.87341520214,161821.873415202,154898.48019368292,-251355.95746834576,574999.70429875,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Block mixture,10,742,640,5120,301827.16343741247,301827.1634374125,271389.9466428791,-422081.22699545627,1025735.5538702812,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Block cell,10,742,640,5120,105607.16682186871,105607.1668218687,106953.16940579034,-179680.83914145434,390895.1727851918,inconclusive interval,0
+extended,RV MSE,30,Block HMM,Continuous + structure,10,742,640,5120,118949.66120742014,118949.66120742013,122139.79429079535,-206847.3072749837,444746.62968982395,inconclusive interval,0
+extended,RV MSE,30,Recursive cell,Continuous measurements,10,742,640,5120,72810.85529388375,72810.85529388375,68320.0992215677,-109426.89401663093,255048.60460439842,inconclusive interval,0
+extended,RV MSE,30,Recursive mixture,Continuous measurements,10,742,640,5120,-63458.7167078314,-63458.71670783141,48975.03075544295,-194095.22747079632,67177.7940551335,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Continuous measurements,10,742,640,5120,157886.1126510795,157886.1126510795,162074.16742829003,-274432.2216317693,590204.4469339283,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Recursive mixture,10,742,640,5120,221344.829358911,221344.8293589109,209962.86845829705,-338712.32838216797,781401.98709999,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Recursive cell,10,742,640,5120,85075.25735719578,85075.25735719575,94108.43084340545,-165950.55822933052,336101.0729437221,inconclusive interval,0
+extended,RV MSE,30,Recursive HMM,Continuous + structure,10,742,640,5120,115013.90044329758,115013.90044329762,129755.33929156784,-231096.85265778552,461124.6535443807,inconclusive interval,0
+extended,RV MSE,30,Continuous level,Historical mean,10,742,640,5120,-124553.68725530195,-124553.68725530224,259232.84169278597,-816034.0884217662,566926.7139111622,inconclusive interval,15
+extended,RV MSE,30,Continuous dynamics,Continuous level,10,742,640,5120,179333.77997702028,179333.7799770204,85151.49648159348,-47800.214938623045,406467.7748926636,inconclusive interval,15
+extended,RV MSE,30,Continuous measurements,Continuous dynamics,10,742,640,5120,33625.67990888789,33625.67990888787,14093.60559756592,-3967.751497600475,71219.11131537626,inconclusive interval,15
+extended,RV MSE,30,Continuous + structure,Continuous measurements,10,742,640,5120,110901.76520885986,110901.76520886,101436.49221509612,-159670.9981485597,381474.52856627945,inconclusive interval,15
+extended,RV MSE,30,Continuous measurements,Local H15,10,742,640,5120,422273.6887050847,422273.68870508485,441828.04558600375,-756263.074667157,1600810.4520773264,inconclusive interval,15
+extended,RV MSE,30,Block cell,Continuous measurements,10,742,640,5120,124737.12064111915,124737.12064111899,101804.23654538195,-146816.56780037633,396290.8090826146,inconclusive interval,15
+extended,RV MSE,30,Block mixture,Continuous measurements,10,742,640,5120,-229015.88932609287,-229015.88932609296,163847.65247335302,-666064.8362211977,208033.05756901202,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Continuous measurements,10,742,640,5120,299543.3344679355,299543.33446793543,299713.1512425622,-499914.6690117193,1099001.3379475903,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Block mixture,10,742,640,5120,528559.2237940285,528559.2237940284,462844.8150128816,-706037.8908038618,1763156.3383919187,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Block cell,10,742,640,5120,174806.2138268164,174806.21382681647,198387.17314091724,-354373.81280088134,703986.2404545142,inconclusive interval,15
+extended,RV MSE,30,Block HMM,Continuous + structure,10,742,640,5120,188641.5692590754,188641.56925907545,348471.48804295,-740874.9332548087,1118158.0717729593,inconclusive interval,15
+extended,RV MSE,30,Recursive cell,Continuous measurements,10,742,640,5120,108972.76505743721,108972.76505743727,121785.5461999311,-215879.27835149327,433824.80846636766,inconclusive interval,15
+extended,RV MSE,30,Recursive mixture,Continuous measurements,10,742,640,5120,-84333.86513975155,-84333.86513975154,66575.02579098825,-261916.78727650852,93249.05699700542,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Continuous measurements,10,742,640,5120,209044.35625754038,209044.35625754023,272811.1228725683,-518654.8945578964,936743.6070729772,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Recursive mixture,10,742,640,5120,293378.2213972919,293378.22139729187,336221.65157067025,-603462.9388151953,1190219.381609779,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Recursive cell,10,742,640,5120,100071.5912001031,100071.5912001031,152854.65448835594,-307654.5175582494,507797.69995845563,inconclusive interval,15
+extended,RV MSE,30,Recursive HMM,Continuous + structure,10,742,640,5120,98142.59104868039,98142.59104868033,333367.676073864,-791085.8449867151,987371.0270840758,inconclusive interval,15
+extended,RV QLIKE,30,Continuous level,Historical mean,1,742,640,5120,-0.008926178046396721,-0.008926178046396721,0.0017552799429214369,-0.014084871307146897,-0.0037674847856465467,candidate,0
+extended,RV QLIKE,30,Continuous dynamics,Continuous level,1,742,640,5120,1.0991418999785341e-05,1.0991418999785341e-05,0.0005024903105481673,-0.001465806278752473,0.0014877891167520436,inconclusive interval,0
+extended,RV QLIKE,30,Continuous measurements,Continuous dynamics,1,742,640,5120,-3.2922753648000067e-05,-3.2922753648000067e-05,0.0001962044510074665,-0.0006095593085309766,0.0005437138012349765,inconclusive interval,0
+extended,RV QLIKE,30,Continuous + structure,Continuous measurements,1,742,640,5120,-0.0006845012052905664,-0.0006845012052905664,0.000498377534149016,-0.0021492116277458924,0.0007802092171647597,inconclusive interval,0
+extended,RV QLIKE,30,Continuous measurements,Local H15,1,742,640,5120,-0.016196466650945124,-0.016196466650945117,0.002550807251182787,-0.023693180909667946,-0.008699752392222301,candidate,0
+extended,RV QLIKE,30,Block cell,Continuous measurements,1,742,640,5120,0.0005390785033015224,0.0005390785033015224,0.0002702397887705433,-0.00025514476731642774,0.0013333017739194726,inconclusive interval,0
+extended,RV QLIKE,30,Block mixture,Continuous measurements,1,742,640,5120,-0.0016406068855218988,-0.0016406068855218988,0.0005275363580245507,-0.003191013853889876,-9.019991715392183e-05,candidate,0
+extended,RV QLIKE,30,Block HMM,Continuous measurements,1,742,640,5120,0.0008452246240963496,0.0008452246240963496,0.0009138615990575875,-0.001840575832593401,0.0035310250807861,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Block mixture,1,742,640,5120,0.0024858315096182486,0.0024858315096182486,0.0013394835314768227,-0.0014508537436835993,0.0064225167629200965,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Block cell,1,742,640,5120,0.00030614612079482714,0.00030614612079482714,0.0007145306684820954,-0.0017938291902447087,0.0024061214318343628,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Continuous + structure,1,742,640,5120,0.001529725829386916,0.001529725829386916,0.0009904783574815718,-0.001381248028808524,0.004440699687582356,inconclusive interval,0
+extended,RV QLIKE,30,Recursive cell,Continuous measurements,1,742,640,5120,0.0005783973160311776,0.0005783973160311776,0.0003236978502547918,-0.0003729369286075726,0.001529731560669928,inconclusive interval,0
+extended,RV QLIKE,30,Recursive mixture,Continuous measurements,1,742,640,5120,-0.0013145830888541237,-0.0013145830888541237,0.0004047297555378227,-0.00250406666424497,-0.00012509951346327737,candidate,0
+extended,RV QLIKE,30,Recursive HMM,Continuous measurements,1,742,640,5120,0.0011619539846249027,0.0011619539846249027,0.0009174008864600171,-0.0015342482875384434,0.003858156256788249,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Recursive mixture,1,742,640,5120,0.0024765370734790267,0.0024765370734790267,0.001175211014057509,-0.0009773582226111875,0.005930432369569241,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Recursive cell,1,742,640,5120,0.0005835566685937251,0.0005835566685937251,0.0006166554540924411,-0.0012287675410345828,0.002395880878222033,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Continuous + structure,1,742,640,5120,0.001846455189915469,0.001846455189915469,0.0010038719331186767,-0.0011038818186737956,0.004796792198504734,inconclusive interval,0
+extended,RV QLIKE,30,Continuous level,Historical mean,1,742,640,5120,-0.008043687153663463,-0.008043687153663463,0.0015745449749019857,-0.01267120801353036,-0.003416166293796565,candidate,15
+extended,RV QLIKE,30,Continuous dynamics,Continuous level,1,742,640,5120,0.0013129850060134313,0.0013129850060134313,0.0005872590135947541,-0.00041294431253381973,0.0030389143245606823,inconclusive interval,15
+extended,RV QLIKE,30,Continuous measurements,Continuous dynamics,1,742,640,5120,0.00014696094427642524,0.00014696094427642524,0.00020841908216880239,-0.0004655738932187585,0.000759495781771609,inconclusive interval,15
+extended,RV QLIKE,30,Continuous + structure,Continuous measurements,1,742,640,5120,-0.002125468142172926,-0.002125468142172926,0.0005072500373098769,-0.003616254474882054,-0.0006346818094637981,candidate,15
+extended,RV QLIKE,30,Continuous measurements,Local H15,1,742,640,5120,-0.013939837214893214,-0.013939837214893216,0.0023318048664306406,-0.020792912758968184,-0.007086761670818245,candidate,15
+extended,RV QLIKE,30,Block cell,Continuous measurements,1,742,640,5120,0.0011191000768221964,0.0011191000768221964,0.00045539435594384934,-0.00021928460903093043,0.0024574847626753233,inconclusive interval,15
+extended,RV QLIKE,30,Block mixture,Continuous measurements,1,742,640,5120,-0.002536457761477792,-0.002536457761477792,0.0005915697726638404,-0.004275056217986821,-0.0007978593049687635,candidate,15
+extended,RV QLIKE,30,Block HMM,Continuous measurements,1,742,640,5120,0.0020238480565069592,0.0020238480565069592,0.002143376720871281,-0.004275445164382066,0.008323141277395986,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Block mixture,1,742,640,5120,0.004560305817984752,0.004560305817984752,0.002596980639171191,-0.0030721100685054004,0.012192721704474904,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Block cell,1,742,640,5120,0.0009047479796847627,0.0009047479796847627,0.0017270890891858909,-0.00417109355831496,0.005980589517684486,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Continuous + structure,1,742,640,5120,0.004149316198679885,0.004149316198679885,0.0022132521201597213,-0.002355337855308821,0.010653970252668591,inconclusive interval,15
+extended,RV QLIKE,30,Recursive cell,Continuous measurements,1,742,640,5120,0.0008337840669792026,0.0008337840669792026,0.0005097493505785571,-0.0006643476413594017,0.002331915775317807,inconclusive interval,15
+extended,RV QLIKE,30,Recursive mixture,Continuous measurements,1,742,640,5120,-0.0014395527993727856,-0.0014395527993727856,0.00043537905375386725,-0.002719113361509505,-0.00015999223723606594,candidate,15
+extended,RV QLIKE,30,Recursive HMM,Continuous measurements,1,742,640,5120,0.0019325556720389118,0.0019325556720389118,0.0016688003372403624,-0.002971977697681699,0.006837089041759522,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Recursive mixture,1,742,640,5120,0.0033721084714116974,0.0033721084714116974,0.001911436421550889,-0.002245522052979442,0.008989738995802837,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Recursive cell,1,742,640,5120,0.001098771605059709,0.001098771605059709,0.0011713337894397775,-0.0023437286924226954,0.0045412719025421135,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Continuous + structure,1,742,640,5120,0.004058023814211838,0.004058023814211838,0.001764763787948386,-0.001128542064592123,0.009244589693015798,inconclusive interval,15
+extended,RV QLIKE,30,Continuous level,Historical mean,5,742,640,5120,-0.008926178046396721,-0.008926178046396721,0.0021124270805515173,-0.01506623907609113,-0.0027861170167023126,candidate,0
+extended,RV QLIKE,30,Continuous dynamics,Continuous level,5,742,640,5120,1.0991418999785341e-05,1.0991418999785341e-05,0.0006441272692563377,-0.0018612534412070537,0.0018832362792066243,inconclusive interval,0
+extended,RV QLIKE,30,Continuous measurements,Continuous dynamics,5,742,640,5120,-3.2922753648000067e-05,-3.2922753648000067e-05,0.0001961394242590617,-0.0006030290765442865,0.0005371835692482864,inconclusive interval,0
+extended,RV QLIKE,30,Continuous + structure,Continuous measurements,5,742,640,5120,-0.0006845012052905664,-0.0006845012052905664,0.00046361409713324827,-0.0020320596023745566,0.0006630571917934241,inconclusive interval,0
+extended,RV QLIKE,30,Continuous measurements,Local H15,5,742,640,5120,-0.016196466650945124,-0.016196466650945117,0.0030795760591852115,-0.02514767974751566,-0.00724525355437459,candidate,0
+extended,RV QLIKE,30,Block cell,Continuous measurements,5,742,640,5120,0.0005390785033015224,0.0005390785033015224,0.00034570233853543675,-0.0004657530841450261,0.0015439100907480709,inconclusive interval,0
+extended,RV QLIKE,30,Block mixture,Continuous measurements,5,742,640,5120,-0.0016406068855218988,-0.0016406068855218988,0.0007703423626582615,-0.0038797133446408583,0.0005984995735970609,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Continuous measurements,5,742,640,5120,0.0008452246240963496,0.0008452246240963496,0.001163163108830104,-0.0025356695811802163,0.004226118829372915,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Block mixture,5,742,640,5120,0.0024858315096182486,0.0024858315096182486,0.0018485409534911709,-0.0028872080498641827,0.00785887106910068,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Block cell,5,742,640,5120,0.00030614612079482714,0.00030614612079482714,0.0008839498492131562,-0.002263176186861314,0.0028754684284509682,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Continuous + structure,5,742,640,5120,0.001529725829386916,0.001529725829386916,0.0012051153052347427,-0.001973108228216745,0.005032559886990577,inconclusive interval,0
+extended,RV QLIKE,30,Recursive cell,Continuous measurements,5,742,640,5120,0.0005783973160311776,0.0005783973160311776,0.0004266975412267113,-0.0006618580132408422,0.0018186526453031974,inconclusive interval,0
+extended,RV QLIKE,30,Recursive mixture,Continuous measurements,5,742,640,5120,-0.0013145830888541237,-0.0013145830888541237,0.000555464936398561,-0.0029291186345980474,0.0002999524568898001,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Continuous measurements,5,742,640,5120,0.0011619539846249027,0.0011619539846249027,0.0011750074743931333,-0.0022533675048332425,0.0045772754740830476,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Recursive mixture,5,742,640,5120,0.0024765370734790267,0.0024765370734790267,0.0016422431235129232,-0.0022968693540378494,0.007249943500995903,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Recursive cell,5,742,640,5120,0.0005835566685937251,0.0005835566685937251,0.0007676352763702587,-0.0016476812703883658,0.002814794607575816,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Continuous + structure,5,742,640,5120,0.001846455189915469,0.001846455189915469,0.0012222892021086103,-0.0017062971706175854,0.005399207550448523,inconclusive interval,0
+extended,RV QLIKE,30,Continuous level,Historical mean,5,742,640,5120,-0.008043687153663463,-0.008043687153663463,0.001916375777085435,-0.013613897995715607,-0.002473476311611319,candidate,15
+extended,RV QLIKE,30,Continuous dynamics,Continuous level,5,742,640,5120,0.0013129850060134313,0.0013129850060134313,0.0008104889132847375,-0.0010428129466239324,0.003668782958650795,inconclusive interval,15
+extended,RV QLIKE,30,Continuous measurements,Continuous dynamics,5,742,640,5120,0.00014696094427642524,0.00014696094427642524,0.00020215271655987598,-0.0004406238431104563,0.0007345457316633068,inconclusive interval,15
+extended,RV QLIKE,30,Continuous + structure,Continuous measurements,5,742,640,5120,-0.002125468142172926,-0.002125468142172926,0.0005732570379130432,-0.003791718888006463,-0.00045921739633938887,candidate,15
+extended,RV QLIKE,30,Continuous measurements,Local H15,5,742,640,5120,-0.013939837214893214,-0.013939837214893216,0.002819468178745181,-0.022135010836818653,-0.005744663592967778,candidate,15
+extended,RV QLIKE,30,Block cell,Continuous measurements,5,742,640,5120,0.0011191000768221964,0.0011191000768221964,0.0005431378045330392,-0.0004596049578133236,0.0026978051114577165,inconclusive interval,15
+extended,RV QLIKE,30,Block mixture,Continuous measurements,5,742,640,5120,-0.002536457761477792,-0.002536457761477792,0.0008543202645745289,-0.005019657589621803,-5.325793333378105e-05,candidate,15
+extended,RV QLIKE,30,Block HMM,Continuous measurements,5,742,640,5120,0.0020238480565069592,0.0020238480565069592,0.002415470215684908,-0.0049970496948333176,0.009044745807847237,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Block mixture,5,742,640,5120,0.004560305817984752,0.004560305817984752,0.003163335950257574,-0.004634366968986357,0.01375497860495586,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Block cell,5,742,640,5120,0.0009047479796847627,0.0009047479796847627,0.0019116287708557489,-0.004651665033212965,0.006461160992582491,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Continuous + structure,5,742,640,5120,0.004149316198679885,0.004149316198679885,0.002568498246714669,-0.003316378657576973,0.011615011054936744,inconclusive interval,15
+extended,RV QLIKE,30,Recursive cell,Continuous measurements,5,742,640,5120,0.0008337840669792026,0.0008337840669792026,0.0006195279155086304,-0.0009669593744603054,0.0026345275084187106,inconclusive interval,15
+extended,RV QLIKE,30,Recursive mixture,Continuous measurements,5,742,640,5120,-0.0014395527993727856,-0.0014395527993727856,0.0005952020942191475,-0.0031695898819088333,0.0002904842831632621,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Continuous measurements,5,742,640,5120,0.0019325556720389118,0.0019325556720389118,0.0019602021762104953,-0.0037650426513692087,0.007630153995447033,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Recursive mixture,5,742,640,5120,0.0033721084714116974,0.0033721084714116974,0.0024446002254064126,-0.003733459675954241,0.010477676618777635,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Recursive cell,5,742,640,5120,0.001098771605059709,0.001098771605059709,0.0013491097694661657,-0.0028226022480517116,0.00502014545817113,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Continuous + structure,5,742,640,5120,0.004058023814211838,0.004058023814211838,0.0021397407639072146,-0.0021614282080965955,0.010277475836520271,inconclusive interval,15
+extended,RV QLIKE,30,Continuous level,Historical mean,10,742,640,5120,-0.008926178046396721,-0.008926178046396721,0.002255087324960429,-0.015390864733533963,-0.0024614913592594804,candidate,0
+extended,RV QLIKE,30,Continuous dynamics,Continuous level,10,742,640,5120,1.0991418999785341e-05,1.0991418999785341e-05,0.000752562960542711,-0.0021463901149230405,0.0021683729529226115,inconclusive interval,0
+extended,RV QLIKE,30,Continuous measurements,Continuous dynamics,10,742,640,5120,-3.2922753648000067e-05,-3.2922753648000067e-05,0.00019971221486293544,-0.0006054402266490804,0.0005395947193530804,inconclusive interval,0
+extended,RV QLIKE,30,Continuous + structure,Continuous measurements,10,742,640,5120,-0.0006845012052905664,-0.0006845012052905664,0.00044210258124874373,-0.0019518821353828924,0.0005828797248017597,inconclusive interval,0
+extended,RV QLIKE,30,Continuous measurements,Local H15,10,742,640,5120,-0.016196466650945124,-0.016196466650945117,0.003223992536883951,-0.025438725876090307,-0.006954207425799941,candidate,0
+extended,RV QLIKE,30,Block cell,Continuous measurements,10,742,640,5120,0.0005390785033015224,0.0005390785033015224,0.00039368299613086114,-0.0005894974041011494,0.0016676544107041944,inconclusive interval,0
+extended,RV QLIKE,30,Block mixture,Continuous measurements,10,742,640,5120,-0.0016406068855218988,-0.0016406068855218988,0.0009178895477444737,-0.004271932188931267,0.0009907184178874694,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Continuous measurements,10,742,640,5120,0.0008452246240963496,0.0008452246240963496,0.0012230574948259565,-0.002660929402352949,0.004351378650545648,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Block mixture,10,742,640,5120,0.0024858315096182486,0.0024858315096182486,0.0020694606716409403,-0.0034467169577658413,0.008418379977002339,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Block cell,10,742,640,5120,0.00030614612079482714,0.00030614612079482714,0.000895094749159113,-0.0022598330519704246,0.0028721252935600787,inconclusive interval,0
+extended,RV QLIKE,30,Block HMM,Continuous + structure,10,742,640,5120,0.001529725829386916,0.001529725829386916,0.0013271550007189577,-0.0022748458029182815,0.005334297461692113,inconclusive interval,0
+extended,RV QLIKE,30,Recursive cell,Continuous measurements,10,742,640,5120,0.0005783973160311776,0.0005783973160311776,0.0004692169186608779,-0.0007667126200107724,0.0019235072520731276,inconclusive interval,0
+extended,RV QLIKE,30,Recursive mixture,Continuous measurements,10,742,640,5120,-0.0013145830888541237,-0.0013145830888541237,0.000672917857143878,-0.0032436450211636774,0.00061447884345543,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Continuous measurements,10,742,640,5120,0.0011619539846249027,0.0011619539846249027,0.0012573691893375879,-0.002442561800265992,0.004766469769515797,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Recursive mixture,10,742,640,5120,0.0024765370734790267,0.0024765370734790267,0.001862347386440804,-0.0028622771811574145,0.007815351328115467,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Recursive cell,10,742,640,5120,0.0005835566685937251,0.0005835566685937251,0.0008064910189891306,-0.0017284210965450451,0.002895534433732495,inconclusive interval,0
+extended,RV QLIKE,30,Recursive HMM,Continuous + structure,10,742,640,5120,0.001846455189915469,0.001846455189915469,0.0013620267468936857,-0.0020580837078511445,0.005750994087682083,inconclusive interval,0
+extended,RV QLIKE,30,Continuous level,Historical mean,10,742,640,5120,-0.008043687153663463,-0.008043687153663463,0.002091704303348647,-0.014040001714796016,-0.00204737259253091,candidate,15
+extended,RV QLIKE,30,Continuous dynamics,Continuous level,10,742,640,5120,0.0013129850060134313,0.0013129850060134313,0.0009809171317392783,-0.0014990222508900386,0.004124992262916901,inconclusive interval,15
+extended,RV QLIKE,30,Continuous measurements,Continuous dynamics,10,742,640,5120,0.00014696094427642524,0.00014696094427642524,0.0002011114721820157,-0.0004295677969635453,0.0007234896855163957,inconclusive interval,15
+extended,RV QLIKE,30,Continuous + structure,Continuous measurements,10,742,640,5120,-0.002125468142172926,-0.002125468142172926,0.000637713475513086,-0.003953609238850771,-0.00029732704549508037,candidate,15
+extended,RV QLIKE,30,Continuous measurements,Local H15,10,742,640,5120,-0.013939837214893214,-0.013939837214893216,0.003044075306888421,-0.022666325494645354,-0.005213348935141075,candidate,15
+extended,RV QLIKE,30,Block cell,Continuous measurements,10,742,640,5120,0.0011191000768221964,0.0011191000768221964,0.0005910794844115517,-0.0005753547815866031,0.002813554935230996,inconclusive interval,15
+extended,RV QLIKE,30,Block mixture,Continuous measurements,10,742,640,5120,-0.002536457761477792,-0.002536457761477792,0.0010462030137782213,-0.005535620862770823,0.0004627053398152392,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Continuous measurements,10,742,640,5120,0.0020238480565069592,0.0020238480565069592,0.002480202543705712,-0.005086179208614398,0.009133875321628316,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Block mixture,10,742,640,5120,0.004560305817984752,0.004560305817984752,0.003437487291782628,-0.005293981457910671,0.014414593093880174,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Block cell,10,742,640,5120,0.0009047479796847627,0.0009047479796847627,0.001928895827336528,-0.004624841512409889,0.006434337471779415,inconclusive interval,15
+extended,RV QLIKE,30,Block HMM,Continuous + structure,10,742,640,5120,0.004149316198679885,0.004149316198679885,0.002748311872851387,-0.003729303391732358,0.012027935789092128,inconclusive interval,15
+extended,RV QLIKE,30,Recursive cell,Continuous measurements,10,742,640,5120,0.0008337840669792026,0.0008337840669792026,0.0006651119999809633,-0.0010729007181909714,0.002740468852149377,inconclusive interval,15
+extended,RV QLIKE,30,Recursive mixture,Continuous measurements,10,742,640,5120,-0.0014395527993727856,-0.0014395527993727856,0.0007217785807351171,-0.0035086843714820836,0.0006295787727365124,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Continuous measurements,10,742,640,5120,0.0019325556720389118,0.0019325556720389118,0.0020429882129969043,-0.003924103871187931,0.007789215215265755,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Recursive mixture,10,742,640,5120,0.0033721084714116974,0.0033721084714116974,0.002687907641714529,-0.004333349563545456,0.01107756650636885,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Recursive cell,10,742,640,5120,0.001098771605059709,0.001098771605059709,0.001385719783949165,-0.002873688414667489,0.005071231624786907,inconclusive interval,15
+extended,RV QLIKE,30,Recursive HMM,Continuous + structure,10,742,640,5120,0.004058023814211838,0.004058023814211838,0.0023371899678859527,-0.0026420275334530082,0.010758075161876685,inconclusive interval,15
+extended,log_variance_change,30,Continuous level,Historical mean,1,742,640,5120,-0.050875356959524096,-0.050875356959524096,0.0027369154993234636,-0.05930554375471522,-0.04244517016433297,candidate,0
+extended,log_variance_change,30,Continuous dynamics,Continuous level,1,742,640,5120,-0.008608562009557456,-0.008608562009557463,0.0015413775537577168,-0.013356279176311164,-0.0038608448428037474,candidate,0
+extended,log_variance_change,30,Continuous measurements,Continuous dynamics,1,742,640,5120,-0.007755283346847187,-0.007755283346847189,0.00140617794219201,-0.012086561650063485,-0.0034240050436308905,candidate,0
+extended,log_variance_change,30,Continuous + structure,Continuous measurements,1,742,640,5120,-0.0027192580062141954,-0.002719258006214198,0.0007338743224338371,-0.004979721518456666,-0.0004587944939717253,candidate,0
+extended,log_variance_change,30,Continuous measurements,Zero mean,1,742,640,5120,-0.07223863385113347,-0.07223863385113341,0.0039921323432806815,-0.08453511190217276,-0.059942155800094175,candidate,0
+extended,log_variance_change,30,Block cell,Continuous measurements,1,742,640,5120,9.717146488042125e-05,9.717146488042125e-05,8.609751646856228e-05,-0.0001680242076244255,0.00036236713738526803,inconclusive interval,0
+extended,log_variance_change,30,Block mixture,Continuous measurements,1,742,640,5120,-6.045740454112248e-05,-6.0457404541122545e-05,0.00014797891524319061,-0.0005162587975904216,0.00039534398850817656,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Continuous measurements,1,742,640,5120,-0.0007965290084236789,-0.0007965290084236788,0.0003068872710217776,-0.0017417964163577338,0.0001487383995103761,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Block mixture,1,742,640,5120,-0.0007360716038825558,-0.0007360716038825564,0.00038259638288714974,-0.0019145365494391187,0.00044239334167400714,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Block cell,1,742,640,5120,-0.0008937004733040995,-0.0008937004733041001,0.0003221450081483511,-0.0018859644268314447,9.856348022324569e-05,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Continuous + structure,1,742,640,5120,0.0019227289977905176,0.001922728997790519,0.0008088405230695928,-0.0005686437532799009,0.004414101748860936,inconclusive interval,0
+extended,log_variance_change,30,Recursive cell,Continuous measurements,1,742,640,5120,0.0002769171237649999,0.0002769171237649999,0.00011458463646451567,-7.602394785146516e-05,0.000629858195381465,inconclusive interval,0
+extended,log_variance_change,30,Recursive mixture,Continuous measurements,1,742,640,5120,-0.00037431295500963796,-0.000374312955009638,0.00021279112599487853,-0.0010297474910555267,0.0002811215810362508,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Continuous measurements,1,742,640,5120,-0.0002894894979189136,-0.0002894894979189135,0.0002575574033017164,-0.0010828121346077545,0.0005038331387699272,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Recursive mixture,1,742,640,5120,8.482345709072458e-05,8.482345709072444e-05,0.0003878646779680274,-0.0011098687748526351,0.0012795156890340843,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Recursive cell,1,742,640,5120,-0.0005664066216839138,-0.0005664066216839134,0.0002809662862585388,-0.0014318327836885924,0.000299019540320765,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Continuous + structure,1,742,640,5120,0.0024297685082952858,0.0024297685082952845,0.0007982958265946333,-2.9124701114283114e-05,0.004888661717704855,inconclusive interval,0
+extended,log_variance_change,30,Continuous level,Historical mean,1,742,640,5120,-0.0328094136275753,-0.032809413627575314,0.002723969936181581,-0.041199725784516916,-0.024419101470633683,candidate,15
+extended,log_variance_change,30,Continuous dynamics,Continuous level,1,742,640,5120,-0.014193602988738587,-0.014193602988738604,0.0016857487721746993,-0.01938600920029669,-0.009001196777180483,candidate,15
+extended,log_variance_change,30,Continuous measurements,Continuous dynamics,1,742,640,5120,-0.013851101890171325,-0.013851101890171313,0.0014133762235533352,-0.018204552180975588,-0.009497651599367062,candidate,15
+extended,log_variance_change,30,Continuous + structure,Continuous measurements,1,742,640,5120,-0.005267319222013711,-0.005267319222013708,0.0007399633404036018,-0.007546537993195333,-0.0029881004508320883,candidate,15
+extended,log_variance_change,30,Continuous measurements,Zero mean,1,742,640,5120,-0.07832966779007715,-0.07832966779007715,0.0039278313720312605,-0.09042808740676622,-0.06623124817338807,candidate,15
+extended,log_variance_change,30,Block cell,Continuous measurements,1,742,640,5120,0.00010953978885735351,0.00010953978885735354,9.226210051167627e-05,-0.00017464389954018395,0.000393723477254891,inconclusive interval,15
+extended,log_variance_change,30,Block mixture,Continuous measurements,1,742,640,5120,-0.0005330308709292249,-0.0005330308709292252,0.00015730893814445605,-0.001017570394870954,-4.8491346987495655e-05,candidate,15
+extended,log_variance_change,30,Block HMM,Continuous measurements,1,742,640,5120,-0.0006568008722912682,-0.0006568008722912684,0.0003128800294036996,-0.001620527042503712,0.0003069252979211757,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Block mixture,1,742,640,5120,-0.00012377000136204306,-0.00012377000136204323,0.0003832340866404424,-0.001304199187963527,0.0010566591852394407,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Block cell,1,742,640,5120,-0.0007663406611486216,-0.0007663406611486221,0.00032866128863283877,-0.0017786759181954465,0.0002459945958982032,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Continuous + structure,1,742,640,5120,0.0046105183497224395,0.0046105183497224395,0.0007943712203908263,0.002163713625837483,0.007057323073607396,benchmark,15
+extended,log_variance_change,30,Recursive cell,Continuous measurements,1,742,640,5120,0.0001129927428922231,0.00011299274289222313,0.00010466881634284812,-0.0002094058381454004,0.00043539132392984663,inconclusive interval,15
+extended,log_variance_change,30,Recursive mixture,Continuous measurements,1,742,640,5120,-0.00043726302338843563,-0.00043726302338843563,0.00020877817450498884,-0.0010803369547067862,0.0002058109079299148,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Continuous measurements,1,742,640,5120,-0.00011779923949864585,-0.0001177992394986459,0.0002588710149387959,-0.0009151680337979991,0.0006795695548007073,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Recursive mixture,1,742,640,5120,0.00031946378388978975,0.00031946378388978964,0.0003822363968882745,-0.0008578923407276825,0.001496819908507262,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Recursive cell,1,742,640,5120,-0.00023079198239086895,-0.00023079198239086906,0.0002618125796009759,-0.0010372213193260617,0.0005756373545443237,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Continuous + structure,1,742,640,5120,0.005149519982515056,0.005149519982515062,0.0007949949126179959,0.0027007941755791075,0.007598245789451005,benchmark,15
+extended,log_variance_change,30,Continuous level,Historical mean,5,742,640,5120,-0.050875356959524096,-0.050875356959524096,0.0027960468072023388,-0.05942527940356327,-0.04232543451548492,candidate,0
+extended,log_variance_change,30,Continuous dynamics,Continuous level,5,742,640,5120,-0.008608562009557456,-0.008608562009557463,0.0019923899982445606,-0.014701013652137412,-0.002516110366977498,candidate,0
+extended,log_variance_change,30,Continuous measurements,Continuous dynamics,5,742,640,5120,-0.007755283346847187,-0.007755283346847189,0.001426668697378802,-0.012117837895113889,-0.0033927287985804867,candidate,0
+extended,log_variance_change,30,Continuous + structure,Continuous measurements,5,742,640,5120,-0.0027192580062141954,-0.002719258006214198,0.0006903474409915061,-0.004830244512131853,-0.0006082715002965382,candidate,0
+extended,log_variance_change,30,Continuous measurements,Zero mean,5,742,640,5120,-0.07223863385113347,-0.07223863385113341,0.004330457762137895,-0.08548057168926032,-0.05899669601300661,candidate,0
+extended,log_variance_change,30,Block cell,Continuous measurements,5,742,640,5120,9.717146488042125e-05,9.717146488042125e-05,8.859089754020484e-05,-0.00017372718433584662,0.0003680701140966891,inconclusive interval,0
+extended,log_variance_change,30,Block mixture,Continuous measurements,5,742,640,5120,-6.045740454112248e-05,-6.0457404541122545e-05,0.0002041004924321672,-0.0006845683373732107,0.0005636535282909658,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Continuous measurements,5,742,640,5120,-0.0007965290084236789,-0.0007965290084236788,0.0003845476642386521,-0.001972422307780367,0.0003793642909330091,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Block mixture,5,742,640,5120,-0.0007360716038825558,-0.0007360716038825564,0.0005044143111887054,-0.0022785004463532097,0.0008063572385880982,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Block cell,5,742,640,5120,-0.0008937004733040995,-0.0008937004733041001,0.000401261023678158,-0.0021207009024195003,0.00033329995581130153,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Continuous + structure,5,742,640,5120,0.0019227289977905176,0.001922728997790519,0.0008083788061945693,-0.000549181014790462,0.004394639010371498,inconclusive interval,0
+extended,log_variance_change,30,Recursive cell,Continuous measurements,5,742,640,5120,0.0002769171237649999,0.0002769171237649999,0.00011425578105685242,-7.24611714419571e-05,0.0006262954189719569,inconclusive interval,0
+extended,log_variance_change,30,Recursive mixture,Continuous measurements,5,742,640,5120,-0.00037431295500963796,-0.000374312955009638,0.00028973709874629644,-0.0012602887251793849,0.0005116628151601089,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Continuous measurements,5,742,640,5120,-0.0002894894979189136,-0.0002894894979189135,0.00033518343948839903,-0.0013144338603559486,0.0007354548645181216,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Recursive mixture,5,742,640,5120,8.482345709072458e-05,8.482345709072444e-05,0.0005524707687728554,-0.0016045553521048632,0.0017742022662863123,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Recursive cell,5,742,640,5120,-0.0005664066216839138,-0.0005664066216839134,0.00034700103520264803,-0.0016274875489923131,0.0004946743056244856,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Continuous + structure,5,742,640,5120,0.0024297685082952858,0.0024297685082952845,0.0007989064434687026,-1.317633587028964e-05,0.004872713352460862,inconclusive interval,0
+extended,log_variance_change,30,Continuous level,Historical mean,5,742,640,5120,-0.0328094136275753,-0.032809413627575314,0.0029284841478625393,-0.04176431104857936,-0.023854516206571242,candidate,15
+extended,log_variance_change,30,Continuous dynamics,Continuous level,5,742,640,5120,-0.014193602988738587,-0.014193602988738604,0.002319837212106687,-0.021287342691241676,-0.007099863286235499,candidate,15
+extended,log_variance_change,30,Continuous measurements,Continuous dynamics,5,742,640,5120,-0.013851101890171325,-0.013851101890171313,0.0015751794196949532,-0.01866778158206601,-0.009034422198276638,candidate,15
+extended,log_variance_change,30,Continuous + structure,Continuous measurements,5,742,640,5120,-0.005267319222013711,-0.005267319222013708,0.0007576672615807721,-0.007584160380829961,-0.002950478063197461,candidate,15
+extended,log_variance_change,30,Continuous measurements,Zero mean,5,742,640,5120,-0.07832966779007715,-0.07832966779007715,0.004520435475443353,-0.09215253106574445,-0.06450680451440985,candidate,15
+extended,log_variance_change,30,Block cell,Continuous measurements,5,742,640,5120,0.00010953978885735351,0.00010953978885735354,0.00011015357399680956,-0.00022729452742821686,0.0004463741051429239,inconclusive interval,15
+extended,log_variance_change,30,Block mixture,Continuous measurements,5,742,640,5120,-0.0005330308709292249,-0.0005330308709292252,0.00021673101547119977,-0.0011957641873827913,0.0001297024455243417,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Continuous measurements,5,742,640,5120,-0.0006568008722912682,-0.0006568008722912684,0.0003923284466204306,-0.0018564867225261427,0.0005428849779436063,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Block mixture,5,742,640,5120,-0.00012377000136204306,-0.00012377000136204323,0.0005309565409844416,-0.0017473612927805654,0.0014998212900564792,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Block cell,5,742,640,5120,-0.0007663406611486216,-0.0007663406611486221,0.00041991646448189527,-0.0020503868348561573,0.000517705512558914,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Continuous + structure,5,742,640,5120,0.0046105183497224395,0.0046105183497224395,0.0008409324880246767,0.0020390637035543574,0.007181972995890521,benchmark,15
+extended,log_variance_change,30,Recursive cell,Continuous measurements,5,742,640,5120,0.0001129927428922231,0.00011299274289222313,9.761843026658819e-05,-0.00018551084643906107,0.0004114963322235073,inconclusive interval,15
+extended,log_variance_change,30,Recursive mixture,Continuous measurements,5,742,640,5120,-0.00043726302338843563,-0.00043726302338843563,0.0002938682393115082,-0.001335871247116185,0.00046134520033931376,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Continuous measurements,5,742,640,5120,-0.00011779923949864585,-0.0001177992394986459,0.0003483699836608349,-0.001183066220887841,0.0009474677418905493,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Recursive mixture,5,742,640,5120,0.00031946378388978975,0.00031946378388978964,0.0005637409989763927,-0.0014043778225374104,0.00204330539031699,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Recursive cell,5,742,640,5120,-0.00023079198239086895,-0.00023079198239086906,0.00034753811121775337,-0.0012935152134918501,0.0008319312487101123,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Continuous + structure,5,742,640,5120,0.005149519982515056,0.005149519982515062,0.0008527368297449161,0.002541969300346787,0.007757070664683325,benchmark,15
+extended,log_variance_change,30,Continuous level,Historical mean,10,742,640,5120,-0.050875356959524096,-0.050875356959524096,0.00269599692890442,-0.059002473040780684,-0.04274824087826751,candidate,0
+extended,log_variance_change,30,Continuous dynamics,Continuous level,10,742,640,5120,-0.008608562009557456,-0.008608562009557463,0.0022227757032640878,-0.015309146854201552,-0.001907977164913359,candidate,0
+extended,log_variance_change,30,Continuous measurements,Continuous dynamics,10,742,640,5120,-0.007755283346847187,-0.007755283346847189,0.0014738361613018571,-0.01219818068075526,-0.0033123860129391147,candidate,0
+extended,log_variance_change,30,Continuous + structure,Continuous measurements,10,742,640,5120,-0.0027192580062141954,-0.002719258006214198,0.0006828494166053415,-0.0047777160167821655,-0.0006607999956462253,candidate,0
+extended,log_variance_change,30,Continuous measurements,Zero mean,10,742,640,5120,-0.07223863385113347,-0.07223863385113341,0.004465729604134109,-0.08570063096663115,-0.05877663673563578,candidate,0
+extended,log_variance_change,30,Block cell,Continuous measurements,10,742,640,5120,9.717146488042125e-05,9.717146488042125e-05,9.323359395784025e-05,-0.00018388235704512056,0.00037822528680596303,inconclusive interval,0
+extended,log_variance_change,30,Block mixture,Continuous measurements,10,742,640,5120,-6.045740454112248e-05,-6.0457404541122545e-05,0.00025110413006800524,-0.0008174139098198348,0.0006964991007375899,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Continuous measurements,10,742,640,5120,-0.0007965290084236789,-0.0007965290084236788,0.0004069157079615479,-0.002023181442050189,0.0004301234252028314,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Block mixture,10,742,640,5120,-0.0007360716038825558,-0.0007360716038825564,0.0005701382101508375,-0.002454760288790917,0.0009826170810258055,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Block cell,10,742,640,5120,-0.0008937004733040995,-0.0008937004733041001,0.0004218585961276416,-0.0021653984280931393,0.0003779974814849405,inconclusive interval,0
+extended,log_variance_change,30,Block HMM,Continuous + structure,10,742,640,5120,0.0019227289977905176,0.001922728997790519,0.0008448697830020798,-0.0006241414108468786,0.004469599406427913,inconclusive interval,0
+extended,log_variance_change,30,Recursive cell,Continuous measurements,10,742,640,5120,0.0002769171237649999,0.0002769171237649999,0.0001263141722719025,-0.00010385851056732997,0.0006576927580973298,inconclusive interval,0
+extended,log_variance_change,30,Recursive mixture,Continuous measurements,10,742,640,5120,-0.00037431295500963796,-0.000374312955009638,0.00034126182841831895,-0.001403050956868049,0.0006544250468487733,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Continuous measurements,10,742,640,5120,-0.0002894894979189136,-0.0002894894979189135,0.00036373856353647926,-0.0013859838957414616,0.0008070048999036345,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Recursive mixture,10,742,640,5120,8.482345709072458e-05,8.482345709072444e-05,0.0006438510195651449,-0.0018560734033399534,0.0020257203175214024,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Recursive cell,10,742,640,5120,-0.0005664066216839138,-0.0005664066216839134,0.0003674151777358431,-0.0016739842184759683,0.0005411709751081408,inconclusive interval,0
+extended,log_variance_change,30,Recursive HMM,Continuous + structure,10,742,640,5120,0.0024297685082952858,0.0024297685082952845,0.000837704000250877,-9.550055962554002e-05,0.004955037576216112,inconclusive interval,0
+extended,log_variance_change,30,Continuous level,Historical mean,10,742,640,5120,-0.0328094136275753,-0.032809413627575314,0.003362153379162435,-0.04294466656591829,-0.02267416068923231,candidate,15
+extended,log_variance_change,30,Continuous dynamics,Continuous level,10,742,640,5120,-0.014193602988738587,-0.014193602988738604,0.002869181170823384,-0.02284278510888039,-0.005544420868596783,candidate,15
+extended,log_variance_change,30,Continuous measurements,Continuous dynamics,10,742,640,5120,-0.013851101890171325,-0.013851101890171313,0.001596929018100242,-0.01866506416308157,-0.009037139617261079,candidate,15
+extended,log_variance_change,30,Continuous + structure,Continuous measurements,10,742,640,5120,-0.005267319222013711,-0.005267319222013708,0.0008133093954614447,-0.007719050452129707,-0.002815587991897715,candidate,15
+extended,log_variance_change,30,Continuous measurements,Zero mean,10,742,640,5120,-0.07832966779007715,-0.07832966779007715,0.0049885904153705585,-0.09336783528681686,-0.06329150029333744,candidate,15
+extended,log_variance_change,30,Block cell,Continuous measurements,10,742,640,5120,0.00010953978885735351,0.00010953978885735354,0.00012141718645583111,-0.00025647382117561916,0.00047555339889032624,inconclusive interval,15
+extended,log_variance_change,30,Block mixture,Continuous measurements,10,742,640,5120,-0.0005330308709292249,-0.0005330308709292252,0.0002604069429202099,-0.00131803082059079,0.0002519690787323402,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Continuous measurements,10,742,640,5120,-0.0006568008722912682,-0.0006568008722912684,0.0004242732614113914,-0.0019357778654382598,0.0006221761208557233,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Block mixture,10,742,640,5120,-0.00012377000136204306,-0.00012377000136204323,0.0006115945367308768,-0.001967429295400652,0.0017198892926765658,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Block cell,10,742,640,5120,-0.0007663406611486216,-0.0007663406611486221,0.0004508076228707235,-0.002125305815042386,0.0005926244927451428,inconclusive interval,15
+extended,log_variance_change,30,Block HMM,Continuous + structure,10,742,640,5120,0.0046105183497224395,0.0046105183497224395,0.0009380420755580147,0.0017827789129936066,0.007438257786451272,benchmark,15
+extended,log_variance_change,30,Recursive cell,Continuous measurements,10,742,640,5120,0.0001129927428922231,0.00011299274289222313,9.28418908778729e-05,-0.00016688028525490214,0.0003928657710393483,inconclusive interval,15
+extended,log_variance_change,30,Recursive mixture,Continuous measurements,10,742,640,5120,-0.00043726302338843563,-0.00043726302338843563,0.00034632660804397394,-0.0014812688660601554,0.0006067428192832841,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Continuous measurements,10,742,640,5120,-0.00011779923949864585,-0.0001177992394986459,0.0003861785690889476,-0.0012819393115553496,0.001046340832558058,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Recursive mixture,10,742,640,5120,0.00031946378388978975,0.00031946378388978964,0.0006718515715072754,-0.001705841086629173,0.0023447686544087526,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Recursive cell,10,742,640,5120,-0.00023079198239086895,-0.00023079198239086906,0.00038489511900498193,-0.0013910630782981354,0.0009294791135163977,inconclusive interval,15
+extended,log_variance_change,30,Recursive HMM,Continuous + structure,10,742,640,5120,0.005149519982515056,0.005149519982515062,0.0009719743939797563,0.002219491152292099,0.008079548812738013,benchmark,15

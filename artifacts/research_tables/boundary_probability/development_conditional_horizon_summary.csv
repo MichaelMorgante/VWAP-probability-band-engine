@@ -1,0 +1,25 @@
+estimation_track,boundary_system,model,observations,horizon_violations,maximum_shortfall,sessions,violation_rate
+canonical,Descriptive occupancy,brownian,215496,0,0,146,0
+canonical,Descriptive occupancy,conditional,215496,0,0,146,0
+canonical,Descriptive occupancy,empirical,215496,0,0,146,0
+canonical,Descriptive occupancy,terminal,215496,0,0,146,0
+canonical,Predictive quantiles,brownian,215496,0,0,146,0
+canonical,Predictive quantiles,conditional,215496,0,0,146,0
+canonical,Predictive quantiles,empirical,215496,0,0,146,0
+canonical,Predictive quantiles,terminal,215496,0,0,146,0
+canonical,Structural VWAP,brownian,215496,0,0,146,0
+canonical,Structural VWAP,conditional,215496,0,0,146,0
+canonical,Structural VWAP,empirical,215496,0,0,146,0
+canonical,Structural VWAP,terminal,215496,0,0,146,0
+extended,Descriptive occupancy,brownian,947592,0,0,642,0
+extended,Descriptive occupancy,conditional,947592,0,0,642,0
+extended,Descriptive occupancy,empirical,947592,0,0,642,0
+extended,Descriptive occupancy,terminal,947592,0,0,642,0
+extended,Predictive quantiles,brownian,947592,0,0,642,0
+extended,Predictive quantiles,conditional,947592,0,0,642,0
+extended,Predictive quantiles,empirical,947592,0,0,642,0
+extended,Predictive quantiles,terminal,947592,0,0,642,0
+extended,Structural VWAP,brownian,947592,0,0,642,0
+extended,Structural VWAP,conditional,947592,0,1.7341358018075223e-16,642,0
+extended,Structural VWAP,empirical,947592,0,0,642,0
+extended,Structural VWAP,terminal,947592,0,1.7341358018075223e-16,642,0

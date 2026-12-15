@@ -1,0 +1,5 @@
+estimation_track,horizon,predictive_origins,geometry_ready_origins,benchmark_ready_origins,benchmark_ready_sessions,first_ready_session
+canonical,1,50220,48360,37960,146,2025-05-30
+canonical,15,47616,45756,35916,146,2025-05-30
+extended,1,184140,177320,166920,642,2022-05-26
+extended,15,174592,167772,157932,642,2022-05-26

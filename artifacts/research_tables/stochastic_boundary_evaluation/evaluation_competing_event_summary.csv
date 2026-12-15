@@ -1,0 +1,17 @@
+track,contact_horizon,boundary_system,forecast_horizon,eligible,ineligible,known_event,known_no_event,ambiguous_events,right_censored,ambiguity_among_observed_events
+canonical,1,Descriptive occupancy,1,6587,5613,5608,949,1607,30,0.2865549215406562
+canonical,1,Descriptive occupancy,15,6587,5613,6522,22,1620,43,0.24839006439742412
+canonical,1,Structural VWAP,1,3113,61,2003,1108,27,2,0.01347978032950574
+canonical,1,Structural VWAP,15,3113,61,2912,175,30,26,0.010302197802197802
+canonical,15,Descriptive occupancy,1,4055,3754,3509,546,1067,0,0.30407523510971785
+canonical,15,Descriptive occupancy,15,4055,3754,4041,13,1072,1,0.26528087107151693
+canonical,15,Structural VWAP,1,1983,50,1277,706,17,0,0.01331245105716523
+canonical,15,Structural VWAP,15,1983,50,1874,109,19,0,0.010138740661686232
+extended,1,Descriptive occupancy,1,6595,5620,5615,950,1609,30,0.28655387355298306
+extended,1,Descriptive occupancy,15,6595,5620,6530,22,1622,43,0.24839203675344562
+extended,1,Structural VWAP,1,3114,61,2004,1108,27,2,0.01347305389221557
+extended,1,Structural VWAP,15,3114,61,2914,174,30,26,0.01029512697323267
+extended,15,Descriptive occupancy,1,4164,3820,3599,565,1092,0,0.30341761600444567
+extended,15,Descriptive occupancy,15,4164,3820,4150,14,1098,0,0.26457831325301207
+extended,15,Structural VWAP,1,2060,52,1333,727,17,0,0.012753188297074268
+extended,15,Structural VWAP,15,2060,52,1949,110,19,1,0.009748589020010261

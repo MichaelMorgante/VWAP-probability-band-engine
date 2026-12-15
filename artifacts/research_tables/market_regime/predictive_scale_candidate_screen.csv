@@ -1,0 +1,5 @@
+model,canonical,extended,incremental_canonical,incremental_extended,screen_pass
+Continuous level,inconclusive interval,candidate,not required,not required,True
+Continuous dynamics,inconclusive interval,candidate,not required,not required,True
+Continuous measurements,inconclusive interval,candidate,not required,not required,True
+Continuous + structure,inconclusive interval,candidate,inconclusive interval,candidate,True

@@ -1,0 +1,3 @@
+horizon,models,score_warmup_sessions,evaluation_sessions,observations_per_model,total_forecasts,hard_switches,bootstrap_comparisons,development_only,verified
+1,9,40,146,39420,354780,1,45,True,True
+15,9,40,146,37376,336384,5,45,True,True

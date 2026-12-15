@@ -1,0 +1,86 @@
+{
+  "execution_commit": "199014e1fae66374e845fc6151da13e9f9b22165",
+  "python": "3.11.9",
+  "suite": {
+    "command": "C:\\GitHub Projects\\VWAP-probability-band-engine-adaptive\\.venv\\Scripts\\python.exe -m pytest -q -rs",
+    "exit_code": 0,
+    "collected": 357,
+    "passed": 356,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "junit_sha256": "e04869367a472dfd9997a326f6ee362a5dcf49c1b3bee22143995308d0ef719e",
+    "nonpass": [
+      {
+        "test": "tests.test_research_mt5_integration.TestResearchMT5Integration::test_historical_samples",
+        "status": "skipped",
+        "reason": "Real MT5 integration tests are disabled."
+      }
+    ],
+    "chronological_tests": [
+      {
+        "test": "tests.test_market_state_evaluation::test_fixed_probability_plan_future_perturbation_and_matched_scores",
+        "status": "passed",
+        "reason": ""
+      },
+      {
+        "test": "tests.test_market_state_evaluation::test_exact_atoms_and_unweighted_contact_censoring",
+        "status": "passed",
+        "reason": ""
+      },
+      {
+        "test": "tests.test_market_state_evaluation::test_diagnostic_adapter_matches_historical_ridge_operations[True]",
+        "status": "passed",
+        "reason": ""
+      },
+      {
+        "test": "tests.test_market_state_evaluation::test_diagnostic_adapter_matches_historical_ridge_operations[False]",
+        "status": "passed",
+        "reason": ""
+      },
+      {
+        "test": "tests.test_market_state_evaluation_protocol::test_joint_family_matches_direct_simultaneous_oracle",
+        "status": "passed",
+        "reason": ""
+      },
+      {
+        "test": "tests.test_market_state_evaluation_protocol::test_screens_use_only_principal_all_minutes",
+        "status": "passed",
+        "reason": ""
+      },
+      {
+        "test": "tests.test_market_state_evaluation_protocol::test_no_authorisation_stops_before_path_access",
+        "status": "passed",
+        "reason": ""
+      },
+      {
+        "test": "tests.test_market_state_evaluation_protocol::test_full_year_manifest_rejected_before_price_hash",
+        "status": "passed",
+        "reason": ""
+      },
+      {
+        "test": "tests.test_market_state_evaluation_protocol::test_source_hash_normalises_cell_source_and_ignores_outputs",
+        "status": "passed",
+        "reason": ""
+      }
+    ]
+  },
+  "historical_mt5": {
+    "command": "C:\\GitHub Projects\\VWAP-probability-band-engine-adaptive\\.venv\\Scripts\\python.exe -m pytest -q -rs tests/test_research_mt5_integration.py",
+    "exit_code": 0,
+    "collected": 1,
+    "passed": 1,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "junit_sha256": "8041b62e98cfb41d4eaf2e7fe2ab6897d72d63c1aee2da098165ef9d139e61fa",
+    "nonpass": [],
+    "chronological_tests": [],
+    "operator_terminal_available": true
+  },
+  "requested_price_years": [
+    2025
+  ],
+  "evaluation_access_authorised": false,
+  "protected_partition_access_authorised": false
+}

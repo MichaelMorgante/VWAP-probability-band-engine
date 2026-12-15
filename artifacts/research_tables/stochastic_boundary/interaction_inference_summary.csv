@@ -1,0 +1,65 @@
+domain,track,family,candidate,benchmark,block_length,conclusion,comparisons
+Terminal response,canonical,Incremental geometry,R2-distance,Terminal,1,Inconclusive,8
+Terminal response,canonical,Incremental geometry,R2-distance,Terminal,5,Inconclusive,8
+Terminal response,canonical,Incremental geometry,R2-distance,Terminal,10,Inconclusive,8
+Terminal response,canonical,Incremental geometry,R2-geometry,R2-distance,1,Inconclusive,8
+Terminal response,canonical,Incremental geometry,R2-geometry,R2-distance,5,Favours benchmark,1
+Terminal response,canonical,Incremental geometry,R2-geometry,R2-distance,5,Inconclusive,7
+Terminal response,canonical,Incremental geometry,R2-geometry,R2-distance,10,Favours benchmark,1
+Terminal response,canonical,Incremental geometry,R2-geometry,R2-distance,10,Inconclusive,7
+Terminal response,canonical,Incremental geometry,R2-geometry,Terminal,1,Inconclusive,8
+Terminal response,canonical,Incremental geometry,R2-geometry,Terminal,5,Favours benchmark,3
+Terminal response,canonical,Incremental geometry,R2-geometry,Terminal,5,Inconclusive,5
+Terminal response,canonical,Incremental geometry,R2-geometry,Terminal,10,Favours benchmark,2
+Terminal response,canonical,Incremental geometry,R2-geometry,Terminal,10,Inconclusive,6
+Terminal response,canonical,Inherited benchmarks,R1,R0,1,Favours candidate,6
+Terminal response,canonical,Inherited benchmarks,R1,R0,1,Inconclusive,2
+Terminal response,canonical,Inherited benchmarks,R1,R0,5,Favours candidate,6
+Terminal response,canonical,Inherited benchmarks,R1,R0,5,Inconclusive,2
+Terminal response,canonical,Inherited benchmarks,R1,R0,10,Favours candidate,6
+Terminal response,canonical,Inherited benchmarks,R1,R0,10,Inconclusive,2
+Terminal response,canonical,Inherited benchmarks,R1,Terminal,1,Favours benchmark,7
+Terminal response,canonical,Inherited benchmarks,R1,Terminal,1,Inconclusive,1
+Terminal response,canonical,Inherited benchmarks,R1,Terminal,5,Favours benchmark,7
+Terminal response,canonical,Inherited benchmarks,R1,Terminal,5,Inconclusive,1
+Terminal response,canonical,Inherited benchmarks,R1,Terminal,10,Favours benchmark,7
+Terminal response,canonical,Inherited benchmarks,R1,Terminal,10,Inconclusive,1
+Terminal response,extended,Incremental geometry,R2-distance,Terminal,1,Inconclusive,8
+Terminal response,extended,Incremental geometry,R2-distance,Terminal,5,Inconclusive,8
+Terminal response,extended,Incremental geometry,R2-distance,Terminal,10,Inconclusive,8
+Terminal response,extended,Incremental geometry,R2-geometry,R2-distance,1,Inconclusive,8
+Terminal response,extended,Incremental geometry,R2-geometry,R2-distance,5,Inconclusive,8
+Terminal response,extended,Incremental geometry,R2-geometry,R2-distance,10,Inconclusive,8
+Terminal response,extended,Incremental geometry,R2-geometry,Terminal,1,Favours benchmark,3
+Terminal response,extended,Incremental geometry,R2-geometry,Terminal,1,Inconclusive,5
+Terminal response,extended,Incremental geometry,R2-geometry,Terminal,5,Favours benchmark,3
+Terminal response,extended,Incremental geometry,R2-geometry,Terminal,5,Inconclusive,5
+Terminal response,extended,Incremental geometry,R2-geometry,Terminal,10,Favours benchmark,1
+Terminal response,extended,Incremental geometry,R2-geometry,Terminal,10,Inconclusive,7
+Terminal response,extended,Inherited benchmarks,R1,R0,1,Favours candidate,8
+Terminal response,extended,Inherited benchmarks,R1,R0,5,Favours candidate,8
+Terminal response,extended,Inherited benchmarks,R1,R0,10,Favours candidate,8
+Terminal response,extended,Inherited benchmarks,R1,Terminal,1,Favours benchmark,8
+Terminal response,extended,Inherited benchmarks,R1,Terminal,5,Favours benchmark,8
+Terminal response,extended,Inherited benchmarks,R1,Terminal,10,Favours benchmark,8
+Event law,canonical,Cause or survival,E1,E0,1,Inconclusive,24
+Event law,canonical,Cause or survival,E1,E0,5,Inconclusive,24
+Event law,canonical,Cause or survival,E1,E0,10,Inconclusive,24
+Event law,canonical,First event time and cause,E1,E0,1,Favours benchmark,6
+Event law,canonical,First event time and cause,E1,E0,1,Inconclusive,6
+Event law,canonical,First event time and cause,E1,E0,5,Favours benchmark,6
+Event law,canonical,First event time and cause,E1,E0,5,Inconclusive,6
+Event law,canonical,First event time and cause,E1,E0,10,Favours benchmark,6
+Event law,canonical,First event time and cause,E1,E0,10,Inconclusive,6
+Event law,extended,Cause or survival,E1,E0,1,Favours candidate,4
+Event law,extended,Cause or survival,E1,E0,1,Inconclusive,20
+Event law,extended,Cause or survival,E1,E0,5,Favours candidate,4
+Event law,extended,Cause or survival,E1,E0,5,Inconclusive,20
+Event law,extended,Cause or survival,E1,E0,10,Favours candidate,4
+Event law,extended,Cause or survival,E1,E0,10,Inconclusive,20
+Event law,extended,First event time and cause,E1,E0,1,Favours candidate,2
+Event law,extended,First event time and cause,E1,E0,1,Inconclusive,10
+Event law,extended,First event time and cause,E1,E0,5,Favours candidate,2
+Event law,extended,First event time and cause,E1,E0,5,Inconclusive,10
+Event law,extended,First event time and cause,E1,E0,10,Favours candidate,2
+Event law,extended,First event time and cause,E1,E0,10,Inconclusive,10

@@ -1,0 +1,337 @@
+track,task,horizon,boundary_system,contact_horizon,event_family,model,observations,impossible,finite_log_loss_sum,exact_zero,exact_one,log_loss
+canonical,Cause or survival,1,Descriptive occupancy,1,Neighbour competition,E0,6557,0,8467.595561768736,,,1.2913825776679482
+canonical,Cause or survival,1,Descriptive occupancy,1,Neighbour competition,E1,6557,0,8457.523300956944,,,1.2898464695679341
+canonical,Cause or survival,1,Descriptive occupancy,1,Persistence exit,E0,12150,0,7457.319465376534,,,0.6137711494137065
+canonical,Cause or survival,1,Descriptive occupancy,1,Persistence exit,E1,12150,0,7456.707197640406,,,0.6137207570074408
+canonical,Cause or survival,1,Descriptive occupancy,1,Strict close recross,E0,12150,0,7457.319465376534,,,0.6137711494137065
+canonical,Cause or survival,1,Descriptive occupancy,1,Strict close recross,E1,12150,0,7456.707197640406,,,0.6137207570074408
+canonical,Cause or survival,1,Descriptive occupancy,15,Neighbour competition,E0,4055,0,5219.787248310201,,,1.287247163578348
+canonical,Cause or survival,1,Descriptive occupancy,15,Neighbour competition,E1,4055,0,5196.337512771909,,,1.2814642448266114
+canonical,Cause or survival,1,Descriptive occupancy,15,Persistence exit,E0,7809,0,4802.013473140676,,,0.6149332146421662
+canonical,Cause or survival,1,Descriptive occupancy,15,Persistence exit,E1,7809,0,4801.99287118792,,,0.6149305764102856
+canonical,Cause or survival,1,Descriptive occupancy,15,Strict close recross,E0,7809,0,4802.013473140676,,,0.6149332146421662
+canonical,Cause or survival,1,Descriptive occupancy,15,Strict close recross,E1,7809,0,4801.99287118792,,,0.6149305764102856
+canonical,Cause or survival,1,Structural VWAP,1,Neighbour competition,E0,3111,0,2597.2398631872593,,,0.834856915200019
+canonical,Cause or survival,1,Structural VWAP,1,Neighbour competition,E1,3111,0,2594.3288906913294,,,0.8339212120512148
+canonical,Cause or survival,1,Structural VWAP,1,Persistence exit,E0,3172,0,1949.9637611070787,,,0.6147426737411975
+canonical,Cause or survival,1,Structural VWAP,1,Persistence exit,E1,3172,0,1949.8148329392134,,,0.6146957228686045
+canonical,Cause or survival,1,Structural VWAP,1,Strict close recross,E0,3172,0,1949.9637611070787,,,0.6147426737411975
+canonical,Cause or survival,1,Structural VWAP,1,Strict close recross,E1,3172,0,1949.8148329392134,,,0.6146957228686045
+canonical,Cause or survival,1,Structural VWAP,15,Neighbour competition,E0,1983,0,1678.1737817065846,,,0.8462802731752822
+canonical,Cause or survival,1,Structural VWAP,15,Neighbour competition,E1,1983,0,1677.342912658615,,,0.8458612771853833
+canonical,Cause or survival,1,Structural VWAP,15,Persistence exit,E0,2033,0,1249.9009808400033,,,0.6148061883128398
+canonical,Cause or survival,1,Structural VWAP,15,Persistence exit,E1,2033,0,1250.0733457368663,,,0.6148909718331855
+canonical,Cause or survival,1,Structural VWAP,15,Strict close recross,E0,2033,0,1249.9009808400033,,,0.6148061883128398
+canonical,Cause or survival,1,Structural VWAP,15,Strict close recross,E1,2033,0,1250.0733457368663,,,0.6148909718331855
+canonical,Cause or survival,15,Descriptive occupancy,1,Neighbour competition,E0,6202,0,6479.127236579677,,,1.0446835273427406
+canonical,Cause or survival,15,Descriptive occupancy,1,Neighbour competition,E1,6202,0,6472.930831481211,,,1.0436844294552097
+canonical,Cause or survival,15,Descriptive occupancy,1,Persistence exit,E0,11486,0,6439.372363567325,,,0.560627926481571
+canonical,Cause or survival,15,Descriptive occupancy,1,Persistence exit,E1,11486,0,6439.508624460178,,,0.560639789697038
+canonical,Cause or survival,15,Descriptive occupancy,1,Strict close recross,E0,11486,0,6439.372363567325,,,0.560627926481571
+canonical,Cause or survival,15,Descriptive occupancy,1,Strict close recross,E1,11486,0,6439.508624460178,,,0.560639789697038
+canonical,Cause or survival,15,Descriptive occupancy,15,Neighbour competition,E0,4034,0,4231.521457105812,,,1.048964168841302
+canonical,Cause or survival,15,Descriptive occupancy,15,Neighbour competition,E1,4034,0,4219.679919422091,,,1.046028735602898
+canonical,Cause or survival,15,Descriptive occupancy,15,Persistence exit,E0,7767,0,4337.545881321212,,,0.5584583341471884
+canonical,Cause or survival,15,Descriptive occupancy,15,Persistence exit,E1,7767,0,4338.493789070522,,,0.5585803771173583
+canonical,Cause or survival,15,Descriptive occupancy,15,Strict close recross,E0,7767,0,4337.545881321212,,,0.5584583341471884
+canonical,Cause or survival,15,Descriptive occupancy,15,Strict close recross,E1,7767,0,4338.493789070522,,,0.5585803771173583
+canonical,Cause or survival,15,Structural VWAP,1,Neighbour competition,E0,2987,0,1728.5069673281344,,,0.5786765876558869
+canonical,Cause or survival,15,Structural VWAP,1,Neighbour competition,E1,2987,0,1726.815611760153,,,0.578110348764698
+canonical,Cause or survival,15,Structural VWAP,1,Persistence exit,E0,3048,0,1673.6565721274465,,,0.5490999252386636
+canonical,Cause or survival,15,Structural VWAP,1,Persistence exit,E1,3048,0,1673.6312294159966,,,0.5490916107007863
+canonical,Cause or survival,15,Structural VWAP,1,Strict close recross,E0,3048,0,1673.6565721274465,,,0.5490999252386636
+canonical,Cause or survival,15,Structural VWAP,1,Strict close recross,E1,3048,0,1673.6312294159966,,,0.5490916107007863
+canonical,Cause or survival,15,Structural VWAP,15,Neighbour competition,E0,1976,0,1138.2643763264334,,,0.5760447248615553
+canonical,Cause or survival,15,Structural VWAP,15,Neighbour competition,E1,1976,0,1138.699213190972,,,0.5762647840035283
+canonical,Cause or survival,15,Structural VWAP,15,Persistence exit,E0,2026,0,1121.1567844164892,,,0.5533843950723046
+canonical,Cause or survival,15,Structural VWAP,15,Persistence exit,E1,2026,0,1121.2108851752976,,,0.5534110983096237
+canonical,Cause or survival,15,Structural VWAP,15,Strict close recross,E0,2026,0,1121.1567844164892,,,0.5533843950723046
+canonical,Cause or survival,15,Structural VWAP,15,Strict close recross,E1,2026,0,1121.2108851752976,,,0.5534110983096237
+canonical,Directional reach,1,Descriptive occupancy,0,,L-H,181548,0,50426.7508442511,0.0,0.0,0.27775988082628894
+canonical,Directional reach,1,Descriptive occupancy,0,,L-I,181548,0,50422.35287492661,0.0,0.0,0.27773565599690775
+canonical,Directional reach,1,Descriptive occupancy,0,,M-H,181548,0,50427.85944357696,0.0,0.0,0.2777659871966475
+canonical,Directional reach,1,Descriptive occupancy,0,,M-I,181548,0,50437.49883755964,0.0,0.0,0.27781908276356465
+canonical,Directional reach,1,Descriptive occupancy,0,,U-H,181548,0,50472.63051532717,0.0,0.0,0.27801259454980043
+canonical,Directional reach,1,Descriptive occupancy,0,,U-I,181548,0,50453.23337484088,0.0,0.0,0.27790575150836627
+canonical,Directional reach,1,Structural VWAP,0,,L-H,181548,0,12805.453557442737,60444.0,0.0,0.07053480929254377
+canonical,Directional reach,1,Structural VWAP,0,,L-I,181548,0,12848.363491067983,63179.0,0.0,0.0707711651522902
+canonical,Directional reach,1,Structural VWAP,0,,M-H,181548,0,12809.851429368482,61855.0,0.0,0.07055903358543461
+canonical,Directional reach,1,Structural VWAP,0,,M-I,181548,0,12855.170215752012,64518.0,0.0,0.07080865785220444
+canonical,Directional reach,1,Structural VWAP,0,,U-H,181548,0,12819.353590326795,60444.0,0.0,0.07061137324744307
+canonical,Directional reach,1,Structural VWAP,0,,U-I,181548,0,12858.341670142127,63179.0,0.0,0.07082612681022168
+canonical,Directional reach,15,Descriptive occupancy,0,,L-H,181548,0,94374.80333351658,0.0,0.0,0.5198338914971059
+canonical,Directional reach,15,Descriptive occupancy,0,,L-I,181548,0,94696.9305270394,0.0,0.0,0.5216082277251162
+canonical,Directional reach,15,Descriptive occupancy,0,,M-H,181548,0,94385.52089545236,0.0,0.0,0.5198929258127457
+canonical,Directional reach,15,Descriptive occupancy,0,,M-I,181548,0,94836.61168215211,0.0,0.0,0.5223776173912801
+canonical,Directional reach,15,Descriptive occupancy,0,,U-H,181548,0,94405.78294026043,0.0,0.0,0.5200045329073326
+canonical,Directional reach,15,Descriptive occupancy,0,,U-I,181548,0,94715.96417845548,0.0,0.0,0.521713068601447
+canonical,Directional reach,15,Structural VWAP,0,,L-H,181548,0,39244.45522748034,4333.0,0.0,0.2161657260200076
+canonical,Directional reach,15,Structural VWAP,0,,L-I,181548,0,39426.73138000742,5847.0,0.0,0.21716973681895377
+canonical,Directional reach,15,Structural VWAP,0,,M-H,181548,0,39158.31397821326,3926.0,0.0,0.21569124406885923
+canonical,Directional reach,15,Structural VWAP,0,,M-I,181548,0,39411.05126973379,5325.0,0.0,0.21708336786818797
+canonical,Directional reach,15,Structural VWAP,0,,U-H,181548,0,39306.86417837828,4333.0,0.0,0.21650948607739154
+canonical,Directional reach,15,Structural VWAP,0,,U-I,181548,0,39476.35353537196,5847.0,0.0,0.2174430648388964
+canonical,Directional terminal,1,Descriptive occupancy,0,,L-H,181548,0,45104.212301130035,0.0,0.0,0.24844235299276243
+canonical,Directional terminal,1,Descriptive occupancy,0,,L-I,181548,0,45102.996948921915,5.0,0.0,0.24843565860776168
+canonical,Directional terminal,1,Descriptive occupancy,0,,M-H,181548,0,45137.01869919211,0.0,0.0,0.24862305670782442
+canonical,Directional terminal,1,Descriptive occupancy,0,,M-I,181548,0,45110.67375180561,0.0,0.0,0.24847794385950608
+canonical,Directional terminal,1,Descriptive occupancy,0,,U-H,181548,0,45124.25361222492,0.0,0.0,0.24855274424518542
+canonical,Directional terminal,1,Descriptive occupancy,0,,U-I,181548,0,45116.79980408943,5.0,0.0,0.24851168728980452
+canonical,Directional terminal,1,Structural VWAP,0,,L-H,181548,0,10781.563904120663,77171.0,0.0,0.05938685033225738
+canonical,Directional terminal,1,Structural VWAP,0,,L-I,181548,0,10799.163175564912,79688.0,0.0,0.059483790378108886
+canonical,Directional terminal,1,Structural VWAP,0,,M-H,181548,0,10793.839641627248,0.0,0.0,0.05945446736745791
+canonical,Directional terminal,1,Structural VWAP,0,,M-I,181548,0,10807.584384892827,0.0,0.0,0.05953017595838471
+canonical,Directional terminal,1,Structural VWAP,0,,U-H,181548,0,10787.907743205174,77171.0,0.0,0.05942179337258011
+canonical,Directional terminal,1,Structural VWAP,0,,U-I,181548,0,10803.591653284115,79688.0,0.0,0.05950818325337715
+canonical,Directional terminal,15,Descriptive occupancy,0,,L-H,181548,0,100914.08628601642,0.0,0.0,0.5558534728337212
+canonical,Directional terminal,15,Descriptive occupancy,0,,L-I,181548,0,101071.17738317477,0.0,0.0,0.5567187596843521
+canonical,Directional terminal,15,Descriptive occupancy,0,,M-H,181548,0,100974.27566924373,0.0,0.0,0.5561850071013932
+canonical,Directional terminal,15,Descriptive occupancy,0,,M-I,181548,0,101126.77574472636,0.0,0.0,0.5570250057545463
+canonical,Directional terminal,15,Descriptive occupancy,0,,U-H,181548,0,100904.44211700304,0.0,0.0,0.5558003509650508
+canonical,Directional terminal,15,Descriptive occupancy,0,,U-I,181548,0,101062.30831648738,0.0,0.0,0.5566699072228137
+canonical,Directional terminal,15,Structural VWAP,0,,L-H,181548,0,34934.22988959026,7782.0,0.0,0.1924242067639977
+canonical,Directional terminal,15,Structural VWAP,0,,L-I,181548,0,35005.0483380527,9814.0,0.0,0.19281428789109603
+canonical,Directional terminal,15,Structural VWAP,0,,M-H,181548,0,35013.08384174851,0.0,0.0,0.1928585489333317
+canonical,Directional terminal,15,Structural VWAP,0,,M-I,181548,0,35080.74175768579,0.0,0.0,0.1932312212620673
+canonical,Directional terminal,15,Structural VWAP,0,,U-H,181548,0,34950.333315062424,7782.0,0.0,0.19251290741325944
+canonical,Directional terminal,15,Structural VWAP,0,,U-I,181548,0,35020.61152642407,9814.0,0.0,0.19290001281437455
+canonical,First event time and cause,15,Descriptive occupancy,1,Neighbour competition,E0,6202,2,10201.886697862497,,,inf
+canonical,First event time and cause,15,Descriptive occupancy,1,Neighbour competition,E1,6202,6,10162.121986629605,,,inf
+canonical,First event time and cause,15,Descriptive occupancy,1,Persistence exit,E0,11486,0,23785.987079389888,,,2.070867758957852
+canonical,First event time and cause,15,Descriptive occupancy,1,Persistence exit,E1,11486,0,23789.421012817224,,,2.07116672582424
+canonical,First event time and cause,15,Descriptive occupancy,1,Strict close recross,E0,11486,0,23785.987079389888,,,2.070867758957852
+canonical,First event time and cause,15,Descriptive occupancy,1,Strict close recross,E1,11486,0,23789.421012817224,,,2.07116672582424
+canonical,First event time and cause,15,Descriptive occupancy,15,Neighbour competition,E0,4034,1,6535.371095325875,,,inf
+canonical,First event time and cause,15,Descriptive occupancy,15,Neighbour competition,E1,4034,5,6476.010525530259,,,inf
+canonical,First event time and cause,15,Descriptive occupancy,15,Persistence exit,E0,7767,0,16136.164810390635,,,2.077528622427016
+canonical,First event time and cause,15,Descriptive occupancy,15,Persistence exit,E1,7767,0,16142.917155609592,,,2.0783979857872525
+canonical,First event time and cause,15,Descriptive occupancy,15,Strict close recross,E0,7767,0,16136.164810390635,,,2.077528622427016
+canonical,First event time and cause,15,Descriptive occupancy,15,Strict close recross,E1,7767,0,16142.917155609592,,,2.0783979857872525
+canonical,First event time and cause,15,Structural VWAP,1,Neighbour competition,E0,2987,1,5224.9185880420155,,,inf
+canonical,First event time and cause,15,Structural VWAP,1,Neighbour competition,E1,2987,1,5226.245704639005,,,inf
+canonical,First event time and cause,15,Structural VWAP,1,Persistence exit,E0,3048,0,6315.266906749892,,,2.0719379615321167
+canonical,First event time and cause,15,Structural VWAP,1,Persistence exit,E1,3048,0,6318.5631162051095,,,2.0730193950804163
+canonical,First event time and cause,15,Structural VWAP,1,Strict close recross,E0,3048,0,6315.266906749892,,,2.0719379615321167
+canonical,First event time and cause,15,Structural VWAP,1,Strict close recross,E1,3048,0,6318.5631162051095,,,2.0730193950804163
+canonical,First event time and cause,15,Structural VWAP,15,Neighbour competition,E0,1976,1,3506.8249302204053,,,inf
+canonical,First event time and cause,15,Structural VWAP,15,Neighbour competition,E1,1976,1,3505.5095870409864,,,inf
+canonical,First event time and cause,15,Structural VWAP,15,Persistence exit,E0,2026,0,4187.661584900547,,,2.0669603084405463
+canonical,First event time and cause,15,Structural VWAP,15,Persistence exit,E1,2026,0,4190.280287534557,,,2.0682528566310743
+canonical,First event time and cause,15,Structural VWAP,15,Strict close recross,E0,2026,0,4187.661584900547,,,2.0669603084405463
+canonical,First event time and cause,15,Structural VWAP,15,Strict close recross,E1,2026,0,4190.280287534557,,,2.0682528566310743
+canonical,Terminal response,1,Descriptive occupancy,1,Terminal response,R0,12150,0,8415.662912427126,,,0.6926471532861832
+canonical,Terminal response,1,Descriptive occupancy,1,Terminal response,R1,12150,0,7456.707197640406,,,0.6137207570074408
+canonical,Terminal response,1,Descriptive occupancy,1,Terminal response,Terminal,12150,0,6880.311767401739,,,0.5662808039013777
+canonical,Terminal response,1,Descriptive occupancy,15,Terminal response,R0,7809,0,5408.5286377248085,,,0.6926019513029592
+canonical,Terminal response,1,Descriptive occupancy,15,Terminal response,R1,7809,0,4801.99287118792,,,0.6149305764102856
+canonical,Terminal response,1,Descriptive occupancy,15,Terminal response,Terminal,7809,0,4436.411825823117,,,0.568115229328098
+canonical,Terminal response,1,Structural VWAP,1,Terminal response,R0,3172,0,2198.8533143957316,,,0.6932072239583013
+canonical,Terminal response,1,Structural VWAP,1,Terminal response,R1,3172,0,1949.8148329392134,,,0.6146957228686045
+canonical,Terminal response,1,Structural VWAP,1,Terminal response,Terminal,3172,0,1782.2028485540889,,,0.5618546180813647
+canonical,Terminal response,1,Structural VWAP,15,Terminal response,R0,2033,0,1409.214419837667,,,0.6931699064622071
+canonical,Terminal response,1,Structural VWAP,15,Terminal response,R1,2033,0,1250.0733457368663,,,0.6148909718331855
+canonical,Terminal response,1,Structural VWAP,15,Terminal response,Terminal,2033,0,1139.4660883694983,,,0.5604850410081152
+canonical,Terminal response,15,Descriptive occupancy,1,Terminal response,R0,11486,0,7961.770699670789,,,0.6931717481865566
+canonical,Terminal response,15,Descriptive occupancy,1,Terminal response,R1,11486,0,7894.191719888868,,,0.6872881525238436
+canonical,Terminal response,15,Descriptive occupancy,1,Terminal response,Terminal,11486,0,7814.512981117534,,,0.6803511214624355
+canonical,Terminal response,15,Descriptive occupancy,15,Terminal response,R0,7767,0,5384.388021548183,,,0.6932390912254646
+canonical,Terminal response,15,Descriptive occupancy,15,Terminal response,R1,7767,0,5340.0019005452905,,,0.6875243852897245
+canonical,Terminal response,15,Descriptive occupancy,15,Terminal response,Terminal,7767,0,5286.799063034042,,,0.6806745285224722
+canonical,Terminal response,15,Structural VWAP,1,Terminal response,R0,3048,0,2112.5474763561615,,,0.6930930040538588
+canonical,Terminal response,15,Structural VWAP,1,Terminal response,R1,3048,0,2094.315816427911,,,0.6871114883293672
+canonical,Terminal response,15,Structural VWAP,1,Terminal response,Terminal,3048,0,2079.744012955391,,,0.6823307129118737
+canonical,Terminal response,15,Structural VWAP,15,Terminal response,R0,2026,0,1404.4935794415176,,,0.693234738125132
+canonical,Terminal response,15,Structural VWAP,15,Terminal response,R1,2026,0,1393.3378529450797,,,0.6877284565375517
+canonical,Terminal response,15,Structural VWAP,15,Terminal response,Terminal,2026,0,1383.6071585575087,,,0.6829255471656015
+canonical,Zone log loss,1,Descriptive occupancy,0,,L-H,30258,1,30189.049699597537,,,inf
+canonical,Zone log loss,1,Descriptive occupancy,0,,L-I,30258,0,30215.34043659006,,,0.9985901393545529
+canonical,Zone log loss,1,Descriptive occupancy,0,,M-H,30258,0,30221.403535867204,,,0.9987905193954394
+canonical,Zone log loss,1,Descriptive occupancy,0,,M-I,30258,0,30224.646613630128,,,0.9988977002323395
+canonical,Zone log loss,1,Descriptive occupancy,0,,U-H,30258,1,30200.587184193995,,,inf
+canonical,Zone log loss,1,Descriptive occupancy,0,,U-I,30258,0,30223.172520855638,,,0.9988489827766421
+canonical,Zone log loss,1,Structural VWAP,0,,L-H,30258,0,10612.8646722018,,,0.35074574235580014
+canonical,Zone log loss,1,Structural VWAP,0,,L-I,30258,0,10631.724326423668,,,0.3513690371612026
+canonical,Zone log loss,1,Structural VWAP,0,,M-H,30258,0,10625.79858108088,,,0.35117319654573603
+canonical,Zone log loss,1,Structural VWAP,0,,M-I,30258,0,10640.647253583784,,,0.351663931971174
+canonical,Zone log loss,1,Structural VWAP,0,,U-H,30258,0,10618.783673138108,,,0.3509413600746285
+canonical,Zone log loss,1,Structural VWAP,0,,U-I,30258,0,10635.795760017185,,,0.351503594421878
+canonical,Zone log loss,15,Descriptive occupancy,0,,L-H,30258,0,44507.73552324197,,,1.4709410907278067
+canonical,Zone log loss,15,Descriptive occupancy,0,,L-I,30258,0,44586.9602020691,,,1.4735593959306332
+canonical,Zone log loss,15,Descriptive occupancy,0,,M-H,30258,0,44498.93606221355,,,1.4706502763637237
+canonical,Zone log loss,15,Descriptive occupancy,0,,M-I,30258,0,44578.42437097356,,,1.4732772943014594
+canonical,Zone log loss,15,Descriptive occupancy,0,,U-H,30258,0,44503.44113348735,,,1.4707991649642194
+canonical,Zone log loss,15,Descriptive occupancy,0,,U-I,30258,0,44583.930715341274,,,1.473459274087556
+canonical,Zone log loss,15,Structural VWAP,0,,L-H,30258,0,29132.203632523175,,,0.9627934309115994
+canonical,Zone log loss,15,Structural VWAP,0,,L-I,30258,0,29185.188981735977,,,0.9645445495979899
+canonical,Zone log loss,15,Structural VWAP,0,,M-H,30258,0,29206.94562575659,,,0.9652635873407559
+canonical,Zone log loss,15,Structural VWAP,0,,M-I,30258,0,29252.267337416673,,,0.9667614296191643
+canonical,Zone log loss,15,Structural VWAP,0,,U-H,30258,0,29144.415117108652,,,0.9631970096208822
+canonical,Zone log loss,15,Structural VWAP,0,,U-I,30258,0,29197.191160288276,,,0.9649412109289535
+extended,Cause or survival,1,Descriptive occupancy,1,Neighbour competition,E0,6565,0,8485.225269195673,,,1.2924943288949997
+extended,Cause or survival,1,Descriptive occupancy,1,Neighbour competition,E1,6565,0,8473.55278333855,,,1.2907163417118888
+extended,Cause or survival,1,Descriptive occupancy,1,Persistence exit,E0,12165,0,7466.355590523926,,,0.6137571385551933
+extended,Cause or survival,1,Descriptive occupancy,1,Persistence exit,E1,12165,0,7465.939876794123,,,0.613722965622205
+extended,Cause or survival,1,Descriptive occupancy,1,Strict close recross,E0,12165,0,7466.355590523926,,,0.6137571385551933
+extended,Cause or survival,1,Descriptive occupancy,1,Strict close recross,E1,12165,0,7465.939876794123,,,0.613722965622205
+extended,Cause or survival,1,Descriptive occupancy,15,Neighbour competition,E0,4164,0,5368.793093956768,,,1.289335517280684
+extended,Cause or survival,1,Descriptive occupancy,15,Neighbour competition,E1,4164,0,5344.4986846156635,,,1.283501125027777
+extended,Cause or survival,1,Descriptive occupancy,15,Persistence exit,E0,7984,0,4907.267527290888,,,0.6146377163440492
+extended,Cause or survival,1,Descriptive occupancy,15,Persistence exit,E1,7984,0,4907.273129515798,,,0.6146384180255259
+extended,Cause or survival,1,Descriptive occupancy,15,Strict close recross,E0,7984,0,4907.267527290888,,,0.6146377163440492
+extended,Cause or survival,1,Descriptive occupancy,15,Strict close recross,E1,7984,0,4907.273129515798,,,0.6146384180255259
+extended,Cause or survival,1,Structural VWAP,1,Neighbour competition,E0,3112,0,2598.1952127712734,,,0.8348956339239311
+extended,Cause or survival,1,Structural VWAP,1,Neighbour competition,E1,3112,0,2597.6988698691143,,,0.8347361407034429
+extended,Cause or survival,1,Structural VWAP,1,Persistence exit,E0,3173,0,1949.596451004142,,,0.6144331708175675
+extended,Cause or survival,1,Structural VWAP,1,Persistence exit,E1,3173,0,1949.2239653542865,,,0.6143157785547704
+extended,Cause or survival,1,Structural VWAP,1,Strict close recross,E0,3173,0,1949.596451004142,,,0.6144331708175675
+extended,Cause or survival,1,Structural VWAP,1,Strict close recross,E1,3173,0,1949.2239653542865,,,0.6143157785547704
+extended,Cause or survival,1,Structural VWAP,15,Neighbour competition,E0,2060,0,1740.3097507888533,,,0.8448105586353657
+extended,Cause or survival,1,Structural VWAP,15,Neighbour competition,E1,2060,0,1740.0955985493001,,,0.8447066012375243
+extended,Cause or survival,1,Structural VWAP,15,Persistence exit,E0,2112,0,1295.8599738999808,,,0.6135700633996121
+extended,Cause or survival,1,Structural VWAP,15,Persistence exit,E1,2112,0,1295.8558142367353,,,0.6135680938620905
+extended,Cause or survival,1,Structural VWAP,15,Strict close recross,E0,2112,0,1295.8599738999808,,,0.6135700633996121
+extended,Cause or survival,1,Structural VWAP,15,Strict close recross,E1,2112,0,1295.8558142367353,,,0.6135680938620905
+extended,Cause or survival,15,Descriptive occupancy,1,Neighbour competition,E0,6210,0,6495.544146317221,,,1.045981344012435
+extended,Cause or survival,15,Descriptive occupancy,1,Neighbour competition,E1,6210,0,6488.526118920791,,,1.0448512268793544
+extended,Cause or survival,15,Descriptive occupancy,1,Persistence exit,E0,11502,0,6445.778161273652,,,0.5604049870695228
+extended,Cause or survival,15,Descriptive occupancy,1,Persistence exit,E1,11502,0,6444.988512491749,,,0.5603363338977351
+extended,Cause or survival,15,Descriptive occupancy,1,Strict close recross,E0,11502,0,6445.778161273652,,,0.5604049870695228
+extended,Cause or survival,15,Descriptive occupancy,1,Strict close recross,E1,11502,0,6444.988512491749,,,0.5603363338977351
+extended,Cause or survival,15,Descriptive occupancy,15,Neighbour competition,E0,4146,0,4358.736330169422,,,1.0513112229062764
+extended,Cause or survival,15,Descriptive occupancy,15,Neighbour competition,E1,4146,0,4346.483351383392,,,1.048355849344764
+extended,Cause or survival,15,Descriptive occupancy,15,Persistence exit,E0,7946,0,4448.496594291598,,,0.5598410010434933
+extended,Cause or survival,15,Descriptive occupancy,15,Persistence exit,E1,7946,0,4448.82232931067,,,0.5598819946275699
+extended,Cause or survival,15,Descriptive occupancy,15,Strict close recross,E0,7946,0,4448.496594291598,,,0.5598410010434933
+extended,Cause or survival,15,Descriptive occupancy,15,Strict close recross,E1,7946,0,4448.82232931067,,,0.5598819946275699
+extended,Cause or survival,15,Structural VWAP,1,Neighbour competition,E0,2988,0,1727.5752192668544,,,0.5781710907854265
+extended,Cause or survival,15,Structural VWAP,1,Neighbour competition,E1,2988,0,1725.87981429217,,,0.577603686175425
+extended,Cause or survival,15,Structural VWAP,1,Persistence exit,E0,3049,0,1675.3136086773427,,,0.5494633022884037
+extended,Cause or survival,15,Structural VWAP,1,Persistence exit,E1,3049,0,1675.7780738815554,,,0.5496156359073648
+extended,Cause or survival,15,Structural VWAP,1,Strict close recross,E0,3049,0,1675.3136086773427,,,0.5494633022884037
+extended,Cause or survival,15,Structural VWAP,1,Strict close recross,E1,3049,0,1675.7780738815554,,,0.5496156359073648
+extended,Cause or survival,15,Structural VWAP,15,Neighbour competition,E0,2052,0,1178.5394499964905,,,0.5743369639359115
+extended,Cause or survival,15,Structural VWAP,15,Neighbour competition,E1,2052,0,1177.7459349579979,,,0.5739502607007787
+extended,Cause or survival,15,Structural VWAP,15,Persistence exit,E0,2104,0,1160.0623805255925,,,0.5513604470178671
+extended,Cause or survival,15,Structural VWAP,15,Persistence exit,E1,2104,0,1160.3758756633117,,,0.5515094466080379
+extended,Cause or survival,15,Structural VWAP,15,Strict close recross,E0,2104,0,1160.0623805255925,,,0.5513604470178671
+extended,Cause or survival,15,Structural VWAP,15,Strict close recross,E1,2104,0,1160.3758756633117,,,0.5515094466080379
+extended,Directional reach,1,Descriptive occupancy,0,,L-H,181548,0,50159.390030943294,0.0,0.0,0.2762872079612185
+extended,Directional reach,1,Descriptive occupancy,0,,L-I,181548,0,50322.03789663409,0.0,0.0,0.2771831025218349
+extended,Directional reach,1,Descriptive occupancy,0,,M-H,181548,0,50260.123272624674,0.0,0.0,0.2768420653084841
+extended,Directional reach,1,Descriptive occupancy,0,,M-I,181548,0,50377.56116109007,0.0,0.0,0.27748893494332116
+extended,Directional reach,1,Descriptive occupancy,0,,U-H,181548,0,50260.42123098638,0.0,0.0,0.2768437065183113
+extended,Directional reach,1,Descriptive occupancy,0,,U-I,181548,0,50376.08763080388,0.0,0.0,0.2774808184656613
+extended,Directional reach,1,Structural VWAP,0,,L-H,181548,0,12767.016569931387,38417.0,0.0,0.07032309124821748
+extended,Directional reach,1,Structural VWAP,0,,L-I,181548,0,12843.615112520525,40342.0,0.0,0.07074501020402607
+extended,Directional reach,1,Structural VWAP,0,,M-H,181548,0,12787.030890761609,38173.0,0.0,0.07043333383326508
+extended,Directional reach,1,Structural VWAP,0,,M-I,181548,0,12853.979582749278,40098.0,0.0,0.07080209962516402
+extended,Directional reach,1,Structural VWAP,0,,U-H,181548,0,12787.256439313986,38417.0,0.0,0.07043457619645485
+extended,Directional reach,1,Structural VWAP,0,,U-I,181548,0,12853.754868795024,40342.0,0.0,0.07080086185909525
+extended,Directional reach,15,Descriptive occupancy,0,,L-H,181548,0,94055.99561140971,0.0,0.0,0.5180778395322985
+extended,Directional reach,15,Descriptive occupancy,0,,L-I,181548,0,94461.80495407103,0.0,0.0,0.5203131125326141
+extended,Directional reach,15,Descriptive occupancy,0,,M-H,181548,0,94217.79289905561,0.0,0.0,0.5189690489515478
+extended,Directional reach,15,Descriptive occupancy,0,,M-I,181548,0,94643.652247161,0.0,0.0,0.5213147610943717
+extended,Directional reach,15,Descriptive occupancy,0,,U-H,181548,0,94161.09514746764,0.0,0.0,0.5186567472374669
+extended,Directional reach,15,Descriptive occupancy,0,,U-I,181548,0,94508.97177056297,0.0,0.0,0.5205729160914082
+extended,Directional reach,15,Structural VWAP,0,,L-H,181548,0,39159.262326381344,11377.0,0.0,0.21569646774616819
+extended,Directional reach,15,Structural VWAP,0,,L-I,181548,0,39430.86602316086,12978.0,0.0,0.21719251119902647
+extended,Directional reach,15,Structural VWAP,0,,M-H,181548,0,39127.35569292648,17181.0,0.0,0.215520720101166
+extended,Directional reach,15,Structural VWAP,0,,M-I,181548,0,39419.220864220915,19021.0,0.0,0.21712836750733092
+extended,Directional reach,15,Structural VWAP,0,,U-H,181548,0,39264.907719838804,11377.0,0.0,0.21627838213496597
+extended,Directional reach,15,Structural VWAP,0,,U-I,181548,0,39496.55651551754,12978.0,0.0,0.21755434659438574
+extended,Directional terminal,1,Descriptive occupancy,0,,L-H,181548,0,44986.19396162569,0.0,0.0,0.24779228612612472
+extended,Directional terminal,1,Descriptive occupancy,0,,L-I,181548,0,45067.76779478381,0.0,0.0,0.24824160990362773
+extended,Directional terminal,1,Descriptive occupancy,0,,M-H,181548,0,45031.17595624983,0.0,0.0,0.2480400552815224
+extended,Directional terminal,1,Descriptive occupancy,0,,M-I,181548,0,45085.86668120144,0.0,0.0,0.2483413019212629
+extended,Directional terminal,1,Descriptive occupancy,0,,U-H,181548,0,45030.95051376023,0.0,0.0,0.24803881350254606
+extended,Directional terminal,1,Descriptive occupancy,0,,U-I,181548,0,45092.92377358004,0.0,0.0,0.24838017369279772
+extended,Directional terminal,1,Structural VWAP,0,,L-H,181548,0,10765.069762546891,53436.0,0.0,0.05929599754636179
+extended,Directional terminal,1,Structural VWAP,0,,L-I,181548,0,10798.368486430165,55560.0,0.0,0.059479413083207554
+extended,Directional terminal,1,Structural VWAP,0,,M-H,181548,0,10779.801371488866,0.0,0.0,0.059377141976165344
+extended,Directional terminal,1,Structural VWAP,0,,M-I,181548,0,10809.141425038564,0.0,0.0,0.05953875242381389
+extended,Directional terminal,1,Structural VWAP,0,,U-H,181548,0,10774.267650702903,53436.0,0.0,0.05934666121743507
+extended,Directional terminal,1,Structural VWAP,0,,U-I,181548,0,10803.122371543772,55560.0,0.0,0.059505598362657654
+extended,Directional terminal,15,Descriptive occupancy,0,,L-H,181548,0,100783.37303537881,0.0,0.0,0.5551334800459318
+extended,Directional terminal,15,Descriptive occupancy,0,,L-I,181548,0,100976.87110322712,0.0,0.0,0.5561993032323524
+extended,Directional terminal,15,Descriptive occupancy,0,,M-H,181548,0,100908.97685827075,0.0,0.0,0.5558253291596204
+extended,Directional terminal,15,Descriptive occupancy,0,,M-I,181548,0,101108.54705590768,0.0,0.0,0.5569245987612514
+extended,Directional terminal,15,Descriptive occupancy,0,,U-H,181548,0,100818.66176623627,0.0,0.0,0.5553278569096672
+extended,Directional terminal,15,Descriptive occupancy,0,,U-I,181548,0,100989.38007625734,0.0,0.0,0.5562682049720038
+extended,Directional terminal,15,Structural VWAP,0,,L-H,181548,0,34927.20333400428,12551.0,0.0,0.192385503194771
+extended,Directional terminal,15,Structural VWAP,0,,L-I,181548,0,35034.02719486388,14245.0,0.0,0.19297390880022847
+extended,Directional terminal,15,Structural VWAP,0,,M-H,181548,0,35029.817021470095,0.0,0.0,0.19295071838560654
+extended,Directional terminal,15,Structural VWAP,0,,M-I,181548,0,35135.000212092964,0.0,0.0,0.19353008687560846
+extended,Directional terminal,15,Structural VWAP,0,,U-H,181548,0,34962.30719483205,12551.0,0.0,0.19257886176015188
+extended,Directional terminal,15,Structural VWAP,0,,U-I,181548,0,35051.36949830052,14245.0,0.0,0.19306943341871305
+extended,First event time and cause,15,Descriptive occupancy,1,Neighbour competition,E0,6210,1,10233.624792207622,,,inf
+extended,First event time and cause,15,Descriptive occupancy,1,Neighbour competition,E1,6210,2,10212.583923397353,,,inf
+extended,First event time and cause,15,Descriptive occupancy,1,Persistence exit,E0,11502,0,23815.107370892776,,,2.0705188115886606
+extended,First event time and cause,15,Descriptive occupancy,1,Persistence exit,E1,11502,0,23818.70697942167,,,2.0708317665989977
+extended,First event time and cause,15,Descriptive occupancy,1,Strict close recross,E0,11502,0,23815.107370892776,,,2.0705188115886606
+extended,First event time and cause,15,Descriptive occupancy,1,Strict close recross,E1,11502,0,23818.70697942167,,,2.0708317665989977
+extended,First event time and cause,15,Descriptive occupancy,15,Neighbour competition,E0,4146,0,6748.942482200651,,,1.6278201838400028
+extended,First event time and cause,15,Descriptive occupancy,15,Neighbour competition,E1,4146,1,6712.096277665014,,,inf
+extended,First event time and cause,15,Descriptive occupancy,15,Persistence exit,E0,7946,0,16481.30655718402,,,2.0741639261495117
+extended,First event time and cause,15,Descriptive occupancy,15,Persistence exit,E1,7946,0,16485.078961408053,,,2.0746386812746103
+extended,First event time and cause,15,Descriptive occupancy,15,Strict close recross,E0,7946,0,16481.30655718402,,,2.0741639261495117
+extended,First event time and cause,15,Descriptive occupancy,15,Strict close recross,E1,7946,0,16485.078961408053,,,2.0746386812746103
+extended,First event time and cause,15,Structural VWAP,1,Neighbour competition,E0,2988,0,5226.027376790612,,,1.749005146181597
+extended,First event time and cause,15,Structural VWAP,1,Neighbour competition,E1,2988,1,5220.705687387917,,,inf
+extended,First event time and cause,15,Structural VWAP,1,Persistence exit,E0,3049,0,6315.072903700851,,,2.0711947863892592
+extended,First event time and cause,15,Structural VWAP,1,Persistence exit,E1,3049,0,6315.752703154693,,,2.0714177445571313
+extended,First event time and cause,15,Structural VWAP,1,Strict close recross,E0,3049,0,6315.072903700851,,,2.0711947863892592
+extended,First event time and cause,15,Structural VWAP,1,Strict close recross,E1,3049,0,6315.752703154693,,,2.0714177445571313
+extended,First event time and cause,15,Structural VWAP,15,Neighbour competition,E0,2052,0,3626.8650381991843,,,1.7674780887910255
+extended,First event time and cause,15,Structural VWAP,15,Neighbour competition,E1,2052,1,3621.947875320167,,,inf
+extended,First event time and cause,15,Structural VWAP,15,Persistence exit,E0,2104,0,4348.265014359195,,,2.0666658813494276
+extended,First event time and cause,15,Structural VWAP,15,Persistence exit,E1,2104,0,4350.152652831661,,,2.067563047923793
+extended,First event time and cause,15,Structural VWAP,15,Strict close recross,E0,2104,0,4348.265014359195,,,2.0666658813494276
+extended,First event time and cause,15,Structural VWAP,15,Strict close recross,E1,2104,0,4350.152652831661,,,2.067563047923793
+extended,Terminal response,1,Descriptive occupancy,1,Terminal response,R0,12165,0,8426.430501817587,,,0.6926782163434104
+extended,Terminal response,1,Descriptive occupancy,1,Terminal response,R1,12165,0,7465.939876794123,,,0.613722965622205
+extended,Terminal response,1,Descriptive occupancy,1,Terminal response,Terminal,12165,0,6883.164967038501,,,0.5658170955230991
+extended,Terminal response,1,Descriptive occupancy,15,Terminal response,R0,7984,0,5530.725776972898,,,0.6927261744705533
+extended,Terminal response,1,Descriptive occupancy,15,Terminal response,R1,7984,0,4907.273129515798,,,0.6146384180255259
+extended,Terminal response,1,Descriptive occupancy,15,Terminal response,Terminal,7984,0,4532.190063833817,,,0.56765907613149
+extended,Terminal response,1,Structural VWAP,1,Terminal response,R0,3173,0,2199.4133814866664,,,0.6931652636264313
+extended,Terminal response,1,Structural VWAP,1,Terminal response,R1,3173,0,1949.2239653542865,,,0.6143157785547704
+extended,Terminal response,1,Structural VWAP,1,Terminal response,Terminal,3173,0,1781.1314197574252,,,0.5613398738598881
+extended,Terminal response,1,Structural VWAP,15,Terminal response,R0,2112,0,1463.849027276034,,,0.6931103348844857
+extended,Terminal response,1,Structural VWAP,15,Terminal response,R1,2112,0,1295.8558142367353,,,0.6135680938620905
+extended,Terminal response,1,Structural VWAP,15,Terminal response,Terminal,2112,0,1181.3224386796762,,,0.5593382758899982
+extended,Terminal response,15,Descriptive occupancy,1,Terminal response,R0,11502,0,7973.767023623259,,,0.6932504802315475
+extended,Terminal response,15,Descriptive occupancy,1,Terminal response,R1,11502,0,7908.328455237892,,,0.6875611593842715
+extended,Terminal response,15,Descriptive occupancy,1,Terminal response,Terminal,11502,0,7824.7812125867795,,,0.6802974450171083
+extended,Terminal response,15,Descriptive occupancy,15,Terminal response,R0,7946,0,5507.863286932035,,,0.6931617526972106
+extended,Terminal response,15,Descriptive occupancy,15,Terminal response,R1,7946,0,5461.578971203427,,,0.6873368954446799
+extended,Terminal response,15,Descriptive occupancy,15,Terminal response,Terminal,7946,0,5406.90800157661,,,0.6804565821264297
+extended,Terminal response,15,Structural VWAP,1,Terminal response,R0,3049,0,2113.3769011533955,,,0.693137717662642
+extended,Terminal response,15,Structural VWAP,1,Terminal response,R1,3049,0,2094.91584555231,,,0.6870829273703871
+extended,Terminal response,15,Structural VWAP,1,Terminal response,Terminal,3049,0,2081.0057675317576,,,0.682520750256398
+extended,Terminal response,15,Structural VWAP,15,Terminal response,R0,2104,0,1458.3807639377033,,,0.6931467509209617
+extended,Terminal response,15,Structural VWAP,15,Terminal response,R1,2104,0,1446.72637455025,,,0.6876075924668489
+extended,Terminal response,15,Structural VWAP,15,Terminal response,Terminal,2104,0,1437.9753035693332,,,0.6834483381983523
+extended,Zone log loss,1,Descriptive occupancy,0,,L-H,30258,0,30131.096609856748,,,0.9958059557755552
+extended,Zone log loss,1,Descriptive occupancy,0,,L-I,30258,0,30196.350563899843,,,0.9979625409445384
+extended,Zone log loss,1,Descriptive occupancy,0,,M-H,30258,0,30160.151114062377,,,0.9967661813094844
+extended,Zone log loss,1,Descriptive occupancy,0,,M-I,30258,0,30207.597176139057,,,0.998334231480569
+extended,Zone log loss,1,Descriptive occupancy,0,,U-H,30258,0,30157.05156523252,,,0.9966637439762218
+extended,Zone log loss,1,Descriptive occupancy,0,,U-I,30258,0,30209.937570773294,,,0.9984115794425704
+extended,Zone log loss,1,Structural VWAP,0,,L-H,30258,0,10596.260778131822,,,0.3501969984179993
+extended,Zone log loss,1,Structural VWAP,0,,L-I,30258,0,10631.156148417196,,,0.3513502593832109
+extended,Zone log loss,1,Structural VWAP,0,,M-H,30258,0,10611.852497551234,,,0.3507122908834435
+extended,Zone log loss,1,Structural VWAP,0,,M-I,30258,0,10642.527937094614,,,0.3517260868892397
+extended,Zone log loss,1,Structural VWAP,0,,U-H,30258,0,10605.444305054636,,,0.3505005058184492
+extended,Zone log loss,1,Structural VWAP,0,,U-I,30258,0,10635.857102801376,,,0.35150562174636046
+extended,Zone log loss,15,Descriptive occupancy,0,,L-H,30258,0,44448.58323179169,,,1.468986160083009
+extended,Zone log loss,15,Descriptive occupancy,0,,L-I,30258,0,44551.500820923364,,,1.472387494907904
+extended,Zone log loss,15,Descriptive occupancy,0,,M-H,30258,0,44470.49857644049,,,1.4697104427404486
+extended,Zone log loss,15,Descriptive occupancy,0,,M-I,30258,0,44571.766788462664,,,1.4730572671182056
+extended,Zone log loss,15,Descriptive occupancy,0,,U-H,30258,0,44475.93972421326,,,1.4698902678370436
+extended,Zone log loss,15,Descriptive occupancy,0,,U-I,30258,0,44566.932287555006,,,1.4728974911611807
+extended,Zone log loss,15,Structural VWAP,0,,L-H,30258,0,29111.074138851818,,,0.9620951199303265
+extended,Zone log loss,15,Structural VWAP,0,,L-I,30258,0,29196.002033524317,,,0.9649019113465634
+extended,Zone log loss,15,Structural VWAP,0,,M-H,30258,0,29199.3605815895,,,0.9650129083742977
+extended,Zone log loss,15,Structural VWAP,0,,M-I,30258,0,29279.94794386272,,,0.9676762490535634
+extended,Zone log loss,15,Structural VWAP,0,,U-H,30258,0,29142.35819499306,,,0.963129030173609
+extended,Zone log loss,15,Structural VWAP,0,,U-I,30258,0,29212.827646456786,,,0.9654579828956569

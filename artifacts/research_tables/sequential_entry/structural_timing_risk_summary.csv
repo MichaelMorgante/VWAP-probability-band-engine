@@ -1,0 +1,9 @@
+age_limit_s,scenario,side,initial,at_risk,eligible,identified,event_payoff_known,n_pending,n_no_fill,n_target,n_stop,n_ambiguous,n_censored,n_neither,at_risk_unready
+5,quote,long,21374,20560,20560,20527,20527,40,0,270,500,0,4,0,0
+5,quote,short,21374,20602,20602,20569,20569,40,0,343,385,0,4,0,0
+5,stress,long,21374,20501,20501,20469,20469,87,0,260,522,0,4,0,0
+5,stress,short,21374,20541,20541,20509,20509,87,0,318,424,0,4,0,0
+2,quote,long,18007,17343,17343,16701,16696,32,1,171,334,0,126,0,0
+2,quote,short,18007,17371,17371,16708,16704,32,1,229,249,0,125,0,0
+2,stress,long,18007,17304,17304,16665,16659,68,1,160,348,0,126,0,0
+2,stress,short,18007,17330,17330,16681,16677,68,1,214,269,0,125,0,0

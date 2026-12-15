@@ -1,0 +1,15 @@
+start,estimator,sessions,ready_sessions,median_minutes,minimum_minutes,maximum_minutes,p90_minutes
+09:30,Activity dispersion,235,234,22,14,59,23
+09:30,Activity occupancy,235,233,42,34,62,43
+09:30,EWMA dispersion,235,235,21,21,21,21
+09:30,EWMA occupancy,235,235,40,40,40,40
+09:30,EWMA weight ESS >= 15,235,235,21,21,21,21
+09:30,Rolling dispersion,235,235,21,21,21,21
+09:30,Rolling occupancy,235,235,40,40,40,40
+10:30,Activity dispersion,235,232,21,13,60,25
+10:30,Activity occupancy,235,231,41,33,62,45
+10:30,EWMA dispersion,235,235,21,21,21,21
+10:30,EWMA occupancy,235,235,40,40,40,40
+10:30,EWMA weight ESS >= 15,235,235,21,21,21,21
+10:30,Rolling dispersion,235,235,21,21,21,21
+10:30,Rolling occupancy,235,235,40,40,40,40

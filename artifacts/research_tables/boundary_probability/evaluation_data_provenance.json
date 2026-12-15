@@ -1,0 +1,13 @@
+{
+  "specification_commit": "7310ff48d44ab5be48c6a7878a46b34148817529",
+  "dataset_id": "sha256:e4bfa630cdd7dd70e0d993dfee8169fe9690ccf6324f6e29663142b250b7c481",
+  "raw_sha256": "e4bfa630cdd7dd70e0d993dfee8169fe9690ccf6324f6e29663142b250b7c481",
+  "broker_server": "FTMO-Server",
+  "evaluation_start": "2026-01-01",
+  "evaluation_end_exclusive": "2026-07-01",
+  "raw_observations": 173345,
+  "corrected_observations": 173345,
+  "complete_sessions": 123,
+  "excluded_weekdays": 6,
+  "protected_holdout_accessed": false
+}

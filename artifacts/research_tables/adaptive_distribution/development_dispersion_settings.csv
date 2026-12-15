@@ -1,0 +1,5 @@
+estimator,minimum_observations,halflife,nominal_weight_ESS
+Rolling RMS,20,,20
+Rolling centred,20,,20
+EWMA matched,20,6.9256917232261896,20
+EWMA original half-life,20,15,43.288552587927981

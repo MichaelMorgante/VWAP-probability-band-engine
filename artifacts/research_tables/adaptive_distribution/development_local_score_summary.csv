@@ -1,0 +1,9 @@
+horizon,model,observations,mean_predictive_pinball
+1,Rolling reference,38293,4.4615482106242892
+1,EWMA reference,38293,3.6788462670369038
+1,Activity reference,38293,4.3542529298318957
+1,Seasonal EWMA predictive,38293,1.7212928957298306
+15,Rolling reference,35059,11.918180876352523
+15,EWMA reference,35059,11.571277675876434
+15,Activity reference,35059,11.852122371522471
+15,Seasonal EWMA predictive,35059,6.7048402998534451

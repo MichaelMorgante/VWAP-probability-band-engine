@@ -1,0 +1,3 @@
+horizon,available_sessions,initial_training_sessions,initial_training_observations,nominal_nonoverlap_observations,nominal_nonoverlap_half_percent_tail,first_evaluation_session,evaluation_sessions
+1,235,40,7200,7200,36,2025-03-31,195
+15,235,40,6640,480,2.3999999999999999,2025-03-31,195

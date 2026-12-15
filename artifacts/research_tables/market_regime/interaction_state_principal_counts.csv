@@ -1,0 +1,25 @@
+track,task,candidate,benchmark,adverse,favourable,inconclusive interval
+canonical,Cause or survival,E0 + level,E0,0,0,24
+canonical,Cause or survival,E1,E0,0,0,24
+canonical,Cause or survival,E1 + level,E0,0,0,24
+canonical,Cause or survival,E1 + level,E1,0,0,24
+canonical,First event time and cause,E0 + level,E0,0,0,12
+canonical,First event time and cause,E1,E0,2,0,10
+canonical,First event time and cause,E1 + level,E0,2,0,10
+canonical,First event time and cause,E1 + level,E1,0,0,12
+canonical,Terminal response,R1,R0,0,6,2
+canonical,Terminal response,R1,Terminal,6,0,2
+canonical,Terminal response,R1 + level,R1,0,0,8
+canonical,Terminal response,R1 + level,Terminal,6,0,2
+extended,Cause or survival,E0 + level,E0,0,0,24
+extended,Cause or survival,E1,E0,0,4,20
+extended,Cause or survival,E1 + level,E0,0,4,20
+extended,Cause or survival,E1 + level,E1,0,0,24
+extended,First event time and cause,E0 + level,E0,0,0,12
+extended,First event time and cause,E1,E0,0,2,10
+extended,First event time and cause,E1 + level,E0,0,2,10
+extended,First event time and cause,E1 + level,E1,0,0,12
+extended,Terminal response,R1,R0,0,8,0
+extended,Terminal response,R1,Terminal,8,0,0
+extended,Terminal response,R1 + level,R1,0,0,8
+extended,Terminal response,R1 + level,Terminal,8,0,0

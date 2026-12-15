@@ -1,0 +1,13 @@
+horizon,model,eligible_outcomes,available,matched_observations,sessions
+1,Scaled | Rolling RMS,45900,45900,45900,255
+1,Scaled | Rolling centred,45900,45900,45900,255
+1,Scaled | EWMA matched,45900,45900,45900,255
+1,Scaled | EWMA original half-life,45900,45900,45900,255
+15,Scaled | Rolling RMS,42330,42330,41055,255
+15,Scaled | Rolling centred,42330,42330,41055,255
+15,Scaled | EWMA matched,42330,42330,41055,255
+15,Scaled | EWMA original half-life,42330,42330,41055,255
+15,Direct | Rolling RMS,42330,41055,41055,255
+15,Direct | Rolling centred,42330,41055,41055,255
+15,Direct | EWMA matched,42330,41055,41055,255
+15,Direct | EWMA original half-life,42330,41055,41055,255

@@ -1,0 +1,13 @@
+estimation_track,horizon,model,comparisons,violations,maximum_increase,coincident_pairs,coincident_violations,violation_percent
+canonical,1,brownian,511680,0,0,0,0,0
+canonical,1,conditional,511680,625,5.4326367726950067e-05,0,0,0.12214665415884927
+canonical,1,empirical,511680,0,0,0,0,0
+canonical,15,brownian,484128,0,0,0,0,0
+canonical,15,conditional,484128,5224,0.00011797700116466554,0,0,1.079053473461564
+canonical,15,empirical,484128,0,0,0,0,0
+extended,1,brownian,511680,0,0,0,0,0
+extended,1,conditional,511680,5432,1.7569398173244532e-05,0,0,1.0616010006253909
+extended,1,empirical,511680,0,0,0,0,0
+extended,15,brownian,484128,0,0,0,0,0
+extended,15,conditional,484128,20,1.8780338483792569e-05,0,0,0.004131138872364333
+extended,15,empirical,484128,0,0,0,0,0

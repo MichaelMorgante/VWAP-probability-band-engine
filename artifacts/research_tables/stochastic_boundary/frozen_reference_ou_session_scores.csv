@@ -1,0 +1,2065 @@
+track,reference,session_date,horizon,model,observations,squared_error_sum
+canonical,Structural VWAP,2025-06-13,1,Zero displacement,256,270.2598536175732
+canonical,Structural VWAP,2025-06-13,1,Constant drift,256,270.2459189901525
+canonical,Structural VWAP,2025-06-13,1,OU conditional mean,256,270.24032163162104
+canonical,Structural VWAP,2025-06-13,15,Zero displacement,256,3056.1927144507417
+canonical,Structural VWAP,2025-06-13,15,Constant drift,256,3054.9048474207875
+canonical,Structural VWAP,2025-06-13,15,OU conditional mean,256,3053.339953235411
+canonical,Structural VWAP,2025-06-16,1,Zero displacement,256,271.4379061145191
+canonical,Structural VWAP,2025-06-16,1,Constant drift,256,271.41467124328824
+canonical,Structural VWAP,2025-06-16,1,OU conditional mean,256,271.39430400955575
+canonical,Structural VWAP,2025-06-16,15,Zero displacement,256,2750.775724939994
+canonical,Structural VWAP,2025-06-16,15,Constant drift,256,2748.370667843662
+canonical,Structural VWAP,2025-06-16,15,OU conditional mean,256,2745.196199203577
+canonical,Structural VWAP,2025-06-17,1,Zero displacement,256,296.45077391515923
+canonical,Structural VWAP,2025-06-17,1,Constant drift,256,296.49548512346564
+canonical,Structural VWAP,2025-06-17,1,OU conditional mean,256,296.4656474256336
+canonical,Structural VWAP,2025-06-17,15,Zero displacement,256,4827.714449571017
+canonical,Structural VWAP,2025-06-17,15,Constant drift,256,4841.942117029252
+canonical,Structural VWAP,2025-06-17,15,OU conditional mean,256,4844.677664046316
+canonical,Structural VWAP,2025-06-18,1,Zero displacement,256,289.59857044751624
+canonical,Structural VWAP,2025-06-18,1,Constant drift,256,289.6051188988411
+canonical,Structural VWAP,2025-06-18,1,OU conditional mean,256,289.5889525195358
+canonical,Structural VWAP,2025-06-18,15,Zero displacement,256,3408.2355947600154
+canonical,Structural VWAP,2025-06-18,15,Constant drift,256,3406.938126945525
+canonical,Structural VWAP,2025-06-18,15,OU conditional mean,256,3397.629274328964
+canonical,Structural VWAP,2025-06-20,1,Zero displacement,256,266.1958422130535
+canonical,Structural VWAP,2025-06-20,1,Constant drift,256,266.2365283573418
+canonical,Structural VWAP,2025-06-20,1,OU conditional mean,256,266.2670499487303
+canonical,Structural VWAP,2025-06-20,15,Zero displacement,256,5261.118447953478
+canonical,Structural VWAP,2025-06-20,15,Constant drift,256,5270.229343569199
+canonical,Structural VWAP,2025-06-20,15,OU conditional mean,256,5275.612528236259
+canonical,Structural VWAP,2025-06-23,1,Zero displacement,256,287.7501775690185
+canonical,Structural VWAP,2025-06-23,1,Constant drift,256,287.7502854538547
+canonical,Structural VWAP,2025-06-23,1,OU conditional mean,256,287.7844787082168
+canonical,Structural VWAP,2025-06-23,15,Zero displacement,256,5485.918715399528
+canonical,Structural VWAP,2025-06-23,15,Constant drift,256,5486.16202293114
+canonical,Structural VWAP,2025-06-23,15,OU conditional mean,256,5478.596294805519
+canonical,Structural VWAP,2025-06-24,1,Zero displacement,256,286.83476061805345
+canonical,Structural VWAP,2025-06-24,1,Constant drift,256,286.84024974517763
+canonical,Structural VWAP,2025-06-24,1,OU conditional mean,256,286.85797371129877
+canonical,Structural VWAP,2025-06-24,15,Zero displacement,256,2369.0534707316347
+canonical,Structural VWAP,2025-06-24,15,Constant drift,256,2370.4619869343246
+canonical,Structural VWAP,2025-06-24,15,OU conditional mean,256,2378.8973793835385
+canonical,Structural VWAP,2025-06-25,1,Zero displacement,256,306.09217366867244
+canonical,Structural VWAP,2025-06-25,1,Constant drift,256,306.11805161977907
+canonical,Structural VWAP,2025-06-25,1,OU conditional mean,256,306.14413804231566
+canonical,Structural VWAP,2025-06-25,15,Zero displacement,256,2927.7404108147043
+canonical,Structural VWAP,2025-06-25,15,Constant drift,256,2933.2749876641838
+canonical,Structural VWAP,2025-06-25,15,OU conditional mean,256,2936.281370156745
+canonical,Structural VWAP,2025-06-26,1,Zero displacement,256,266.03555250666875
+canonical,Structural VWAP,2025-06-26,1,Constant drift,256,266.0432926019581
+canonical,Structural VWAP,2025-06-26,1,OU conditional mean,256,266.0541408432596
+canonical,Structural VWAP,2025-06-26,15,Zero displacement,256,3548.724385760908
+canonical,Structural VWAP,2025-06-26,15,Constant drift,256,3550.256944846155
+canonical,Structural VWAP,2025-06-26,15,OU conditional mean,256,3550.3130109446092
+canonical,Structural VWAP,2025-06-30,1,Zero displacement,256,262.76029845213645
+canonical,Structural VWAP,2025-06-30,1,Constant drift,256,262.76735215349953
+canonical,Structural VWAP,2025-06-30,1,OU conditional mean,256,262.7653463334986
+canonical,Structural VWAP,2025-06-30,15,Zero displacement,256,2438.771531352228
+canonical,Structural VWAP,2025-06-30,15,Constant drift,256,2439.191704475447
+canonical,Structural VWAP,2025-06-30,15,OU conditional mean,256,2438.782424372919
+canonical,Structural VWAP,2025-07-01,1,Zero displacement,256,266.88410153522716
+canonical,Structural VWAP,2025-07-01,1,Constant drift,256,266.88709691445246
+canonical,Structural VWAP,2025-07-01,1,OU conditional mean,256,266.882452080827
+canonical,Structural VWAP,2025-07-01,15,Zero displacement,256,4577.351534605689
+canonical,Structural VWAP,2025-07-01,15,Constant drift,256,4577.93943713505
+canonical,Structural VWAP,2025-07-01,15,OU conditional mean,256,4577.536237099226
+canonical,Structural VWAP,2025-07-02,1,Zero displacement,256,293.2630924759081
+canonical,Structural VWAP,2025-07-02,1,Constant drift,256,293.26239260968117
+canonical,Structural VWAP,2025-07-02,1,OU conditional mean,256,293.2610349698963
+canonical,Structural VWAP,2025-07-02,15,Zero displacement,256,2267.3964470400256
+canonical,Structural VWAP,2025-07-02,15,Constant drift,256,2267.2252041550755
+canonical,Structural VWAP,2025-07-02,15,OU conditional mean,256,2272.539010211583
+canonical,Structural VWAP,2025-07-07,1,Zero displacement,256,334.2362662697842
+canonical,Structural VWAP,2025-07-07,1,Constant drift,256,334.25127979260975
+canonical,Structural VWAP,2025-07-07,1,OU conditional mean,256,334.2311020421026
+canonical,Structural VWAP,2025-07-07,15,Zero displacement,256,4130.962167248432
+canonical,Structural VWAP,2025-07-07,15,Constant drift,256,4134.680311765443
+canonical,Structural VWAP,2025-07-07,15,OU conditional mean,256,4132.220446264328
+canonical,Structural VWAP,2025-07-08,1,Zero displacement,256,300.20107870712195
+canonical,Structural VWAP,2025-07-08,1,Constant drift,256,300.20519804359145
+canonical,Structural VWAP,2025-07-08,1,OU conditional mean,256,300.1844037083417
+canonical,Structural VWAP,2025-07-08,15,Zero displacement,256,4229.582604419041
+canonical,Structural VWAP,2025-07-08,15,Constant drift,256,4228.925795700931
+canonical,Structural VWAP,2025-07-08,15,OU conditional mean,256,4221.505948390027
+canonical,Structural VWAP,2025-07-09,1,Zero displacement,256,279.91135304368385
+canonical,Structural VWAP,2025-07-09,1,Constant drift,256,279.91232538055857
+canonical,Structural VWAP,2025-07-09,1,OU conditional mean,256,279.9023417767243
+canonical,Structural VWAP,2025-07-09,15,Zero displacement,256,5505.38381704128
+canonical,Structural VWAP,2025-07-09,15,Constant drift,256,5505.785765871569
+canonical,Structural VWAP,2025-07-09,15,OU conditional mean,256,5496.8979872386235
+canonical,Structural VWAP,2025-07-10,1,Zero displacement,256,276.63681118216664
+canonical,Structural VWAP,2025-07-10,1,Constant drift,256,276.6355778661047
+canonical,Structural VWAP,2025-07-10,1,OU conditional mean,256,276.6200998267128
+canonical,Structural VWAP,2025-07-10,15,Zero displacement,256,4812.755711240409
+canonical,Structural VWAP,2025-07-10,15,Constant drift,256,4812.783363035656
+canonical,Structural VWAP,2025-07-10,15,OU conditional mean,256,4809.537017603508
+canonical,Structural VWAP,2025-07-11,1,Zero displacement,256,269.64887106877404
+canonical,Structural VWAP,2025-07-11,1,Constant drift,256,269.6510681170359
+canonical,Structural VWAP,2025-07-11,1,OU conditional mean,256,269.5838971994664
+canonical,Structural VWAP,2025-07-11,15,Zero displacement,256,3615.269799739928
+canonical,Structural VWAP,2025-07-11,15,Constant drift,256,3615.8782823608026
+canonical,Structural VWAP,2025-07-11,15,OU conditional mean,256,3602.1647649295583
+canonical,Structural VWAP,2025-07-14,1,Zero displacement,256,264.5536171191721
+canonical,Structural VWAP,2025-07-14,1,Constant drift,256,264.56143058387573
+canonical,Structural VWAP,2025-07-14,1,OU conditional mean,256,264.6518142226954
+canonical,Structural VWAP,2025-07-14,15,Zero displacement,256,3076.936236857718
+canonical,Structural VWAP,2025-07-14,15,Constant drift,256,3078.8920382740052
+canonical,Structural VWAP,2025-07-14,15,OU conditional mean,256,3097.5164504886097
+canonical,Structural VWAP,2025-07-15,1,Zero displacement,256,277.96071889823463
+canonical,Structural VWAP,2025-07-15,1,Constant drift,256,277.9715483591395
+canonical,Structural VWAP,2025-07-15,1,OU conditional mean,256,277.93456224223763
+canonical,Structural VWAP,2025-07-15,15,Zero displacement,256,2496.313832540037
+canonical,Structural VWAP,2025-07-15,15,Constant drift,256,2497.344437360602
+canonical,Structural VWAP,2025-07-15,15,OU conditional mean,256,2492.4597573155033
+canonical,Structural VWAP,2025-07-16,1,Zero displacement,256,341.7390154634327
+canonical,Structural VWAP,2025-07-16,1,Constant drift,256,341.74305296133406
+canonical,Structural VWAP,2025-07-16,1,OU conditional mean,256,341.70210244032086
+canonical,Structural VWAP,2025-07-16,15,Zero displacement,256,2778.136829342106
+canonical,Structural VWAP,2025-07-16,15,Constant drift,256,2778.271184881472
+canonical,Structural VWAP,2025-07-16,15,OU conditional mean,256,2772.2807426941667
+canonical,Structural VWAP,2025-07-17,1,Zero displacement,256,266.3594897251165
+canonical,Structural VWAP,2025-07-17,1,Constant drift,256,266.3694289301301
+canonical,Structural VWAP,2025-07-17,1,OU conditional mean,256,266.45688396944934
+canonical,Structural VWAP,2025-07-17,15,Zero displacement,256,3328.106727644933
+canonical,Structural VWAP,2025-07-17,15,Constant drift,256,3330.617079861597
+canonical,Structural VWAP,2025-07-17,15,OU conditional mean,256,3366.3455657103787
+canonical,Structural VWAP,2025-07-18,1,Zero displacement,256,266.2230006073528
+canonical,Structural VWAP,2025-07-18,1,Constant drift,256,266.24751831553715
+canonical,Structural VWAP,2025-07-18,1,OU conditional mean,256,266.2375952012862
+canonical,Structural VWAP,2025-07-18,15,Zero displacement,256,3402.085173786451
+canonical,Structural VWAP,2025-07-18,15,Constant drift,256,3408.195947737072
+canonical,Structural VWAP,2025-07-18,15,OU conditional mean,256,3410.887129506174
+canonical,Structural VWAP,2025-07-21,1,Zero displacement,256,269.98596311707826
+canonical,Structural VWAP,2025-07-21,1,Constant drift,256,269.9775336636983
+canonical,Structural VWAP,2025-07-21,1,OU conditional mean,256,269.9446693663778
+canonical,Structural VWAP,2025-07-21,15,Zero displacement,256,3788.9147795133686
+canonical,Structural VWAP,2025-07-21,15,Constant drift,256,3787.7083387951093
+canonical,Structural VWAP,2025-07-21,15,OU conditional mean,256,3780.378496160644
+canonical,Structural VWAP,2025-07-22,1,Zero displacement,256,277.2798248560052
+canonical,Structural VWAP,2025-07-22,1,Constant drift,256,277.29647104577583
+canonical,Structural VWAP,2025-07-22,1,OU conditional mean,256,277.2615619498029
+canonical,Structural VWAP,2025-07-22,15,Zero displacement,256,5240.3525730008805
+canonical,Structural VWAP,2025-07-22,15,Constant drift,256,5242.827137363172
+canonical,Structural VWAP,2025-07-22,15,OU conditional mean,256,5235.243174407694
+canonical,Structural VWAP,2025-07-23,1,Zero displacement,256,333.97947843614753
+canonical,Structural VWAP,2025-07-23,1,Constant drift,256,333.957792021754
+canonical,Structural VWAP,2025-07-23,1,OU conditional mean,256,334.0327954248161
+canonical,Structural VWAP,2025-07-23,15,Zero displacement,256,6311.259711729077
+canonical,Structural VWAP,2025-07-23,15,Constant drift,256,6305.216316803778
+canonical,Structural VWAP,2025-07-23,15,OU conditional mean,256,6316.645061053411
+canonical,Structural VWAP,2025-07-24,1,Zero displacement,256,270.37348980738795
+canonical,Structural VWAP,2025-07-24,1,Constant drift,256,270.355537467674
+canonical,Structural VWAP,2025-07-24,1,OU conditional mean,256,270.30773609698554
+canonical,Structural VWAP,2025-07-24,15,Zero displacement,256,3530.7314063694985
+canonical,Structural VWAP,2025-07-24,15,Constant drift,256,3525.7218538129737
+canonical,Structural VWAP,2025-07-24,15,OU conditional mean,256,3518.2234499272513
+canonical,Structural VWAP,2025-07-25,1,Zero displacement,256,266.4783853513697
+canonical,Structural VWAP,2025-07-25,1,Constant drift,256,266.42768936205476
+canonical,Structural VWAP,2025-07-25,1,OU conditional mean,256,266.4270324739179
+canonical,Structural VWAP,2025-07-25,15,Zero displacement,256,3207.013652379338
+canonical,Structural VWAP,2025-07-25,15,Constant drift,256,3194.870803440359
+canonical,Structural VWAP,2025-07-25,15,OU conditional mean,256,3200.736404331089
+canonical,Structural VWAP,2025-07-28,1,Zero displacement,256,278.22712750951723
+canonical,Structural VWAP,2025-07-28,1,Constant drift,256,278.25854734886013
+canonical,Structural VWAP,2025-07-28,1,OU conditional mean,256,278.20873225431484
+canonical,Structural VWAP,2025-07-28,15,Zero displacement,256,2402.1128436012114
+canonical,Structural VWAP,2025-07-28,15,Constant drift,256,2412.229645418827
+canonical,Structural VWAP,2025-07-28,15,OU conditional mean,256,2410.448492374068
+canonical,Structural VWAP,2025-07-29,1,Zero displacement,256,274.1163704746894
+canonical,Structural VWAP,2025-07-29,1,Constant drift,256,274.21860000316775
+canonical,Structural VWAP,2025-07-29,1,OU conditional mean,256,274.3526043874924
+canonical,Structural VWAP,2025-07-29,15,Zero displacement,256,4597.514327499738
+canonical,Structural VWAP,2025-07-29,15,Constant drift,256,4620.39452131066
+canonical,Structural VWAP,2025-07-29,15,OU conditional mean,256,4648.256099561233
+canonical,Structural VWAP,2025-07-30,1,Zero displacement,256,279.2140048385931
+canonical,Structural VWAP,2025-07-30,1,Constant drift,256,279.19078435439576
+canonical,Structural VWAP,2025-07-30,1,OU conditional mean,256,279.16407891891043
+canonical,Structural VWAP,2025-07-30,15,Zero displacement,256,2770.2302889498046
+canonical,Structural VWAP,2025-07-30,15,Constant drift,256,2765.686009418037
+canonical,Structural VWAP,2025-07-30,15,OU conditional mean,256,2762.3194784486955
+canonical,Structural VWAP,2025-07-31,1,Zero displacement,256,293.39636909469664
+canonical,Structural VWAP,2025-07-31,1,Constant drift,256,293.47497992260696
+canonical,Structural VWAP,2025-07-31,1,OU conditional mean,256,293.59425741755064
+canonical,Structural VWAP,2025-07-31,15,Zero displacement,256,6141.557664507983
+canonical,Structural VWAP,2025-07-31,15,Constant drift,256,6160.228444737112
+canonical,Structural VWAP,2025-07-31,15,OU conditional mean,256,6193.877023056337
+canonical,Structural VWAP,2025-08-01,1,Zero displacement,256,270.66351194707005
+canonical,Structural VWAP,2025-08-01,1,Constant drift,256,270.66904157787025
+canonical,Structural VWAP,2025-08-01,1,OU conditional mean,256,270.6502261372449
+canonical,Structural VWAP,2025-08-01,15,Zero displacement,256,4183.174790375491
+canonical,Structural VWAP,2025-08-01,15,Constant drift,256,4184.738401126884
+canonical,Structural VWAP,2025-08-01,15,OU conditional mean,256,4182.511067514017
+canonical,Structural VWAP,2025-08-04,1,Zero displacement,256,278.72149211296147
+canonical,Structural VWAP,2025-08-04,1,Constant drift,256,278.7228704609243
+canonical,Structural VWAP,2025-08-04,1,OU conditional mean,256,278.7048760989336
+canonical,Structural VWAP,2025-08-04,15,Zero displacement,256,3412.931507487823
+canonical,Structural VWAP,2025-08-04,15,Constant drift,256,3413.1499075356282
+canonical,Structural VWAP,2025-08-04,15,OU conditional mean,256,3410.4146104470005
+canonical,Structural VWAP,2025-08-05,1,Zero displacement,256,282.59534500212465
+canonical,Structural VWAP,2025-08-05,1,Constant drift,256,282.61417184718243
+canonical,Structural VWAP,2025-08-05,1,OU conditional mean,256,282.6605080771466
+canonical,Structural VWAP,2025-08-05,15,Zero displacement,256,4178.490751126771
+canonical,Structural VWAP,2025-08-05,15,Constant drift,256,4180.818676550552
+canonical,Structural VWAP,2025-08-05,15,OU conditional mean,256,4184.798521102191
+canonical,Structural VWAP,2025-08-06,1,Zero displacement,256,266.6819441170803
+canonical,Structural VWAP,2025-08-06,1,Constant drift,256,266.6796528269291
+canonical,Structural VWAP,2025-08-06,1,OU conditional mean,256,266.7175754276098
+canonical,Structural VWAP,2025-08-06,15,Zero displacement,256,2798.4615573810033
+canonical,Structural VWAP,2025-08-06,15,Constant drift,256,2798.0509162024523
+canonical,Structural VWAP,2025-08-06,15,OU conditional mean,256,2801.440849660163
+canonical,Structural VWAP,2025-08-07,1,Zero displacement,256,291.0240771559684
+canonical,Structural VWAP,2025-08-07,1,Constant drift,256,291.0565749200792
+canonical,Structural VWAP,2025-08-07,1,OU conditional mean,256,291.0689621857829
+canonical,Structural VWAP,2025-08-07,15,Zero displacement,256,3477.975130506042
+canonical,Structural VWAP,2025-08-07,15,Constant drift,256,3485.315989418821
+canonical,Structural VWAP,2025-08-07,15,OU conditional mean,256,3489.4640856702113
+canonical,Structural VWAP,2025-08-08,1,Zero displacement,256,280.6789091536445
+canonical,Structural VWAP,2025-08-08,1,Constant drift,256,280.67049140391487
+canonical,Structural VWAP,2025-08-08,1,OU conditional mean,256,280.6629683401766
+canonical,Structural VWAP,2025-08-08,15,Zero displacement,256,3608.6422130943943
+canonical,Structural VWAP,2025-08-08,15,Constant drift,256,3607.657392569031
+canonical,Structural VWAP,2025-08-08,15,OU conditional mean,256,3605.0308665224375
+canonical,Structural VWAP,2025-08-11,1,Zero displacement,256,280.7134972733646
+canonical,Structural VWAP,2025-08-11,1,Constant drift,256,280.72735912586637
+canonical,Structural VWAP,2025-08-11,1,OU conditional mean,256,280.7197535862023
+canonical,Structural VWAP,2025-08-11,15,Zero displacement,256,3677.4799500607483
+canonical,Structural VWAP,2025-08-11,15,Constant drift,256,3679.548886242661
+canonical,Structural VWAP,2025-08-11,15,OU conditional mean,256,3678.3470592580306
+canonical,Structural VWAP,2025-08-12,1,Zero displacement,256,286.30992783094774
+canonical,Structural VWAP,2025-08-12,1,Constant drift,256,286.2818980543278
+canonical,Structural VWAP,2025-08-12,1,OU conditional mean,256,286.37920175971936
+canonical,Structural VWAP,2025-08-12,15,Zero displacement,256,3314.444877693112
+canonical,Structural VWAP,2025-08-12,15,Constant drift,256,3308.5613820685485
+canonical,Structural VWAP,2025-08-12,15,OU conditional mean,256,3331.0808561495783
+canonical,Structural VWAP,2025-08-25,1,Zero displacement,256,293.9179950407391
+canonical,Structural VWAP,2025-08-25,1,Constant drift,256,293.92135545504624
+canonical,Structural VWAP,2025-08-25,1,OU conditional mean,256,293.9156158138686
+canonical,Structural VWAP,2025-08-25,15,Zero displacement,256,1762.5000266642237
+canonical,Structural VWAP,2025-08-25,15,Constant drift,256,1764.011814116863
+canonical,Structural VWAP,2025-08-25,15,OU conditional mean,256,1763.5688613100801
+canonical,Structural VWAP,2025-08-26,1,Zero displacement,256,305.7800676669474
+canonical,Structural VWAP,2025-08-26,1,Constant drift,256,305.7782451952861
+canonical,Structural VWAP,2025-08-26,1,OU conditional mean,256,305.76027423344107
+canonical,Structural VWAP,2025-08-26,15,Zero displacement,256,2360.8295530500127
+canonical,Structural VWAP,2025-08-26,15,Constant drift,256,2360.2896128315624
+canonical,Structural VWAP,2025-08-26,15,OU conditional mean,256,2358.147802148125
+canonical,Structural VWAP,2025-08-27,1,Zero displacement,256,260.70943639805506
+canonical,Structural VWAP,2025-08-27,1,Constant drift,256,260.7144966521406
+canonical,Structural VWAP,2025-08-27,1,OU conditional mean,256,260.69923634836647
+canonical,Structural VWAP,2025-08-27,15,Zero displacement,256,5495.76154858641
+canonical,Structural VWAP,2025-08-27,15,Constant drift,256,5496.744330661559
+canonical,Structural VWAP,2025-08-27,15,OU conditional mean,256,5489.595816572449
+canonical,Structural VWAP,2025-08-28,1,Zero displacement,256,304.4598525184025
+canonical,Structural VWAP,2025-08-28,1,Constant drift,256,304.46791007255166
+canonical,Structural VWAP,2025-08-28,1,OU conditional mean,256,304.4877970182764
+canonical,Structural VWAP,2025-08-28,15,Zero displacement,256,3385.249150015927
+canonical,Structural VWAP,2025-08-28,15,Constant drift,256,3386.1841227590353
+canonical,Structural VWAP,2025-08-28,15,OU conditional mean,256,3384.6966567711684
+canonical,Structural VWAP,2025-08-29,1,Zero displacement,256,276.74270063149595
+canonical,Structural VWAP,2025-08-29,1,Constant drift,256,276.7632743720736
+canonical,Structural VWAP,2025-08-29,1,OU conditional mean,256,276.7681389810272
+canonical,Structural VWAP,2025-08-29,15,Zero displacement,256,4900.74183996774
+canonical,Structural VWAP,2025-08-29,15,Constant drift,256,4904.885636866383
+canonical,Structural VWAP,2025-08-29,15,OU conditional mean,256,4906.328316809401
+canonical,Structural VWAP,2025-09-02,1,Zero displacement,256,263.037820554138
+canonical,Structural VWAP,2025-09-02,1,Constant drift,256,263.0380954137004
+canonical,Structural VWAP,2025-09-02,1,OU conditional mean,256,263.04827346344274
+canonical,Structural VWAP,2025-09-02,15,Zero displacement,256,4288.255010351168
+canonical,Structural VWAP,2025-09-02,15,Constant drift,256,4288.338693554295
+canonical,Structural VWAP,2025-09-02,15,OU conditional mean,256,4286.045123145373
+canonical,Structural VWAP,2025-09-03,1,Zero displacement,256,298.06708745864836
+canonical,Structural VWAP,2025-09-03,1,Constant drift,256,298.0712090911215
+canonical,Structural VWAP,2025-09-03,1,OU conditional mean,256,298.0668402128497
+canonical,Structural VWAP,2025-09-03,15,Zero displacement,256,3899.017090290403
+canonical,Structural VWAP,2025-09-03,15,Constant drift,256,3899.6457177196776
+canonical,Structural VWAP,2025-09-03,15,OU conditional mean,256,3896.9680089390804
+canonical,Structural VWAP,2025-09-04,1,Zero displacement,256,279.63329455007
+canonical,Structural VWAP,2025-09-04,1,Constant drift,256,279.6384142296831
+canonical,Structural VWAP,2025-09-04,1,OU conditional mean,256,279.61074001582205
+canonical,Structural VWAP,2025-09-04,15,Zero displacement,256,1893.876370706621
+canonical,Structural VWAP,2025-09-04,15,Constant drift,256,1896.034245587235
+canonical,Structural VWAP,2025-09-04,15,OU conditional mean,256,1898.2427419771584
+canonical,Structural VWAP,2025-09-05,1,Zero displacement,256,282.5505524431608
+canonical,Structural VWAP,2025-09-05,1,Constant drift,256,282.54645174043014
+canonical,Structural VWAP,2025-09-05,1,OU conditional mean,256,282.5629058021171
+canonical,Structural VWAP,2025-09-05,15,Zero displacement,256,2600.463798641081
+canonical,Structural VWAP,2025-09-05,15,Constant drift,256,2599.6380311576527
+canonical,Structural VWAP,2025-09-05,15,OU conditional mean,256,2605.9289170442307
+canonical,Structural VWAP,2025-09-08,1,Zero displacement,256,271.83299381166563
+canonical,Structural VWAP,2025-09-08,1,Constant drift,256,271.8183390883651
+canonical,Structural VWAP,2025-09-08,1,OU conditional mean,256,271.80102490836833
+canonical,Structural VWAP,2025-09-08,15,Zero displacement,256,3410.2849280416926
+canonical,Structural VWAP,2025-09-08,15,Constant drift,256,3406.088351973596
+canonical,Structural VWAP,2025-09-08,15,OU conditional mean,256,3408.852842428235
+canonical,Structural VWAP,2025-09-09,1,Zero displacement,256,263.6624078639975
+canonical,Structural VWAP,2025-09-09,1,Constant drift,256,263.6625833788781
+canonical,Structural VWAP,2025-09-09,1,OU conditional mean,256,263.64352429947127
+canonical,Structural VWAP,2025-09-09,15,Zero displacement,256,3676.3773183354265
+canonical,Structural VWAP,2025-09-09,15,Constant drift,256,3678.411210401563
+canonical,Structural VWAP,2025-09-09,15,OU conditional mean,256,3675.912061797076
+canonical,Structural VWAP,2025-09-10,1,Zero displacement,256,285.6835466942103
+canonical,Structural VWAP,2025-09-10,1,Constant drift,256,285.6471221701066
+canonical,Structural VWAP,2025-09-10,1,OU conditional mean,256,285.6380353258696
+canonical,Structural VWAP,2025-09-10,15,Zero displacement,256,3155.6071030861435
+canonical,Structural VWAP,2025-09-10,15,Constant drift,256,3150.2330662778104
+canonical,Structural VWAP,2025-09-10,15,OU conditional mean,256,3148.712908688199
+canonical,Structural VWAP,2025-09-11,1,Zero displacement,256,277.06681232297575
+canonical,Structural VWAP,2025-09-11,1,Constant drift,256,277.0884799608562
+canonical,Structural VWAP,2025-09-11,1,OU conditional mean,256,277.05326257249214
+canonical,Structural VWAP,2025-09-11,15,Zero displacement,256,2851.7897432451023
+canonical,Structural VWAP,2025-09-11,15,Constant drift,256,2855.0201180253594
+canonical,Structural VWAP,2025-09-11,15,OU conditional mean,256,2846.747543762826
+canonical,Structural VWAP,2025-09-12,1,Zero displacement,256,282.8249534996382
+canonical,Structural VWAP,2025-09-12,1,Constant drift,256,282.86509702782905
+canonical,Structural VWAP,2025-09-12,1,OU conditional mean,256,282.8563413787755
+canonical,Structural VWAP,2025-09-12,15,Zero displacement,256,3004.7796979104005
+canonical,Structural VWAP,2025-09-12,15,Constant drift,256,3017.413701671117
+canonical,Structural VWAP,2025-09-12,15,OU conditional mean,256,3023.955587878652
+canonical,Structural VWAP,2025-09-15,1,Zero displacement,256,266.9506199101446
+canonical,Structural VWAP,2025-09-15,1,Constant drift,256,266.97694983771174
+canonical,Structural VWAP,2025-09-15,1,OU conditional mean,256,266.9461300736571
+canonical,Structural VWAP,2025-09-15,15,Zero displacement,256,2755.2207281794504
+canonical,Structural VWAP,2025-09-15,15,Constant drift,256,2761.252743371309
+canonical,Structural VWAP,2025-09-15,15,OU conditional mean,256,2763.2828570271718
+canonical,Structural VWAP,2025-09-16,1,Zero displacement,256,268.93426255941205
+canonical,Structural VWAP,2025-09-16,1,Constant drift,256,268.92810202740344
+canonical,Structural VWAP,2025-09-16,1,OU conditional mean,256,268.8906418503956
+canonical,Structural VWAP,2025-09-16,15,Zero displacement,256,1388.8169230998733
+canonical,Structural VWAP,2025-09-16,15,Constant drift,256,1388.3043381984776
+canonical,Structural VWAP,2025-09-16,15,OU conditional mean,256,1385.9311171944532
+canonical,Structural VWAP,2025-09-17,1,Zero displacement,256,283.6815564596326
+canonical,Structural VWAP,2025-09-17,1,Constant drift,256,283.67203024910043
+canonical,Structural VWAP,2025-09-17,1,OU conditional mean,256,283.6516344370624
+canonical,Structural VWAP,2025-09-17,15,Zero displacement,256,3786.3257689354764
+canonical,Structural VWAP,2025-09-17,15,Constant drift,256,3783.7901153272915
+canonical,Structural VWAP,2025-09-17,15,OU conditional mean,256,3786.505364258801
+canonical,Structural VWAP,2025-09-18,1,Zero displacement,256,260.78681578809744
+canonical,Structural VWAP,2025-09-18,1,Constant drift,256,260.78096949757776
+canonical,Structural VWAP,2025-09-18,1,OU conditional mean,256,260.6861654694938
+canonical,Structural VWAP,2025-09-18,15,Zero displacement,256,4274.2116345938375
+canonical,Structural VWAP,2025-09-18,15,Constant drift,256,4272.525943320242
+canonical,Structural VWAP,2025-09-18,15,OU conditional mean,256,4248.27552780409
+canonical,Structural VWAP,2025-09-19,1,Zero displacement,256,254.4062152634882
+canonical,Structural VWAP,2025-09-19,1,Constant drift,256,254.4401247800734
+canonical,Structural VWAP,2025-09-19,1,OU conditional mean,256,254.4497534290411
+canonical,Structural VWAP,2025-09-19,15,Zero displacement,256,3682.4852668163403
+canonical,Structural VWAP,2025-09-19,15,Constant drift,256,3688.687616861036
+canonical,Structural VWAP,2025-09-19,15,OU conditional mean,256,3683.720694419099
+canonical,Structural VWAP,2025-09-22,1,Zero displacement,256,284.1461741702088
+canonical,Structural VWAP,2025-09-22,1,Constant drift,256,284.17320564380293
+canonical,Structural VWAP,2025-09-22,1,OU conditional mean,256,284.28130249722193
+canonical,Structural VWAP,2025-09-22,15,Zero displacement,256,3475.9727586272625
+canonical,Structural VWAP,2025-09-22,15,Constant drift,256,3481.66952309781
+canonical,Structural VWAP,2025-09-22,15,OU conditional mean,256,3520.0970363343813
+canonical,Structural VWAP,2025-09-23,1,Zero displacement,256,316.6389545177623
+canonical,Structural VWAP,2025-09-23,1,Constant drift,256,316.66811950823313
+canonical,Structural VWAP,2025-09-23,1,OU conditional mean,256,316.80595479986073
+canonical,Structural VWAP,2025-09-23,15,Zero displacement,256,4495.063184484405
+canonical,Structural VWAP,2025-09-23,15,Constant drift,256,4500.369645071016
+canonical,Structural VWAP,2025-09-23,15,OU conditional mean,256,4523.318743929421
+canonical,Structural VWAP,2025-09-24,1,Zero displacement,256,280.6168900706795
+canonical,Structural VWAP,2025-09-24,1,Constant drift,256,280.5975085316576
+canonical,Structural VWAP,2025-09-24,1,OU conditional mean,256,280.62337535467736
+canonical,Structural VWAP,2025-09-24,15,Zero displacement,256,4662.893001340184
+canonical,Structural VWAP,2025-09-24,15,Constant drift,256,4658.903163599996
+canonical,Structural VWAP,2025-09-24,15,OU conditional mean,256,4668.278374551755
+canonical,Structural VWAP,2025-09-25,1,Zero displacement,256,274.2259670343482
+canonical,Structural VWAP,2025-09-25,1,Constant drift,256,274.21929651297455
+canonical,Structural VWAP,2025-09-25,1,OU conditional mean,256,274.1908318592037
+canonical,Structural VWAP,2025-09-25,15,Zero displacement,256,3456.1877841782266
+canonical,Structural VWAP,2025-09-25,15,Constant drift,256,3456.0492399227546
+canonical,Structural VWAP,2025-09-25,15,OU conditional mean,256,3452.2188372710134
+canonical,Structural VWAP,2025-09-26,1,Zero displacement,256,272.13362192946494
+canonical,Structural VWAP,2025-09-26,1,Constant drift,256,272.154681738502
+canonical,Structural VWAP,2025-09-26,1,OU conditional mean,256,272.10374986199065
+canonical,Structural VWAP,2025-09-26,15,Zero displacement,256,3911.7022429309613
+canonical,Structural VWAP,2025-09-26,15,Constant drift,256,3914.1369315383936
+canonical,Structural VWAP,2025-09-26,15,OU conditional mean,256,3900.36732901404
+canonical,Structural VWAP,2025-09-29,1,Zero displacement,256,265.21671571568316
+canonical,Structural VWAP,2025-09-29,1,Constant drift,256,265.1843902910246
+canonical,Structural VWAP,2025-09-29,1,OU conditional mean,256,265.23823330940064
+canonical,Structural VWAP,2025-09-29,15,Zero displacement,256,3931.0395095394138
+canonical,Structural VWAP,2025-09-29,15,Constant drift,256,3924.9321260500656
+canonical,Structural VWAP,2025-09-29,15,OU conditional mean,256,3929.9635648560497
+canonical,Structural VWAP,2025-09-30,1,Zero displacement,256,291.60710627778377
+canonical,Structural VWAP,2025-09-30,1,Constant drift,256,291.58025202765447
+canonical,Structural VWAP,2025-09-30,1,OU conditional mean,256,291.55267190762356
+canonical,Structural VWAP,2025-09-30,15,Zero displacement,256,3210.299225458688
+canonical,Structural VWAP,2025-09-30,15,Constant drift,256,3209.824743076972
+canonical,Structural VWAP,2025-09-30,15,OU conditional mean,256,3200.777971915334
+canonical,Structural VWAP,2025-10-01,1,Zero displacement,256,275.2349826702659
+canonical,Structural VWAP,2025-10-01,1,Constant drift,256,275.3191154181236
+canonical,Structural VWAP,2025-10-01,1,OU conditional mean,256,275.385344529146
+canonical,Structural VWAP,2025-10-01,15,Zero displacement,256,3162.5791491917807
+canonical,Structural VWAP,2025-10-01,15,Constant drift,256,3179.869348687949
+canonical,Structural VWAP,2025-10-01,15,OU conditional mean,256,3203.486457757976
+canonical,Structural VWAP,2025-10-02,1,Zero displacement,256,287.7399269731998
+canonical,Structural VWAP,2025-10-02,1,Constant drift,256,287.72473687667247
+canonical,Structural VWAP,2025-10-02,1,OU conditional mean,256,287.7379976462811
+canonical,Structural VWAP,2025-10-02,15,Zero displacement,256,2634.9821835278967
+canonical,Structural VWAP,2025-10-02,15,Constant drift,256,2635.129759147844
+canonical,Structural VWAP,2025-10-02,15,OU conditional mean,256,2633.7275102017243
+canonical,Structural VWAP,2025-10-03,1,Zero displacement,256,298.1062108502856
+canonical,Structural VWAP,2025-10-03,1,Constant drift,256,298.0728719362599
+canonical,Structural VWAP,2025-10-03,1,OU conditional mean,256,298.05571140838214
+canonical,Structural VWAP,2025-10-03,15,Zero displacement,256,5599.332318733505
+canonical,Structural VWAP,2025-10-03,15,Constant drift,256,5586.7578711315855
+canonical,Structural VWAP,2025-10-03,15,OU conditional mean,256,5591.974443461354
+canonical,Structural VWAP,2025-10-06,1,Zero displacement,256,268.24278686609784
+canonical,Structural VWAP,2025-10-06,1,Constant drift,256,268.2598510301562
+canonical,Structural VWAP,2025-10-06,1,OU conditional mean,256,268.2210483455759
+canonical,Structural VWAP,2025-10-06,15,Zero displacement,256,3514.0188037287926
+canonical,Structural VWAP,2025-10-06,15,Constant drift,256,3524.350389166728
+canonical,Structural VWAP,2025-10-06,15,OU conditional mean,256,3523.636240828333
+canonical,Structural VWAP,2025-10-07,1,Zero displacement,256,286.1011740651616
+canonical,Structural VWAP,2025-10-07,1,Constant drift,256,286.02436447359594
+canonical,Structural VWAP,2025-10-07,1,OU conditional mean,256,286.11997962311835
+canonical,Structural VWAP,2025-10-07,15,Zero displacement,256,5981.484900759711
+canonical,Structural VWAP,2025-10-07,15,Constant drift,256,5963.354336377779
+canonical,Structural VWAP,2025-10-07,15,OU conditional mean,256,5985.822362400892
+canonical,Structural VWAP,2025-10-08,1,Zero displacement,256,265.79777045809
+canonical,Structural VWAP,2025-10-08,1,Constant drift,256,265.89021656924274
+canonical,Structural VWAP,2025-10-08,1,OU conditional mean,256,265.88466509142836
+canonical,Structural VWAP,2025-10-08,15,Zero displacement,256,3334.5889900864845
+canonical,Structural VWAP,2025-10-08,15,Constant drift,256,3355.0434383831894
+canonical,Structural VWAP,2025-10-08,15,OU conditional mean,256,3362.0193498971153
+canonical,Structural VWAP,2025-10-09,1,Zero displacement,256,292.1496169143266
+canonical,Structural VWAP,2025-10-09,1,Constant drift,256,292.0883298520835
+canonical,Structural VWAP,2025-10-09,1,OU conditional mean,256,292.0909313747253
+canonical,Structural VWAP,2025-10-09,15,Zero displacement,256,3837.273146168384
+canonical,Structural VWAP,2025-10-09,15,Constant drift,256,3828.7963112816215
+canonical,Structural VWAP,2025-10-09,15,OU conditional mean,256,3826.6011390076555
+canonical,Structural VWAP,2025-10-10,1,Zero displacement,256,403.76492740845686
+canonical,Structural VWAP,2025-10-10,1,Constant drift,256,403.63755064354535
+canonical,Structural VWAP,2025-10-10,1,OU conditional mean,256,403.71395405888865
+canonical,Structural VWAP,2025-10-10,15,Zero displacement,256,23817.812499975633
+canonical,Structural VWAP,2025-10-10,15,Constant drift,256,23771.46529629812
+canonical,Structural VWAP,2025-10-10,15,OU conditional mean,256,23791.537433859747
+canonical,Structural VWAP,2025-10-13,1,Zero displacement,256,263.7708999130784
+canonical,Structural VWAP,2025-10-13,1,Constant drift,256,263.7887555628456
+canonical,Structural VWAP,2025-10-13,1,OU conditional mean,256,263.76933803688837
+canonical,Structural VWAP,2025-10-13,15,Zero displacement,256,3580.903325523428
+canonical,Structural VWAP,2025-10-13,15,Constant drift,256,3591.2484391462426
+canonical,Structural VWAP,2025-10-13,15,OU conditional mean,256,3587.9868242003386
+canonical,Structural VWAP,2025-10-14,1,Zero displacement,256,271.6889995304635
+canonical,Structural VWAP,2025-10-14,1,Constant drift,256,271.82334938888727
+canonical,Structural VWAP,2025-10-14,1,OU conditional mean,256,271.8617987497377
+canonical,Structural VWAP,2025-10-14,15,Zero displacement,256,4359.770701561298
+canonical,Structural VWAP,2025-10-14,15,Constant drift,256,4395.107960327918
+canonical,Structural VWAP,2025-10-14,15,OU conditional mean,256,4402.048709950934
+canonical,Structural VWAP,2025-10-15,1,Zero displacement,256,311.64958458196224
+canonical,Structural VWAP,2025-10-15,1,Constant drift,256,311.57768542758913
+canonical,Structural VWAP,2025-10-15,1,OU conditional mean,256,311.5764910142181
+canonical,Structural VWAP,2025-10-15,15,Zero displacement,256,6804.507084099072
+canonical,Structural VWAP,2025-10-15,15,Constant drift,256,6786.231559683148
+canonical,Structural VWAP,2025-10-15,15,OU conditional mean,256,6787.249471541715
+canonical,Structural VWAP,2025-10-16,1,Zero displacement,256,304.88341465056027
+canonical,Structural VWAP,2025-10-16,1,Constant drift,256,304.7770503289019
+canonical,Structural VWAP,2025-10-16,1,OU conditional mean,256,304.7892296060204
+canonical,Structural VWAP,2025-10-16,15,Zero displacement,256,3926.361990943117
+canonical,Structural VWAP,2025-10-16,15,Constant drift,256,3902.8970384901995
+canonical,Structural VWAP,2025-10-16,15,OU conditional mean,256,3905.849379732948
+canonical,Structural VWAP,2025-10-17,1,Zero displacement,256,270.8830455901097
+canonical,Structural VWAP,2025-10-17,1,Constant drift,256,270.91573440195003
+canonical,Structural VWAP,2025-10-17,1,OU conditional mean,256,270.90722726097755
+canonical,Structural VWAP,2025-10-17,15,Zero displacement,256,3102.6974973708157
+canonical,Structural VWAP,2025-10-17,15,Constant drift,256,3115.7998323262186
+canonical,Structural VWAP,2025-10-17,15,OU conditional mean,256,3114.598428080631
+canonical,Structural VWAP,2025-10-20,1,Zero displacement,256,269.9631582746253
+canonical,Structural VWAP,2025-10-20,1,Constant drift,256,270.13177220173145
+canonical,Structural VWAP,2025-10-20,1,OU conditional mean,256,270.1577818212513
+canonical,Structural VWAP,2025-10-20,15,Zero displacement,256,1985.2574116952758
+canonical,Structural VWAP,2025-10-20,15,Constant drift,256,2013.0648803532674
+canonical,Structural VWAP,2025-10-20,15,OU conditional mean,256,2018.354051700547
+canonical,Structural VWAP,2025-10-21,1,Zero displacement,256,311.9401377960446
+canonical,Structural VWAP,2025-10-21,1,Constant drift,256,311.9155335185921
+canonical,Structural VWAP,2025-10-21,1,OU conditional mean,256,311.90915336935325
+canonical,Structural VWAP,2025-10-21,15,Zero displacement,256,6507.5118797708765
+canonical,Structural VWAP,2025-10-21,15,Constant drift,256,6503.195063060822
+canonical,Structural VWAP,2025-10-21,15,OU conditional mean,256,6500.9982617787755
+canonical,Structural VWAP,2025-10-22,1,Zero displacement,256,385.26387398465766
+canonical,Structural VWAP,2025-10-22,1,Constant drift,256,385.0685671568728
+canonical,Structural VWAP,2025-10-22,1,OU conditional mean,256,385.1151932004186
+canonical,Structural VWAP,2025-10-22,15,Zero displacement,256,7434.718494067351
+canonical,Structural VWAP,2025-10-22,15,Constant drift,256,7397.779130097295
+canonical,Structural VWAP,2025-10-22,15,OU conditional mean,256,7406.074887275136
+canonical,Structural VWAP,2025-10-31,1,Zero displacement,256,309.7015342355594
+canonical,Structural VWAP,2025-10-31,1,Constant drift,256,309.6076919080825
+canonical,Structural VWAP,2025-10-31,1,OU conditional mean,256,309.61025435495884
+canonical,Structural VWAP,2025-10-31,15,Zero displacement,256,4089.718332279397
+canonical,Structural VWAP,2025-10-31,15,Constant drift,256,4071.7523474991567
+canonical,Structural VWAP,2025-10-31,15,OU conditional mean,256,4072.2686516011704
+canonical,Structural VWAP,2025-11-03,1,Zero displacement,256,251.31958559853638
+canonical,Structural VWAP,2025-11-03,1,Constant drift,256,251.3139253929992
+canonical,Structural VWAP,2025-11-03,1,OU conditional mean,256,251.31356511227673
+canonical,Structural VWAP,2025-11-03,15,Zero displacement,256,2366.639973544468
+canonical,Structural VWAP,2025-11-03,15,Constant drift,256,2363.1845946548324
+canonical,Structural VWAP,2025-11-03,15,OU conditional mean,256,2363.136199455533
+canonical,Structural VWAP,2025-11-04,1,Zero displacement,256,281.5304540808753
+canonical,Structural VWAP,2025-11-04,1,Constant drift,256,281.4607746079746
+canonical,Structural VWAP,2025-11-04,1,OU conditional mean,256,281.4591256953484
+canonical,Structural VWAP,2025-11-04,15,Zero displacement,256,2860.3553383060434
+canonical,Structural VWAP,2025-11-04,15,Constant drift,256,2847.756198247431
+canonical,Structural VWAP,2025-11-04,15,OU conditional mean,256,2847.5595387492367
+canonical,Structural VWAP,2025-11-05,1,Zero displacement,256,257.64372897863893
+canonical,Structural VWAP,2025-11-05,1,Constant drift,256,257.8266703792957
+canonical,Structural VWAP,2025-11-05,1,OU conditional mean,256,257.84993685053917
+canonical,Structural VWAP,2025-11-05,15,Zero displacement,256,3756.835843273125
+canonical,Structural VWAP,2025-11-05,15,Constant drift,256,3799.0594086443775
+canonical,Structural VWAP,2025-11-05,15,OU conditional mean,256,3805.2777354361415
+canonical,Descriptive occupancy,2025-07-08,1,Zero displacement,256,300.20107870712195
+canonical,Descriptive occupancy,2025-07-08,1,Constant drift,256,300.20519804359145
+canonical,Descriptive occupancy,2025-07-08,1,OU conditional mean,256,300.21124367592955
+canonical,Descriptive occupancy,2025-07-08,15,Zero displacement,256,4229.582604419041
+canonical,Descriptive occupancy,2025-07-08,15,Constant drift,256,4228.925795700931
+canonical,Descriptive occupancy,2025-07-08,15,OU conditional mean,256,4223.057445606601
+canonical,Descriptive occupancy,2025-07-09,1,Zero displacement,256,279.91135304368385
+canonical,Descriptive occupancy,2025-07-09,1,Constant drift,256,279.91232538055857
+canonical,Descriptive occupancy,2025-07-09,1,OU conditional mean,256,279.93448861259145
+canonical,Descriptive occupancy,2025-07-09,15,Zero displacement,256,5505.38381704128
+canonical,Descriptive occupancy,2025-07-09,15,Constant drift,256,5505.785765871569
+canonical,Descriptive occupancy,2025-07-09,15,OU conditional mean,256,5509.179854425578
+canonical,Descriptive occupancy,2025-07-17,1,Zero displacement,256,266.3594897251165
+canonical,Descriptive occupancy,2025-07-17,1,Constant drift,256,266.3694289301301
+canonical,Descriptive occupancy,2025-07-17,1,OU conditional mean,256,266.37057390015553
+canonical,Descriptive occupancy,2025-07-17,15,Zero displacement,256,3328.106727644933
+canonical,Descriptive occupancy,2025-07-17,15,Constant drift,256,3330.617079861597
+canonical,Descriptive occupancy,2025-07-17,15,OU conditional mean,256,3331.7526021035674
+canonical,Descriptive occupancy,2025-07-18,1,Zero displacement,256,266.2230006073528
+canonical,Descriptive occupancy,2025-07-18,1,Constant drift,256,266.24751831553715
+canonical,Descriptive occupancy,2025-07-18,1,OU conditional mean,256,266.24042521866573
+canonical,Descriptive occupancy,2025-07-18,15,Zero displacement,256,3402.085173786451
+canonical,Descriptive occupancy,2025-07-18,15,Constant drift,256,3408.195947737072
+canonical,Descriptive occupancy,2025-07-18,15,OU conditional mean,256,3408.599160029097
+canonical,Descriptive occupancy,2025-07-21,1,Zero displacement,256,269.98596311707826
+canonical,Descriptive occupancy,2025-07-21,1,Constant drift,256,269.9775336636983
+canonical,Descriptive occupancy,2025-07-21,1,OU conditional mean,256,270.0040116902107
+canonical,Descriptive occupancy,2025-07-21,15,Zero displacement,256,3788.9147795133686
+canonical,Descriptive occupancy,2025-07-21,15,Constant drift,256,3787.7083387951093
+canonical,Descriptive occupancy,2025-07-21,15,OU conditional mean,256,3794.38074923645
+canonical,Descriptive occupancy,2025-07-22,1,Zero displacement,256,277.2798248560052
+canonical,Descriptive occupancy,2025-07-22,1,Constant drift,256,277.29647104577583
+canonical,Descriptive occupancy,2025-07-22,1,OU conditional mean,256,277.2978966486742
+canonical,Descriptive occupancy,2025-07-22,15,Zero displacement,256,5240.3525730008805
+canonical,Descriptive occupancy,2025-07-22,15,Constant drift,256,5242.827137363172
+canonical,Descriptive occupancy,2025-07-22,15,OU conditional mean,256,5242.988034713198
+canonical,Descriptive occupancy,2025-07-31,1,Zero displacement,256,293.39636909469664
+canonical,Descriptive occupancy,2025-07-31,1,Constant drift,256,293.47497992260696
+canonical,Descriptive occupancy,2025-07-31,1,OU conditional mean,256,293.4784020491698
+canonical,Descriptive occupancy,2025-07-31,15,Zero displacement,256,6141.557664507983
+canonical,Descriptive occupancy,2025-07-31,15,Constant drift,256,6160.228444737112
+canonical,Descriptive occupancy,2025-07-31,15,OU conditional mean,256,6160.808215171075
+canonical,Descriptive occupancy,2025-08-14,1,Zero displacement,256,288.6396673545573
+canonical,Descriptive occupancy,2025-08-14,1,Constant drift,256,288.6391684083777
+canonical,Descriptive occupancy,2025-08-14,1,OU conditional mean,256,288.6533816429474
+canonical,Descriptive occupancy,2025-08-14,15,Zero displacement,256,4411.5559584539205
+canonical,Descriptive occupancy,2025-08-14,15,Constant drift,256,4412.161060415348
+canonical,Descriptive occupancy,2025-08-14,15,OU conditional mean,256,4412.378161918707
+canonical,Descriptive occupancy,2025-08-18,1,Zero displacement,256,284.78323179932113
+canonical,Descriptive occupancy,2025-08-18,1,Constant drift,256,284.7837290434408
+canonical,Descriptive occupancy,2025-08-18,1,OU conditional mean,256,284.7819436879146
+canonical,Descriptive occupancy,2025-08-18,15,Zero displacement,256,3176.38841209799
+canonical,Descriptive occupancy,2025-08-18,15,Constant drift,256,3177.1806590634455
+canonical,Descriptive occupancy,2025-08-18,15,OU conditional mean,256,3175.5406837118485
+canonical,Descriptive occupancy,2025-08-19,1,Zero displacement,256,288.29809672250025
+canonical,Descriptive occupancy,2025-08-19,1,Constant drift,256,288.31644516256694
+canonical,Descriptive occupancy,2025-08-19,1,OU conditional mean,256,288.31953221349596
+canonical,Descriptive occupancy,2025-08-19,15,Zero displacement,256,3970.211510719989
+canonical,Descriptive occupancy,2025-08-19,15,Constant drift,256,3973.9844697150056
+canonical,Descriptive occupancy,2025-08-19,15,OU conditional mean,256,3976.4234157420465
+canonical,Descriptive occupancy,2025-08-20,1,Zero displacement,256,272.0030640995163
+canonical,Descriptive occupancy,2025-08-20,1,Constant drift,256,272.0074115983462
+canonical,Descriptive occupancy,2025-08-20,1,OU conditional mean,256,272.02805409411246
+canonical,Descriptive occupancy,2025-08-20,15,Zero displacement,256,5607.877818709841
+canonical,Descriptive occupancy,2025-08-20,15,Constant drift,256,5608.146676292659
+canonical,Descriptive occupancy,2025-08-20,15,OU conditional mean,256,5610.93500578619
+canonical,Descriptive occupancy,2025-08-26,1,Zero displacement,256,305.7800676669474
+canonical,Descriptive occupancy,2025-08-26,1,Constant drift,256,305.7782451952861
+canonical,Descriptive occupancy,2025-08-26,1,OU conditional mean,256,305.7647987980947
+canonical,Descriptive occupancy,2025-08-26,15,Zero displacement,256,2360.8295530500127
+canonical,Descriptive occupancy,2025-08-26,15,Constant drift,256,2360.2896128315624
+canonical,Descriptive occupancy,2025-08-26,15,OU conditional mean,256,2359.585535228381
+canonical,Descriptive occupancy,2025-08-27,1,Zero displacement,256,260.70943639805506
+canonical,Descriptive occupancy,2025-08-27,1,Constant drift,256,260.7144966521406
+canonical,Descriptive occupancy,2025-08-27,1,OU conditional mean,256,260.75895041460853
+canonical,Descriptive occupancy,2025-08-27,15,Zero displacement,256,5495.76154858641
+canonical,Descriptive occupancy,2025-08-27,15,Constant drift,256,5496.744330661559
+canonical,Descriptive occupancy,2025-08-27,15,OU conditional mean,256,5501.36107992221
+canonical,Descriptive occupancy,2025-08-28,1,Zero displacement,256,304.4598525184025
+canonical,Descriptive occupancy,2025-08-28,1,Constant drift,256,304.46791007255166
+canonical,Descriptive occupancy,2025-08-28,1,OU conditional mean,256,304.4679121741312
+canonical,Descriptive occupancy,2025-08-28,15,Zero displacement,256,3385.249150015927
+canonical,Descriptive occupancy,2025-08-28,15,Constant drift,256,3386.1841227590353
+canonical,Descriptive occupancy,2025-08-28,15,OU conditional mean,256,3385.0939333895863
+canonical,Descriptive occupancy,2025-08-29,1,Zero displacement,256,276.74270063149595
+canonical,Descriptive occupancy,2025-08-29,1,Constant drift,256,276.7632743720736
+canonical,Descriptive occupancy,2025-08-29,1,OU conditional mean,256,276.76302624535845
+canonical,Descriptive occupancy,2025-08-29,15,Zero displacement,256,4900.74183996774
+canonical,Descriptive occupancy,2025-08-29,15,Constant drift,256,4904.885636866383
+canonical,Descriptive occupancy,2025-08-29,15,OU conditional mean,256,4905.253723771491
+canonical,Descriptive occupancy,2025-09-02,1,Zero displacement,256,263.037820554138
+canonical,Descriptive occupancy,2025-09-02,1,Constant drift,256,263.0380954137004
+canonical,Descriptive occupancy,2025-09-02,1,OU conditional mean,256,263.04656195058186
+canonical,Descriptive occupancy,2025-09-02,15,Zero displacement,256,4288.255010351168
+canonical,Descriptive occupancy,2025-09-02,15,Constant drift,256,4288.338693554295
+canonical,Descriptive occupancy,2025-09-02,15,OU conditional mean,256,4290.726852815984
+canonical,Descriptive occupancy,2025-09-05,1,Zero displacement,256,282.5505524431608
+canonical,Descriptive occupancy,2025-09-05,1,Constant drift,256,282.54645174043014
+canonical,Descriptive occupancy,2025-09-05,1,OU conditional mean,256,282.5390840718086
+canonical,Descriptive occupancy,2025-09-05,15,Zero displacement,256,2600.463798641081
+canonical,Descriptive occupancy,2025-09-05,15,Constant drift,256,2599.6380311576527
+canonical,Descriptive occupancy,2025-09-05,15,OU conditional mean,256,2600.7577489573137
+canonical,Descriptive occupancy,2025-09-08,1,Zero displacement,256,271.83299381166563
+canonical,Descriptive occupancy,2025-09-08,1,Constant drift,256,271.8183390883651
+canonical,Descriptive occupancy,2025-09-08,1,OU conditional mean,256,271.8053976733747
+canonical,Descriptive occupancy,2025-09-08,15,Zero displacement,256,3410.2849280416926
+canonical,Descriptive occupancy,2025-09-08,15,Constant drift,256,3406.088351973596
+canonical,Descriptive occupancy,2025-09-08,15,OU conditional mean,256,3404.5878845697903
+canonical,Descriptive occupancy,2025-09-09,1,Zero displacement,256,263.6624078639975
+canonical,Descriptive occupancy,2025-09-09,1,Constant drift,256,263.6625833788781
+canonical,Descriptive occupancy,2025-09-09,1,OU conditional mean,256,263.6379110582749
+canonical,Descriptive occupancy,2025-09-09,15,Zero displacement,256,3676.3773183354265
+canonical,Descriptive occupancy,2025-09-09,15,Constant drift,256,3678.411210401563
+canonical,Descriptive occupancy,2025-09-09,15,OU conditional mean,256,3673.235858510989
+canonical,Descriptive occupancy,2025-09-10,1,Zero displacement,256,285.6835466942103
+canonical,Descriptive occupancy,2025-09-10,1,Constant drift,256,285.6471221701066
+canonical,Descriptive occupancy,2025-09-10,1,OU conditional mean,256,285.61292699208934
+canonical,Descriptive occupancy,2025-09-10,15,Zero displacement,256,3155.6071030861435
+canonical,Descriptive occupancy,2025-09-10,15,Constant drift,256,3150.2330662778104
+canonical,Descriptive occupancy,2025-09-10,15,OU conditional mean,256,3143.5345091901377
+canonical,Descriptive occupancy,2025-09-11,1,Zero displacement,256,277.06681232297575
+canonical,Descriptive occupancy,2025-09-11,1,Constant drift,256,277.0884799608562
+canonical,Descriptive occupancy,2025-09-11,1,OU conditional mean,256,277.05350403273957
+canonical,Descriptive occupancy,2025-09-11,15,Zero displacement,256,2851.7897432451023
+canonical,Descriptive occupancy,2025-09-11,15,Constant drift,256,2855.0201180253594
+canonical,Descriptive occupancy,2025-09-11,15,OU conditional mean,256,2847.9655319192857
+canonical,Descriptive occupancy,2025-09-12,1,Zero displacement,256,282.8249534996382
+canonical,Descriptive occupancy,2025-09-12,1,Constant drift,256,282.86509702782905
+canonical,Descriptive occupancy,2025-09-12,1,OU conditional mean,256,282.8005786408296
+canonical,Descriptive occupancy,2025-09-12,15,Zero displacement,256,3004.7796979104005
+canonical,Descriptive occupancy,2025-09-12,15,Constant drift,256,3017.413701671117
+canonical,Descriptive occupancy,2025-09-12,15,OU conditional mean,256,3009.058306925498
+canonical,Descriptive occupancy,2025-09-15,1,Zero displacement,256,266.9506199101446
+canonical,Descriptive occupancy,2025-09-15,1,Constant drift,256,266.97694983771174
+canonical,Descriptive occupancy,2025-09-15,1,OU conditional mean,256,266.89469765977157
+canonical,Descriptive occupancy,2025-09-15,15,Zero displacement,256,2755.2207281794504
+canonical,Descriptive occupancy,2025-09-15,15,Constant drift,256,2761.252743371309
+canonical,Descriptive occupancy,2025-09-15,15,OU conditional mean,256,2758.848837655735
+canonical,Descriptive occupancy,2025-09-16,1,Zero displacement,256,268.93426255941205
+canonical,Descriptive occupancy,2025-09-16,1,Constant drift,256,268.92810202740344
+canonical,Descriptive occupancy,2025-09-16,1,OU conditional mean,256,268.7565438120358
+canonical,Descriptive occupancy,2025-09-16,15,Zero displacement,256,1388.8169230998733
+canonical,Descriptive occupancy,2025-09-16,15,Constant drift,256,1388.3043381984776
+canonical,Descriptive occupancy,2025-09-16,15,OU conditional mean,256,1381.6831601839895
+canonical,Descriptive occupancy,2025-09-17,1,Zero displacement,256,283.6815564596326
+canonical,Descriptive occupancy,2025-09-17,1,Constant drift,256,283.67203024910043
+canonical,Descriptive occupancy,2025-09-17,1,OU conditional mean,256,283.7493158471155
+canonical,Descriptive occupancy,2025-09-17,15,Zero displacement,256,3786.3257689354764
+canonical,Descriptive occupancy,2025-09-17,15,Constant drift,256,3783.7901153272915
+canonical,Descriptive occupancy,2025-09-17,15,OU conditional mean,256,3776.165626959782
+canonical,Descriptive occupancy,2025-09-18,1,Zero displacement,256,260.78681578809744
+canonical,Descriptive occupancy,2025-09-18,1,Constant drift,256,260.78096949757776
+canonical,Descriptive occupancy,2025-09-18,1,OU conditional mean,256,260.89080786516286
+canonical,Descriptive occupancy,2025-09-18,15,Zero displacement,256,4274.2116345938375
+canonical,Descriptive occupancy,2025-09-18,15,Constant drift,256,4272.525943320242
+canonical,Descriptive occupancy,2025-09-18,15,OU conditional mean,256,4292.069816396778
+canonical,Descriptive occupancy,2025-09-19,1,Zero displacement,256,254.4062152634882
+canonical,Descriptive occupancy,2025-09-19,1,Constant drift,256,254.4401247800734
+canonical,Descriptive occupancy,2025-09-19,1,OU conditional mean,256,254.50757382876623
+canonical,Descriptive occupancy,2025-09-19,15,Zero displacement,256,3682.4852668163403
+canonical,Descriptive occupancy,2025-09-19,15,Constant drift,256,3688.687616861036
+canonical,Descriptive occupancy,2025-09-19,15,OU conditional mean,256,3709.3369519891276
+canonical,Descriptive occupancy,2025-09-22,1,Zero displacement,256,284.1461741702088
+canonical,Descriptive occupancy,2025-09-22,1,Constant drift,256,284.17320564380293
+canonical,Descriptive occupancy,2025-09-22,1,OU conditional mean,256,284.13415049813534
+canonical,Descriptive occupancy,2025-09-22,15,Zero displacement,256,3475.9727586272625
+canonical,Descriptive occupancy,2025-09-22,15,Constant drift,256,3481.66952309781
+canonical,Descriptive occupancy,2025-09-22,15,OU conditional mean,256,3501.082904990163
+canonical,Descriptive occupancy,2025-09-23,1,Zero displacement,256,316.6389545177623
+canonical,Descriptive occupancy,2025-09-23,1,Constant drift,256,316.66811950823313
+canonical,Descriptive occupancy,2025-09-23,1,OU conditional mean,256,316.74235650151445
+canonical,Descriptive occupancy,2025-09-23,15,Zero displacement,256,4495.063184484405
+canonical,Descriptive occupancy,2025-09-23,15,Constant drift,256,4500.369645071016
+canonical,Descriptive occupancy,2025-09-23,15,OU conditional mean,256,4513.595911123499
+canonical,Descriptive occupancy,2025-09-24,1,Zero displacement,256,280.6168900706795
+canonical,Descriptive occupancy,2025-09-24,1,Constant drift,256,280.5975085316576
+canonical,Descriptive occupancy,2025-09-24,1,OU conditional mean,256,280.65191730754475
+canonical,Descriptive occupancy,2025-09-24,15,Zero displacement,256,4662.893001340184
+canonical,Descriptive occupancy,2025-09-24,15,Constant drift,256,4658.903163599996
+canonical,Descriptive occupancy,2025-09-24,15,OU conditional mean,256,4669.478424385407
+canonical,Descriptive occupancy,2025-09-25,1,Zero displacement,256,274.2259670343482
+canonical,Descriptive occupancy,2025-09-25,1,Constant drift,256,274.21929651297455
+canonical,Descriptive occupancy,2025-09-25,1,OU conditional mean,256,274.20099301840065
+canonical,Descriptive occupancy,2025-09-25,15,Zero displacement,256,3456.1877841782266
+canonical,Descriptive occupancy,2025-09-25,15,Constant drift,256,3456.0492399227546
+canonical,Descriptive occupancy,2025-09-25,15,OU conditional mean,256,3456.5840929281417
+canonical,Descriptive occupancy,2025-09-26,1,Zero displacement,256,272.13362192946494
+canonical,Descriptive occupancy,2025-09-26,1,Constant drift,256,272.154681738502
+canonical,Descriptive occupancy,2025-09-26,1,OU conditional mean,256,272.13316508658227
+canonical,Descriptive occupancy,2025-09-26,15,Zero displacement,256,3911.7022429309613
+canonical,Descriptive occupancy,2025-09-26,15,Constant drift,256,3914.1369315383936
+canonical,Descriptive occupancy,2025-09-26,15,OU conditional mean,256,3909.5747921292177
+canonical,Descriptive occupancy,2025-09-29,1,Zero displacement,256,265.21671571568316
+canonical,Descriptive occupancy,2025-09-29,1,Constant drift,256,265.1843902910246
+canonical,Descriptive occupancy,2025-09-29,1,OU conditional mean,256,265.2543840685569
+canonical,Descriptive occupancy,2025-09-29,15,Zero displacement,256,3931.0395095394138
+canonical,Descriptive occupancy,2025-09-29,15,Constant drift,256,3924.9321260500656
+canonical,Descriptive occupancy,2025-09-29,15,OU conditional mean,256,3943.745949574228
+canonical,Descriptive occupancy,2025-09-30,1,Zero displacement,256,291.60710627778377
+canonical,Descriptive occupancy,2025-09-30,1,Constant drift,256,291.58025202765447
+canonical,Descriptive occupancy,2025-09-30,1,OU conditional mean,256,291.56867244634077
+canonical,Descriptive occupancy,2025-09-30,15,Zero displacement,256,3210.299225458688
+canonical,Descriptive occupancy,2025-09-30,15,Constant drift,256,3209.824743076972
+canonical,Descriptive occupancy,2025-09-30,15,OU conditional mean,256,3208.56468462033
+canonical,Descriptive occupancy,2025-10-01,1,Zero displacement,256,275.2349826702659
+canonical,Descriptive occupancy,2025-10-01,1,Constant drift,256,275.3191154181236
+canonical,Descriptive occupancy,2025-10-01,1,OU conditional mean,256,275.3067342901537
+canonical,Descriptive occupancy,2025-10-01,15,Zero displacement,256,3162.5791491917807
+canonical,Descriptive occupancy,2025-10-01,15,Constant drift,256,3179.869348687949
+canonical,Descriptive occupancy,2025-10-01,15,OU conditional mean,256,3181.0252871566595
+canonical,Descriptive occupancy,2025-10-02,1,Zero displacement,256,287.7399269731998
+canonical,Descriptive occupancy,2025-10-02,1,Constant drift,256,287.72473687667247
+canonical,Descriptive occupancy,2025-10-02,1,OU conditional mean,256,287.70969177956175
+canonical,Descriptive occupancy,2025-10-02,15,Zero displacement,256,2634.9821835278967
+canonical,Descriptive occupancy,2025-10-02,15,Constant drift,256,2635.129759147844
+canonical,Descriptive occupancy,2025-10-02,15,OU conditional mean,256,2634.5028800570585
+canonical,Descriptive occupancy,2025-10-03,1,Zero displacement,256,298.1062108502856
+canonical,Descriptive occupancy,2025-10-03,1,Constant drift,256,298.0728719362599
+canonical,Descriptive occupancy,2025-10-03,1,OU conditional mean,256,298.0318031725738
+canonical,Descriptive occupancy,2025-10-03,15,Zero displacement,256,5599.332318733505
+canonical,Descriptive occupancy,2025-10-03,15,Constant drift,256,5586.7578711315855
+canonical,Descriptive occupancy,2025-10-03,15,OU conditional mean,256,5595.8609915871575
+canonical,Descriptive occupancy,2025-10-06,1,Zero displacement,256,268.24278686609784
+canonical,Descriptive occupancy,2025-10-06,1,Constant drift,256,268.2598510301562
+canonical,Descriptive occupancy,2025-10-06,1,OU conditional mean,256,268.18623005936416
+canonical,Descriptive occupancy,2025-10-06,15,Zero displacement,256,3514.0188037287926
+canonical,Descriptive occupancy,2025-10-06,15,Constant drift,256,3524.350389166728
+canonical,Descriptive occupancy,2025-10-06,15,OU conditional mean,256,3514.2603009438867
+canonical,Descriptive occupancy,2025-10-07,1,Zero displacement,256,286.1011740651616
+canonical,Descriptive occupancy,2025-10-07,1,Constant drift,256,286.02436447359594
+canonical,Descriptive occupancy,2025-10-07,1,OU conditional mean,256,286.0804555678901
+canonical,Descriptive occupancy,2025-10-07,15,Zero displacement,256,5981.484900759711
+canonical,Descriptive occupancy,2025-10-07,15,Constant drift,256,5963.354336377779
+canonical,Descriptive occupancy,2025-10-07,15,OU conditional mean,256,5980.741710495558
+canonical,Descriptive occupancy,2025-10-08,1,Zero displacement,256,265.79777045809
+canonical,Descriptive occupancy,2025-10-08,1,Constant drift,256,265.89021656924274
+canonical,Descriptive occupancy,2025-10-08,1,OU conditional mean,256,265.8809207633292
+canonical,Descriptive occupancy,2025-10-08,15,Zero displacement,256,3334.5889900864845
+canonical,Descriptive occupancy,2025-10-08,15,Constant drift,256,3355.0434383831894
+canonical,Descriptive occupancy,2025-10-08,15,OU conditional mean,256,3364.3472390864536
+canonical,Descriptive occupancy,2025-10-09,1,Zero displacement,256,292.1496169143266
+canonical,Descriptive occupancy,2025-10-09,1,Constant drift,256,292.0883298520835
+canonical,Descriptive occupancy,2025-10-09,1,OU conditional mean,256,292.088862905179
+canonical,Descriptive occupancy,2025-10-09,15,Zero displacement,256,3837.273146168384
+canonical,Descriptive occupancy,2025-10-09,15,Constant drift,256,3828.7963112816215
+canonical,Descriptive occupancy,2025-10-09,15,OU conditional mean,256,3823.8922827528595
+canonical,Descriptive occupancy,2025-10-10,1,Zero displacement,256,403.76492740845686
+canonical,Descriptive occupancy,2025-10-10,1,Constant drift,256,403.63755064354535
+canonical,Descriptive occupancy,2025-10-10,1,OU conditional mean,256,403.71264969354723
+canonical,Descriptive occupancy,2025-10-10,15,Zero displacement,256,23817.812499975633
+canonical,Descriptive occupancy,2025-10-10,15,Constant drift,256,23771.46529629812
+canonical,Descriptive occupancy,2025-10-10,15,OU conditional mean,256,23772.22982306558
+canonical,Descriptive occupancy,2025-10-13,1,Zero displacement,256,263.7708999130784
+canonical,Descriptive occupancy,2025-10-13,1,Constant drift,256,263.7887555628456
+canonical,Descriptive occupancy,2025-10-13,1,OU conditional mean,256,263.7400796857009
+canonical,Descriptive occupancy,2025-10-13,15,Zero displacement,256,3580.903325523428
+canonical,Descriptive occupancy,2025-10-13,15,Constant drift,256,3591.2484391462426
+canonical,Descriptive occupancy,2025-10-13,15,OU conditional mean,256,3574.9657958919447
+canonical,Descriptive occupancy,2025-10-14,1,Zero displacement,256,271.6889995304635
+canonical,Descriptive occupancy,2025-10-14,1,Constant drift,256,271.82334938888727
+canonical,Descriptive occupancy,2025-10-14,1,OU conditional mean,256,271.8720115855219
+canonical,Descriptive occupancy,2025-10-14,15,Zero displacement,256,4359.770701561298
+canonical,Descriptive occupancy,2025-10-14,15,Constant drift,256,4395.107960327918
+canonical,Descriptive occupancy,2025-10-14,15,OU conditional mean,256,4391.763113231322
+canonical,Descriptive occupancy,2025-10-15,1,Zero displacement,256,311.64958458196224
+canonical,Descriptive occupancy,2025-10-15,1,Constant drift,256,311.57768542758913
+canonical,Descriptive occupancy,2025-10-15,1,OU conditional mean,256,311.65440572806307
+canonical,Descriptive occupancy,2025-10-15,15,Zero displacement,256,6804.507084099072
+canonical,Descriptive occupancy,2025-10-15,15,Constant drift,256,6786.231559683148
+canonical,Descriptive occupancy,2025-10-15,15,OU conditional mean,256,6812.975862161299
+canonical,Descriptive occupancy,2025-10-16,1,Zero displacement,256,304.88341465056027
+canonical,Descriptive occupancy,2025-10-16,1,Constant drift,256,304.7770503289019
+canonical,Descriptive occupancy,2025-10-16,1,OU conditional mean,256,304.7904513994696
+canonical,Descriptive occupancy,2025-10-16,15,Zero displacement,256,3926.361990943117
+canonical,Descriptive occupancy,2025-10-16,15,Constant drift,256,3902.8970384901995
+canonical,Descriptive occupancy,2025-10-16,15,OU conditional mean,256,3910.053228060367
+canonical,Descriptive occupancy,2025-10-17,1,Zero displacement,256,270.8830455901097
+canonical,Descriptive occupancy,2025-10-17,1,Constant drift,256,270.91573440195003
+canonical,Descriptive occupancy,2025-10-17,1,OU conditional mean,256,270.88989877686845
+canonical,Descriptive occupancy,2025-10-17,15,Zero displacement,256,3102.6974973708157
+canonical,Descriptive occupancy,2025-10-17,15,Constant drift,256,3115.7998323262186
+canonical,Descriptive occupancy,2025-10-17,15,OU conditional mean,256,3117.6883381656653
+canonical,Descriptive occupancy,2025-10-20,1,Zero displacement,256,269.9631582746253
+canonical,Descriptive occupancy,2025-10-20,1,Constant drift,256,270.13177220173145
+canonical,Descriptive occupancy,2025-10-20,1,OU conditional mean,256,270.0551932475322
+canonical,Descriptive occupancy,2025-10-20,15,Zero displacement,256,1985.2574116952758
+canonical,Descriptive occupancy,2025-10-20,15,Constant drift,256,2013.0648803532674
+canonical,Descriptive occupancy,2025-10-20,15,OU conditional mean,256,2019.0024468105364
+canonical,Descriptive occupancy,2025-10-21,1,Zero displacement,256,311.9401377960446
+canonical,Descriptive occupancy,2025-10-21,1,Constant drift,256,311.9155335185921
+canonical,Descriptive occupancy,2025-10-21,1,OU conditional mean,256,311.8336438109061
+canonical,Descriptive occupancy,2025-10-21,15,Zero displacement,256,6507.5118797708765
+canonical,Descriptive occupancy,2025-10-21,15,Constant drift,256,6503.195063060822
+canonical,Descriptive occupancy,2025-10-21,15,OU conditional mean,256,6489.42095495997
+canonical,Descriptive occupancy,2025-10-22,1,Zero displacement,256,385.26387398465766
+canonical,Descriptive occupancy,2025-10-22,1,Constant drift,256,385.0685671568728
+canonical,Descriptive occupancy,2025-10-22,1,OU conditional mean,256,385.22327151180724
+canonical,Descriptive occupancy,2025-10-22,15,Zero displacement,256,7434.718494067351
+canonical,Descriptive occupancy,2025-10-22,15,Constant drift,256,7397.779130097295
+canonical,Descriptive occupancy,2025-10-22,15,OU conditional mean,256,7410.275983389149
+canonical,Descriptive occupancy,2025-10-23,1,Zero displacement,256,282.1994093970755
+canonical,Descriptive occupancy,2025-10-23,1,Constant drift,256,282.3570817720769
+canonical,Descriptive occupancy,2025-10-23,1,OU conditional mean,256,282.3789098061628
+canonical,Descriptive occupancy,2025-10-23,15,Zero displacement,256,4035.8182266792587
+canonical,Descriptive occupancy,2025-10-23,15,Constant drift,256,4069.687457723654
+canonical,Descriptive occupancy,2025-10-23,15,OU conditional mean,256,4062.7526147948815
+canonical,Descriptive occupancy,2025-10-24,1,Zero displacement,256,254.46665043978413
+canonical,Descriptive occupancy,2025-10-24,1,Constant drift,256,254.49745610387401
+canonical,Descriptive occupancy,2025-10-24,1,OU conditional mean,256,254.43731944339737
+canonical,Descriptive occupancy,2025-10-24,15,Zero displacement,256,2759.102481887489
+canonical,Descriptive occupancy,2025-10-24,15,Constant drift,256,2769.872321867125
+canonical,Descriptive occupancy,2025-10-24,15,OU conditional mean,256,2754.0287679053304
+canonical,Descriptive occupancy,2025-10-27,1,Zero displacement,256,258.12240677775037
+canonical,Descriptive occupancy,2025-10-27,1,Constant drift,256,258.2188822888875
+canonical,Descriptive occupancy,2025-10-27,1,OU conditional mean,256,258.0995585006202
+canonical,Descriptive occupancy,2025-10-27,15,Zero displacement,256,2474.43942890158
+canonical,Descriptive occupancy,2025-10-27,15,Constant drift,256,2495.0457208218404
+canonical,Descriptive occupancy,2025-10-27,15,OU conditional mean,256,2481.649137110842
+canonical,Descriptive occupancy,2025-10-28,1,Zero displacement,256,303.4336014723922
+canonical,Descriptive occupancy,2025-10-28,1,Constant drift,256,303.5038221793327
+canonical,Descriptive occupancy,2025-10-28,1,OU conditional mean,256,303.4627327554966
+canonical,Descriptive occupancy,2025-10-28,15,Zero displacement,256,2627.4266254212203
+canonical,Descriptive occupancy,2025-10-28,15,Constant drift,256,2645.174861493081
+canonical,Descriptive occupancy,2025-10-28,15,OU conditional mean,256,2652.350060761032
+canonical,Descriptive occupancy,2025-10-29,1,Zero displacement,256,284.52071146770817
+canonical,Descriptive occupancy,2025-10-29,1,Constant drift,256,284.5036159562369
+canonical,Descriptive occupancy,2025-10-29,1,OU conditional mean,256,284.38598639841075
+canonical,Descriptive occupancy,2025-10-29,15,Zero displacement,256,3347.733034178029
+canonical,Descriptive occupancy,2025-10-29,15,Constant drift,256,3344.720669265358
+canonical,Descriptive occupancy,2025-10-29,15,OU conditional mean,256,3323.3208782993975
+canonical,Descriptive occupancy,2025-10-30,1,Zero displacement,256,261.20820759262136
+canonical,Descriptive occupancy,2025-10-30,1,Constant drift,256,261.2040081677184
+canonical,Descriptive occupancy,2025-10-30,1,OU conditional mean,256,261.2370968861325
+canonical,Descriptive occupancy,2025-10-30,15,Zero displacement,256,5557.370691797288
+canonical,Descriptive occupancy,2025-10-30,15,Constant drift,256,5558.705469346069
+canonical,Descriptive occupancy,2025-10-30,15,OU conditional mean,256,5521.05866703733
+canonical,Descriptive occupancy,2025-10-31,1,Zero displacement,256,309.7015342355594
+canonical,Descriptive occupancy,2025-10-31,1,Constant drift,256,309.6076919080825
+canonical,Descriptive occupancy,2025-10-31,1,OU conditional mean,256,309.61778907304904
+canonical,Descriptive occupancy,2025-10-31,15,Zero displacement,256,4089.718332279397
+canonical,Descriptive occupancy,2025-10-31,15,Constant drift,256,4071.7523474991567
+canonical,Descriptive occupancy,2025-10-31,15,OU conditional mean,256,4097.141948702264
+canonical,Descriptive occupancy,2025-11-03,1,Zero displacement,256,251.31958559853638
+canonical,Descriptive occupancy,2025-11-03,1,Constant drift,256,251.3139253929992
+canonical,Descriptive occupancy,2025-11-03,1,OU conditional mean,256,251.19411344504337
+canonical,Descriptive occupancy,2025-11-03,15,Zero displacement,256,2366.639973544468
+canonical,Descriptive occupancy,2025-11-03,15,Constant drift,256,2363.1845946548324
+canonical,Descriptive occupancy,2025-11-03,15,OU conditional mean,256,2355.318799973179
+canonical,Descriptive occupancy,2025-11-04,1,Zero displacement,256,281.5304540808753
+canonical,Descriptive occupancy,2025-11-04,1,Constant drift,256,281.4607746079746
+canonical,Descriptive occupancy,2025-11-04,1,OU conditional mean,256,281.37688360425955
+canonical,Descriptive occupancy,2025-11-04,15,Zero displacement,256,2860.3553383060434
+canonical,Descriptive occupancy,2025-11-04,15,Constant drift,256,2847.756198247431
+canonical,Descriptive occupancy,2025-11-04,15,OU conditional mean,256,2849.507076710444
+canonical,Descriptive occupancy,2025-11-05,1,Zero displacement,256,257.64372897863893
+canonical,Descriptive occupancy,2025-11-05,1,Constant drift,256,257.8266703792957
+canonical,Descriptive occupancy,2025-11-05,1,OU conditional mean,256,257.8284449816573
+canonical,Descriptive occupancy,2025-11-05,15,Zero displacement,256,3756.835843273125
+canonical,Descriptive occupancy,2025-11-05,15,Constant drift,256,3799.0594086443775
+canonical,Descriptive occupancy,2025-11-05,15,OU conditional mean,256,3808.0203589863727
+canonical,Descriptive occupancy,2025-11-06,1,Zero displacement,256,268.07822555642275
+canonical,Descriptive occupancy,2025-11-06,1,Constant drift,256,268.02059994686425
+canonical,Descriptive occupancy,2025-11-06,1,OU conditional mean,256,268.0457402123584
+canonical,Descriptive occupancy,2025-11-06,15,Zero displacement,256,4877.58248187705
+canonical,Descriptive occupancy,2025-11-06,15,Constant drift,256,4863.483183745636
+canonical,Descriptive occupancy,2025-11-06,15,OU conditional mean,256,4849.002293239647
+canonical,Descriptive occupancy,2025-11-07,1,Zero displacement,256,280.0842778068514
+canonical,Descriptive occupancy,2025-11-07,1,Constant drift,256,280.04430750405385
+canonical,Descriptive occupancy,2025-11-07,1,OU conditional mean,256,279.97242055419906
+canonical,Descriptive occupancy,2025-11-07,15,Zero displacement,256,3039.0895363989644
+canonical,Descriptive occupancy,2025-11-07,15,Constant drift,256,3032.788155963495
+canonical,Descriptive occupancy,2025-11-07,15,OU conditional mean,256,3029.5475598934554
+canonical,Descriptive occupancy,2025-11-10,1,Zero displacement,256,263.90090159010975
+canonical,Descriptive occupancy,2025-11-10,1,Constant drift,256,263.97401510478403
+canonical,Descriptive occupancy,2025-11-10,1,OU conditional mean,256,264.0934856516777
+canonical,Descriptive occupancy,2025-11-10,15,Zero displacement,256,4888.585175491007
+canonical,Descriptive occupancy,2025-11-10,15,Constant drift,256,4898.991638685731
+canonical,Descriptive occupancy,2025-11-10,15,OU conditional mean,256,4940.222060582771
+canonical,Descriptive occupancy,2025-11-11,1,Zero displacement,256,280.8378713503197
+canonical,Descriptive occupancy,2025-11-11,1,Constant drift,256,280.8817780592519
+canonical,Descriptive occupancy,2025-11-11,1,OU conditional mean,256,280.8024423698904
+canonical,Descriptive occupancy,2025-11-11,15,Zero displacement,256,3081.8400228304913
+canonical,Descriptive occupancy,2025-11-11,15,Constant drift,256,3092.5886455573923
+canonical,Descriptive occupancy,2025-11-11,15,OU conditional mean,256,3086.369481933565
+canonical,Descriptive occupancy,2025-11-12,1,Zero displacement,256,319.50129081511903
+canonical,Descriptive occupancy,2025-11-12,1,Constant drift,256,319.4382179472785
+canonical,Descriptive occupancy,2025-11-12,1,OU conditional mean,256,319.4798836601949
+canonical,Descriptive occupancy,2025-11-12,15,Zero displacement,256,2748.1376924431643
+canonical,Descriptive occupancy,2025-11-12,15,Constant drift,256,2743.017021495786
+canonical,Descriptive occupancy,2025-11-12,15,OU conditional mean,256,2736.3988502274033
+canonical,Descriptive occupancy,2025-11-13,1,Zero displacement,256,277.35276691958416
+canonical,Descriptive occupancy,2025-11-13,1,Constant drift,256,277.2248894499764
+canonical,Descriptive occupancy,2025-11-13,1,OU conditional mean,256,277.25720593152244
+canonical,Descriptive occupancy,2025-11-13,15,Zero displacement,256,3456.5026107747735
+canonical,Descriptive occupancy,2025-11-13,15,Constant drift,256,3432.8501817755955
+canonical,Descriptive occupancy,2025-11-13,15,OU conditional mean,256,3445.24247887364
+canonical,Descriptive occupancy,2025-11-14,1,Zero displacement,256,269.4756853380909
+canonical,Descriptive occupancy,2025-11-14,1,Constant drift,256,269.57247497834425
+canonical,Descriptive occupancy,2025-11-14,1,OU conditional mean,256,269.560113219151
+canonical,Descriptive occupancy,2025-11-14,15,Zero displacement,256,3603.423606032255
+canonical,Descriptive occupancy,2025-11-14,15,Constant drift,256,3624.869787499161
+canonical,Descriptive occupancy,2025-11-14,15,OU conditional mean,256,3623.5760032279745
+canonical,Descriptive occupancy,2025-11-17,1,Zero displacement,256,277.0427725548974
+canonical,Descriptive occupancy,2025-11-17,1,Constant drift,256,277.001184879203
+canonical,Descriptive occupancy,2025-11-17,1,OU conditional mean,256,277.18485643918166
+canonical,Descriptive occupancy,2025-11-17,15,Zero displacement,256,6221.814402474174
+canonical,Descriptive occupancy,2025-11-17,15,Constant drift,256,6205.573520892164
+canonical,Descriptive occupancy,2025-11-17,15,OU conditional mean,256,6221.1588238640325
+canonical,Descriptive occupancy,2025-11-18,1,Zero displacement,256,286.8096363322931
+canonical,Descriptive occupancy,2025-11-18,1,Constant drift,256,286.8357700563708
+canonical,Descriptive occupancy,2025-11-18,1,OU conditional mean,256,286.7075535461955
+canonical,Descriptive occupancy,2025-11-18,15,Zero displacement,256,2743.4326715918637
+canonical,Descriptive occupancy,2025-11-18,15,Constant drift,256,2748.8668675921576
+canonical,Descriptive occupancy,2025-11-18,15,OU conditional mean,256,2749.0783245110383
+canonical,Descriptive occupancy,2025-11-19,1,Zero displacement,256,284.6683765888926
+canonical,Descriptive occupancy,2025-11-19,1,Constant drift,256,284.64708455297813
+canonical,Descriptive occupancy,2025-11-19,1,OU conditional mean,256,284.8654739241914
+canonical,Descriptive occupancy,2025-11-19,15,Zero displacement,256,5320.55565663692
+canonical,Descriptive occupancy,2025-11-19,15,Constant drift,256,5312.306921346799
+canonical,Descriptive occupancy,2025-11-19,15,OU conditional mean,256,5371.063606516959
+canonical,Descriptive occupancy,2025-11-20,1,Zero displacement,256,289.4788489658705
+canonical,Descriptive occupancy,2025-11-20,1,Constant drift,256,289.2879957793578
+canonical,Descriptive occupancy,2025-11-20,1,OU conditional mean,256,289.48386806396405
+canonical,Descriptive occupancy,2025-11-20,15,Zero displacement,256,6914.156473485573
+canonical,Descriptive occupancy,2025-11-20,15,Constant drift,256,6865.039333558432
+canonical,Descriptive occupancy,2025-11-20,15,OU conditional mean,256,6927.870404903552
+canonical,Descriptive occupancy,2025-11-21,1,Zero displacement,256,280.44918700092614
+canonical,Descriptive occupancy,2025-11-21,1,Constant drift,256,280.52558636498736
+canonical,Descriptive occupancy,2025-11-21,1,OU conditional mean,256,280.516396627659
+canonical,Descriptive occupancy,2025-11-21,15,Zero displacement,256,4913.864499046615
+canonical,Descriptive occupancy,2025-11-21,15,Constant drift,256,4939.31175767782
+canonical,Descriptive occupancy,2025-11-21,15,OU conditional mean,256,4959.663563278278
+canonical,Descriptive occupancy,2025-11-24,1,Zero displacement,256,268.54932271574995
+canonical,Descriptive occupancy,2025-11-24,1,Constant drift,256,268.7590167320522
+canonical,Descriptive occupancy,2025-11-24,1,OU conditional mean,256,268.7430703836918
+canonical,Descriptive occupancy,2025-11-24,15,Zero displacement,256,2624.006944967226
+canonical,Descriptive occupancy,2025-11-24,15,Constant drift,256,2658.1573424498883
+canonical,Descriptive occupancy,2025-11-24,15,OU conditional mean,256,2661.0164071509657
+canonical,Descriptive occupancy,2025-11-25,1,Zero displacement,256,267.47332622997754
+canonical,Descriptive occupancy,2025-11-25,1,Constant drift,256,267.5634447897963
+canonical,Descriptive occupancy,2025-11-25,1,OU conditional mean,256,267.6432044357036
+canonical,Descriptive occupancy,2025-11-25,15,Zero displacement,256,4472.622867798091
+canonical,Descriptive occupancy,2025-11-25,15,Constant drift,256,4498.415535545937
+canonical,Descriptive occupancy,2025-11-25,15,OU conditional mean,256,4512.952400419199
+canonical,Descriptive occupancy,2025-11-26,1,Zero displacement,256,315.7150761839438
+canonical,Descriptive occupancy,2025-11-26,1,Constant drift,256,315.73820677018796
+canonical,Descriptive occupancy,2025-11-26,1,OU conditional mean,256,315.7715853731064
+canonical,Descriptive occupancy,2025-11-26,15,Zero displacement,256,3994.2334522048573
+canonical,Descriptive occupancy,2025-11-26,15,Constant drift,256,4002.9374731561884
+canonical,Descriptive occupancy,2025-11-26,15,OU conditional mean,256,4010.2843210461765
+canonical,Descriptive occupancy,2025-12-01,1,Zero displacement,256,257.97931440905523
+canonical,Descriptive occupancy,2025-12-01,1,Constant drift,256,258.0493985555953
+canonical,Descriptive occupancy,2025-12-01,1,OU conditional mean,256,258.00574148755163
+canonical,Descriptive occupancy,2025-12-01,15,Zero displacement,256,3062.557621164629
+canonical,Descriptive occupancy,2025-12-01,15,Constant drift,256,3080.9006695899184
+canonical,Descriptive occupancy,2025-12-01,15,OU conditional mean,256,3071.5450885051323
+canonical,Descriptive occupancy,2025-12-02,1,Zero displacement,256,296.3306536080299
+canonical,Descriptive occupancy,2025-12-02,1,Constant drift,256,296.31710353847456
+canonical,Descriptive occupancy,2025-12-02,1,OU conditional mean,256,296.4462547640648
+canonical,Descriptive occupancy,2025-12-02,15,Zero displacement,256,7469.272118387422
+canonical,Descriptive occupancy,2025-12-02,15,Constant drift,256,7465.850108384411
+canonical,Descriptive occupancy,2025-12-02,15,OU conditional mean,256,7454.839248351768
+canonical,Descriptive occupancy,2025-12-03,1,Zero displacement,256,260.6852232191494
+canonical,Descriptive occupancy,2025-12-03,1,Constant drift,256,260.74183633158367
+canonical,Descriptive occupancy,2025-12-03,1,OU conditional mean,256,260.6870167354037
+canonical,Descriptive occupancy,2025-12-03,15,Zero displacement,256,2788.6973158215865
+canonical,Descriptive occupancy,2025-12-03,15,Constant drift,256,2800.8614103040136
+canonical,Descriptive occupancy,2025-12-03,15,OU conditional mean,256,2791.8073606620055
+canonical,Descriptive occupancy,2025-12-04,1,Zero displacement,256,263.6209535628822
+canonical,Descriptive occupancy,2025-12-04,1,Constant drift,256,263.59199583904325
+canonical,Descriptive occupancy,2025-12-04,1,OU conditional mean,256,263.5564594303883
+canonical,Descriptive occupancy,2025-12-04,15,Zero displacement,256,2857.813006677447
+canonical,Descriptive occupancy,2025-12-04,15,Constant drift,256,2856.046572650055
+canonical,Descriptive occupancy,2025-12-04,15,OU conditional mean,256,2843.997994690243
+canonical,Descriptive occupancy,2025-12-05,1,Zero displacement,256,270.50463941145136
+canonical,Descriptive occupancy,2025-12-05,1,Constant drift,256,270.5072098592749
+canonical,Descriptive occupancy,2025-12-05,1,OU conditional mean,256,270.5186609910588
+canonical,Descriptive occupancy,2025-12-05,15,Zero displacement,256,3980.2625577851154
+canonical,Descriptive occupancy,2025-12-05,15,Constant drift,256,3977.0423577543643
+canonical,Descriptive occupancy,2025-12-05,15,OU conditional mean,256,3981.476406439504
+canonical,Descriptive occupancy,2025-12-08,1,Zero displacement,256,286.99475456798905
+canonical,Descriptive occupancy,2025-12-08,1,Constant drift,256,286.9323311537631
+canonical,Descriptive occupancy,2025-12-08,1,OU conditional mean,256,286.91494932992737
+canonical,Descriptive occupancy,2025-12-08,15,Zero displacement,256,3175.735846039048
+canonical,Descriptive occupancy,2025-12-08,15,Constant drift,256,3163.071437731037
+canonical,Descriptive occupancy,2025-12-08,15,OU conditional mean,256,3170.827175690485
+canonical,Descriptive occupancy,2025-12-09,1,Zero displacement,256,269.790702748785
+canonical,Descriptive occupancy,2025-12-09,1,Constant drift,256,269.8017332090121
+canonical,Descriptive occupancy,2025-12-09,1,OU conditional mean,256,269.7248102673261
+canonical,Descriptive occupancy,2025-12-09,15,Zero displacement,256,2131.31819764488
+canonical,Descriptive occupancy,2025-12-09,15,Constant drift,256,2142.6096140006493
+canonical,Descriptive occupancy,2025-12-09,15,OU conditional mean,256,2132.2041195835372
+canonical,Descriptive occupancy,2025-12-10,1,Zero displacement,256,287.01447203793424
+canonical,Descriptive occupancy,2025-12-10,1,Constant drift,256,286.99439005810876
+canonical,Descriptive occupancy,2025-12-10,1,OU conditional mean,256,286.9693878818887
+canonical,Descriptive occupancy,2025-12-10,15,Zero displacement,256,3314.362459750956
+canonical,Descriptive occupancy,2025-12-10,15,Constant drift,256,3310.711017110342
+canonical,Descriptive occupancy,2025-12-10,15,OU conditional mean,256,3298.004633427118
+canonical,Descriptive occupancy,2025-12-11,1,Zero displacement,256,277.923107729404
+canonical,Descriptive occupancy,2025-12-11,1,Constant drift,256,277.9538763248114
+canonical,Descriptive occupancy,2025-12-11,1,OU conditional mean,256,278.09916003314123
+canonical,Descriptive occupancy,2025-12-11,15,Zero displacement,256,6167.60243121063
+canonical,Descriptive occupancy,2025-12-11,15,Constant drift,256,6173.482026604805
+canonical,Descriptive occupancy,2025-12-11,15,OU conditional mean,256,6155.222658643251
+canonical,Descriptive occupancy,2025-12-12,1,Zero displacement,256,321.003620003796
+canonical,Descriptive occupancy,2025-12-12,1,Constant drift,256,320.9434792899214
+canonical,Descriptive occupancy,2025-12-12,1,OU conditional mean,256,321.0131124843975
+canonical,Descriptive occupancy,2025-12-12,15,Zero displacement,256,5168.439310957938
+canonical,Descriptive occupancy,2025-12-12,15,Constant drift,256,5154.172135334122
+canonical,Descriptive occupancy,2025-12-12,15,OU conditional mean,256,5161.2735353902535
+canonical,Descriptive occupancy,2025-12-15,1,Zero displacement,256,276.7508988299558
+canonical,Descriptive occupancy,2025-12-15,1,Constant drift,256,276.6734810692685
+canonical,Descriptive occupancy,2025-12-15,1,OU conditional mean,256,276.64113230839854
+canonical,Descriptive occupancy,2025-12-15,15,Zero displacement,256,3835.613861061194
+canonical,Descriptive occupancy,2025-12-15,15,Constant drift,256,3823.436576334899
+canonical,Descriptive occupancy,2025-12-15,15,OU conditional mean,256,3817.957884446681
+canonical,Descriptive occupancy,2025-12-16,1,Zero displacement,256,272.99489024782235
+canonical,Descriptive occupancy,2025-12-16,1,Constant drift,256,273.011161293686
+canonical,Descriptive occupancy,2025-12-16,1,OU conditional mean,256,273.02616056966565
+canonical,Descriptive occupancy,2025-12-16,15,Zero displacement,256,3344.960557456026
+canonical,Descriptive occupancy,2025-12-16,15,Constant drift,256,3347.0693669973048
+canonical,Descriptive occupancy,2025-12-16,15,OU conditional mean,256,3350.7819132089226
+canonical,Descriptive occupancy,2025-12-17,1,Zero displacement,256,277.27697139240547
+canonical,Descriptive occupancy,2025-12-17,1,Constant drift,256,277.14153852642926
+canonical,Descriptive occupancy,2025-12-17,1,OU conditional mean,256,277.1567759026429
+canonical,Descriptive occupancy,2025-12-17,15,Zero displacement,256,4022.6761728797183
+canonical,Descriptive occupancy,2025-12-17,15,Constant drift,256,3991.7979889609305
+canonical,Descriptive occupancy,2025-12-17,15,OU conditional mean,256,4001.571494807111
+canonical,Descriptive occupancy,2025-12-18,1,Zero displacement,256,275.9533573355929
+canonical,Descriptive occupancy,2025-12-18,1,Constant drift,256,275.98665592957605
+canonical,Descriptive occupancy,2025-12-18,1,OU conditional mean,256,276.0959760515999
+canonical,Descriptive occupancy,2025-12-18,15,Zero displacement,256,10250.673677832878
+canonical,Descriptive occupancy,2025-12-18,15,Constant drift,256,10246.648407717845
+canonical,Descriptive occupancy,2025-12-18,15,OU conditional mean,256,10240.544626736564
+canonical,Descriptive occupancy,2025-12-19,1,Zero displacement,256,255.5643233350529
+canonical,Descriptive occupancy,2025-12-19,1,Constant drift,256,255.61187053632284
+canonical,Descriptive occupancy,2025-12-19,1,OU conditional mean,256,255.6102315382006
+canonical,Descriptive occupancy,2025-12-19,15,Zero displacement,256,2931.0996030413703
+canonical,Descriptive occupancy,2025-12-19,15,Constant drift,256,2937.162364671532
+canonical,Descriptive occupancy,2025-12-19,15,OU conditional mean,256,2935.819715360178
+canonical,Descriptive occupancy,2025-12-22,1,Zero displacement,256,276.1127507354617
+canonical,Descriptive occupancy,2025-12-22,1,Constant drift,256,276.1154815236476
+canonical,Descriptive occupancy,2025-12-22,1,OU conditional mean,256,276.0917118837014
+canonical,Descriptive occupancy,2025-12-22,15,Zero displacement,256,3227.4095334595863
+canonical,Descriptive occupancy,2025-12-22,15,Constant drift,256,3225.174439988378
+canonical,Descriptive occupancy,2025-12-22,15,OU conditional mean,256,3216.167928666577
+canonical,Descriptive occupancy,2025-12-23,1,Zero displacement,256,292.51107372839465
+canonical,Descriptive occupancy,2025-12-23,1,Constant drift,256,292.6556901901973
+canonical,Descriptive occupancy,2025-12-23,1,OU conditional mean,256,292.6593712400692
+canonical,Descriptive occupancy,2025-12-23,15,Zero displacement,256,3164.710658318418
+canonical,Descriptive occupancy,2025-12-23,15,Constant drift,256,3185.247774399169
+canonical,Descriptive occupancy,2025-12-23,15,OU conditional mean,256,3188.0428013145674
+canonical,Descriptive occupancy,2025-12-26,1,Zero displacement,256,277.19578990891347
+canonical,Descriptive occupancy,2025-12-26,1,Constant drift,256,277.16463783221104
+canonical,Descriptive occupancy,2025-12-26,1,OU conditional mean,256,277.1143833457961
+canonical,Descriptive occupancy,2025-12-26,15,Zero displacement,256,3414.7597394884783
+canonical,Descriptive occupancy,2025-12-26,15,Constant drift,256,3411.5165024931166
+canonical,Descriptive occupancy,2025-12-26,15,OU conditional mean,256,3401.9108485752454
+canonical,Descriptive occupancy,2025-12-29,1,Zero displacement,256,271.82963991716167
+canonical,Descriptive occupancy,2025-12-29,1,Constant drift,256,271.8323896406273
+canonical,Descriptive occupancy,2025-12-29,1,OU conditional mean,256,271.83445186106803
+canonical,Descriptive occupancy,2025-12-29,15,Zero displacement,256,3067.5044199515773
+canonical,Descriptive occupancy,2025-12-29,15,Constant drift,256,3062.477004613814
+canonical,Descriptive occupancy,2025-12-29,15,OU conditional mean,256,3050.765224275056
+canonical,Descriptive occupancy,2025-12-30,1,Zero displacement,256,279.38428416088914
+canonical,Descriptive occupancy,2025-12-30,1,Constant drift,256,279.40439653427336
+canonical,Descriptive occupancy,2025-12-30,1,OU conditional mean,256,279.4332049608202
+canonical,Descriptive occupancy,2025-12-30,15,Zero displacement,256,4136.246918815217
+canonical,Descriptive occupancy,2025-12-30,15,Constant drift,256,4143.131382827276
+canonical,Descriptive occupancy,2025-12-30,15,OU conditional mean,256,4143.8646746515615
+canonical,Descriptive occupancy,2025-12-31,1,Zero displacement,256,294.88285199880147
+canonical,Descriptive occupancy,2025-12-31,1,Constant drift,256,294.8748833479567
+canonical,Descriptive occupancy,2025-12-31,1,OU conditional mean,256,294.8573669440175
+canonical,Descriptive occupancy,2025-12-31,15,Zero displacement,256,2967.477273946852
+canonical,Descriptive occupancy,2025-12-31,15,Constant drift,256,2969.692026392637
+canonical,Descriptive occupancy,2025-12-31,15,OU conditional mean,256,2967.189456512664
+extended,Structural VWAP,2022-05-26,1,Zero displacement,256,270.6974152850984
+extended,Structural VWAP,2022-05-26,1,Constant drift,256,271.9304313618626
+extended,Structural VWAP,2022-05-26,1,OU conditional mean,256,273.01550499419915
+extended,Structural VWAP,2022-05-26,15,Zero displacement,256,5226.658320538743
+extended,Structural VWAP,2022-05-26,15,Constant drift,256,5450.108261928552
+extended,Structural VWAP,2022-05-26,15,OU conditional mean,256,5605.19863691646
+extended,Structural VWAP,2022-05-27,1,Zero displacement,256,263.1684013734909
+extended,Structural VWAP,2022-05-27,1,Constant drift,256,263.400978973159
+extended,Structural VWAP,2022-05-27,1,OU conditional mean,256,263.3722137217197
+extended,Structural VWAP,2022-05-27,15,Zero displacement,256,2502.0348156790237
+extended,Structural VWAP,2022-05-27,15,Constant drift,256,2548.392204601393
+extended,Structural VWAP,2022-05-27,15,OU conditional mean,256,2546.6589483719235
+extended,Structural VWAP,2022-05-31,1,Zero displacement,256,291.07893629585635
+extended,Structural VWAP,2022-05-31,1,Constant drift,256,291.23288493963514
+extended,Structural VWAP,2022-05-31,1,OU conditional mean,256,291.1956611808665
+extended,Structural VWAP,2022-05-31,15,Zero displacement,256,4967.146953332462
+extended,Structural VWAP,2022-05-31,15,Constant drift,256,5038.255358130636
+extended,Structural VWAP,2022-05-31,15,OU conditional mean,256,5033.589452831055
+extended,Structural VWAP,2022-06-01,1,Zero displacement,256,285.9313136777666
+extended,Structural VWAP,2022-06-01,1,Constant drift,256,285.5983436196831
+extended,Structural VWAP,2022-06-01,1,OU conditional mean,256,285.6317806642067
+extended,Structural VWAP,2022-06-01,15,Zero displacement,256,3369.8470306442227
+extended,Structural VWAP,2022-06-01,15,Constant drift,256,3291.467985829288
+extended,Structural VWAP,2022-06-01,15,OU conditional mean,256,3294.399830763298
+extended,Structural VWAP,2022-06-02,1,Zero displacement,256,254.42300798022558
+extended,Structural VWAP,2022-06-02,1,Constant drift,256,255.28574372823195
+extended,Structural VWAP,2022-06-02,1,OU conditional mean,256,255.54433733095772
+extended,Structural VWAP,2022-06-02,15,Zero displacement,256,3955.5623353092064
+extended,Structural VWAP,2022-06-02,15,Constant drift,256,4142.308784984725
+extended,Structural VWAP,2022-06-02,15,OU conditional mean,256,4198.808603079227
+extended,Structural VWAP,2022-06-08,1,Zero displacement,256,287.95282496220915
+extended,Structural VWAP,2022-06-08,1,Constant drift,256,287.6966502046427
+extended,Structural VWAP,2022-06-08,1,OU conditional mean,256,287.6957848242649
+extended,Structural VWAP,2022-06-08,15,Zero displacement,256,4245.453530795652
+extended,Structural VWAP,2022-06-08,15,Constant drift,256,4196.834002465511
+extended,Structural VWAP,2022-06-08,15,OU conditional mean,256,4196.896569357999
+extended,Structural VWAP,2022-06-09,1,Zero displacement,256,275.4539578542626
+extended,Structural VWAP,2022-06-09,1,Constant drift,256,275.29427952684983
+extended,Structural VWAP,2022-06-09,1,OU conditional mean,256,275.28965534187205
+extended,Structural VWAP,2022-06-09,15,Zero displacement,256,3615.46278852468
+extended,Structural VWAP,2022-06-09,15,Constant drift,256,3593.744706105596
+extended,Structural VWAP,2022-06-09,15,OU conditional mean,256,3592.4403650884633
+extended,Structural VWAP,2022-06-10,1,Zero displacement,256,262.2508221382018
+extended,Structural VWAP,2022-06-10,1,Constant drift,256,262.20044824298895
+extended,Structural VWAP,2022-06-10,1,OU conditional mean,256,262.1814234814095
+extended,Structural VWAP,2022-06-10,15,Zero displacement,256,2732.7032301473637
+extended,Structural VWAP,2022-06-10,15,Constant drift,256,2736.357933543935
+extended,Structural VWAP,2022-06-10,15,OU conditional mean,256,2733.5711874219382
+extended,Structural VWAP,2022-06-13,1,Zero displacement,256,288.34702776790033
+extended,Structural VWAP,2022-06-13,1,Constant drift,256,288.35689509488424
+extended,Structural VWAP,2022-06-13,1,OU conditional mean,256,288.33855221860557
+extended,Structural VWAP,2022-06-13,15,Zero displacement,256,4003.9862399460235
+extended,Structural VWAP,2022-06-13,15,Constant drift,256,3996.9709139850897
+extended,Structural VWAP,2022-06-13,15,OU conditional mean,256,3992.55711152369
+extended,Structural VWAP,2022-06-14,1,Zero displacement,256,273.5350463530554
+extended,Structural VWAP,2022-06-14,1,Constant drift,256,273.51580973353794
+extended,Structural VWAP,2022-06-14,1,OU conditional mean,256,273.48412976408264
+extended,Structural VWAP,2022-06-14,15,Zero displacement,256,4606.654682814551
+extended,Structural VWAP,2022-06-14,15,Constant drift,256,4620.204124176174
+extended,Structural VWAP,2022-06-14,15,OU conditional mean,256,4610.761007395176
+extended,Structural VWAP,2022-06-15,1,Zero displacement,256,269.0559921131938
+extended,Structural VWAP,2022-06-15,1,Constant drift,256,269.2181790643968
+extended,Structural VWAP,2022-06-15,1,OU conditional mean,256,269.1890074466268
+extended,Structural VWAP,2022-06-15,15,Zero displacement,256,3451.602635626186
+extended,Structural VWAP,2022-06-15,15,Constant drift,256,3491.219835210338
+extended,Structural VWAP,2022-06-15,15,OU conditional mean,256,3483.9909135829944
+extended,Structural VWAP,2022-06-16,1,Zero displacement,256,305.25955516512226
+extended,Structural VWAP,2022-06-16,1,Constant drift,256,305.15454402173486
+extended,Structural VWAP,2022-06-16,1,OU conditional mean,256,305.0806163189089
+extended,Structural VWAP,2022-06-16,15,Zero displacement,256,2924.27830555169
+extended,Structural VWAP,2022-06-16,15,Constant drift,256,2882.7955549697895
+extended,Structural VWAP,2022-06-16,15,OU conditional mean,256,2876.7799541501267
+extended,Structural VWAP,2022-06-17,1,Zero displacement,256,272.03358115376346
+extended,Structural VWAP,2022-06-17,1,Constant drift,256,272.3208036213242
+extended,Structural VWAP,2022-06-17,1,OU conditional mean,256,272.3319840823261
+extended,Structural VWAP,2022-06-17,15,Zero displacement,256,3991.2122724352694
+extended,Structural VWAP,2022-06-17,15,Constant drift,256,4033.9673822560317
+extended,Structural VWAP,2022-06-17,15,OU conditional mean,256,4029.185240436332
+extended,Structural VWAP,2022-06-21,1,Zero displacement,256,285.5976127008074
+extended,Structural VWAP,2022-06-21,1,Constant drift,256,285.6512349705502
+extended,Structural VWAP,2022-06-21,1,OU conditional mean,256,285.60572715159446
+extended,Structural VWAP,2022-06-21,15,Zero displacement,256,1889.4688714589863
+extended,Structural VWAP,2022-06-21,15,Constant drift,256,1894.3965075210565
+extended,Structural VWAP,2022-06-21,15,OU conditional mean,256,1891.380913706692
+extended,Structural VWAP,2022-06-22,1,Zero displacement,256,263.90697205238445
+extended,Structural VWAP,2022-06-22,1,Constant drift,256,264.1826211997764
+extended,Structural VWAP,2022-06-22,1,OU conditional mean,256,264.17453977176336
+extended,Structural VWAP,2022-06-22,15,Zero displacement,256,3761.0060454885133
+extended,Structural VWAP,2022-06-22,15,Constant drift,256,3799.2836957715213
+extended,Structural VWAP,2022-06-22,15,OU conditional mean,256,3789.618528052364
+extended,Structural VWAP,2022-06-23,1,Zero displacement,256,280.75775511270433
+extended,Structural VWAP,2022-06-23,1,Constant drift,256,280.5121358002878
+extended,Structural VWAP,2022-06-23,1,OU conditional mean,256,280.4609257786863
+extended,Structural VWAP,2022-06-23,15,Zero displacement,256,3655.086027045678
+extended,Structural VWAP,2022-06-23,15,Constant drift,256,3631.4458509639417
+extended,Structural VWAP,2022-06-23,15,OU conditional mean,256,3618.118315725572
+extended,Structural VWAP,2022-06-24,1,Zero displacement,256,308.96074627202887
+extended,Structural VWAP,2022-06-24,1,Constant drift,256,309.1983055452007
+extended,Structural VWAP,2022-06-24,1,OU conditional mean,256,309.15581006130765
+extended,Structural VWAP,2022-06-24,15,Zero displacement,256,4399.033901286794
+extended,Structural VWAP,2022-06-24,15,Constant drift,256,4438.538809917148
+extended,Structural VWAP,2022-06-24,15,OU conditional mean,256,4437.584435446466
+extended,Structural VWAP,2022-06-27,1,Zero displacement,256,287.7263896943233
+extended,Structural VWAP,2022-06-27,1,Constant drift,256,287.4116608961875
+extended,Structural VWAP,2022-06-27,1,OU conditional mean,256,287.3599777988964
+extended,Structural VWAP,2022-06-27,15,Zero displacement,256,4136.937405481167
+extended,Structural VWAP,2022-06-27,15,Constant drift,256,4089.800250309966
+extended,Structural VWAP,2022-06-27,15,OU conditional mean,256,4077.9522375613187
+extended,Structural VWAP,2022-06-28,1,Zero displacement,256,281.44142310044504
+extended,Structural VWAP,2022-06-28,1,Constant drift,256,280.6936068401024
+extended,Structural VWAP,2022-06-28,1,OU conditional mean,256,281.19435630489244
+extended,Structural VWAP,2022-06-28,15,Zero displacement,256,5343.190402101692
+extended,Structural VWAP,2022-06-28,15,Constant drift,256,5173.012886969738
+extended,Structural VWAP,2022-06-28,15,OU conditional mean,256,5268.5675765786045
+extended,Structural VWAP,2022-06-29,1,Zero displacement,256,281.52963984402794
+extended,Structural VWAP,2022-06-29,1,Constant drift,256,281.62501529267723
+extended,Structural VWAP,2022-06-29,1,OU conditional mean,256,281.5784243390482
+extended,Structural VWAP,2022-06-29,15,Zero displacement,256,3417.9122706121957
+extended,Structural VWAP,2022-06-29,15,Constant drift,256,3442.5600562998843
+extended,Structural VWAP,2022-06-29,15,OU conditional mean,256,3434.665770088703
+extended,Structural VWAP,2022-06-30,1,Zero displacement,256,294.64605684923913
+extended,Structural VWAP,2022-06-30,1,Constant drift,256,295.0229042137695
+extended,Structural VWAP,2022-06-30,1,OU conditional mean,256,295.0414336323004
+extended,Structural VWAP,2022-06-30,15,Zero displacement,256,5679.552683093014
+extended,Structural VWAP,2022-06-30,15,Constant drift,256,5781.728570421175
+extended,Structural VWAP,2022-06-30,15,OU conditional mean,256,5788.27745890359
+extended,Structural VWAP,2022-07-01,1,Zero displacement,256,281.55440826944414
+extended,Structural VWAP,2022-07-01,1,Constant drift,256,281.76062169348245
+extended,Structural VWAP,2022-07-01,1,OU conditional mean,256,281.70192569468696
+extended,Structural VWAP,2022-07-01,15,Zero displacement,256,3703.7442354609066
+extended,Structural VWAP,2022-07-01,15,Constant drift,256,3738.1471317095384
+extended,Structural VWAP,2022-07-01,15,OU conditional mean,256,3726.9231638086753
+extended,Structural VWAP,2022-07-05,1,Zero displacement,256,294.1523394214417
+extended,Structural VWAP,2022-07-05,1,Constant drift,256,294.64732800898923
+extended,Structural VWAP,2022-07-05,1,OU conditional mean,256,294.76721059380446
+extended,Structural VWAP,2022-07-05,15,Zero displacement,256,4840.860153771853
+extended,Structural VWAP,2022-07-05,15,Constant drift,256,4966.587131929297
+extended,Structural VWAP,2022-07-05,15,OU conditional mean,256,4989.741295177065
+extended,Structural VWAP,2022-07-06,1,Zero displacement,256,280.7224193912496
+extended,Structural VWAP,2022-07-06,1,Constant drift,256,280.7810190240785
+extended,Structural VWAP,2022-07-06,1,OU conditional mean,256,280.7392352560289
+extended,Structural VWAP,2022-07-06,15,Zero displacement,256,1993.0776533488458
+extended,Structural VWAP,2022-07-06,15,Constant drift,256,2020.3441549147453
+extended,Structural VWAP,2022-07-06,15,OU conditional mean,256,2017.2023740522916
+extended,Structural VWAP,2022-07-07,1,Zero displacement,256,281.1649445955635
+extended,Structural VWAP,2022-07-07,1,Constant drift,256,281.59892836436484
+extended,Structural VWAP,2022-07-07,1,OU conditional mean,256,281.6751714934372
+extended,Structural VWAP,2022-07-07,15,Zero displacement,256,2771.365543465307
+extended,Structural VWAP,2022-07-07,15,Constant drift,256,2843.463363739076
+extended,Structural VWAP,2022-07-07,15,OU conditional mean,256,2858.645284979758
+extended,Structural VWAP,2022-07-08,1,Zero displacement,256,267.6031678934705
+extended,Structural VWAP,2022-07-08,1,Constant drift,256,267.7076539026669
+extended,Structural VWAP,2022-07-08,1,OU conditional mean,256,267.6855463785572
+extended,Structural VWAP,2022-07-08,15,Zero displacement,256,5921.536686155699
+extended,Structural VWAP,2022-07-08,15,Constant drift,256,5951.945274416138
+extended,Structural VWAP,2022-07-08,15,OU conditional mean,256,5943.090216322225
+extended,Structural VWAP,2022-07-11,1,Zero displacement,256,277.04759307439167
+extended,Structural VWAP,2022-07-11,1,Constant drift,256,277.1416854861893
+extended,Structural VWAP,2022-07-11,1,OU conditional mean,256,277.13488361917445
+extended,Structural VWAP,2022-07-11,15,Zero displacement,256,4329.3867079877255
+extended,Structural VWAP,2022-07-11,15,Constant drift,256,4370.250642030487
+extended,Structural VWAP,2022-07-11,15,OU conditional mean,256,4367.243030220338
+extended,Structural VWAP,2022-07-12,1,Zero displacement,256,281.8941399008127
+extended,Structural VWAP,2022-07-12,1,Constant drift,256,281.8521644622543
+extended,Structural VWAP,2022-07-12,1,OU conditional mean,256,281.8109346955915
+extended,Structural VWAP,2022-07-12,15,Zero displacement,256,3325.219989946267
+extended,Structural VWAP,2022-07-12,15,Constant drift,256,3316.5076312356796
+extended,Structural VWAP,2022-07-12,15,OU conditional mean,256,3308.7760360211732
+extended,Structural VWAP,2022-07-13,1,Zero displacement,256,278.5432568700854
+extended,Structural VWAP,2022-07-13,1,Constant drift,256,278.8246219314592
+extended,Structural VWAP,2022-07-13,1,OU conditional mean,256,278.88160726796576
+extended,Structural VWAP,2022-07-13,15,Zero displacement,256,3303.1098565792518
+extended,Structural VWAP,2022-07-13,15,Constant drift,256,3365.4889268383126
+extended,Structural VWAP,2022-07-13,15,OU conditional mean,256,3385.127810546171
+extended,Structural VWAP,2022-07-14,1,Zero displacement,256,284.32523372968893
+extended,Structural VWAP,2022-07-14,1,Constant drift,256,284.53776551618034
+extended,Structural VWAP,2022-07-14,1,OU conditional mean,256,284.5276293318448
+extended,Structural VWAP,2022-07-14,15,Zero displacement,256,2938.2348121854125
+extended,Structural VWAP,2022-07-14,15,Constant drift,256,2988.947092118147
+extended,Structural VWAP,2022-07-14,15,OU conditional mean,256,2991.932438742785
+extended,Structural VWAP,2022-07-15,1,Zero displacement,256,259.5477741103053
+extended,Structural VWAP,2022-07-15,1,Constant drift,256,259.64956855611433
+extended,Structural VWAP,2022-07-15,1,OU conditional mean,256,259.6230005735493
+extended,Structural VWAP,2022-07-15,15,Zero displacement,256,2884.5623433418123
+extended,Structural VWAP,2022-07-15,15,Constant drift,256,2903.5745179526966
+extended,Structural VWAP,2022-07-15,15,OU conditional mean,256,2899.735705557971
+extended,Structural VWAP,2022-07-18,1,Zero displacement,256,287.69409994382477
+extended,Structural VWAP,2022-07-18,1,Constant drift,256,287.5293166791322
+extended,Structural VWAP,2022-07-18,1,OU conditional mean,256,287.53039006211554
+extended,Structural VWAP,2022-07-18,15,Zero displacement,256,8573.057297261817
+extended,Structural VWAP,2022-07-18,15,Constant drift,256,8513.1526419627
+extended,Structural VWAP,2022-07-18,15,OU conditional mean,256,8524.08049726289
+extended,Structural VWAP,2022-07-19,1,Zero displacement,256,261.04885436277993
+extended,Structural VWAP,2022-07-19,1,Constant drift,256,261.43946469816905
+extended,Structural VWAP,2022-07-19,1,OU conditional mean,256,261.7329403921815
+extended,Structural VWAP,2022-07-19,15,Zero displacement,256,5450.183049309849
+extended,Structural VWAP,2022-07-19,15,Constant drift,256,5541.3854130844875
+extended,Structural VWAP,2022-07-19,15,OU conditional mean,256,5604.49758710752
+extended,Structural VWAP,2022-09-19,1,Zero displacement,256,286.631604717214
+extended,Structural VWAP,2022-09-19,1,Constant drift,256,286.6725006266609
+extended,Structural VWAP,2022-09-19,1,OU conditional mean,256,286.6661124231362
+extended,Structural VWAP,2022-09-19,15,Zero displacement,256,3825.262522607558
+extended,Structural VWAP,2022-09-19,15,Constant drift,256,3826.982515360993
+extended,Structural VWAP,2022-09-19,15,OU conditional mean,256,3825.555019550035
+extended,Structural VWAP,2022-09-20,1,Zero displacement,256,294.1325648870166
+extended,Structural VWAP,2022-09-20,1,Constant drift,256,294.07484805236254
+extended,Structural VWAP,2022-09-20,1,OU conditional mean,256,294.0700290122989
+extended,Structural VWAP,2022-09-20,15,Zero displacement,256,5912.755236951701
+extended,Structural VWAP,2022-09-20,15,Constant drift,256,5893.513003452155
+extended,Structural VWAP,2022-09-20,15,OU conditional mean,256,5893.263777761698
+extended,Structural VWAP,2022-09-21,1,Zero displacement,256,269.070133717896
+extended,Structural VWAP,2022-09-21,1,Constant drift,256,269.1442936317973
+extended,Structural VWAP,2022-09-21,1,OU conditional mean,256,269.1369131309722
+extended,Structural VWAP,2022-09-21,15,Zero displacement,256,2864.3150306706443
+extended,Structural VWAP,2022-09-21,15,Constant drift,256,2883.0373735259977
+extended,Structural VWAP,2022-09-21,15,OU conditional mean,256,2882.3653824709377
+extended,Structural VWAP,2022-09-22,1,Zero displacement,256,283.0452324958779
+extended,Structural VWAP,2022-09-22,1,Constant drift,256,283.0518779133538
+extended,Structural VWAP,2022-09-22,1,OU conditional mean,256,283.0228085601827
+extended,Structural VWAP,2022-09-22,15,Zero displacement,256,2237.173476316293
+extended,Structural VWAP,2022-09-22,15,Constant drift,256,2239.7491622702455
+extended,Structural VWAP,2022-09-22,15,OU conditional mean,256,2236.332417884084
+extended,Structural VWAP,2022-09-23,1,Zero displacement,256,263.52105556395475
+extended,Structural VWAP,2022-09-23,1,Constant drift,256,263.46330812442073
+extended,Structural VWAP,2022-09-23,1,OU conditional mean,256,263.444824009932
+extended,Structural VWAP,2022-09-23,15,Zero displacement,256,2766.97541277178
+extended,Structural VWAP,2022-09-23,15,Constant drift,256,2754.8378970035797
+extended,Structural VWAP,2022-09-23,15,OU conditional mean,256,2752.696084231192
+extended,Structural VWAP,2022-09-26,1,Zero displacement,256,293.6776817252568
+extended,Structural VWAP,2022-09-26,1,Constant drift,256,293.60878957206825
+extended,Structural VWAP,2022-09-26,1,OU conditional mean,256,293.60228850052306
+extended,Structural VWAP,2022-09-26,15,Zero displacement,256,4226.612373548253
+extended,Structural VWAP,2022-09-26,15,Constant drift,256,4205.682013850319
+extended,Structural VWAP,2022-09-26,15,OU conditional mean,256,4204.3131087189095
+extended,Structural VWAP,2022-09-27,1,Zero displacement,256,302.3165089655337
+extended,Structural VWAP,2022-09-27,1,Constant drift,256,302.14099312310384
+extended,Structural VWAP,2022-09-27,1,OU conditional mean,256,302.19180031294877
+extended,Structural VWAP,2022-09-27,15,Zero displacement,256,4673.060253699547
+extended,Structural VWAP,2022-09-27,15,Constant drift,256,4628.065275810496
+extended,Structural VWAP,2022-09-27,15,OU conditional mean,256,4641.554646627528
+extended,Structural VWAP,2022-09-28,1,Zero displacement,256,273.3018847103701
+extended,Structural VWAP,2022-09-28,1,Constant drift,256,273.44950575281916
+extended,Structural VWAP,2022-09-28,1,OU conditional mean,256,273.4645119303785
+extended,Structural VWAP,2022-09-28,15,Zero displacement,256,3411.493596451764
+extended,Structural VWAP,2022-09-28,15,Constant drift,256,3436.6001145494515
+extended,Structural VWAP,2022-09-28,15,OU conditional mean,256,3435.6039849998942
+extended,Structural VWAP,2022-09-29,1,Zero displacement,256,280.09780766964707
+extended,Structural VWAP,2022-09-29,1,Constant drift,256,279.96998696957576
+extended,Structural VWAP,2022-09-29,1,OU conditional mean,256,279.9692133466043
+extended,Structural VWAP,2022-09-29,15,Zero displacement,256,4102.466028711232
+extended,Structural VWAP,2022-09-29,15,Constant drift,256,4071.006223532824
+extended,Structural VWAP,2022-09-29,15,OU conditional mean,256,4073.8355342811783
+extended,Structural VWAP,2022-09-30,1,Zero displacement,256,275.167551308949
+extended,Structural VWAP,2022-09-30,1,Constant drift,256,275.0495978368435
+extended,Structural VWAP,2022-09-30,1,OU conditional mean,256,275.03567075896115
+extended,Structural VWAP,2022-09-30,15,Zero displacement,256,4825.810006987718
+extended,Structural VWAP,2022-09-30,15,Constant drift,256,4798.028435907363
+extended,Structural VWAP,2022-09-30,15,OU conditional mean,256,4794.802407517093
+extended,Structural VWAP,2022-10-03,1,Zero displacement,256,294.18443875753553
+extended,Structural VWAP,2022-10-03,1,Constant drift,256,294.34507765875134
+extended,Structural VWAP,2022-10-03,1,OU conditional mean,256,294.35408323991294
+extended,Structural VWAP,2022-10-03,15,Zero displacement,256,4176.554221067378
+extended,Structural VWAP,2022-10-03,15,Constant drift,256,4219.319185294973
+extended,Structural VWAP,2022-10-03,15,OU conditional mean,256,4220.809718906947
+extended,Structural VWAP,2022-10-04,1,Zero displacement,256,287.9434462681515
+extended,Structural VWAP,2022-10-04,1,Constant drift,256,287.97174863556893
+extended,Structural VWAP,2022-10-04,1,OU conditional mean,256,287.9617975717193
+extended,Structural VWAP,2022-10-04,15,Zero displacement,256,4837.6839625804105
+extended,Structural VWAP,2022-10-04,15,Constant drift,256,4844.879491567916
+extended,Structural VWAP,2022-10-04,15,OU conditional mean,256,4841.946143473749
+extended,Structural VWAP,2022-10-05,1,Zero displacement,256,293.750038647346
+extended,Structural VWAP,2022-10-05,1,Constant drift,256,293.9078129064079
+extended,Structural VWAP,2022-10-05,1,OU conditional mean,256,293.94294753573314
+extended,Structural VWAP,2022-10-05,15,Zero displacement,256,5363.732494789797
+extended,Structural VWAP,2022-10-05,15,Constant drift,256,5399.559265635184
+extended,Structural VWAP,2022-10-05,15,OU conditional mean,256,5406.655783623246
+extended,Structural VWAP,2022-10-06,1,Zero displacement,256,274.20835746821314
+extended,Structural VWAP,2022-10-06,1,Constant drift,256,274.24280926283984
+extended,Structural VWAP,2022-10-06,1,OU conditional mean,256,274.22299630898124
+extended,Structural VWAP,2022-10-06,15,Zero displacement,256,4620.296594108229
+extended,Structural VWAP,2022-10-06,15,Constant drift,256,4619.440258470489
+extended,Structural VWAP,2022-10-06,15,OU conditional mean,256,4614.297220415212
+extended,Structural VWAP,2022-10-07,1,Zero displacement,256,291.55373186932337
+extended,Structural VWAP,2022-10-07,1,Constant drift,256,291.40689899286184
+extended,Structural VWAP,2022-10-07,1,OU conditional mean,256,291.4318964237903
+extended,Structural VWAP,2022-10-07,15,Zero displacement,256,3418.0803894938927
+extended,Structural VWAP,2022-10-07,15,Constant drift,256,3387.366304208374
+extended,Structural VWAP,2022-10-07,15,OU conditional mean,256,3393.8155536647255
+extended,Structural VWAP,2022-10-10,1,Zero displacement,256,328.055790848386
+extended,Structural VWAP,2022-10-10,1,Constant drift,256,327.94572820311004
+extended,Structural VWAP,2022-10-10,1,OU conditional mean,256,327.95640123456496
+extended,Structural VWAP,2022-10-10,15,Zero displacement,256,6435.002314459126
+extended,Structural VWAP,2022-10-10,15,Constant drift,256,6432.277380633276
+extended,Structural VWAP,2022-10-10,15,OU conditional mean,256,6430.06985043737
+extended,Structural VWAP,2022-10-11,1,Zero displacement,256,288.20915452911356
+extended,Structural VWAP,2022-10-11,1,Constant drift,256,288.29266826935526
+extended,Structural VWAP,2022-10-11,1,OU conditional mean,256,288.2905044582555
+extended,Structural VWAP,2022-10-11,15,Zero displacement,256,3954.4130943104183
+extended,Structural VWAP,2022-10-11,15,Constant drift,256,3974.625630482584
+extended,Structural VWAP,2022-10-11,15,OU conditional mean,256,3973.7707219204954
+extended,Structural VWAP,2022-10-12,1,Zero displacement,256,286.3455492620286
+extended,Structural VWAP,2022-10-12,1,Constant drift,256,286.31177867649217
+extended,Structural VWAP,2022-10-12,1,OU conditional mean,256,286.2974895903324
+extended,Structural VWAP,2022-10-12,15,Zero displacement,256,2929.389872422775
+extended,Structural VWAP,2022-10-12,15,Constant drift,256,2922.149064991847
+extended,Structural VWAP,2022-10-12,15,OU conditional mean,256,2919.4101912345295
+extended,Structural VWAP,2022-10-13,1,Zero displacement,256,293.8783595081841
+extended,Structural VWAP,2022-10-13,1,Constant drift,256,294.18392040684193
+extended,Structural VWAP,2022-10-13,1,OU conditional mean,256,294.266249224787
+extended,Structural VWAP,2022-10-13,15,Zero displacement,256,6187.56868635873
+extended,Structural VWAP,2022-10-13,15,Constant drift,256,6255.891923831007
+extended,Structural VWAP,2022-10-13,15,OU conditional mean,256,6274.777015008008
+extended,Structural VWAP,2022-10-17,1,Zero displacement,256,262.10900121754213
+extended,Structural VWAP,2022-10-17,1,Constant drift,256,262.1602617471749
+extended,Structural VWAP,2022-10-17,1,OU conditional mean,256,262.1592860761272
+extended,Structural VWAP,2022-10-17,15,Zero displacement,256,3039.6693898270737
+extended,Structural VWAP,2022-10-17,15,Constant drift,256,3051.678549112255
+extended,Structural VWAP,2022-10-17,15,OU conditional mean,256,3051.5512696316123
+extended,Structural VWAP,2022-10-18,1,Zero displacement,256,325.2300181268603
+extended,Structural VWAP,2022-10-18,1,Constant drift,256,325.1380635935199
+extended,Structural VWAP,2022-10-18,1,OU conditional mean,256,325.13510015576173
+extended,Structural VWAP,2022-10-18,15,Zero displacement,256,5151.403157090654
+extended,Structural VWAP,2022-10-18,15,Constant drift,256,5136.989078689595
+extended,Structural VWAP,2022-10-18,15,OU conditional mean,256,5136.337250506916
+extended,Structural VWAP,2022-10-19,1,Zero displacement,256,299.52811324435265
+extended,Structural VWAP,2022-10-19,1,Constant drift,256,299.45038421304747
+extended,Structural VWAP,2022-10-19,1,OU conditional mean,256,299.44945189546513
+extended,Structural VWAP,2022-10-19,15,Zero displacement,256,4220.544162593618
+extended,Structural VWAP,2022-10-19,15,Constant drift,256,4197.501258176485
+extended,Structural VWAP,2022-10-19,15,OU conditional mean,256,4197.4645001291165
+extended,Structural VWAP,2022-10-20,1,Zero displacement,256,290.8280057921964
+extended,Structural VWAP,2022-10-20,1,Constant drift,256,290.7616604852119
+extended,Structural VWAP,2022-10-20,1,OU conditional mean,256,290.76473542950595
+extended,Structural VWAP,2022-10-20,15,Zero displacement,256,4997.194612078773
+extended,Structural VWAP,2022-10-20,15,Constant drift,256,4973.17746238766
+extended,Structural VWAP,2022-10-20,15,OU conditional mean,256,4974.513197866956
+extended,Structural VWAP,2022-10-21,1,Zero displacement,256,268.89400564136935
+extended,Structural VWAP,2022-10-21,1,Constant drift,256,269.0046158086398
+extended,Structural VWAP,2022-10-21,1,OU conditional mean,256,269.0031491860992
+extended,Structural VWAP,2022-10-21,15,Zero displacement,256,2894.398708479203
+extended,Structural VWAP,2022-10-21,15,Constant drift,256,2921.8775917916587
+extended,Structural VWAP,2022-10-21,15,OU conditional mean,256,2922.540781696004
+extended,Structural VWAP,2022-10-24,1,Zero displacement,256,297.5155370536554
+extended,Structural VWAP,2022-10-24,1,Constant drift,256,297.58538614697136
+extended,Structural VWAP,2022-10-24,1,OU conditional mean,256,297.5794509225577
+extended,Structural VWAP,2022-10-24,15,Zero displacement,256,2550.594712625082
+extended,Structural VWAP,2022-10-24,15,Constant drift,256,2563.8438601697612
+extended,Structural VWAP,2022-10-24,15,OU conditional mean,256,2562.493057026311
+extended,Structural VWAP,2022-10-26,1,Zero displacement,256,296.9262214961868
+extended,Structural VWAP,2022-10-26,1,Constant drift,256,296.8883622046723
+extended,Structural VWAP,2022-10-26,1,OU conditional mean,256,296.8818602831056
+extended,Structural VWAP,2022-10-26,15,Zero displacement,256,4418.605153084296
+extended,Structural VWAP,2022-10-26,15,Constant drift,256,4409.584094715688
+extended,Structural VWAP,2022-10-26,15,OU conditional mean,256,4407.795713764216
+extended,Structural VWAP,2022-10-27,1,Zero displacement,256,280.7373794559025
+extended,Structural VWAP,2022-10-27,1,Constant drift,256,280.67993100548625
+extended,Structural VWAP,2022-10-27,1,OU conditional mean,256,280.664669540101
+extended,Structural VWAP,2022-10-27,15,Zero displacement,256,4068.7054366438133
+extended,Structural VWAP,2022-10-27,15,Constant drift,256,4050.2218388015435
+extended,Structural VWAP,2022-10-27,15,OU conditional mean,256,4048.6926657545105
+extended,Structural VWAP,2022-10-28,1,Zero displacement,256,265.37040067797915
+extended,Structural VWAP,2022-10-28,1,Constant drift,256,265.5963173936544
+extended,Structural VWAP,2022-10-28,1,OU conditional mean,256,265.67435711540423
+extended,Structural VWAP,2022-10-28,15,Zero displacement,256,3067.1238090686047
+extended,Structural VWAP,2022-10-28,15,Constant drift,256,3103.426032280208
+extended,Structural VWAP,2022-10-28,15,OU conditional mean,256,3114.8477884895356
+extended,Structural VWAP,2022-10-31,1,Zero displacement,256,310.50380480532726
+extended,Structural VWAP,2022-10-31,1,Constant drift,256,310.5124302162172
+extended,Structural VWAP,2022-10-31,1,OU conditional mean,256,310.5119493873545
+extended,Structural VWAP,2022-10-31,15,Zero displacement,256,3259.516876263563
+extended,Structural VWAP,2022-10-31,15,Constant drift,256,3263.0515849720637
+extended,Structural VWAP,2022-10-31,15,OU conditional mean,256,3262.9646647154955
+extended,Structural VWAP,2022-11-01,1,Zero displacement,256,325.6357895565809
+extended,Structural VWAP,2022-11-01,1,Constant drift,256,325.5069124701656
+extended,Structural VWAP,2022-11-01,1,OU conditional mean,256,325.50679821588403
+extended,Structural VWAP,2022-11-01,15,Zero displacement,256,4337.373050072011
+extended,Structural VWAP,2022-11-01,15,Constant drift,256,4308.7484550647205
+extended,Structural VWAP,2022-11-01,15,OU conditional mean,256,4309.40054749577
+extended,Structural VWAP,2022-11-02,1,Zero displacement,256,346.8981571770148
+extended,Structural VWAP,2022-11-02,1,Constant drift,256,346.8448437944476
+extended,Structural VWAP,2022-11-02,1,OU conditional mean,256,346.82904916508267
+extended,Structural VWAP,2022-11-02,15,Zero displacement,256,6588.188217824143
+extended,Structural VWAP,2022-11-02,15,Constant drift,256,6585.65076703909
+extended,Structural VWAP,2022-11-02,15,OU conditional mean,256,6580.715726891437
+extended,Structural VWAP,2022-11-03,1,Zero displacement,256,270.52694950212435
+extended,Structural VWAP,2022-11-03,1,Constant drift,256,270.51683839976954
+extended,Structural VWAP,2022-11-03,1,OU conditional mean,256,270.49629390493646
+extended,Structural VWAP,2022-11-03,15,Zero displacement,256,3254.421955057666
+extended,Structural VWAP,2022-11-03,15,Constant drift,256,3254.632361754229
+extended,Structural VWAP,2022-11-03,15,OU conditional mean,256,3250.583868949351
+extended,Structural VWAP,2022-11-04,1,Zero displacement,256,276.32048224402496
+extended,Structural VWAP,2022-11-04,1,Constant drift,256,276.1723146533408
+extended,Structural VWAP,2022-11-04,1,OU conditional mean,256,276.1916265487461
+extended,Structural VWAP,2022-11-04,15,Zero displacement,256,4354.930397217849
+extended,Structural VWAP,2022-11-04,15,Constant drift,256,4330.158647750374
+extended,Structural VWAP,2022-11-04,15,OU conditional mean,256,4330.993265189799
+extended,Structural VWAP,2022-11-07,1,Zero displacement,256,290.73104456856214
+extended,Structural VWAP,2022-11-07,1,Constant drift,256,290.7235722047832
+extended,Structural VWAP,2022-11-07,1,OU conditional mean,256,290.69918738465134
+extended,Structural VWAP,2022-11-07,15,Zero displacement,256,2792.039884629385
+extended,Structural VWAP,2022-11-07,15,Constant drift,256,2796.9668266395342
+extended,Structural VWAP,2022-11-07,15,OU conditional mean,256,2792.8863526238933
+extended,Structural VWAP,2022-11-08,1,Zero displacement,256,296.6419921483882
+extended,Structural VWAP,2022-11-08,1,Constant drift,256,296.7038443411734
+extended,Structural VWAP,2022-11-08,1,OU conditional mean,256,296.71098261819424
+extended,Structural VWAP,2022-11-08,15,Zero displacement,256,12099.647598244383
+extended,Structural VWAP,2022-11-08,15,Constant drift,256,12106.356135956128
+extended,Structural VWAP,2022-11-08,15,OU conditional mean,256,12097.054990144914
+extended,Structural VWAP,2022-11-09,1,Zero displacement,256,294.25533922428957
+extended,Structural VWAP,2022-11-09,1,Constant drift,256,294.10990176964305
+extended,Structural VWAP,2022-11-09,1,OU conditional mean,256,294.1180224970345
+extended,Structural VWAP,2022-11-09,15,Zero displacement,256,3834.5675778217033
+extended,Structural VWAP,2022-11-09,15,Constant drift,256,3802.896811715901
+extended,Structural VWAP,2022-11-09,15,OU conditional mean,256,3805.5075272147287
+extended,Structural VWAP,2022-11-10,1,Zero displacement,256,273.2790708315022
+extended,Structural VWAP,2022-11-10,1,Constant drift,256,273.3740679209939
+extended,Structural VWAP,2022-11-10,1,OU conditional mean,256,273.36655839577827
+extended,Structural VWAP,2022-11-10,15,Zero displacement,256,3072.7295826210784
+extended,Structural VWAP,2022-11-10,15,Constant drift,256,3097.787416853004
+extended,Structural VWAP,2022-11-10,15,OU conditional mean,256,3097.190341213637
+extended,Structural VWAP,2022-11-11,1,Zero displacement,256,282.59484107791536
+extended,Structural VWAP,2022-11-11,1,Constant drift,256,282.7703526437277
+extended,Structural VWAP,2022-11-11,1,OU conditional mean,256,282.7938841070465
+extended,Structural VWAP,2022-11-11,15,Zero displacement,256,3889.588134341373
+extended,Structural VWAP,2022-11-11,15,Constant drift,256,3933.3537198827075
+extended,Structural VWAP,2022-11-11,15,OU conditional mean,256,3938.3872525669512
+extended,Structural VWAP,2022-11-14,1,Zero displacement,256,290.8711225280783
+extended,Structural VWAP,2022-11-14,1,Constant drift,256,290.983992158222
+extended,Structural VWAP,2022-11-14,1,OU conditional mean,256,290.9745098579704
+extended,Structural VWAP,2022-11-14,15,Zero displacement,256,3391.502500628433
+extended,Structural VWAP,2022-11-14,15,Constant drift,256,3421.0856462807424
+extended,Structural VWAP,2022-11-14,15,OU conditional mean,256,3423.215190485533
+extended,Structural VWAP,2022-11-15,1,Zero displacement,256,309.16055825248685
+extended,Structural VWAP,2022-11-15,1,Constant drift,256,308.9983183561861
+extended,Structural VWAP,2022-11-15,1,OU conditional mean,256,309.01195623428055
+extended,Structural VWAP,2022-11-15,15,Zero displacement,256,5958.296533469976
+extended,Structural VWAP,2022-11-15,15,Constant drift,256,5924.907022701105
+extended,Structural VWAP,2022-11-15,15,OU conditional mean,256,5927.953257622507
+extended,Structural VWAP,2022-11-16,1,Zero displacement,256,281.9681750886149
+extended,Structural VWAP,2022-11-16,1,Constant drift,256,281.97248525768265
+extended,Structural VWAP,2022-11-16,1,OU conditional mean,256,281.95272650722717
+extended,Structural VWAP,2022-11-16,15,Zero displacement,256,3507.3406967760725
+extended,Structural VWAP,2022-11-16,15,Constant drift,256,3503.593472743153
+extended,Structural VWAP,2022-11-16,15,OU conditional mean,256,3499.71127288619
+extended,Structural VWAP,2022-11-17,1,Zero displacement,256,297.76694690516075
+extended,Structural VWAP,2022-11-17,1,Constant drift,256,297.9493517672398
+extended,Structural VWAP,2022-11-17,1,OU conditional mean,256,297.97915043869597
+extended,Structural VWAP,2022-11-17,15,Zero displacement,256,5091.805999088465
+extended,Structural VWAP,2022-11-17,15,Constant drift,256,5133.729032383175
+extended,Structural VWAP,2022-11-17,15,OU conditional mean,256,5143.058967906083
+extended,Structural VWAP,2022-11-18,1,Zero displacement,256,282.6187571547581
+extended,Structural VWAP,2022-11-18,1,Constant drift,256,282.4854996728074
+extended,Structural VWAP,2022-11-18,1,OU conditional mean,256,282.4897333547769
+extended,Structural VWAP,2022-11-18,15,Zero displacement,256,4175.777718868356
+extended,Structural VWAP,2022-11-18,15,Constant drift,256,4152.386860963899
+extended,Structural VWAP,2022-11-18,15,OU conditional mean,256,4152.6348618795855
+extended,Structural VWAP,2022-11-21,1,Zero displacement,256,280.40914837763455
+extended,Structural VWAP,2022-11-21,1,Constant drift,256,280.4359910686818
+extended,Structural VWAP,2022-11-21,1,OU conditional mean,256,280.41279738895525
+extended,Structural VWAP,2022-11-21,15,Zero displacement,256,4211.13418507693
+extended,Structural VWAP,2022-11-21,15,Constant drift,256,4211.947496088961
+extended,Structural VWAP,2022-11-21,15,OU conditional mean,256,4206.341050780185
+extended,Structural VWAP,2022-11-22,1,Zero displacement,256,275.2627488557291
+extended,Structural VWAP,2022-11-22,1,Constant drift,256,275.3779533486517
+extended,Structural VWAP,2022-11-22,1,OU conditional mean,256,275.3835822660584
+extended,Structural VWAP,2022-11-22,15,Zero displacement,256,4206.031338183977
+extended,Structural VWAP,2022-11-22,15,Constant drift,256,4246.3433809037115
+extended,Structural VWAP,2022-11-22,15,OU conditional mean,256,4253.545313752858
+extended,Structural VWAP,2022-11-23,1,Zero displacement,256,294.5782816604384
+extended,Structural VWAP,2022-11-23,1,Constant drift,256,294.60834153927806
+extended,Structural VWAP,2022-11-23,1,OU conditional mean,256,294.5864342756693
+extended,Structural VWAP,2022-11-23,15,Zero displacement,256,6630.125314688444
+extended,Structural VWAP,2022-11-23,15,Constant drift,256,6625.146465431011
+extended,Structural VWAP,2022-11-23,15,OU conditional mean,256,6619.854919231463
+extended,Structural VWAP,2022-11-28,1,Zero displacement,256,493.3153793023463
+extended,Structural VWAP,2022-11-28,1,Constant drift,256,493.1576858115473
+extended,Structural VWAP,2022-11-28,1,OU conditional mean,256,493.1733416179829
+extended,Structural VWAP,2022-11-28,15,Zero displacement,256,5338.463106114671
+extended,Structural VWAP,2022-11-28,15,Constant drift,256,5301.63549957122
+extended,Structural VWAP,2022-11-28,15,OU conditional mean,256,5305.857353436225
+extended,Structural VWAP,2022-11-29,1,Zero displacement,256,302.7820358609142
+extended,Structural VWAP,2022-11-29,1,Constant drift,256,302.69359881536093
+extended,Structural VWAP,2022-11-29,1,OU conditional mean,256,302.66616044376485
+extended,Structural VWAP,2022-11-29,15,Zero displacement,256,6564.2047779109635
+extended,Structural VWAP,2022-11-29,15,Constant drift,256,6541.139783494869
+extended,Structural VWAP,2022-11-29,15,OU conditional mean,256,6534.731676677696
+extended,Structural VWAP,2022-11-30,1,Zero displacement,256,696.9154991827048
+extended,Structural VWAP,2022-11-30,1,Constant drift,256,697.0793976180585
+extended,Structural VWAP,2022-11-30,1,OU conditional mean,256,697.0849116720733
+extended,Structural VWAP,2022-11-30,15,Zero displacement,256,22488.29764163569
+extended,Structural VWAP,2022-11-30,15,Constant drift,256,22551.914633213783
+extended,Structural VWAP,2022-11-30,15,OU conditional mean,256,22557.972861215563
+extended,Structural VWAP,2022-12-01,1,Zero displacement,256,279.83366497388124
+extended,Structural VWAP,2022-12-01,1,Constant drift,256,279.8450462039001
+extended,Structural VWAP,2022-12-01,1,OU conditional mean,256,279.80909415072773
+extended,Structural VWAP,2022-12-01,15,Zero displacement,256,5995.226693363433
+extended,Structural VWAP,2022-12-01,15,Constant drift,256,5991.546041835571
+extended,Structural VWAP,2022-12-01,15,OU conditional mean,256,5981.229396240744
+extended,Structural VWAP,2022-12-02,1,Zero displacement,256,284.29779370362013
+extended,Structural VWAP,2022-12-02,1,Constant drift,256,284.35143713707527
+extended,Structural VWAP,2022-12-02,1,OU conditional mean,256,284.3150983476872
+extended,Structural VWAP,2022-12-02,15,Zero displacement,256,2504.60735167137
+extended,Structural VWAP,2022-12-02,15,Constant drift,256,2513.8377335803434
+extended,Structural VWAP,2022-12-02,15,OU conditional mean,256,2510.4387898802224
+extended,Structural VWAP,2022-12-05,1,Zero displacement,256,313.2496693468257
+extended,Structural VWAP,2022-12-05,1,Constant drift,256,313.11481228098165
+extended,Structural VWAP,2022-12-05,1,OU conditional mean,256,313.1498823816711
+extended,Structural VWAP,2022-12-05,15,Zero displacement,256,6319.420020685716
+extended,Structural VWAP,2022-12-05,15,Constant drift,256,6277.819203063329
+extended,Structural VWAP,2022-12-05,15,OU conditional mean,256,6287.1897615261305
+extended,Structural VWAP,2022-12-06,1,Zero displacement,256,280.3742270870479
+extended,Structural VWAP,2022-12-06,1,Constant drift,256,280.1617091346705
+extended,Structural VWAP,2022-12-06,1,OU conditional mean,256,280.2215502682375
+extended,Structural VWAP,2022-12-06,15,Zero displacement,256,3714.656939175294
+extended,Structural VWAP,2022-12-06,15,Constant drift,256,3674.037161779425
+extended,Structural VWAP,2022-12-06,15,OU conditional mean,256,3686.931057995981
+extended,Structural VWAP,2022-12-07,1,Zero displacement,256,269.80271713342984
+extended,Structural VWAP,2022-12-07,1,Constant drift,256,269.8224719055768
+extended,Structural VWAP,2022-12-07,1,OU conditional mean,256,269.78809793120115
+extended,Structural VWAP,2022-12-07,15,Zero displacement,256,3824.425937862785
+extended,Structural VWAP,2022-12-07,15,Constant drift,256,3824.879495820173
+extended,Structural VWAP,2022-12-07,15,OU conditional mean,256,3817.308589112373
+extended,Structural VWAP,2022-12-08,1,Zero displacement,256,288.75105790211705
+extended,Structural VWAP,2022-12-08,1,Constant drift,256,288.8996085771023
+extended,Structural VWAP,2022-12-08,1,OU conditional mean,256,288.9083508742493
+extended,Structural VWAP,2022-12-08,15,Zero displacement,256,5192.539295736797
+extended,Structural VWAP,2022-12-08,15,Constant drift,256,5229.90931612472
+extended,Structural VWAP,2022-12-08,15,OU conditional mean,256,5227.6338207381
+extended,Structural VWAP,2022-12-09,1,Zero displacement,256,273.34191023493
+extended,Structural VWAP,2022-12-09,1,Constant drift,256,273.3599362247276
+extended,Structural VWAP,2022-12-09,1,OU conditional mean,256,273.32555852631873
+extended,Structural VWAP,2022-12-09,15,Zero displacement,256,2648.16293630155
+extended,Structural VWAP,2022-12-09,15,Constant drift,256,2654.0390187292746
+extended,Structural VWAP,2022-12-09,15,OU conditional mean,256,2649.6895573110014
+extended,Structural VWAP,2022-12-14,1,Zero displacement,256,296.6849781392611
+extended,Structural VWAP,2022-12-14,1,Constant drift,256,296.7846723285227
+extended,Structural VWAP,2022-12-14,1,OU conditional mean,256,296.77729665074463
+extended,Structural VWAP,2022-12-14,15,Zero displacement,256,3482.6165399605657
+extended,Structural VWAP,2022-12-14,15,Constant drift,256,3498.314119499687
+extended,Structural VWAP,2022-12-14,15,OU conditional mean,256,3492.9366135578384
+extended,Structural VWAP,2022-12-15,1,Zero displacement,256,280.6734607200172
+extended,Structural VWAP,2022-12-15,1,Constant drift,256,280.4815368457645
+extended,Structural VWAP,2022-12-15,1,OU conditional mean,256,280.5402832424095
+extended,Structural VWAP,2022-12-15,15,Zero displacement,256,2648.037740492232
+extended,Structural VWAP,2022-12-15,15,Constant drift,256,2609.20245444045
+extended,Structural VWAP,2022-12-15,15,OU conditional mean,256,2627.508280517042
+extended,Structural VWAP,2022-12-16,1,Zero displacement,256,249.05675918622703
+extended,Structural VWAP,2022-12-16,1,Constant drift,256,248.95684933576266
+extended,Structural VWAP,2022-12-16,1,OU conditional mean,256,248.939108202036
+extended,Structural VWAP,2022-12-16,15,Zero displacement,256,2392.348891037117
+extended,Structural VWAP,2022-12-16,15,Constant drift,256,2369.036770593663
+extended,Structural VWAP,2022-12-16,15,OU conditional mean,256,2367.9793842139034
+extended,Structural VWAP,2022-12-19,1,Zero displacement,256,294.99477898143095
+extended,Structural VWAP,2022-12-19,1,Constant drift,256,294.8344164900228
+extended,Structural VWAP,2022-12-19,1,OU conditional mean,256,294.827179664716
+extended,Structural VWAP,2022-12-19,15,Zero displacement,256,4210.759925771642
+extended,Structural VWAP,2022-12-19,15,Constant drift,256,4181.331034979277
+extended,Structural VWAP,2022-12-19,15,OU conditional mean,256,4180.507679147383
+extended,Structural VWAP,2022-12-20,1,Zero displacement,256,285.0699492621948
+extended,Structural VWAP,2022-12-20,1,Constant drift,256,285.1560568819677
+extended,Structural VWAP,2022-12-20,1,OU conditional mean,256,285.1271240085992
+extended,Structural VWAP,2022-12-20,15,Zero displacement,256,4517.634432051577
+extended,Structural VWAP,2022-12-20,15,Constant drift,256,4533.453021605813
+extended,Structural VWAP,2022-12-20,15,OU conditional mean,256,4524.737010729736
+extended,Structural VWAP,2022-12-21,1,Zero displacement,256,301.88963490033706
+extended,Structural VWAP,2022-12-21,1,Constant drift,256,302.0472306379183
+extended,Structural VWAP,2022-12-21,1,OU conditional mean,256,302.04760378762137
+extended,Structural VWAP,2022-12-21,15,Zero displacement,256,4648.867116156585
+extended,Structural VWAP,2022-12-21,15,Constant drift,256,4686.35242261158
+extended,Structural VWAP,2022-12-21,15,OU conditional mean,256,4687.719000354418
+extended,Structural VWAP,2022-12-22,1,Zero displacement,256,288.5549955022609
+extended,Structural VWAP,2022-12-22,1,Constant drift,256,288.25066661558105
+extended,Structural VWAP,2022-12-22,1,OU conditional mean,256,288.40237102094585
+extended,Structural VWAP,2022-12-22,15,Zero displacement,256,4479.356358814043
+extended,Structural VWAP,2022-12-22,15,Constant drift,256,4418.962493359122
+extended,Structural VWAP,2022-12-22,15,OU conditional mean,256,4452.93507054521
+extended,Structural VWAP,2022-12-23,1,Zero displacement,256,296.4128782705152
+extended,Structural VWAP,2022-12-23,1,Constant drift,256,296.3984066211516
+extended,Structural VWAP,2022-12-23,1,OU conditional mean,256,296.36789915048735
+extended,Structural VWAP,2022-12-23,15,Zero displacement,256,2773.501443900832
+extended,Structural VWAP,2022-12-23,15,Constant drift,256,2779.8720591518727
+extended,Structural VWAP,2022-12-23,15,OU conditional mean,256,2775.8013603196277
+extended,Structural VWAP,2022-12-27,1,Zero displacement,256,286.01655489223447
+extended,Structural VWAP,2022-12-27,1,Constant drift,256,285.8255599637136
+extended,Structural VWAP,2022-12-27,1,OU conditional mean,256,285.8312789365484
+extended,Structural VWAP,2022-12-27,15,Zero displacement,256,3905.5939172803646
+extended,Structural VWAP,2022-12-27,15,Constant drift,256,3876.2761723064355
+extended,Structural VWAP,2022-12-27,15,OU conditional mean,256,3876.408811536729
+extended,Structural VWAP,2022-12-28,1,Zero displacement,256,280.123421525355
+extended,Structural VWAP,2022-12-28,1,Constant drift,256,280.03606700456425
+extended,Structural VWAP,2022-12-28,1,OU conditional mean,256,280.0224385853898
+extended,Structural VWAP,2022-12-28,15,Zero displacement,256,5138.8833958457
+extended,Structural VWAP,2022-12-28,15,Constant drift,256,5110.938661010954
+extended,Structural VWAP,2022-12-28,15,OU conditional mean,256,5106.485831109216
+extended,Structural VWAP,2022-12-29,1,Zero displacement,256,281.90847177109623
+extended,Structural VWAP,2022-12-29,1,Constant drift,256,282.13303280855916
+extended,Structural VWAP,2022-12-29,1,OU conditional mean,256,282.1559601781184
+extended,Structural VWAP,2022-12-29,15,Zero displacement,256,3180.0409504082686
+extended,Structural VWAP,2022-12-29,15,Constant drift,256,3216.631899630576
+extended,Structural VWAP,2022-12-29,15,OU conditional mean,256,3217.0632445454457
+extended,Structural VWAP,2022-12-30,1,Zero displacement,256,311.88456047839344
+extended,Structural VWAP,2022-12-30,1,Constant drift,256,311.92459315875004
+extended,Structural VWAP,2022-12-30,1,OU conditional mean,256,311.91325209807223
+extended,Structural VWAP,2022-12-30,15,Zero displacement,256,2795.1316775776013
+extended,Structural VWAP,2022-12-30,15,Constant drift,256,2796.416676279048
+extended,Structural VWAP,2022-12-30,15,OU conditional mean,256,2792.9728265391955
+extended,Structural VWAP,2023-01-03,1,Zero displacement,256,299.0982087782745
+extended,Structural VWAP,2023-01-03,1,Constant drift,256,298.9378145486838
+extended,Structural VWAP,2023-01-03,1,OU conditional mean,256,298.93600194096643
+extended,Structural VWAP,2023-01-03,15,Zero displacement,256,3626.786425151111
+extended,Structural VWAP,2023-01-03,15,Constant drift,256,3598.385783438552
+extended,Structural VWAP,2023-01-03,15,OU conditional mean,256,3595.9929413316436
+extended,Structural VWAP,2023-01-04,1,Zero displacement,256,284.250590414329
+extended,Structural VWAP,2023-01-04,1,Constant drift,256,284.34529862934556
+extended,Structural VWAP,2023-01-04,1,OU conditional mean,256,284.32222071535904
+extended,Structural VWAP,2023-01-04,15,Zero displacement,256,7838.531564428951
+extended,Structural VWAP,2023-01-04,15,Constant drift,256,7851.248774917994
+extended,Structural VWAP,2023-01-04,15,OU conditional mean,256,7841.333870875238
+extended,Structural VWAP,2023-01-05,1,Zero displacement,256,367.27422058681435
+extended,Structural VWAP,2023-01-05,1,Constant drift,256,367.302851537431
+extended,Structural VWAP,2023-01-05,1,OU conditional mean,256,367.24856274035125
+extended,Structural VWAP,2023-01-05,15,Zero displacement,256,7797.052299368191
+extended,Structural VWAP,2023-01-05,15,Constant drift,256,7826.178210843321
+extended,Structural VWAP,2023-01-05,15,OU conditional mean,256,7811.5013623524
+extended,Structural VWAP,2023-01-06,1,Zero displacement,256,264.66154275144044
+extended,Structural VWAP,2023-01-06,1,Constant drift,256,264.93548879012326
+extended,Structural VWAP,2023-01-06,1,OU conditional mean,256,265.03271130956847
+extended,Structural VWAP,2023-01-06,15,Zero displacement,256,3103.0362191894997
+extended,Structural VWAP,2023-01-06,15,Constant drift,256,3158.737000673812
+extended,Structural VWAP,2023-01-06,15,OU conditional mean,256,3179.7934787102618
+extended,Structural VWAP,2023-01-09,1,Zero displacement,256,290.83383260534924
+extended,Structural VWAP,2023-01-09,1,Constant drift,256,290.88084541510887
+extended,Structural VWAP,2023-01-09,1,OU conditional mean,256,290.87918250923633
+extended,Structural VWAP,2023-01-09,15,Zero displacement,256,5983.546110571642
+extended,Structural VWAP,2023-01-09,15,Constant drift,256,5979.07252830087
+extended,Structural VWAP,2023-01-09,15,OU conditional mean,256,5973.859230466124
+extended,Structural VWAP,2023-01-10,1,Zero displacement,256,286.7413398778624
+extended,Structural VWAP,2023-01-10,1,Constant drift,256,286.82026726545126
+extended,Structural VWAP,2023-01-10,1,OU conditional mean,256,286.80177097030304
+extended,Structural VWAP,2023-01-10,15,Zero displacement,256,2562.9817012652943
+extended,Structural VWAP,2023-01-10,15,Constant drift,256,2574.8816095383204
+extended,Structural VWAP,2023-01-10,15,OU conditional mean,256,2571.872294442499
+extended,Structural VWAP,2023-01-11,1,Zero displacement,256,285.6183405036909
+extended,Structural VWAP,2023-01-11,1,Constant drift,256,285.78738102582133
+extended,Structural VWAP,2023-01-11,1,OU conditional mean,256,285.82396589187715
+extended,Structural VWAP,2023-01-11,15,Zero displacement,256,3995.4914431151324
+extended,Structural VWAP,2023-01-11,15,Constant drift,256,4027.0831842990797
+extended,Structural VWAP,2023-01-11,15,OU conditional mean,256,4035.052973831859
+extended,Structural VWAP,2023-01-12,1,Zero displacement,256,274.8678910212394
+extended,Structural VWAP,2023-01-12,1,Constant drift,256,274.9474756871405
+extended,Structural VWAP,2023-01-12,1,OU conditional mean,256,274.93408637481457
+extended,Structural VWAP,2023-01-12,15,Zero displacement,256,4718.457939540956
+extended,Structural VWAP,2023-01-12,15,Constant drift,256,4743.221612438751
+extended,Structural VWAP,2023-01-12,15,OU conditional mean,256,4740.289501620801
+extended,Structural VWAP,2023-01-13,1,Zero displacement,256,287.9564821643212
+extended,Structural VWAP,2023-01-13,1,Constant drift,256,288.086928916476
+extended,Structural VWAP,2023-01-13,1,OU conditional mean,256,288.0938684532269
+extended,Structural VWAP,2023-01-13,15,Zero displacement,256,2571.564308862503
+extended,Structural VWAP,2023-01-13,15,Constant drift,256,2602.251191197147
+extended,Structural VWAP,2023-01-13,15,OU conditional mean,256,2608.004560612763
+extended,Structural VWAP,2023-01-17,1,Zero displacement,256,281.87525027100764
+extended,Structural VWAP,2023-01-17,1,Constant drift,256,281.901328302329
+extended,Structural VWAP,2023-01-17,1,OU conditional mean,256,281.87216822303736
+extended,Structural VWAP,2023-01-17,15,Zero displacement,256,4062.0491847367134
+extended,Structural VWAP,2023-01-17,15,Constant drift,256,4072.8703469563607
+extended,Structural VWAP,2023-01-17,15,OU conditional mean,256,4067.055542186151
+extended,Structural VWAP,2023-01-18,1,Zero displacement,256,275.1804770354102
+extended,Structural VWAP,2023-01-18,1,Constant drift,256,275.0623576548007
+extended,Structural VWAP,2023-01-18,1,OU conditional mean,256,275.0726016462963
+extended,Structural VWAP,2023-01-18,15,Zero displacement,256,4048.813059283299
+extended,Structural VWAP,2023-01-18,15,Constant drift,256,4023.8073283155954
+extended,Structural VWAP,2023-01-18,15,OU conditional mean,256,4029.2615517778495
+extended,Structural VWAP,2023-01-19,1,Zero displacement,256,287.4956187301381
+extended,Structural VWAP,2023-01-19,1,Constant drift,256,287.5610338672234
+extended,Structural VWAP,2023-01-19,1,OU conditional mean,256,287.5249880283455
+extended,Structural VWAP,2023-01-19,15,Zero displacement,256,3382.281564660988
+extended,Structural VWAP,2023-01-19,15,Constant drift,256,3391.544914760409
+extended,Structural VWAP,2023-01-19,15,OU conditional mean,256,3383.302935511171
+extended,Structural VWAP,2023-01-20,1,Zero displacement,256,300.01691693021763
+extended,Structural VWAP,2023-01-20,1,Constant drift,256,300.1605425893199
+extended,Structural VWAP,2023-01-20,1,OU conditional mean,256,300.19797026700024
+extended,Structural VWAP,2023-01-20,15,Zero displacement,256,3202.010698871212
+extended,Structural VWAP,2023-01-20,15,Constant drift,256,3240.6743280021346
+extended,Structural VWAP,2023-01-20,15,OU conditional mean,256,3252.7833355344096
+extended,Structural VWAP,2023-01-23,1,Zero displacement,256,276.2830978852632
+extended,Structural VWAP,2023-01-23,1,Constant drift,256,276.5336859608898
+extended,Structural VWAP,2023-01-23,1,OU conditional mean,256,276.78535924229504
+extended,Structural VWAP,2023-01-23,15,Zero displacement,256,5402.794172851125
+extended,Structural VWAP,2023-01-23,15,Constant drift,256,5451.883861570643
+extended,Structural VWAP,2023-01-23,15,OU conditional mean,256,5496.2099688516555
+extended,Structural VWAP,2023-02-17,1,Zero displacement,256,268.24754439001856
+extended,Structural VWAP,2023-02-17,1,Constant drift,256,268.2481887689485
+extended,Structural VWAP,2023-02-17,1,OU conditional mean,256,268.2478102808364
+extended,Structural VWAP,2023-02-17,15,Zero displacement,256,3898.293997967404
+extended,Structural VWAP,2023-02-17,15,Constant drift,256,3898.429183474759
+extended,Structural VWAP,2023-02-17,15,OU conditional mean,256,3898.2609300258728
+extended,Structural VWAP,2023-02-21,1,Zero displacement,256,280.2408712919312
+extended,Structural VWAP,2023-02-21,1,Constant drift,256,280.23786458400116
+extended,Structural VWAP,2023-02-21,1,OU conditional mean,256,280.23699984575165
+extended,Structural VWAP,2023-02-21,15,Zero displacement,256,2379.859573313889
+extended,Structural VWAP,2023-02-21,15,Constant drift,256,2378.9442857597633
+extended,Structural VWAP,2023-02-21,15,OU conditional mean,256,2379.3036678974277
+extended,Structural VWAP,2023-02-22,1,Zero displacement,256,284.8537907527309
+extended,Structural VWAP,2023-02-22,1,Constant drift,256,284.8618013577717
+extended,Structural VWAP,2023-02-22,1,OU conditional mean,256,284.86058340421107
+extended,Structural VWAP,2023-02-22,15,Zero displacement,256,4124.035665435593
+extended,Structural VWAP,2023-02-22,15,Constant drift,256,4124.973586800227
+extended,Structural VWAP,2023-02-22,15,OU conditional mean,256,4125.049695898092
+extended,Structural VWAP,2023-02-23,1,Zero displacement,256,283.0435249771766
+extended,Structural VWAP,2023-02-23,1,Constant drift,256,283.0388362470766
+extended,Structural VWAP,2023-02-23,1,OU conditional mean,256,283.04161758394116
+extended,Structural VWAP,2023-02-23,15,Zero displacement,256,4353.27098952294
+extended,Structural VWAP,2023-02-23,15,Constant drift,256,4352.592734930693
+extended,Structural VWAP,2023-02-23,15,OU conditional mean,256,4352.675788188093
+extended,Structural VWAP,2023-02-24,1,Zero displacement,256,274.38408944416847
+extended,Structural VWAP,2023-02-24,1,Constant drift,256,274.3856525349598
+extended,Structural VWAP,2023-02-24,1,OU conditional mean,256,274.3819487094336
+extended,Structural VWAP,2023-02-24,15,Zero displacement,256,2908.0121589610458
+extended,Structural VWAP,2023-02-24,15,Constant drift,256,2908.044948952879
+extended,Structural VWAP,2023-02-24,15,OU conditional mean,256,2907.517543499152
+extended,Structural VWAP,2023-02-27,1,Zero displacement,256,290.72097140659974
+extended,Structural VWAP,2023-02-27,1,Constant drift,256,290.71614158439394
+extended,Structural VWAP,2023-02-27,1,OU conditional mean,256,290.70866657837485
+extended,Structural VWAP,2023-02-27,15,Zero displacement,256,4665.839597894769
+extended,Structural VWAP,2023-02-27,15,Constant drift,256,4665.211116983168
+extended,Structural VWAP,2023-02-27,15,OU conditional mean,256,4663.121178601409
+extended,Structural VWAP,2023-02-28,1,Zero displacement,256,272.2210571025318
+extended,Structural VWAP,2023-02-28,1,Constant drift,256,272.2456913884955
+extended,Structural VWAP,2023-02-28,1,OU conditional mean,256,272.2546185253732
+extended,Structural VWAP,2023-02-28,15,Zero displacement,256,4734.693629781959
+extended,Structural VWAP,2023-02-28,15,Constant drift,256,4739.902404086666
+extended,Structural VWAP,2023-02-28,15,OU conditional mean,256,4741.8172635383935
+extended,Structural VWAP,2023-03-01,1,Zero displacement,256,284.52275109808727
+extended,Structural VWAP,2023-03-01,1,Constant drift,256,284.52081901416074
+extended,Structural VWAP,2023-03-01,1,OU conditional mean,256,284.5151040867184
+extended,Structural VWAP,2023-03-01,15,Zero displacement,256,8290.664152559546
+extended,Structural VWAP,2023-03-01,15,Constant drift,256,8290.27589085128
+extended,Structural VWAP,2023-03-01,15,OU conditional mean,256,8286.927338073407
+extended,Structural VWAP,2023-03-02,1,Zero displacement,256,339.4665601034952
+extended,Structural VWAP,2023-03-02,1,Constant drift,256,339.4789393470995
+extended,Structural VWAP,2023-03-02,1,OU conditional mean,256,339.4767089953605
+extended,Structural VWAP,2023-03-02,15,Zero displacement,256,3778.796887686808
+extended,Structural VWAP,2023-03-02,15,Constant drift,256,3781.5113034540846
+extended,Structural VWAP,2023-03-02,15,OU conditional mean,256,3782.392701405536
+extended,Structural VWAP,2023-03-03,1,Zero displacement,256,284.5243655260369
+extended,Structural VWAP,2023-03-03,1,Constant drift,256,284.5210461981772
+extended,Structural VWAP,2023-03-03,1,OU conditional mean,256,284.5422891643574
+extended,Structural VWAP,2023-03-03,15,Zero displacement,256,4268.141424780181
+extended,Structural VWAP,2023-03-03,15,Constant drift,256,4267.426355326139
+extended,Structural VWAP,2023-03-03,15,OU conditional mean,256,4271.611696802336
+extended,Structural VWAP,2023-03-06,1,Zero displacement,256,284.57725478013685
+extended,Structural VWAP,2023-03-06,1,Constant drift,256,284.57986362806173
+extended,Structural VWAP,2023-03-06,1,OU conditional mean,256,284.5817628547358
+extended,Structural VWAP,2023-03-06,15,Zero displacement,256,4614.381385435793
+extended,Structural VWAP,2023-03-06,15,Constant drift,256,4615.909056830565
+extended,Structural VWAP,2023-03-06,15,OU conditional mean,256,4615.956771946699
+extended,Structural VWAP,2023-03-07,1,Zero displacement,256,368.982836485054
+extended,Structural VWAP,2023-03-07,1,Constant drift,256,368.9989963101964
+extended,Structural VWAP,2023-03-07,1,OU conditional mean,256,368.99820327783385
+extended,Structural VWAP,2023-03-07,15,Zero displacement,256,12976.74397146003
+extended,Structural VWAP,2023-03-07,15,Constant drift,256,12983.044780604965
+extended,Structural VWAP,2023-03-07,15,OU conditional mean,256,12982.864069023753
+extended,Structural VWAP,2023-03-08,1,Zero displacement,256,314.5236461682891
+extended,Structural VWAP,2023-03-08,1,Constant drift,256,314.5295627607457
+extended,Structural VWAP,2023-03-08,1,OU conditional mean,256,314.52558286478427
+extended,Structural VWAP,2023-03-08,15,Zero displacement,256,4632.827162353309
+extended,Structural VWAP,2023-03-08,15,Constant drift,256,4633.610918546693
+extended,Structural VWAP,2023-03-08,15,OU conditional mean,256,4632.664829977597
+extended,Structural VWAP,2023-03-09,1,Zero displacement,256,306.3858069077374
+extended,Structural VWAP,2023-03-09,1,Constant drift,256,306.38284666799
+extended,Structural VWAP,2023-03-09,1,OU conditional mean,256,306.4025174050148
+extended,Structural VWAP,2023-03-09,15,Zero displacement,256,6936.060892306148
+extended,Structural VWAP,2023-03-09,15,Constant drift,256,6935.226521427677
+extended,Structural VWAP,2023-03-09,15,OU conditional mean,256,6939.497830443538
+extended,Structural VWAP,2023-03-16,1,Zero displacement,256,272.8923321066598
+extended,Structural VWAP,2023-03-16,1,Constant drift,256,272.939702054958
+extended,Structural VWAP,2023-03-16,1,OU conditional mean,256,272.94717239443037
+extended,Structural VWAP,2023-03-16,15,Zero displacement,256,6207.762451377495
+extended,Structural VWAP,2023-03-16,15,Constant drift,256,6218.428333485353
+extended,Structural VWAP,2023-03-16,15,OU conditional mean,256,6220.090400046288
+extended,Structural VWAP,2023-12-28,1,Zero displacement,256,317.5707377865319
+extended,Structural VWAP,2023-12-28,1,Constant drift,256,317.6857184958314
+extended,Structural VWAP,2023-12-28,1,OU conditional mean,256,317.6849347723425
+extended,Structural VWAP,2023-12-28,15,Zero displacement,256,2537.4764047676254
+extended,Structural VWAP,2023-12-28,15,Constant drift,256,2554.398689879708
+extended,Structural VWAP,2023-12-28,15,OU conditional mean,256,2554.3220672080874
+extended,Structural VWAP,2023-12-29,1,Zero displacement,256,294.0173910945754
+extended,Structural VWAP,2023-12-29,1,Constant drift,256,294.1641122273757
+extended,Structural VWAP,2023-12-29,1,OU conditional mean,256,294.1650483195714
+extended,Structural VWAP,2023-12-29,15,Zero displacement,256,8282.838338416688
+extended,Structural VWAP,2023-12-29,15,Constant drift,256,8318.382368464832
+extended,Structural VWAP,2023-12-29,15,OU conditional mean,256,8318.497690725348
+extended,Structural VWAP,2024-01-02,1,Zero displacement,256,282.17091323850923
+extended,Structural VWAP,2024-01-02,1,Constant drift,256,282.2998189818262
+extended,Structural VWAP,2024-01-02,1,OU conditional mean,256,282.29842910319087
+extended,Structural VWAP,2024-01-02,15,Zero displacement,256,6231.872363685627
+extended,Structural VWAP,2024-01-02,15,Constant drift,256,6263.520239578577
+extended,Structural VWAP,2024-01-02,15,OU conditional mean,256,6263.089275236394
+extended,Structural VWAP,2024-01-03,1,Zero displacement,256,273.55384383834047
+extended,Structural VWAP,2024-01-03,1,Constant drift,256,273.5521943813914
+extended,Structural VWAP,2024-01-03,1,OU conditional mean,256,273.5478571159012
+extended,Structural VWAP,2024-01-03,15,Zero displacement,256,2923.6409131443183
+extended,Structural VWAP,2024-01-03,15,Constant drift,256,2925.629014259017
+extended,Structural VWAP,2024-01-03,15,OU conditional mean,256,2924.994328132026
+extended,Structural VWAP,2024-01-04,1,Zero displacement,256,269.5200852687714
+extended,Structural VWAP,2024-01-04,1,Constant drift,256,269.4852811781366
+extended,Structural VWAP,2024-01-04,1,OU conditional mean,256,269.4776047525673
+extended,Structural VWAP,2024-01-04,15,Zero displacement,256,2893.221505203577
+extended,Structural VWAP,2024-01-04,15,Constant drift,256,2888.8497879111023
+extended,Structural VWAP,2024-01-04,15,OU conditional mean,256,2887.8951681107606
+extended,Structural VWAP,2024-01-05,1,Zero displacement,256,296.4234484921116
+extended,Structural VWAP,2024-01-05,1,Constant drift,256,296.4286686563245
+extended,Structural VWAP,2024-01-05,1,OU conditional mean,256,296.42107999836065
+extended,Structural VWAP,2024-01-05,15,Zero displacement,256,5603.092693822843
+extended,Structural VWAP,2024-01-05,15,Constant drift,256,5598.622231367912
+extended,Structural VWAP,2024-01-05,15,OU conditional mean,256,5596.882402674545
+extended,Structural VWAP,2024-01-08,1,Zero displacement,256,275.9558926284128
+extended,Structural VWAP,2024-01-08,1,Constant drift,256,275.5910085661274
+extended,Structural VWAP,2024-01-08,1,OU conditional mean,256,275.6392682505348
+extended,Structural VWAP,2024-01-08,15,Zero displacement,256,3741.5333440397017
+extended,Structural VWAP,2024-01-08,15,Constant drift,256,3669.7673440597164
+extended,Structural VWAP,2024-01-08,15,OU conditional mean,256,3680.645607915026
+extended,Structural VWAP,2024-01-09,1,Zero displacement,256,301.0937033659474
+extended,Structural VWAP,2024-01-09,1,Constant drift,256,300.85990238409016
+extended,Structural VWAP,2024-01-09,1,OU conditional mean,256,300.86196109818275
+extended,Structural VWAP,2024-01-09,15,Zero displacement,256,5303.825985008205
+extended,Structural VWAP,2024-01-09,15,Constant drift,256,5240.830468753904
+extended,Structural VWAP,2024-01-09,15,OU conditional mean,256,5241.49065097273
+extended,Structural VWAP,2024-01-17,1,Zero displacement,256,269.79147236319903
+extended,Structural VWAP,2024-01-17,1,Constant drift,256,269.87460370243457
+extended,Structural VWAP,2024-01-17,1,OU conditional mean,256,269.874206402305
+extended,Structural VWAP,2024-01-17,15,Zero displacement,256,4136.0205001847835
+extended,Structural VWAP,2024-01-17,15,Constant drift,256,4146.700134284918
+extended,Structural VWAP,2024-01-17,15,OU conditional mean,256,4145.873774512232
+extended,Structural VWAP,2024-01-18,1,Zero displacement,256,286.86183880561066
+extended,Structural VWAP,2024-01-18,1,Constant drift,256,286.902162012994
+extended,Structural VWAP,2024-01-18,1,OU conditional mean,256,286.8976440259164
+extended,Structural VWAP,2024-01-18,15,Zero displacement,256,5668.910651013347
+extended,Structural VWAP,2024-01-18,15,Constant drift,256,5691.108224008643
+extended,Structural VWAP,2024-01-18,15,OU conditional mean,256,5689.76211411892
+extended,Structural VWAP,2024-01-19,1,Zero displacement,256,259.7427435425594
+extended,Structural VWAP,2024-01-19,1,Constant drift,256,259.38220271774884
+extended,Structural VWAP,2024-01-19,1,OU conditional mean,256,259.41248407722804
+extended,Structural VWAP,2024-01-19,15,Zero displacement,256,3701.7032184845484
+extended,Structural VWAP,2024-01-19,15,Constant drift,256,3625.5368388711095
+extended,Structural VWAP,2024-01-19,15,OU conditional mean,256,3631.6319221193653
+extended,Structural VWAP,2024-01-26,1,Zero displacement,256,271.02346906541425
+extended,Structural VWAP,2024-01-26,1,Constant drift,256,271.09231843844515
+extended,Structural VWAP,2024-01-26,1,OU conditional mean,256,271.0920239506993
+extended,Structural VWAP,2024-01-26,15,Zero displacement,256,5508.230047693105
+extended,Structural VWAP,2024-01-26,15,Constant drift,256,5528.8590720975435
+extended,Structural VWAP,2024-01-26,15,OU conditional mean,256,5528.750260342376
+extended,Structural VWAP,2024-01-29,1,Zero displacement,256,272.76028463880624
+extended,Structural VWAP,2024-01-29,1,Constant drift,256,272.65589176944957
+extended,Structural VWAP,2024-01-29,1,OU conditional mean,256,272.6552480768943
+extended,Structural VWAP,2024-01-29,15,Zero displacement,256,1948.1774182622962
+extended,Structural VWAP,2024-01-29,15,Constant drift,256,1930.3576678676977
+extended,Structural VWAP,2024-01-29,15,OU conditional mean,256,1930.351469360915
+extended,Structural VWAP,2024-01-30,1,Zero displacement,256,318.17634607901783
+extended,Structural VWAP,2024-01-30,1,Constant drift,256,318.4544246695077
+extended,Structural VWAP,2024-01-30,1,OU conditional mean,256,318.4569222735551
+extended,Structural VWAP,2024-01-30,15,Zero displacement,256,5057.557733873237
+extended,Structural VWAP,2024-01-30,15,Constant drift,256,5120.089876644688
+extended,Structural VWAP,2024-01-30,15,OU conditional mean,256,5120.719893668475
+extended,Structural VWAP,2024-01-31,1,Zero displacement,256,271.01437494874085
+extended,Structural VWAP,2024-01-31,1,Constant drift,256,270.9881091840583
+extended,Structural VWAP,2024-01-31,1,OU conditional mean,256,270.98798251459476
+extended,Structural VWAP,2024-01-31,15,Zero displacement,256,3612.8383670825947
+extended,Structural VWAP,2024-01-31,15,Constant drift,256,3603.6422405915278
+extended,Structural VWAP,2024-01-31,15,OU conditional mean,256,3603.609698230635
+extended,Structural VWAP,2024-02-01,1,Zero displacement,256,288.61967808052225
+extended,Structural VWAP,2024-02-01,1,Constant drift,256,288.56914314294175
+extended,Structural VWAP,2024-02-01,1,OU conditional mean,256,288.5681880538075
+extended,Structural VWAP,2024-02-01,15,Zero displacement,256,8237.154301755376
+extended,Structural VWAP,2024-02-01,15,Constant drift,256,8213.337887864172
+extended,Structural VWAP,2024-02-01,15,OU conditional mean,256,8212.976364332104
+extended,Structural VWAP,2024-02-02,1,Zero displacement,256,290.9281485298783
+extended,Structural VWAP,2024-02-02,1,Constant drift,256,290.69991751203827
+extended,Structural VWAP,2024-02-02,1,OU conditional mean,256,290.70461282507
+extended,Structural VWAP,2024-02-02,15,Zero displacement,256,5682.738732470339
+extended,Structural VWAP,2024-02-02,15,Constant drift,256,5644.806464337302
+extended,Structural VWAP,2024-02-02,15,OU conditional mean,256,5644.83647749777
+extended,Structural VWAP,2024-02-06,1,Zero displacement,256,292.8571596242428
+extended,Structural VWAP,2024-02-06,1,Constant drift,256,293.00603690094977
+extended,Structural VWAP,2024-02-06,1,OU conditional mean,256,293.00603375027055
+extended,Structural VWAP,2024-02-06,15,Zero displacement,256,3137.0863465859766
+extended,Structural VWAP,2024-02-06,15,Constant drift,256,3165.568341309851
+extended,Structural VWAP,2024-02-06,15,OU conditional mean,256,3165.5695650192606
+extended,Structural VWAP,2024-02-07,1,Zero displacement,256,299.9223224273623
+extended,Structural VWAP,2024-02-07,1,Constant drift,256,299.8608168709746
+extended,Structural VWAP,2024-02-07,1,OU conditional mean,256,299.86064454119844
+extended,Structural VWAP,2024-02-07,15,Zero displacement,256,3676.5681475842975
+extended,Structural VWAP,2024-02-07,15,Constant drift,256,3659.8399334283554
+extended,Structural VWAP,2024-02-07,15,OU conditional mean,256,3659.802773322306
+extended,Structural VWAP,2024-02-08,1,Zero displacement,256,295.9549622587917
+extended,Structural VWAP,2024-02-08,1,Constant drift,256,295.8991602448599
+extended,Structural VWAP,2024-02-08,1,OU conditional mean,256,295.89626200348926
+extended,Structural VWAP,2024-02-08,15,Zero displacement,256,2993.7234664876155
+extended,Structural VWAP,2024-02-08,15,Constant drift,256,2989.575797407817
+extended,Structural VWAP,2024-02-08,15,OU conditional mean,256,2989.030660569489
+extended,Structural VWAP,2024-02-09,1,Zero displacement,256,272.02736815989255
+extended,Structural VWAP,2024-02-09,1,Constant drift,256,271.7301358365065
+extended,Structural VWAP,2024-02-09,1,OU conditional mean,256,271.741631174537
+extended,Structural VWAP,2024-02-09,15,Zero displacement,256,3738.6454526946177
+extended,Structural VWAP,2024-02-09,15,Constant drift,256,3667.1731852296666
+extended,Structural VWAP,2024-02-09,15,OU conditional mean,256,3669.6076055217454
+extended,Structural VWAP,2024-02-12,1,Zero displacement,256,309.17227685520606
+extended,Structural VWAP,2024-02-12,1,Constant drift,256,309.1820827356733
+extended,Structural VWAP,2024-02-12,1,OU conditional mean,256,309.1821046833001
+extended,Structural VWAP,2024-02-12,15,Zero displacement,256,11326.85238157121
+extended,Structural VWAP,2024-02-12,15,Constant drift,256,11333.962406531593
+extended,Structural VWAP,2024-02-12,15,OU conditional mean,256,11333.930351652034
+extended,Structural VWAP,2024-02-14,1,Zero displacement,256,290.76930961442565
+extended,Structural VWAP,2024-02-14,1,Constant drift,256,290.75445077668337
+extended,Structural VWAP,2024-02-14,1,OU conditional mean,256,290.7527948812192
+extended,Structural VWAP,2024-02-14,15,Zero displacement,256,5264.625861641776
+extended,Structural VWAP,2024-02-14,15,Constant drift,256,5258.929529808106
+extended,Structural VWAP,2024-02-14,15,OU conditional mean,256,5258.421657235792
+extended,Structural VWAP,2024-02-15,1,Zero displacement,256,271.6040769295336
+extended,Structural VWAP,2024-02-15,1,Constant drift,256,271.55040443350737
+extended,Structural VWAP,2024-02-15,1,OU conditional mean,256,271.54855907059647
+extended,Structural VWAP,2024-02-15,15,Zero displacement,256,4164.711763852306
+extended,Structural VWAP,2024-02-15,15,Constant drift,256,4143.561119659696
+extended,Structural VWAP,2024-02-15,15,OU conditional mean,256,4143.155997534425
+extended,Structural VWAP,2024-02-16,1,Zero displacement,256,273.89840008840434
+extended,Structural VWAP,2024-02-16,1,Constant drift,256,273.8903396265402
+extended,Structural VWAP,2024-02-16,1,OU conditional mean,256,273.8903861875042
+extended,Structural VWAP,2024-02-16,15,Zero displacement,256,5731.26326233333
+extended,Structural VWAP,2024-02-16,15,Constant drift,256,5739.573669418407
+extended,Structural VWAP,2024-02-16,15,OU conditional mean,256,5738.938443729363
+extended,Structural VWAP,2024-02-20,1,Zero displacement,256,298.6105230494191
+extended,Structural VWAP,2024-02-20,1,Constant drift,256,298.7505838349449
+extended,Structural VWAP,2024-02-20,1,OU conditional mean,256,298.7520002279691
+extended,Structural VWAP,2024-02-20,15,Zero displacement,256,5126.761580917024
+extended,Structural VWAP,2024-02-20,15,Constant drift,256,5160.723816509902
+extended,Structural VWAP,2024-02-20,15,OU conditional mean,256,5160.578382411649
+extended,Structural VWAP,2024-02-21,1,Zero displacement,256,308.88849519969244
+extended,Structural VWAP,2024-02-21,1,Constant drift,256,308.97077298411705
+extended,Structural VWAP,2024-02-21,1,OU conditional mean,256,308.96611016375226
+extended,Structural VWAP,2024-02-21,15,Zero displacement,256,5298.828442836954
+extended,Structural VWAP,2024-02-21,15,Constant drift,256,5317.901202904315
+extended,Structural VWAP,2024-02-21,15,OU conditional mean,256,5316.854678453493
+extended,Structural VWAP,2024-02-22,1,Zero displacement,256,275.35361784419223
+extended,Structural VWAP,2024-02-22,1,Constant drift,256,275.05829552988394
+extended,Structural VWAP,2024-02-22,1,OU conditional mean,256,275.07971429063076
+extended,Structural VWAP,2024-02-22,15,Zero displacement,256,4443.8168031123105
+extended,Structural VWAP,2024-02-22,15,Constant drift,256,4380.005921627515
+extended,Structural VWAP,2024-02-22,15,OU conditional mean,256,4383.891261491838
+extended,Structural VWAP,2024-02-26,1,Zero displacement,256,296.09082488125233
+extended,Structural VWAP,2024-02-26,1,Constant drift,256,296.14176935371484
+extended,Structural VWAP,2024-02-26,1,OU conditional mean,256,296.14135958763313
+extended,Structural VWAP,2024-02-26,15,Zero displacement,256,2895.6812400379026
+extended,Structural VWAP,2024-02-26,15,Constant drift,256,2907.807507094052
+extended,Structural VWAP,2024-02-26,15,OU conditional mean,256,2907.7349599077534
+extended,Structural VWAP,2024-02-27,1,Zero displacement,256,298.50752830117847
+extended,Structural VWAP,2024-02-27,1,Constant drift,256,298.6537027721237
+extended,Structural VWAP,2024-02-27,1,OU conditional mean,256,298.65301831674276
+extended,Structural VWAP,2024-02-27,15,Zero displacement,256,3262.166616025751
+extended,Structural VWAP,2024-02-27,15,Constant drift,256,3281.444002051909
+extended,Structural VWAP,2024-02-27,15,OU conditional mean,256,3281.15169109169
+extended,Structural VWAP,2024-02-28,1,Zero displacement,256,275.79464709098414
+extended,Structural VWAP,2024-02-28,1,Constant drift,256,275.7392054154907
+extended,Structural VWAP,2024-02-28,1,OU conditional mean,256,275.73632561336603
+extended,Structural VWAP,2024-02-28,15,Zero displacement,256,4622.342314967246
+extended,Structural VWAP,2024-02-28,15,Constant drift,256,4616.052217859906
+extended,Structural VWAP,2024-02-28,15,OU conditional mean,256,4615.122885768945
+extended,Structural VWAP,2024-02-29,1,Zero displacement,256,303.1133965406087
+extended,Structural VWAP,2024-02-29,1,Constant drift,256,303.1256604775111
+extended,Structural VWAP,2024-02-29,1,OU conditional mean,256,303.1236912363337
+extended,Structural VWAP,2024-02-29,15,Zero displacement,256,5312.879829244999
+extended,Structural VWAP,2024-02-29,15,Constant drift,256,5324.736650675331
+extended,Structural VWAP,2024-02-29,15,OU conditional mean,256,5324.380244176671
+extended,Structural VWAP,2024-03-01,1,Zero displacement,256,277.84353511427406
+extended,Structural VWAP,2024-03-01,1,Constant drift,256,277.3500212688033
+extended,Structural VWAP,2024-03-01,1,OU conditional mean,256,277.3973283472861
+extended,Structural VWAP,2024-03-01,15,Zero displacement,256,4930.355097319194
+extended,Structural VWAP,2024-03-01,15,Constant drift,256,4822.477912202027
+extended,Structural VWAP,2024-03-01,15,OU conditional mean,256,4833.4889611229655

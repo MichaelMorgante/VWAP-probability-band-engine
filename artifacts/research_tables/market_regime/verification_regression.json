@@ -1,0 +1,25 @@
+{
+  "reference_commit": "adc1c008d99557a25fafc5482224b5bc2dc1cc66",
+  "execution": "fresh local pytest subprocess",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "exit_code": 0,
+  "collected": 348,
+  "passed": 347,
+  "skipped": 1,
+  "failures": 0,
+  "errors": 0,
+  "historical_mt5_named_tests": [
+    {
+      "test": "tests.test_research_mt5_integration.TestResearchMT5Integration::test_historical_samples",
+      "status": "skipped",
+      "reason": "Real MT5 integration tests are disabled."
+    }
+  ],
+  "skipped_tests": [
+    {
+      "test": "tests.test_research_mt5_integration.TestResearchMT5Integration::test_historical_samples",
+      "reason": "Real MT5 integration tests are disabled."
+    }
+  ]
+}

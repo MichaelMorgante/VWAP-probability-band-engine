@@ -1,0 +1,41 @@
+horizon,contrast,metric,1,5,10
+1,Afternoon - Morning,exceedance_90,Inconclusive,Inconclusive,Excludes zero
+1,Afternoon - Morning,exceedance_99,Inconclusive,Inconclusive,Inconclusive
+1,Afternoon - Morning,imbalance_90,Inconclusive,Inconclusive,Inconclusive
+1,Afternoon - Morning,mean,Inconclusive,Inconclusive,Inconclusive
+1,Afternoon - Morning,second_moment,Inconclusive,Inconclusive,Inconclusive
+1,High - Low volatility,exceedance_90,Excludes zero,Excludes zero,Excludes zero
+1,High - Low volatility,exceedance_99,Excludes zero,Excludes zero,Excludes zero
+1,High - Low volatility,imbalance_90,Inconclusive,Inconclusive,Inconclusive
+1,High - Low volatility,mean,Inconclusive,Inconclusive,Inconclusive
+1,High - Low volatility,second_moment,Excludes zero,Excludes zero,Excludes zero
+1,Pooled - Gaussian reference,exceedance_90,Excludes zero,Excludes zero,Excludes zero
+1,Pooled - Gaussian reference,exceedance_99,Excludes zero,Excludes zero,Excludes zero
+1,Pooled - Gaussian reference,imbalance_90,Excludes zero,Excludes zero,Excludes zero
+1,Pooled - Gaussian reference,mean,Inconclusive,Inconclusive,Inconclusive
+1,Pooled - Gaussian reference,second_moment,Inconclusive,Inconclusive,Inconclusive
+1,Second half - First half,exceedance_90,Inconclusive,Inconclusive,Inconclusive
+1,Second half - First half,exceedance_99,Inconclusive,Inconclusive,Inconclusive
+1,Second half - First half,imbalance_90,Inconclusive,Inconclusive,Inconclusive
+1,Second half - First half,mean,Inconclusive,Inconclusive,Inconclusive
+1,Second half - First half,second_moment,Inconclusive,Inconclusive,Inconclusive
+15,Afternoon - Morning,exceedance_90,Inconclusive,Inconclusive,Inconclusive
+15,Afternoon - Morning,exceedance_99,Inconclusive,Inconclusive,Inconclusive
+15,Afternoon - Morning,imbalance_90,Inconclusive,Inconclusive,Inconclusive
+15,Afternoon - Morning,mean,Inconclusive,Inconclusive,Inconclusive
+15,Afternoon - Morning,second_moment,Inconclusive,Inconclusive,Inconclusive
+15,High - Low volatility,exceedance_90,Inconclusive,Inconclusive,Inconclusive
+15,High - Low volatility,exceedance_99,Inconclusive,Inconclusive,Inconclusive
+15,High - Low volatility,imbalance_90,Inconclusive,Inconclusive,Inconclusive
+15,High - Low volatility,mean,Inconclusive,Inconclusive,Inconclusive
+15,High - Low volatility,second_moment,Inconclusive,Inconclusive,Inconclusive
+15,Pooled - Gaussian reference,exceedance_90,Excludes zero,Excludes zero,Excludes zero
+15,Pooled - Gaussian reference,exceedance_99,Excludes zero,Excludes zero,Excludes zero
+15,Pooled - Gaussian reference,imbalance_90,Excludes zero,Excludes zero,Excludes zero
+15,Pooled - Gaussian reference,mean,Inconclusive,Inconclusive,Inconclusive
+15,Pooled - Gaussian reference,second_moment,Inconclusive,Inconclusive,Inconclusive
+15,Second half - First half,exceedance_90,Inconclusive,Inconclusive,Inconclusive
+15,Second half - First half,exceedance_99,Inconclusive,Inconclusive,Inconclusive
+15,Second half - First half,imbalance_90,Inconclusive,Inconclusive,Inconclusive
+15,Second half - First half,mean,Inconclusive,Inconclusive,Inconclusive
+15,Second half - First half,second_moment,Inconclusive,Inconclusive,Inconclusive

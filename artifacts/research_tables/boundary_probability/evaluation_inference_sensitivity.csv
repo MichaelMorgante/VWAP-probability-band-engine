@@ -1,0 +1,25 @@
+family,estimation_track,candidate,reference,block_length,Improvement,Deterioration,Inconclusive
+Prospective reach Brier score,canonical,Conditional,Empirical,1,1,0,5
+Prospective reach Brier score,canonical,Conditional,Empirical,5,1,0,5
+Prospective reach Brier score,canonical,Conditional,Empirical,10,1,0,5
+Prospective reach Brier score,canonical,Empirical,Brownian,1,3,0,3
+Prospective reach Brier score,canonical,Empirical,Brownian,5,3,0,3
+Prospective reach Brier score,canonical,Empirical,Brownian,10,3,0,3
+Prospective reach Brier score,extended,Conditional,Empirical,1,2,0,4
+Prospective reach Brier score,extended,Conditional,Empirical,5,1,0,5
+Prospective reach Brier score,extended,Conditional,Empirical,10,1,0,5
+Prospective reach Brier score,extended,Empirical,Brownian,1,3,0,3
+Prospective reach Brier score,extended,Empirical,Brownian,5,3,0,3
+Prospective reach Brier score,extended,Empirical,Brownian,10,3,0,3
+Terminal multiclass Brier score,canonical,Student t,Categorical,1,4,0,2
+Terminal multiclass Brier score,canonical,Student t,Categorical,5,4,0,2
+Terminal multiclass Brier score,canonical,Student t,Categorical,10,4,0,2
+Terminal multiclass Brier score,extended,Student t,Categorical,1,4,0,2
+Terminal multiclass Brier score,extended,Student t,Categorical,5,4,0,2
+Terminal multiclass Brier score,extended,Student t,Categorical,10,4,0,2
+Terminal ranked probability score,canonical,Student t,Categorical,1,4,0,2
+Terminal ranked probability score,canonical,Student t,Categorical,5,4,0,2
+Terminal ranked probability score,canonical,Student t,Categorical,10,4,0,2
+Terminal ranked probability score,extended,Student t,Categorical,1,4,0,2
+Terminal ranked probability score,extended,Student t,Categorical,5,4,0,2
+Terminal ranked probability score,extended,Student t,Categorical,10,4,0,2

@@ -1,0 +1,559 @@
+{
+    "research_study": "Dynamic conditional innovation distributions",
+    "instrument": "US100.cash",
+    "timeframe": "M1",
+    "broker_server": "FTMO-Server",
+    "development_sha256": "95618e3e598378ee47d4e214f3f5dfdab1c8e3923452757575edc9abef7b1f86",
+    "development_year": 2025,
+    "validation_provenance": {
+        "freeze_commit": "d053b357cb2b9dbc708790ebcad29ab3f038927d",
+        "specification_sha256": "23b448a2dfbb23f374952764d5f766da3dd6b7f2fba41d6690c15c99b6296eb4",
+        "raw_dataset_id": "sha256:e4bfa630cdd7dd70e0d993dfee8169fe9690ccf6324f6e29663142b250b7c481",
+        "raw_sha256": "e4bfa630cdd7dd70e0d993dfee8169fe9690ccf6324f6e29663142b250b7c481",
+        "clock_source_sha256": "6b6ff9aee9cca4e043ffa5a6a36d694d8ba12386b7b1fc97454a78e0aff6d444",
+        "raw_rows": 173345,
+        "corrected_rows": 173345,
+        "complete_sessions": 123,
+        "excluded_weekdays": 6,
+        "first_corrected_timestamp": "2026-01-01T23:05:00+00:00",
+        "last_corrected_timestamp": "2026-06-30T20:49:00+00:00",
+        "validation_previously_examined": true,
+        "holdout_accessed": false
+    },
+    "validation_previously_examined": true,
+    "protected_holdout_accessed": false,
+    "forecast_horizons_minutes": [
+        1,
+        15
+    ],
+    "frozen_specification_commit": "d053b357cb2b9dbc708790ebcad29ab3f038927d",
+    "canonical_specification_sha256": "23b448a2dfbb23f374952764d5f766da3dd6b7f2fba41d6690c15c99b6296eb4",
+    "mathematical_source_blobs": {
+        "src/adaptive_distribution.py": "b5958032a864d979e4d0a30e53202db605ddd002",
+        "src/dynamic_distribution.py": "1e948b728d328b608bef60356f287559056b5b10",
+        "src/research_config.py": "fbedbd1cb4ad8b16433a75cbdb82f1204bc832ec",
+        "src/research_metrics.py": "bb7edf4ba9f39b056c0c1664693e68822d74ce87",
+        "src/research_runner.py": "3d9bc618e2cc98d5d8845107b763c25035106af8",
+        "src/research_sessions.py": "d4f055d657a50cbbea7d1ce0fb5194b77007438f"
+    },
+    "recommendation": {
+        "one_minute": "C",
+        "fifteen_minute": "C-SC",
+        "status": "provisional_research_preference",
+        "conditional_calibration_restrictions": true,
+        "fully_calibrated_probability_labels_certified": false,
+        "production_promotion_authorised": false
+    },
+    "software": {
+        "python": "3.11.9",
+        "numpy": "2.4.3",
+        "pandas": "3.1.1",
+        "scipy": "1.17.1",
+        "matplotlib": "3.11.2"
+    },
+    "forecast_counts": [
+        {
+            "horizon": 1,
+            "models": 11,
+            "sessions": 123,
+            "observations_per_model": 33210,
+            "total_forecasts": 365310,
+            "causality_verified": true,
+            "matched_origins_verified": true,
+            "reference_reproduced": true,
+            "protected_holdout_accessed": false
+        },
+        {
+            "horizon": 15,
+            "models": 11,
+            "sessions": 123,
+            "observations_per_model": 31488,
+            "total_forecasts": 346368,
+            "causality_verified": true,
+            "matched_origins_verified": true,
+            "reference_reproduced": true,
+            "protected_holdout_accessed": false
+        }
+    ],
+    "research_evaluation_runtime_seconds": 158.51164199999766,
+    "figure_count": 16,
+    "table_count": 63,
+    "figures": [
+        {
+            "filename": "innovation_quantile_diagnostics.png",
+            "dpi": 300,
+            "bytes": 282377,
+            "sha256": "d29ee9f10669830edcbe73e5574e7c32829cd73fa5fbdbd3936d044e4c6646b8"
+        },
+        {
+            "filename": "temporal_innovation_stability.png",
+            "dpi": 300,
+            "bytes": 917281,
+            "sha256": "ed61cc6d3d2d4df7a3d8fe9febfe8232bf63dc2fa22de1b2c7512fe17d990e44"
+        },
+        {
+            "filename": "innovation_serial_dependence.png",
+            "dpi": 300,
+            "bytes": 302440,
+            "sha256": "717afa74a53761eb1b225aa7befd0a7c058285db3e1a272e610452a961fc4b87"
+        },
+        {
+            "filename": "adaptive_shape_parameters.png",
+            "dpi": 300,
+            "bytes": 541179,
+            "sha256": "bf25d0c27773e6f8c05c31e90861df7084f9363ea5a8bd8e201feca516698cf1"
+        },
+        {
+            "filename": "adaptive_scale_parameters.png",
+            "dpi": 300,
+            "bytes": 609460,
+            "sha256": "1baba87a0f2f7163ed9cfaa9ea4bb713e24f6969a9621ee89dce833355d04b89"
+        },
+        {
+            "filename": "conditional_dispersion_calibration.png",
+            "dpi": 300,
+            "bytes": 158328,
+            "sha256": "fba59d8ab9f001423274efc18628727bb1f8297d989c9323ae9a177d79d5e01f"
+        },
+        {
+            "filename": "adaptive_parameter_comparisons.png",
+            "dpi": 300,
+            "bytes": 152734,
+            "sha256": "464c7c916c5db8479c89565d946d6aefdd1812bd5e77696a00680effdbd061b5"
+        },
+        {
+            "filename": "asymmetric_innovation_parameters.png",
+            "dpi": 300,
+            "bytes": 458861,
+            "sha256": "60f2db8cb7c9a5d114743fbbe4bb96a7073640dd734154de22364ca2e546e8c1"
+        },
+        {
+            "filename": "predictive_mixture_geometry.png",
+            "dpi": 300,
+            "bytes": 443937,
+            "sha256": "fc9a8dbb3730f79db6072ec2fee8f1656aba8346146b44bc63021816dfaa1d7e"
+        },
+        {
+            "filename": "distribution_family_comparisons.png",
+            "dpi": 300,
+            "bytes": 136838,
+            "sha256": "7e053e9c05ccaaef4c63562d2139131a616d1db6bbc35718c52cecbda78ec204"
+        },
+        {
+            "filename": "dynamic_distribution_weights.png",
+            "dpi": 300,
+            "bytes": 452412,
+            "sha256": "e5bba9c90eb8ed662e1151f5dc7d126b035aca7be751c8de756742c3367c39d8"
+        },
+        {
+            "filename": "dynamic_predictive_comparisons.png",
+            "dpi": 300,
+            "bytes": 245940,
+            "sha256": "c80d9812bf4ee2a1af3c9f7149946bed92397526521e712f1bfc6c61333e1f23"
+        },
+        {
+            "filename": "dynamic_cumulative_performance.png",
+            "dpi": 300,
+            "bytes": 543571,
+            "sha256": "319efc7cc8eb25dbd141a729f0ddf8840d456e761765dc083242106e3f8fc9cd"
+        },
+        {
+            "filename": "chronological_validation.png",
+            "dpi": 300,
+            "bytes": 293584,
+            "sha256": "fd6b03cc671af69bb33ecaf3e71c09ecbb49b5dfdbdb9e7b345a35a0ca3a5f61"
+        },
+        {
+            "filename": "validation_probability_calibration.png",
+            "dpi": 300,
+            "bytes": 535348,
+            "sha256": "b92aaf98ee8927a943124cb7299153d01892c3b21536e8210edc03a1639d9515"
+        },
+        {
+            "filename": "validation_predictive_stability.png",
+            "dpi": 300,
+            "bytes": 711415,
+            "sha256": "6019fe3e7479038d2538acc489fd5df8b5eb6439633773199f2353c5c3fbe1e5"
+        }
+    ],
+    "tables": [
+        {
+            "filename": "development_session_coverage.csv",
+            "rows": 312,
+            "columns": 10,
+            "sha256": "c3719e6514783bd604bb8a05e42a345dafa9f48276c9c06a8bcfde396dd22d28"
+        },
+        {
+            "filename": "seasonal_estimation_provenance.csv",
+            "rows": 226,
+            "columns": 3,
+            "sha256": "2cf053faf1b9a4c7c7605b76773c6dabced2d2213c480fc99b6273cc6488843f"
+        },
+        {
+            "filename": "innovation_scale_provenance.csv",
+            "rows": 372,
+            "columns": 6,
+            "sha256": "ec1eb41983310bb7453e5f1764b633d23a2a1af183f0c2276aac7dffec484d60"
+        },
+        {
+            "filename": "innovation_readiness.csv",
+            "rows": 492,
+            "columns": 7,
+            "sha256": "f812ddee074fafd10a774a57936e331456731c9367a1ee1edcc71261a0b6ddab"
+        },
+        {
+            "filename": "innovation_reconstruction_summary.csv",
+            "rows": 2,
+            "columns": 9,
+            "sha256": "02dadcf4f67c53d6495a882badefcdd60d5894eeb1171fe66a886ab87899baf7"
+        },
+        {
+            "filename": "marginal_innovation_diagnostics.csv",
+            "rows": 4,
+            "columns": 39,
+            "sha256": "155de98c1357347d8d8d00a2a48354b2ca5e8d0941e9f0b76c60f0d999c282f5"
+        },
+        {
+            "filename": "conditional_innovation_diagnostics.csv",
+            "rows": 15,
+            "columns": 40,
+            "sha256": "609d677cd41cd86c41e63d24b2040209b2f4a304dbd1d3e1fd4e7e7f7123eafa"
+        },
+        {
+            "filename": "monthly_innovation_diagnostics.csv",
+            "rows": 18,
+            "columns": 39,
+            "sha256": "59ec49799d86782490bb1fad548e646160bd3a9ddfa79e9c97c8a1f6b1b7d377"
+        },
+        {
+            "filename": "rolling_innovation_diagnostics.csv",
+            "rows": 334,
+            "columns": 40,
+            "sha256": "174e558330441e808a8b652085878a93318d47b62af72fe437be3aaa8e80ded9"
+        },
+        {
+            "filename": "rolling_innovation_stability.csv",
+            "rows": 2,
+            "columns": 8,
+            "sha256": "ca0b8e7daa09778ae74d078748a16be8b3466bde37b65883f9d40673005dd795"
+        },
+        {
+            "filename": "innovation_serial_dependence.csv",
+            "rows": 42,
+            "columns": 6,
+            "sha256": "3f3f154de01d22fddb63271228d0f1615fca10dcf4b3a6d25590a4c58e9f9758"
+        },
+        {
+            "filename": "nonoverlapping_innovation_diagnostics.csv",
+            "rows": 16,
+            "columns": 43,
+            "sha256": "22a26004104e71b645e99ee6c4a318183c28a3843c749b11d1d19897381500e7"
+        },
+        {
+            "filename": "nonoverlapping_innovation_summary.csv",
+            "rows": 2,
+            "columns": 12,
+            "sha256": "389c75024dc7ec6924c5e4b1ec7d7a2a1b9e22f9d70df4c70f42355153a47e7a"
+        },
+        {
+            "filename": "innovation_diagnostic_bootstrap.csv",
+            "rows": 120,
+            "columns": 11,
+            "sha256": "fe89104d39629fb011a8e375e70db4fb9153e84f94d100a0b422ebd6496eaa5a"
+        },
+        {
+            "filename": "innovation_principal_comparisons.csv",
+            "rows": 40,
+            "columns": 11,
+            "sha256": "db87f102907603f79a3cd2a3c3d94e33a282906b98d29da8c14e6c30a98c4b29"
+        },
+        {
+            "filename": "innovation_bootstrap_sensitivity.csv",
+            "rows": 40,
+            "columns": 6,
+            "sha256": "c5b04a741c675fa5b57b0ef99f45526743cc075c97a9e8bf36b5a9cd443f4942"
+        },
+        {
+            "filename": "innovation_diagnostic_verification.csv",
+            "rows": 2,
+            "columns": 8,
+            "sha256": "91841ed9a8a06b60fcb28a2e6f1be014c4268b831bdbd5afab5433815885dcac"
+        },
+        {
+            "filename": "adaptive_parameter_history.csv",
+            "rows": 372,
+            "columns": 23,
+            "sha256": "c9ba6ed57bc0a1059efc3eb5a08c48572e9f382919d33c14ef0cb1162c2079a6"
+        },
+        {
+            "filename": "adaptive_parameter_readiness.csv",
+            "rows": 452,
+            "columns": 5,
+            "sha256": "331814dcb47e8b67ff06d2a415e5d3b581163bc7f6d9180ca91eb3444ab6a261"
+        },
+        {
+            "filename": "adaptive_parameter_predictive_scores.csv",
+            "rows": 20,
+            "columns": 14,
+            "sha256": "97b29047538cd4a999a9e921f5b7d88086d86beb0c8ddc859c27112da2126bb4"
+        },
+        {
+            "filename": "adaptive_parameter_calibration.csv",
+            "rows": 60,
+            "columns": 20,
+            "sha256": "936d46a943f84992d969af6e596c366e0ad6f1367996b2cd201a8cb32f06c1ac"
+        },
+        {
+            "filename": "conditional_scale_diagnostics.csv",
+            "rows": 18,
+            "columns": 12,
+            "sha256": "9f2d0e193a88d4a566de79170183782b54ae0c5bc70ec75a018488609f543672"
+        },
+        {
+            "filename": "adaptive_parameter_bootstrap.csv",
+            "rows": 54,
+            "columns": 11,
+            "sha256": "425cdc19ef3956b9ae9f8432dd2dd25b927ffb89ceee5a5fb3aad60d1c4869cf"
+        },
+        {
+            "filename": "adaptive_parameter_principal_comparisons.csv",
+            "rows": 18,
+            "columns": 11,
+            "sha256": "fa344f0a99f7d3888ce4d619e5327512f5a0e6a83d2d58344ee90d04ff197701"
+        },
+        {
+            "filename": "adaptive_parameter_mature_history.csv",
+            "rows": 20,
+            "columns": 7,
+            "sha256": "8cbfe98739857ff9638341bcf480c5b920adf9fe7962e578987699bdcaca90ee"
+        },
+        {
+            "filename": "student_t_parameter_stability.csv",
+            "rows": 8,
+            "columns": 12,
+            "sha256": "6e81e0d83c5031f42f48fd9a90c88606135c7f0cb1d4e3d50fc93f5e85dd3428"
+        },
+        {
+            "filename": "conditional_scale_parameter_summary.csv",
+            "rows": 2,
+            "columns": 9,
+            "sha256": "b0404c7297271740f7dd08d444a1f043252ad49a60accc7faa395e32863ef9ff"
+        },
+        {
+            "filename": "adaptive_parameter_verification.csv",
+            "rows": 2,
+            "columns": 9,
+            "sha256": "8905c649b65bb9276163549f06cb4aa3f89c156f6ed2f887e731809cb06c3983"
+        },
+        {
+            "filename": "distribution_family_parameter_history.csv",
+            "rows": 372,
+            "columns": 12,
+            "sha256": "326770b031587e8a0ab57c17044f5c3855b8e4d312b439870e989efdef203a43"
+        },
+        {
+            "filename": "distribution_family_predictive_scores.csv",
+            "rows": 10,
+            "columns": 11,
+            "sha256": "82d3c8a3dad57d46621ab5a62e0ee64683f4c608c1de71eadce0f97dab80b335"
+        },
+        {
+            "filename": "distribution_family_calibration.csv",
+            "rows": 30,
+            "columns": 18,
+            "sha256": "f8d447e7dc6d2dfc071844bcaa47a19575d31a40c4321e5080b152218c4be648"
+        },
+        {
+            "filename": "distribution_family_bootstrap.csv",
+            "rows": 24,
+            "columns": 11,
+            "sha256": "7c99117c46fa8d0e81ab64446d59dd6e606aef49c83c47ef11b8faa8e9e0c5d5"
+        },
+        {
+            "filename": "distribution_family_principal_comparisons.csv",
+            "rows": 8,
+            "columns": 11,
+            "sha256": "f650a8682b299e69865bce8121b01e7d941e1b166bd66f3ebdaeb9b13c5fc30d"
+        },
+        {
+            "filename": "distribution_family_parameter_summary.csv",
+            "rows": 2,
+            "columns": 8,
+            "sha256": "1570a1c580dcbfef29d628818441e9912607a5be787ef6670be141c845a51e6a"
+        },
+        {
+            "filename": "distribution_family_verification.csv",
+            "rows": 2,
+            "columns": 8,
+            "sha256": "12e208c326ff73d002c5a46ca5552f0c28318d29b21fe40134a55db450772b25"
+        },
+        {
+            "filename": "dynamic_distribution_parameter_history.csv",
+            "rows": 292,
+            "columns": 22,
+            "sha256": "f1ebe68a202d3b12ad65ae67a0ea46ab4a1d987245e38193ef475da1d4a87afb"
+        },
+        {
+            "filename": "dynamic_distribution_readiness.csv",
+            "rows": 452,
+            "columns": 6,
+            "sha256": "dfb55b64aaa37d43db6863c8e246e0439109c48e5ed9fa33b5cd75ddc6ddca90"
+        },
+        {
+            "filename": "dynamic_distribution_predictive_scores.csv",
+            "rows": 18,
+            "columns": 12,
+            "sha256": "4ce4116021bdad089b296b0d36d815673ebeb2d37285778832f9d69f95e35125"
+        },
+        {
+            "filename": "dynamic_distribution_calibration.csv",
+            "rows": 54,
+            "columns": 17,
+            "sha256": "3089dd6625a5d0a0fd5ff72f25402c72c3eafc2a365c1fa2a524c3a3cd648c26"
+        },
+        {
+            "filename": "dynamic_distribution_bootstrap.csv",
+            "rows": 90,
+            "columns": 11,
+            "sha256": "fea5fc6c31a8ae9a41e413a0046020568b80df53eb8a617a21f73689060914ce"
+        },
+        {
+            "filename": "dynamic_distribution_principal_comparisons.csv",
+            "rows": 30,
+            "columns": 11,
+            "sha256": "152860a67ebeecf682a2d9608ccc2f683337b33f44ddbb528d95b155850b7d58"
+        },
+        {
+            "filename": "distribution_selection_frequency.csv",
+            "rows": 6,
+            "columns": 9,
+            "sha256": "b1c23276ab9e4402bb5c2d023fbf235b543ffda79d8770cad95e43e1e19201ba"
+        },
+        {
+            "filename": "distribution_policy_stability.csv",
+            "rows": 2,
+            "columns": 7,
+            "sha256": "6d7226dc50a110358e1a8b27fede0f6bd3aee4433609d8d92718936087eca62d"
+        },
+        {
+            "filename": "dynamic_distribution_verification.csv",
+            "rows": 2,
+            "columns": 10,
+            "sha256": "40f2eb59c8844eb2e980bdc6bc68b46c66d045e123af6a4e9c4e571292cddd66"
+        },
+        {
+            "filename": "frozen_candidate_definitions.csv",
+            "rows": 11,
+            "columns": 3,
+            "sha256": "212762ce7f49417e6614daf91c5c8924441b5d21bc7d35cf6c3f3ff62972f50b"
+        },
+        {
+            "filename": "validation_session_coverage.csv",
+            "rows": 129,
+            "columns": 10,
+            "sha256": "00de039cde09e0d3c6de907876ddc9257fc2a915f467f32241d363f0543cb0ee"
+        },
+        {
+            "filename": "validation_initialisation.csv",
+            "rows": 2,
+            "columns": 10,
+            "sha256": "3061689e932c77b7b19a873558df4379629324947f5adf4b79634a03efc977c2"
+        },
+        {
+            "filename": "validation_parameter_history.csv",
+            "rows": 246,
+            "columns": 31,
+            "sha256": "73101913c106d43a7c18aef57fd436989aff2b2f3cff5b6034fad49373b80567"
+        },
+        {
+            "filename": "validation_readiness.csv",
+            "rows": 246,
+            "columns": 9,
+            "sha256": "ef38934b31b86b3fd3bc75df41ff3dab7e707bfb9d8226666fa8045486d828e2"
+        },
+        {
+            "filename": "validation_predictive_scores.csv",
+            "rows": 22,
+            "columns": 16,
+            "sha256": "c2603a0627e2b56130928d8e39baf1116b289e8b51d0bd2083e3000e400c9fd2"
+        },
+        {
+            "filename": "validation_benchmark_reproduction.csv",
+            "rows": 10,
+            "columns": 5,
+            "sha256": "847e8379b36f72e2892c19ebe48f04b83a060c2c1adbc637192fe672ea325322"
+        },
+        {
+            "filename": "validation_monthly_predictive_scores.csv",
+            "rows": 132,
+            "columns": 7,
+            "sha256": "529d4f3b7b2a4e3ca389261552390ee2079f73e199b8536836630effafa1173e"
+        },
+        {
+            "filename": "validation_complete_calibration.csv",
+            "rows": 1683,
+            "columns": 20,
+            "sha256": "d25b06bf8f33b0d19c6508c453dfc82d3f848d4b38063de6412c7eddf5a195e1"
+        },
+        {
+            "filename": "validation_principal_calibration.csv",
+            "rows": 198,
+            "columns": 21,
+            "sha256": "cddf064c4b6007d0a19ce6f20e1d73643c8ca9756e9c55ff640fcaba6afa086f"
+        },
+        {
+            "filename": "validation_conditional_predictive_scores.csv",
+            "rows": 143,
+            "columns": 9,
+            "sha256": "2c822914c58dc8b07efa0107adc06300e515744e8a3a0fbe405ae13f08b4b59a"
+        },
+        {
+            "filename": "validation_bootstrap_comparisons.csv",
+            "rows": 90,
+            "columns": 15,
+            "sha256": "3600a03f9a1f4f08d127b2e45e824164c1e5c82880e5a75d81cc713d23c12b1f"
+        },
+        {
+            "filename": "validation_principal_comparisons.csv",
+            "rows": 30,
+            "columns": 15,
+            "sha256": "f90d4acc5e0be1084234152269b6d5acf1ee2e1117e642a5efd6899a45b06e16"
+        },
+        {
+            "filename": "validation_recommendation_criteria.csv",
+            "rows": 30,
+            "columns": 10,
+            "sha256": "da86254e6d1b8a5067b3aae168c74cfdd7933a896ee093eec8707b79f19348f1"
+        },
+        {
+            "filename": "validation_parameter_summary.csv",
+            "rows": 2,
+            "columns": 14,
+            "sha256": "296d7d22e4fbdc1edb50814731f99ab2b26499ad84fdb2535932a198ccf56793"
+        },
+        {
+            "filename": "validation_distribution_policy_summary.csv",
+            "rows": 6,
+            "columns": 8,
+            "sha256": "2f8fd50765f0903401607c533da2b87e72f78f059c26749a41788605fccfe3a5"
+        },
+        {
+            "filename": "validation_runtime_by_session.csv",
+            "rows": 246,
+            "columns": 4,
+            "sha256": "d427ccdda72c1f797c18e920a33d9eec2133f5a4280c1e407c9d27e705179022"
+        },
+        {
+            "filename": "validation_runtime_summary.csv",
+            "rows": 2,
+            "columns": 5,
+            "sha256": "5dfd54435092b96990e4e30957b5d678c2706607bc922acaacacd8c6f29ef96d"
+        },
+        {
+            "filename": "validation_verification.csv",
+            "rows": 2,
+            "columns": 9,
+            "sha256": "5b6cba5d1d358667e082806a2662419af1e6da07a5cd406a4a266e147c69aef2"
+        }
+    ]
+}

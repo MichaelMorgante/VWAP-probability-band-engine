@@ -1,0 +1,8 @@
+parameter,comparisons,mean_absolute_difference,maximum_absolute_difference,relative_tolerance,absolute_tolerance,verified
+expanding_correction,372,0,0,1e-10,1e-10,True
+df_expanding,372,0,0,1.0000000000000001e-05,1.0000000000000001e-05,True
+conditional_alpha,372,0,0,9.9999999999999995e-07,9.9999999999999995e-07,True
+conditional_beta,372,0,0,1.0000000000000001e-05,9.9999999999999995e-07,True
+conditional_median_scale,372,0,0,1e-10,1e-10,True
+conditional_clip_lower,372,0,0,1e-10,1e-10,True
+conditional_clip_upper,372,0,0,1e-10,1e-10,True

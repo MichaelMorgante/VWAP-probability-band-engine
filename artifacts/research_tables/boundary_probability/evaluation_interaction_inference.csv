@@ -1,0 +1,361 @@
+contrast_index,block_length,estimate,effective_weight,supported_sessions,bootstrap_valid_fraction,pointwise_lower,pointwise_upper,simultaneous_lower,simultaneous_upper,simultaneous_excludes_zero,estimation_track,horizon,post_horizon,metric,contrast
+0,1,0.125,4,4,0.98450000000000004,,,,,False,canonical,1,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+1,1,-0.125,4,4,0.98450000000000004,,,,,False,canonical,1,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+2,1,-0.25,4,4,0.98450000000000004,,,,,False,canonical,1,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+3,1,0.625,4,4,0.98450000000000004,,,,,False,canonical,1,1,Recrossing,Structural VWAP minus Descriptive occupancy
+4,1,-0.125,4,4,0.98450000000000004,,,,,False,canonical,1,1,Recrossing,Structural VWAP minus Predictive quantiles
+5,1,-0.75,4,4,0.98450000000000004,,,,,False,canonical,1,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+6,1,-0.33333333333333331,3,3,0.95599999999999996,,,,,False,canonical,1,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+7,1,-0.33333333333333331,3,3,0.95599999999999996,,,,,False,canonical,1,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+8,1,0,3,3,0.95599999999999996,,,,,False,canonical,1,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+9,1,-0.5,4,4,0.98450000000000004,,,,,False,canonical,1,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+10,1,-0.25,4,4,0.98450000000000004,,,,,False,canonical,1,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+11,1,0.25,4,4,0.98450000000000004,,,,,False,canonical,1,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+12,1,0.024959305480195332,9215,123,1,0.018591649934055911,0.031702673426879595,0.014122800534980547,0.035795810425410121,True,canonical,1,1,Evolving minus frozen rejection,Structural VWAP
+13,1,0.17914077927081828,41526,123,1,0.17291776966905481,0.18505224459260572,0.1692217641102674,0.18905979443136917,True,canonical,1,1,Evolving minus frozen rejection,Descriptive occupancy
+14,1,0.51232032854209442,24350,123,1,0.5033964145852553,0.52191066742909109,0.4968321561069366,0.52780850097725218,True,canonical,1,1,Evolving minus frozen rejection,Predictive quantiles
+15,1,0,3,3,0.95599999999999996,,,,,False,canonical,1,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+16,1,0,3,3,0.95599999999999996,,,,,False,canonical,1,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+17,1,0,3,3,0.95599999999999996,,,,,False,canonical,1,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+18,1,0.5,3,3,0.95599999999999996,,,,,False,canonical,1,15,Recrossing,Structural VWAP minus Descriptive occupancy
+19,1,-0.5,3,3,0.95599999999999996,,,,,False,canonical,1,15,Recrossing,Structural VWAP minus Predictive quantiles
+20,1,-1,3,3,0.95599999999999996,,,,,False,canonical,1,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+21,1,0,3,3,0.95599999999999996,,,,,False,canonical,1,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+22,1,-0.66666666666666663,3,3,0.95599999999999996,,,,,False,canonical,1,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+23,1,-0.66666666666666663,3,3,0.95599999999999996,,,,,False,canonical,1,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+24,1,0,3,3,0.95599999999999996,,,,,False,canonical,1,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+25,1,-0.33333333333333331,3,3,0.95599999999999996,,,,,False,canonical,1,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+26,1,-0.33333333333333331,3,3,0.95599999999999996,,,,,False,canonical,1,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+27,1,0.036603221083455345,8879,123,1,0.027934656066760037,0.045460202227173757,0.021918149847146948,0.051288292319763742,True,canonical,1,15,Evolving minus frozen rejection,Structural VWAP
+28,1,0.22919741462669857,39298,123,1,0.22204850187730685,0.23661881051803296,0.21700056690690153,0.24139426234649561,True,canonical,1,15,Evolving minus frozen rejection,Descriptive occupancy
+29,1,0.4936880269077884,22893,123,1,0.48751285621296692,0.49974408814431798,0.48320233626073045,0.5041737175548463,True,canonical,1,15,Evolving minus frozen rejection,Predictive quantiles
+30,1,-0.060940318362193359,192,62,1,-0.16144792227741533,0.032270061266441254,-0.22214350037262381,0.10026286364823711,False,canonical,15,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+31,1,-0.043827223124098112,192,62,1,-0.12764069654304031,0.046643329416746919,-0.19133137662822408,0.10367693038002784,False,canonical,15,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+32,1,0.01711309523809525,192,62,1,-0.054891479488991847,0.092487772090994597,-0.10581252753475681,0.14003871801094731,False,canonical,15,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+33,1,-0.00795172709235209,192,62,1,-0.11478308142697444,0.099014485514485495,-0.18768740740138654,0.17178395321668236,False,canonical,15,1,Recrossing,Structural VWAP minus Descriptive occupancy
+34,1,-0.032678909632034625,192,62,1,-0.11405184368163196,0.059542729394968325,-0.17633394627262899,0.11097612700855974,False,canonical,15,1,Recrossing,Structural VWAP minus Predictive quantiles
+35,1,-0.024727182539682535,192,62,1,-0.10347337789478624,0.058470925733579482,-0.1606498413468864,0.11119547626752133,False,canonical,15,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+36,1,-0.40917691579943233,151,56,1,-0.51165603402445514,-0.30711268754076992,-0.57885968628940843,-0.23949414530945626,True,canonical,15,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+37,1,-0.031125827814569542,151,56,1,-0.064459633405416536,-0.0045187020460358612,-0.080664046012397572,0.018412390383258485,False,canonical,15,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+38,1,0.37805108798486275,151,56,1,0.28252697172619051,0.47086520926299485,0.22452340152404146,0.53157877444568402,True,canonical,15,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+39,1,-0.005208333333333333,192,62,1,-0.038282112624217879,0.025003930817610043,-0.056434463041557276,0.046017796374890604,False,canonical,15,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+40,1,0.010416666666666666,192,62,1,0,0.033519553072625698,-0.022577625293732341,0.04341095862706567,False,canonical,15,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+41,1,0.015625,192,62,1,0,0.043903779147681579,-0.02313104156571253,0.05438104156571253,False,canonical,15,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+42,1,0.061239804241435561,30650,123,1,0.050081508950295991,0.07288544199656323,0.042745530077744578,0.079734078405126543,True,canonical,15,1,Evolving minus frozen rejection,Structural VWAP
+43,1,0.21709225178531416,102643,123,1,0.20925932114478313,0.22460740460115919,0.20441521084718561,0.22976929272344271,True,canonical,15,1,Evolving minus frozen rejection,Descriptive occupancy
+44,1,0.49770567027204193,24408,123,1,0.48186495910554511,0.51365578247069943,0.47134896083022909,0.52406237971385472,True,canonical,15,1,Evolving minus frozen rejection,Predictive quantiles
+45,1,0.010498426891869517,183,61,1,-0.11022291310063531,0.13984906329302882,-0.19852031302199016,0.21951716680572922,False,canonical,15,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+46,1,-0.036879923355333182,183,61,1,-0.12744614512471653,0.055087329669604709,-0.18745329796124274,0.11369345125057637,False,canonical,15,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+47,1,-0.047378350247202689,183,61,1,-0.14526516439909293,0.055794088117174588,-0.21531771321913989,0.12056101272473452,False,canonical,15,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+48,1,0.030105504695668632,183,61,1,-0.064359242696506794,0.12334974773653992,-0.12867609729445867,0.18888710668579595,False,canonical,15,15,Recrossing,Structural VWAP minus Descriptive occupancy
+49,1,0.023983985049558797,183,61,1,-0.067656606930534324,0.12102167508417506,-0.13179340475568901,0.17976137485480659,False,canonical,15,15,Recrossing,Structural VWAP minus Predictive quantiles
+50,1,-0.0061215196461098294,183,61,1,-0.10296854283161352,0.079998084082117685,-0.15886793864385546,0.14662489935163581,False,canonical,15,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+51,1,-0.4579998233059458,147,56,1,-0.58408955667545048,-0.32541728411109683,-0.67138411852983493,-0.24461552808205669,True,canonical,15,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+52,1,-0.06899755573224961,147,56,1,-0.168963125295648,0.049655761698618725,-0.24326799545596794,0.10527288399146872,False,canonical,15,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+53,1,0.38900226757369616,147,56,1,0.28015059364451184,0.49038447680813141,0.21297478814794438,0.56502974699944797,True,canonical,15,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+54,1,-0.083340232930396871,183,61,1,-0.18510156959809732,0.0095280710329097261,-0.24542592008225056,0.078745454221456831,False,canonical,15,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+55,1,0.039407738588066454,183,61,1,-0.04010655083922874,0.11686583437380726,-0.091099679688228852,0.16991515686436176,False,canonical,15,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+56,1,0.12274797151846333,183,61,1,0.056664555075006867,0.19188508644496868,0.0094127353243745326,0.23608320771255212,True,canonical,15,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+57,1,0.13129453479254033,29331,123,1,0.11531083549631764,0.14758430606856207,0.10488153937176711,0.15770753021331355,True,canonical,15,15,Evolving minus frozen rejection,Structural VWAP
+58,1,0.32607007114820991,96559,123,1,0.31655828430862981,0.33543855123699884,0.31010167251369991,0.3420384697827199,True,canonical,15,15,Evolving minus frozen rejection,Descriptive occupancy
+59,1,0.47890350877192983,22800,123,1,0.45963233331988834,0.49918585000415305,0.44577171209693628,0.51203530544692344,True,canonical,15,15,Evolving minus frozen rejection,Predictive quantiles
+0,5,0.125,4,4,0.99050000000000005,,,,,False,canonical,1,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+1,5,-0.125,4,4,0.99050000000000005,,,,,False,canonical,1,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+2,5,-0.25,4,4,0.99050000000000005,,,,,False,canonical,1,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+3,5,0.625,4,4,0.99050000000000005,,,,,False,canonical,1,1,Recrossing,Structural VWAP minus Descriptive occupancy
+4,5,-0.125,4,4,0.99050000000000005,,,,,False,canonical,1,1,Recrossing,Structural VWAP minus Predictive quantiles
+5,5,-0.75,4,4,0.99050000000000005,,,,,False,canonical,1,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+6,5,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,canonical,1,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+7,5,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,canonical,1,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+8,5,0,3,3,0.96350000000000002,,,,,False,canonical,1,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+9,5,-0.5,4,4,0.99050000000000005,,,,,False,canonical,1,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+10,5,-0.25,4,4,0.99050000000000005,,,,,False,canonical,1,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+11,5,0.25,4,4,0.99050000000000005,,,,,False,canonical,1,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+12,5,0.024959305480195332,9215,123,1,0.019935544086504574,0.030145346586928433,0.016735893123240218,0.033182717837150447,True,canonical,1,1,Evolving minus frozen rejection,Structural VWAP
+13,5,0.17914077927081828,41526,123,1,0.17268797077249651,0.18557899526646149,0.16862484937231703,0.18965670916931954,True,canonical,1,1,Evolving minus frozen rejection,Descriptive occupancy
+14,5,0.51232032854209442,24350,123,1,0.50222202809042027,0.52242019564133391,0.4960567144332263,0.52858394265096253,True,canonical,1,1,Evolving minus frozen rejection,Predictive quantiles
+15,5,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+16,5,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+17,5,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+18,5,0.5,3,3,0.96350000000000002,,,,,False,canonical,1,15,Recrossing,Structural VWAP minus Descriptive occupancy
+19,5,-0.5,3,3,0.96350000000000002,,,,,False,canonical,1,15,Recrossing,Structural VWAP minus Predictive quantiles
+20,5,-1,3,3,0.96350000000000002,,,,,False,canonical,1,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+21,5,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+22,5,-0.66666666666666663,3,3,0.96350000000000002,,,,,False,canonical,1,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+23,5,-0.66666666666666663,3,3,0.96350000000000002,,,,,False,canonical,1,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+24,5,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+25,5,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,canonical,1,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+26,5,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,canonical,1,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+27,5,0.036603221083455345,8879,123,1,0.029748138243789326,0.044254978771895166,0.02484804711455087,0.048358395052359823,True,canonical,1,15,Evolving minus frozen rejection,Structural VWAP
+28,5,0.22919741462669857,39298,123,1,0.22154388677716153,0.23705759728526882,0.2165877799508969,0.24180704930250024,True,canonical,1,15,Evolving minus frozen rejection,Descriptive occupancy
+29,5,0.4936880269077884,22893,123,1,0.4875468023906443,0.49953853891640149,0.48391760140028756,0.5034584524152893,True,canonical,1,15,Evolving minus frozen rejection,Predictive quantiles
+30,5,-0.060940318362193359,192,62,1,-0.14471005115167851,0.021268795799172884,-0.18919132216554208,0.067310685441155371,False,canonical,15,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+31,5,-0.043827223124098112,192,62,1,-0.13557242205278203,0.051571930018556013,-0.19036011356245022,0.10270566731425398,False,canonical,15,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+32,5,0.01711309523809525,192,62,1,-0.060833791796564576,0.097085665306478844,-0.10954878772579045,0.14377497820198096,False,canonical,15,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+33,5,-0.00795172709235209,192,62,1,-0.11833438464861182,0.10836399126937099,-0.19263593419922143,0.17673248001451725,False,canonical,15,1,Recrossing,Structural VWAP minus Descriptive occupancy
+34,5,-0.032678909632034625,192,62,1,-0.10514249433028013,0.053131763976191168,-0.16299321021342017,0.09763539094935092,False,canonical,15,1,Recrossing,Structural VWAP minus Predictive quantiles
+35,5,-0.024727182539682535,192,62,1,-0.10110883996485158,0.06279323308270672,-0.15673542477812025,0.10728105969875518,False,canonical,15,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+36,5,-0.40917691579943233,151,56,1,-0.50539762480334594,-0.30445064120467347,-0.57328462538639324,-0.24506920621247147,True,canonical,15,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+37,5,-0.031125827814569542,151,56,1,-0.063277823663018776,-0.003976968897011557,-0.080265698656223211,0.01801404302708413,False,canonical,15,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+38,5,0.37805108798486275,151,56,1,0.28878090659340666,0.46250684306569345,0.23765469360260419,0.51844748236712135,True,canonical,15,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+39,5,-0.005208333333333333,192,62,1,-0.034338463815302644,0.02553464266230222,-0.053662778482453648,0.043246111815786976,False,canonical,15,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+40,5,0.010416666666666666,192,62,1,0,0.031578947368421054,-0.020277113376115916,0.041110446709449244,False,canonical,15,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+41,5,0.015625,192,62,1,0,0.037037037037037035,-0.016212009446729403,0.047462009446729403,False,canonical,15,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+42,5,0.061239804241435561,30650,123,1,0.050133859076284822,0.07163520609115695,0.044023263550406089,0.078456344932465033,True,canonical,15,1,Evolving minus frozen rejection,Structural VWAP
+43,5,0.21709225178531416,102643,123,1,0.20851397370269054,0.22572446349759256,0.2030627017414019,0.23112180182922643,True,canonical,15,1,Evolving minus frozen rejection,Descriptive occupancy
+44,5,0.49770567027204193,24408,123,1,0.47983499241451993,0.51567451131104391,0.46932113571080825,0.52609020483327562,True,canonical,15,1,Evolving minus frozen rejection,Predictive quantiles
+45,5,0.010498426891869517,183,61,1,-0.13005777253904491,0.16577084074686538,-0.215201228244397,0.23619808202813605,False,canonical,15,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+46,5,-0.036879923355333182,183,61,1,-0.1382455042952129,0.057408102904922785,-0.19316781583993289,0.11940796912926652,False,canonical,15,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+47,5,-0.047378350247202689,183,61,1,-0.15019992964352721,0.049227288160069729,-0.21007573160749585,0.11531903111309047,False,canonical,15,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+48,5,0.030105504695668632,183,61,1,-0.074704022200277914,0.13236311730527148,-0.13699851166161306,0.19720952105295034,False,canonical,15,15,Recrossing,Structural VWAP minus Descriptive occupancy
+49,5,0.023983985049558797,183,61,1,-0.075455335439961135,0.12780467765357006,-0.14139129633468314,0.18935926643380072,False,canonical,15,15,Recrossing,Structural VWAP minus Predictive quantiles
+50,5,-0.0061215196461098294,183,61,1,-0.10782941437444545,0.092717194616626752,-0.16765898403749643,0.15541594474527679,False,canonical,15,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+51,5,-0.4579998233059458,147,56,1,-0.58905074592300866,-0.32598745888342173,-0.66810020131467185,-0.24789944529721974,True,canonical,15,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+52,5,-0.06899755573224961,147,56,1,-0.17780678970152644,0.055297317713493124,-0.25468017798900405,0.11668506652450483,False,canonical,15,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+53,5,0.38900226757369616,147,56,1,0.27857670758942976,0.51225484712900815,0.1998707413910307,0.57813379375636165,True,canonical,15,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+54,5,-0.083340232930396871,183,61,1,-0.16888121866986053,0.012110424358443348,-0.23172552141237379,0.065045055551580064,False,canonical,15,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+55,5,0.039407738588066454,183,61,1,-0.04079961994057954,0.12992903537365688,-0.097681750272858109,0.17649722744899102,False,canonical,15,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+56,5,0.12274797151846333,183,61,1,0.059033416296347334,0.18824864518720444,0.018151422584652036,0.2273445204522746,True,canonical,15,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+57,5,0.13129453479254033,29331,123,1,0.1184176870882223,0.14426983724615819,0.10990845154471372,0.15268061804036692,True,canonical,15,15,Evolving minus frozen rejection,Structural VWAP
+58,5,0.32607007114820991,96559,123,1,0.31628450232857475,0.33578999309117086,0.31034763317076003,0.34179250912565978,True,canonical,15,15,Evolving minus frozen rejection,Descriptive occupancy
+59,5,0.47890350877192983,22800,123,1,0.46335750168967138,0.49365727379331509,0.45415717821529566,0.503649839328564,True,canonical,15,15,Evolving minus frozen rejection,Predictive quantiles
+0,10,0.125,4,4,0.99250000000000005,,,,,False,canonical,1,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+1,10,-0.125,4,4,0.99250000000000005,,,,,False,canonical,1,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+2,10,-0.25,4,4,0.99250000000000005,,,,,False,canonical,1,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+3,10,0.625,4,4,0.99250000000000005,,,,,False,canonical,1,1,Recrossing,Structural VWAP minus Descriptive occupancy
+4,10,-0.125,4,4,0.99250000000000005,,,,,False,canonical,1,1,Recrossing,Structural VWAP minus Predictive quantiles
+5,10,-0.75,4,4,0.99250000000000005,,,,,False,canonical,1,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+6,10,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,canonical,1,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+7,10,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,canonical,1,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+8,10,0,3,3,0.96350000000000002,,,,,False,canonical,1,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+9,10,-0.5,4,4,0.99250000000000005,,,,,False,canonical,1,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+10,10,-0.25,4,4,0.99250000000000005,,,,,False,canonical,1,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+11,10,0.25,4,4,0.99250000000000005,,,,,False,canonical,1,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+12,10,0.024959305480195332,9215,123,1,0.020297242664108435,0.03024309661881874,0.017007815943201908,0.032910795017188757,True,canonical,1,1,Evolving minus frozen rejection,Structural VWAP
+13,10,0.17914077927081828,41526,123,1,0.17303299596772775,0.1851034715339254,0.16955875418948499,0.18872280435215158,True,canonical,1,1,Evolving minus frozen rejection,Descriptive occupancy
+14,10,0.51232032854209442,24350,123,1,0.50407104442133932,0.52064545823092179,0.49923739035565773,0.5254032667285311,True,canonical,1,1,Evolving minus frozen rejection,Predictive quantiles
+15,10,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+16,10,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+17,10,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+18,10,0.5,3,3,0.96350000000000002,,,,,False,canonical,1,15,Recrossing,Structural VWAP minus Descriptive occupancy
+19,10,-0.5,3,3,0.96350000000000002,,,,,False,canonical,1,15,Recrossing,Structural VWAP minus Predictive quantiles
+20,10,-1,3,3,0.96350000000000002,,,,,False,canonical,1,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+21,10,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+22,10,-0.66666666666666663,3,3,0.96350000000000002,,,,,False,canonical,1,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+23,10,-0.66666666666666663,3,3,0.96350000000000002,,,,,False,canonical,1,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+24,10,0,3,3,0.96350000000000002,,,,,False,canonical,1,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+25,10,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,canonical,1,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+26,10,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,canonical,1,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+27,10,0.036603221083455345,8879,123,1,0.0306485911142826,0.042858178053830222,0.027017846071354053,0.046188596095556637,True,canonical,1,15,Evolving minus frozen rejection,Structural VWAP
+28,10,0.22919741462669857,39298,123,1,0.22215452607800346,0.23646155007813183,0.21822319479330157,0.24017163446009557,True,canonical,1,15,Evolving minus frozen rejection,Descriptive occupancy
+29,10,0.4936880269077884,22893,123,1,0.48803288899622327,0.49945318803705985,0.48444012542455195,0.50293592839102486,True,canonical,1,15,Evolving minus frozen rejection,Predictive quantiles
+30,10,-0.060940318362193359,192,62,1,-0.13802047532682701,0.016418173247559894,-0.18221504024872998,0.060334403524343251,False,canonical,15,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+31,10,-0.043827223124098112,192,62,1,-0.14576608794620374,0.049542662709022918,-0.19753761608966525,0.10988316984146901,False,canonical,15,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+32,10,0.01711309523809525,192,62,1,-0.067055031124086173,0.092880718209665536,-0.1101058100757878,0.14433200055197831,False,canonical,15,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+33,10,-0.00795172709235209,192,62,1,-0.11923731621815657,0.11541721342893213,-0.19199714510278415,0.17609369091807997,False,canonical,15,1,Recrossing,Structural VWAP minus Descriptive occupancy
+34,10,-0.032678909632034625,192,62,1,-0.1058326021677798,0.056664862914862904,-0.1626096202673209,0.097251801003251648,False,canonical,15,1,Recrossing,Structural VWAP minus Predictive quantiles
+35,10,-0.024727182539682535,192,62,1,-0.09812950211864406,0.046892186339301652,-0.13972159680061622,0.090267231721251145,False,canonical,15,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+36,10,-0.40917691579943233,151,56,1,-0.51445359102839405,-0.29703868040561593,-0.5803775702781645,-0.23797626132070013,True,canonical,15,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+37,10,-0.031125827814569542,151,56,1,-0.061993435854169866,-0.0028010669916821696,-0.077558881494289536,0.015307225865150455,False,canonical,15,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+38,10,0.37805108798486275,151,56,1,0.28333333333333338,0.47229641725731675,0.22848496146229733,0.52761721450742816,True,canonical,15,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+39,10,-0.005208333333333333,192,62,1,-0.031114583333333327,0.020945163957012937,-0.046041495788012005,0.035624829121345333,False,canonical,15,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+40,10,0.010416666666666666,192,62,1,0,0.030456852791878174,-0.017668040217219794,0.038501373550553122,False,canonical,15,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+41,10,0.015625,192,62,1,0,0.035533558939650309,-0.014093677873074268,0.045343677873074265,False,canonical,15,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+42,10,0.061239804241435561,30650,123,1,0.05120504533038376,0.071640927250260847,0.045298017243665757,0.077181591239205372,True,canonical,15,1,Evolving minus frozen rejection,Structural VWAP
+43,10,0.21709225178531416,102643,123,1,0.20875869303419203,0.22600628431946354,0.2037423474498018,0.23044215612082652,True,canonical,15,1,Evolving minus frozen rejection,Descriptive occupancy
+44,10,0.49770567027204193,24408,123,1,0.47853370238919596,0.51702065893759208,0.467647118405843,0.52776422213824081,True,canonical,15,1,Evolving minus frozen rejection,Predictive quantiles
+45,10,0.010498426891869517,183,61,1,-0.14055210125741033,0.14696382902503341,-0.22175573024618331,0.24275258402992236,False,canonical,15,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+46,10,-0.036879923355333182,183,61,1,-0.15078234717615127,0.066516232904568873,-0.20521216115197383,0.13145231444130745,False,canonical,15,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+47,10,-0.047378350247202689,183,61,1,-0.15010171373174466,0.06085875116198565,-0.21032071538769267,0.1155640148932873,False,canonical,15,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+48,10,0.030105504695668632,183,61,1,-0.086741433705770879,0.12593784354025173,-0.14048303223305231,0.20069404162438959,False,canonical,15,15,Recrossing,Structural VWAP minus Descriptive occupancy
+49,10,0.023983985049558797,183,61,1,-0.086329149066217997,0.14867845295361579,-0.15892545831246091,0.20689342841157848,False,canonical,15,15,Recrossing,Structural VWAP minus Predictive quantiles
+50,10,-0.0061215196461098294,183,61,1,-0.10550139312653613,0.095497689251685738,-0.16274289903323033,0.15049985974101068,False,canonical,15,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+51,10,-0.4579998233059458,147,56,1,-0.58119053612647276,-0.33249173261527915,-0.65974720962714661,-0.25625243698474498,True,canonical,15,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+52,10,-0.06899755573224961,147,56,1,-0.17847607717375483,0.055593390944894287,-0.25431704093908769,0.11632192947458844,False,canonical,15,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+53,10,0.38900226757369616,147,56,1,0.2780348275862069,0.51598029811098001,0.205771691450026,0.57223284369736627,True,canonical,15,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+54,10,-0.083340232930396871,183,61,1,-0.17803254362412993,0.014308126956701511,-0.24367247384417579,0.076992007983382058,False,canonical,15,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+55,10,0.039407738588066454,183,61,1,-0.050742042468201402,0.13375239786320312,-0.11076474631045338,0.18958022348658629,False,canonical,15,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+56,10,0.12274797151846333,183,61,1,0.056188629824459456,0.18912525789813017,0.016688613219465007,0.22880732981746166,True,canonical,15,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+57,10,0.13129453479254033,29331,123,1,0.11814032995815316,0.14438219842604824,0.11116121463862649,0.15142785494645417,True,canonical,15,15,Evolving minus frozen rejection,Structural VWAP
+58,10,0.32607007114820991,96559,123,1,0.31606716256994682,0.33604492159062377,0.3101780458977299,0.34196209639868991,True,canonical,15,15,Evolving minus frozen rejection,Descriptive occupancy
+59,10,0.47890350877192983,22800,123,1,0.46257362650610861,0.49344926009860118,0.45416431930772433,0.50364269823613539,True,canonical,15,15,Evolving minus frozen rejection,Predictive quantiles
+0,1,0.125,4,4,0.98450000000000004,,,,,False,extended,1,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+1,1,-0.125,4,4,0.98450000000000004,,,,,False,extended,1,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+2,1,-0.25,4,4,0.98450000000000004,,,,,False,extended,1,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+3,1,0.625,4,4,0.98450000000000004,,,,,False,extended,1,1,Recrossing,Structural VWAP minus Descriptive occupancy
+4,1,-0.125,4,4,0.98450000000000004,,,,,False,extended,1,1,Recrossing,Structural VWAP minus Predictive quantiles
+5,1,-0.75,4,4,0.98450000000000004,,,,,False,extended,1,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+6,1,-0.33333333333333331,3,3,0.95599999999999996,,,,,False,extended,1,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+7,1,-0.33333333333333331,3,3,0.95599999999999996,,,,,False,extended,1,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+8,1,0,3,3,0.95599999999999996,,,,,False,extended,1,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+9,1,-0.5,4,4,0.98450000000000004,,,,,False,extended,1,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+10,1,-0.25,4,4,0.98450000000000004,,,,,False,extended,1,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+11,1,0.25,4,4,0.98450000000000004,,,,,False,extended,1,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+12,1,0.024959305480195332,9215,123,1,0.018591649934055911,0.031702673426879595,0.0140945701698407,0.035824040790549967,True,extended,1,1,Evolving minus frozen rejection,Structural VWAP
+13,1,0.17914077927081828,41526,123,1,0.17291776966905481,0.18505224459260572,0.16919592391352262,0.18908563462811395,True,extended,1,1,Evolving minus frozen rejection,Descriptive occupancy
+14,1,0.51276313608486657,24132,123,1,0.50361848089074668,0.52218432654483171,0.49706256557946404,0.52846370659026909,True,extended,1,1,Evolving minus frozen rejection,Predictive quantiles
+15,1,0,3,3,0.95599999999999996,,,,,False,extended,1,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+16,1,0,3,3,0.95599999999999996,,,,,False,extended,1,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+17,1,0,3,3,0.95599999999999996,,,,,False,extended,1,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+18,1,0.5,3,3,0.95599999999999996,,,,,False,extended,1,15,Recrossing,Structural VWAP minus Descriptive occupancy
+19,1,-0.5,3,3,0.95599999999999996,,,,,False,extended,1,15,Recrossing,Structural VWAP minus Predictive quantiles
+20,1,-1,3,3,0.95599999999999996,,,,,False,extended,1,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+21,1,0,3,3,0.95599999999999996,,,,,False,extended,1,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+22,1,-0.66666666666666663,3,3,0.95599999999999996,,,,,False,extended,1,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+23,1,-0.66666666666666663,3,3,0.95599999999999996,,,,,False,extended,1,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+24,1,0,3,3,0.95599999999999996,,,,,False,extended,1,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+25,1,-0.33333333333333331,3,3,0.95599999999999996,,,,,False,extended,1,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+26,1,-0.33333333333333331,3,3,0.95599999999999996,,,,,False,extended,1,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+27,1,0.036603221083455345,8879,123,1,0.027934656066760037,0.045460202227173757,0.021879893515866562,0.051326548651044128,True,extended,1,15,Evolving minus frozen rejection,Structural VWAP
+28,1,0.22919741462669857,39298,123,1,0.22204850187730685,0.23661881051803296,0.21696879268943697,0.24142603656396017,True,extended,1,15,Evolving minus frozen rejection,Descriptive occupancy
+29,1,0.49424028732863212,22831,123,1,0.48779957655223927,0.50075039744675565,0.4835025066011388,0.50497806805612544,True,extended,1,15,Evolving minus frozen rejection,Predictive quantiles
+30,1,-0.085511293831727286,228,72,1,-0.18048575480560777,0.0093730943836540168,-0.24622356978661541,0.075200982123160842,False,extended,15,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+31,1,-0.01301581903362089,228,72,1,-0.10214131884890798,0.07912517499877432,-0.1632723361431121,0.1372406980758703,False,extended,15,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+32,1,0.072495474798106377,228,72,1,-0.0081547460432816327,0.16375997564958431,-0.071734196741712011,0.21672514633792478,False,extended,15,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+33,1,0.025551400783598924,228,72,1,-0.073779571922954271,0.12044463400161927,-0.13449541859692282,0.18559822016412064,False,extended,15,1,Recrossing,Structural VWAP minus Descriptive occupancy
+34,1,-0.0016189556630733003,228,72,1,-0.086171805772690943,0.082746183148132951,-0.14178152074629088,0.13854360942014429,False,extended,15,1,Recrossing,Structural VWAP minus Predictive quantiles
+35,1,-0.027170356446672227,228,72,1,-0.11662130995514147,0.068693978665922917,-0.18489228810066266,0.13055157520731819,False,extended,15,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+36,1,-0.34926640926640928,185,66,1,-0.433505976254138,-0.26872206876599602,-0.48391397220999066,-0.21461884632282791,True,extended,15,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+37,1,-2.5740025740023849e-05,185,66,1,-0.035899776785714287,0.043661071481338874,-0.066963383179881084,0.066911903128401048,False,extended,15,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+38,1,0.34924066924066921,185,66,1,0.2681698050857978,0.43487526652730396,0.21374647550291928,0.48473486297841917,True,extended,15,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+39,1,-0.0056639395846444307,227,72,1,-0.032871637407382671,0.01740877657617889,-0.046814272997862165,0.035486393828573305,False,extended,15,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+40,1,0.0075519194461925732,227,72,1,0,0.024032042723631505,-0.016285455627071958,0.0313892945194571,False,extended,15,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+41,1,0.013215859030837005,227,72,1,0,0.037037037037037035,-0.019962232815860147,0.046393950877534153,False,extended,15,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+42,1,0.061239804241435561,30650,123,1,0.050081508950295991,0.07288544199656323,0.04269735032649849,0.079782258156372632,True,extended,15,1,Evolving minus frozen rejection,Structural VWAP
+43,1,0.21709225178531416,102643,123,1,0.20925932114478313,0.22460740460115919,0.20438218567012109,0.22980231790050723,True,extended,15,1,Evolving minus frozen rejection,Descriptive occupancy
+44,1,0.50317776691361737,26591,123,1,0.48752539915508591,0.51903040121457755,0.47675752385189568,0.52959800997533901,True,extended,15,1,Evolving minus frozen rejection,Predictive quantiles
+45,1,-0.045629600813932615,217,71,1,-0.14043902950790702,0.064606256896698022,-0.21818238923837535,0.12692318761051014,False,extended,15,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+46,1,-0.099945305590466813,217,71,1,-0.18699786470143612,-0.015026049754140798,-0.24219541281440971,0.042304801633476094,False,extended,15,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+47,1,-0.054315704776534225,217,71,1,-0.15581122557047816,0.042425264931241276,-0.22151320789082085,0.11288179833775241,False,extended,15,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+48,1,0.0131411215512598,217,71,1,-0.075402280367817709,0.098771932854379574,-0.12993187120705313,0.15621411430957272,False,extended,15,15,Recrossing,Structural VWAP minus Descriptive occupancy
+49,1,0.033073825815761307,217,71,1,-0.045346794038928752,0.10658480169677087,-0.097468835934020934,0.16361648756554353,False,extended,15,15,Recrossing,Structural VWAP minus Predictive quantiles
+50,1,0.01993270426450151,217,71,1,-0.060585321666649795,0.093555260276102323,-0.10900938766133951,0.14887479619034252,False,extended,15,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+51,1,-0.39236765413235997,180,65,1,-0.51002060508238778,-0.28185180739183535,-0.58476230320516165,-0.19997300505955826,True,extended,15,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+52,1,-0.044609717624423478,180,65,1,-0.15176281844648332,0.067412982169610461,-0.2242877534424359,0.13506831819358894,False,extended,15,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+53,1,0.34775793650793657,180,65,1,0.25741217901452534,0.44102142943338979,0.19396367818513502,0.5015521948307381,True,extended,15,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+54,1,-0.088340614838310683,217,71,1,-0.17662140849916838,-0.0062955884661919578,-0.23141161445034786,0.054730384773726493,False,extended,15,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+55,1,0.036428970415145541,217,71,1,-0.032725313485827065,0.11081942640233357,-0.084019129344290122,0.15687707017458119,False,extended,15,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+56,1,0.12476958525345622,217,71,1,0.069216652877367155,0.18430320932200625,0.025939185414437668,0.22359998509247475,True,extended,15,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+57,1,0.13129453479254033,29331,123,1,0.11531083549631764,0.14758430606856207,0.10481273042377739,0.15777633916130326,True,extended,15,15,Evolving minus frozen rejection,Structural VWAP
+58,1,0.32607007114820991,96559,123,1,0.31655828430862981,0.33543855123699884,0.31006007296417448,0.34208006933224533,True,extended,15,15,Evolving minus frozen rejection,Descriptive occupancy
+59,1,0.47804161372299875,25184,123,1,0.45846479146882985,0.49812303766016908,0.44469977443887587,0.51138345300712162,True,extended,15,15,Evolving minus frozen rejection,Predictive quantiles
+0,5,0.125,4,4,0.99050000000000005,,,,,False,extended,1,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+1,5,-0.125,4,4,0.99050000000000005,,,,,False,extended,1,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+2,5,-0.25,4,4,0.99050000000000005,,,,,False,extended,1,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+3,5,0.625,4,4,0.99050000000000005,,,,,False,extended,1,1,Recrossing,Structural VWAP minus Descriptive occupancy
+4,5,-0.125,4,4,0.99050000000000005,,,,,False,extended,1,1,Recrossing,Structural VWAP minus Predictive quantiles
+5,5,-0.75,4,4,0.99050000000000005,,,,,False,extended,1,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+6,5,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,extended,1,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+7,5,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,extended,1,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+8,5,0,3,3,0.96350000000000002,,,,,False,extended,1,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+9,5,-0.5,4,4,0.99050000000000005,,,,,False,extended,1,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+10,5,-0.25,4,4,0.99050000000000005,,,,,False,extended,1,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+11,5,0.25,4,4,0.99050000000000005,,,,,False,extended,1,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+12,5,0.024959305480195332,9215,123,1,0.019935544086504574,0.030145346586928433,0.016781383533820027,0.033137227426570638,True,extended,1,1,Evolving minus frozen rejection,Structural VWAP
+13,5,0.17914077927081828,41526,123,1,0.17268797077249651,0.18557899526646149,0.16868302156993362,0.18959853697170295,True,extended,1,1,Evolving minus frozen rejection,Descriptive occupancy
+14,5,0.51276313608486657,24132,123,1,0.50216871009051256,0.52318635833085891,0.49587611834908524,0.52965015382064795,True,extended,1,1,Evolving minus frozen rejection,Predictive quantiles
+15,5,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+16,5,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+17,5,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+18,5,0.5,3,3,0.96350000000000002,,,,,False,extended,1,15,Recrossing,Structural VWAP minus Descriptive occupancy
+19,5,-0.5,3,3,0.96350000000000002,,,,,False,extended,1,15,Recrossing,Structural VWAP minus Predictive quantiles
+20,5,-1,3,3,0.96350000000000002,,,,,False,extended,1,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+21,5,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+22,5,-0.66666666666666663,3,3,0.96350000000000002,,,,,False,extended,1,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+23,5,-0.66666666666666663,3,3,0.96350000000000002,,,,,False,extended,1,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+24,5,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+25,5,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,extended,1,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+26,5,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,extended,1,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+27,5,0.036603221083455345,8879,123,1,0.029748138243789326,0.044254978771895166,0.0249130745833279,0.04829336758358279,True,extended,1,15,Evolving minus frozen rejection,Structural VWAP
+28,5,0.22919741462669857,39298,123,1,0.22154388677716153,0.23705759728526882,0.2166575341397621,0.24173729511363504,True,extended,1,15,Evolving minus frozen rejection,Descriptive occupancy
+29,5,0.49424028732863212,22831,123,1,0.48753344707254614,0.50067084711923138,0.48370556458098918,0.50477501007627501,True,extended,1,15,Evolving minus frozen rejection,Predictive quantiles
+30,5,-0.085511293831727286,228,72,1,-0.16139760938056186,-0.0095830065267613236,-0.20613708445506129,0.035114496791606734,False,extended,15,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+31,5,-0.01301581903362089,228,72,1,-0.099666381331677156,0.072354727722374723,-0.15239795504782791,0.12636631698058612,False,extended,15,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+32,5,0.072495474798106377,228,72,1,-0.017322774263869852,0.16783732119329936,-0.076902549096142289,0.22189349869235503,False,extended,15,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+33,5,0.025551400783598924,228,72,1,-0.066529543857852813,0.11880778243852974,-0.12440524645379726,0.17550804802099512,False,extended,15,1,Recrossing,Structural VWAP minus Descriptive occupancy
+34,5,-0.0016189556630733003,228,72,1,-0.069454294439083644,0.071411184251576471,-0.11460681494494881,0.11136890361880222,False,extended,15,1,Recrossing,Structural VWAP minus Predictive quantiles
+35,5,-0.027170356446672227,228,72,1,-0.1130473527703033,0.057717694000134295,-0.16576884939608355,0.11142813650273908,False,extended,15,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+36,5,-0.34926640926640928,185,66,1,-0.43052298589625815,-0.27465844391116134,-0.47297038705421024,-0.2255624314786083,True,extended,15,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+37,5,-2.5740025740023849e-05,185,66,1,-0.033084995361781083,0.035196272147781378,-0.05457127661796083,0.054519796566480781,False,extended,15,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+38,5,0.34924066924066921,185,66,1,0.2744372262187984,0.4270556855254119,0.2231636496652786,0.47531768881605985,True,extended,15,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+39,5,-0.0056639395846444307,227,72,1,-0.030568799572230635,0.017494255571477976,-0.044208593208538642,0.032880714039249782,False,extended,15,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+40,5,0.0075519194461925732,227,72,1,0,0.023166023166023165,-0.014650964049146505,0.029754802941531652,False,extended,15,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+41,5,0.013215859030837005,227,72,1,0,0.032129159725719593,-0.014440362936589067,0.040872080998263075,False,extended,15,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+42,5,0.061239804241435561,30650,123,1,0.050133859076284822,0.07163520609115695,0.044118502299334506,0.078361106183536616,True,extended,15,1,Evolving minus frozen rejection,Structural VWAP
+43,5,0.21709225178531416,102643,123,1,0.20851397370269054,0.22572446349759256,0.2031403106419464,0.23104419292868192,True,extended,15,1,Evolving minus frozen rejection,Descriptive occupancy
+44,5,0.50317776691361737,26591,123,1,0.48564447798238741,0.52023779994821739,0.47512145319289462,0.53123408063434008,True,extended,15,1,Evolving minus frozen rejection,Predictive quantiles
+45,5,-0.045629600813932615,217,71,1,-0.15940258124959614,0.089605595966533322,-0.24766573874573791,0.1564065371178727,False,extended,15,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+46,5,-0.099945305590466813,217,71,1,-0.1837899714875148,-0.01420974331042075,-0.2386309786615109,0.038740367480577284,False,extended,15,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+47,5,-0.054315704776534225,217,71,1,-0.16744909902081834,0.049604474427300774,-0.22987828706784189,0.12124687751477345,False,extended,15,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+48,5,0.0131411215512598,217,71,1,-0.077700872678911334,0.10679095689289145,-0.13426186112842406,0.16054410423094365,False,extended,15,15,Recrossing,Structural VWAP minus Descriptive occupancy
+49,5,0.033073825815761307,217,71,1,-0.053428430844370337,0.11744385226994812,-0.10671142695732184,0.17285907858884447,False,extended,15,15,Recrossing,Structural VWAP minus Predictive quantiles
+50,5,0.01993270426450151,217,71,1,-0.076659034273431598,0.10310569179284616,-0.12368914314694109,0.1635545516759441,False,extended,15,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+51,5,-0.39236765413235997,180,65,1,-0.5092916743840783,-0.28500348455880686,-0.57373413495910475,-0.21100117330561519,True,extended,15,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+52,5,-0.044609717624423478,180,65,1,-0.14009060804096921,0.054412155047715183,-0.20408724927850039,0.11486781402965343,False,extended,15,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+53,5,0.34775793650793657,180,65,1,0.27154661278925984,0.43756011432350705,0.21579823097797193,0.47971764203790124,True,extended,15,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+54,5,-0.088340614838310683,217,71,1,-0.1685418529759142,0.0042742103467234656,-0.22792745163603489,0.051246221959413529,False,extended,15,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+55,5,0.036428970415145541,217,71,1,-0.039373212528303558,0.12365194836374541,-0.094981217034173726,0.16783915786446479,False,extended,15,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+56,5,0.12476958525345622,217,71,1,0.07638071858023561,0.17680556918856333,0.044615790309731479,0.20492338019718095,True,extended,15,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+57,5,0.13129453479254033,29331,123,1,0.1184176870882223,0.14426983724615819,0.11002675543918095,0.15256231414589971,True,extended,15,15,Evolving minus frozen rejection,Structural VWAP
+58,5,0.32607007114820991,96559,123,1,0.31628450232857475,0.33578999309117086,0.31043460681720558,0.34170553547921423,True,extended,15,15,Evolving minus frozen rejection,Descriptive occupancy
+59,5,0.47804161372299875,25184,123,1,0.4627702482723392,0.49280908239694426,0.45315114754710023,0.50293207989889732,True,extended,15,15,Evolving minus frozen rejection,Predictive quantiles
+0,10,0.125,4,4,0.99250000000000005,,,,,False,extended,1,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+1,10,-0.125,4,4,0.99250000000000005,,,,,False,extended,1,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+2,10,-0.25,4,4,0.99250000000000005,,,,,False,extended,1,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+3,10,0.625,4,4,0.99250000000000005,,,,,False,extended,1,1,Recrossing,Structural VWAP minus Descriptive occupancy
+4,10,-0.125,4,4,0.99250000000000005,,,,,False,extended,1,1,Recrossing,Structural VWAP minus Predictive quantiles
+5,10,-0.75,4,4,0.99250000000000005,,,,,False,extended,1,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+6,10,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,extended,1,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+7,10,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,extended,1,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+8,10,0,3,3,0.96350000000000002,,,,,False,extended,1,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+9,10,-0.5,4,4,0.99250000000000005,,,,,False,extended,1,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+10,10,-0.25,4,4,0.99250000000000005,,,,,False,extended,1,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+11,10,0.25,4,4,0.99250000000000005,,,,,False,extended,1,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+12,10,0.024959305480195332,9215,123,1,0.020297242664108435,0.03024309661881874,0.016968477928326509,0.032950133032064156,True,extended,1,1,Evolving minus frozen rejection,Structural VWAP
+13,10,0.17914077927081828,41526,123,1,0.17303299596772775,0.1851034715339254,0.16951134950594335,0.18877020903569322,True,extended,1,1,Evolving minus frozen rejection,Descriptive occupancy
+14,10,0.51276313608486657,24132,123,1,0.50366746818480745,0.52142667917435193,0.49847031509221862,0.52705595707751451,True,extended,1,1,Evolving minus frozen rejection,Predictive quantiles
+15,10,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+16,10,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+17,10,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+18,10,0.5,3,3,0.96350000000000002,,,,,False,extended,1,15,Recrossing,Structural VWAP minus Descriptive occupancy
+19,10,-0.5,3,3,0.96350000000000002,,,,,False,extended,1,15,Recrossing,Structural VWAP minus Predictive quantiles
+20,10,-1,3,3,0.96350000000000002,,,,,False,extended,1,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+21,10,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+22,10,-0.66666666666666663,3,3,0.96350000000000002,,,,,False,extended,1,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+23,10,-0.66666666666666663,3,3,0.96350000000000002,,,,,False,extended,1,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+24,10,0,3,3,0.96350000000000002,,,,,False,extended,1,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+25,10,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,extended,1,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+26,10,-0.33333333333333331,3,3,0.96350000000000002,,,,,False,extended,1,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+27,10,0.036603221083455345,8879,123,1,0.0306485911142826,0.042858178053830222,0.026970424814863926,0.046236017352046764,True,extended,1,15,Evolving minus frozen rejection,Structural VWAP
+28,10,0.22919741462669857,39298,123,1,0.22215452607800346,0.23646155007813183,0.21816890257282595,0.24022592668057119,True,extended,1,15,Evolving minus frozen rejection,Descriptive occupancy
+29,10,0.49424028732863212,22831,123,1,0.4875648728123762,0.50071826420143195,0.48353543029425761,0.50494514436300664,True,extended,1,15,Evolving minus frozen rejection,Predictive quantiles
+30,10,-0.085511293831727286,228,72,1,-0.15392494221467068,-0.012787966368524346,-0.19575469131502654,0.024732103651571982,False,extended,15,1,Terminal rejection,Structural VWAP minus Descriptive occupancy
+31,10,-0.01301581903362089,228,72,1,-0.095484535901902853,0.06316037690800011,-0.13857465142154698,0.11254301335430519,False,extended,15,1,Terminal rejection,Structural VWAP minus Predictive quantiles
+32,10,0.072495474798106377,228,72,1,-0.02154208156368962,0.16484894890856036,-0.073134251437156308,0.21812520103336908,False,extended,15,1,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+33,10,0.025551400783598924,228,72,1,-0.057648838658662611,0.11994993488797104,-0.11620956288176902,0.16731236444896685,False,extended,15,1,Recrossing,Structural VWAP minus Descriptive occupancy
+34,10,-0.0016189556630733003,228,72,1,-0.063787239066884743,0.061549257464140417,-0.099042652847743634,0.095804741521597042,False,extended,15,1,Recrossing,Structural VWAP minus Predictive quantiles
+35,10,-0.027170356446672227,228,72,1,-0.11893745245828163,0.04783605650396669,-0.15928289665085688,0.10494218375751241,False,extended,15,1,Recrossing,Descriptive occupancy minus Predictive quantiles
+36,10,-0.34926640926640928,185,66,1,-0.43526547668947541,-0.26912307309369315,-0.4817350568007529,-0.21679776173206566,True,extended,15,1,Forward reach (known),Structural VWAP minus Descriptive occupancy
+37,10,-2.5740025740023849e-05,185,66,1,-0.030774598393574288,0.028328479660457973,-0.047250040326775662,0.047198560275295613,False,extended,15,1,Forward reach (known),Structural VWAP minus Predictive quantiles
+38,10,0.34924066924066921,185,66,1,0.27126857649729791,0.43199487608644571,0.22125792756746473,0.47722341091387366,True,extended,15,1,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+39,10,-0.0056639395846444307,227,72,1,-0.027474690663667038,0.015307838381989557,-0.038490120542686718,0.027162241373397858,False,extended,15,1,Backward reach (known),Structural VWAP minus Descriptive occupancy
+40,10,0.0075519194461925732,227,72,1,0,0.022655758338577719,-0.013680019524858807,0.028783858417243954,False,extended,15,1,Backward reach (known),Structural VWAP minus Predictive quantiles
+41,10,0.013215859030837005,227,72,1,0,0.030701754385964911,-0.012428834179684165,0.038860552241358176,False,extended,15,1,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+42,10,0.061239804241435561,30650,123,1,0.05120504533038376,0.071640927250260847,0.045219149221373697,0.077260459261497424,True,extended,15,1,Evolving minus frozen rejection,Structural VWAP
+43,10,0.21709225178531416,102643,123,1,0.20875869303419203,0.22600628431946354,0.20367630212170418,0.23050820144892414,True,extended,15,1,Evolving minus frozen rejection,Descriptive occupancy
+44,10,0.50317776691361737,26591,123,1,0.4854190887726797,0.52128754166015279,0.4745585308819491,0.53179700294528565,True,extended,15,1,Evolving minus frozen rejection,Predictive quantiles
+45,10,-0.045629600813932615,217,71,1,-0.17149636818158565,0.084164353158918223,-0.24792756318420356,0.15666836155633834,False,extended,15,15,Terminal rejection,Structural VWAP minus Descriptive occupancy
+46,10,-0.099945305590466813,217,71,1,-0.18841077316465921,-0.015387928460151244,-0.23546861076574788,0.035577999584814238,False,extended,15,15,Terminal rejection,Structural VWAP minus Predictive quantiles
+47,10,-0.054315704776534225,217,71,1,-0.16382191502409071,0.055387672034434086,-0.22881681262083214,0.12018540306776371,False,extended,15,15,Terminal rejection,Descriptive occupancy minus Predictive quantiles
+48,10,0.0131411215512598,217,71,1,-0.073103011639682886,0.10398099140477186,-0.13122747858669281,0.1575097216892124,False,extended,15,15,Recrossing,Structural VWAP minus Descriptive occupancy
+49,10,0.033073825815761307,217,71,1,-0.05322941679166978,0.12179196358253944,-0.10414916729013403,0.17029681892165666,False,extended,15,15,Recrossing,Structural VWAP minus Predictive quantiles
+50,10,0.01993270426450151,217,71,1,-0.074957951647470475,0.1052158314876338,-0.12456282827687208,0.16442823680587509,False,extended,15,15,Recrossing,Descriptive occupancy minus Predictive quantiles
+51,10,-0.39236765413235997,180,65,1,-0.51540434573827854,-0.27827643137047037,-0.58168544640476816,-0.20304986185995177,True,extended,15,15,Forward reach (known),Structural VWAP minus Descriptive occupancy
+52,10,-0.044609717624423478,180,65,1,-0.14598797090195528,0.060344891097094858,-0.20532761985629402,0.11610818460744707,False,extended,15,15,Forward reach (known),Structural VWAP minus Predictive quantiles
+53,10,0.34775793650793657,180,65,1,0.27144815962099128,0.43448025887001507,0.22178478890937928,0.47373108410649389,True,extended,15,15,Forward reach (known),Descriptive occupancy minus Predictive quantiles
+54,10,-0.088340614838310683,217,71,1,-0.17627820322793147,0.000995604349037726,-0.23458155640329062,0.057900326726669255,False,extended,15,15,Backward reach (known),Structural VWAP minus Descriptive occupancy
+55,10,0.036428970415145541,217,71,1,-0.042329027570079752,0.12887590728657006,-0.10478100328536594,0.177638944115657,False,extended,15,15,Backward reach (known),Structural VWAP minus Predictive quantiles
+56,10,0.12476958525345622,217,71,1,0.079803518619868563,0.17216063596491216,0.052405239973999984,0.19713393053291245,True,extended,15,15,Backward reach (known),Descriptive occupancy minus Predictive quantiles
+57,10,0.13129453479254033,29331,123,1,0.11814032995815316,0.14438219842604824,0.11106161004957169,0.15152745953550897,True,extended,15,15,Evolving minus frozen rejection,Structural VWAP
+58,10,0.32607007114820991,96559,123,1,0.31606716256994682,0.33604492159062377,0.31009942405929386,0.34204071823712595,True,extended,15,15,Evolving minus frozen rejection,Descriptive occupancy
+59,10,0.47804161372299875,25184,123,1,0.46126846212956035,0.49348328536886099,0.4521858715753917,0.5038973558706058,True,extended,15,15,Evolving minus frozen rejection,Predictive quantiles

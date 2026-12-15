@@ -1,0 +1,147 @@
+{
+  "execution": "fresh local chronological implementation smoke run",
+  "execution_commit": "199014e1fae66374e845fc6151da13e9f9b22165",
+  "execution_blobs": {
+    "src/market_state_evaluation_protocol.py": "08e69a56e49f97a0aa43a1761ad01d3df9b5a962",
+    "src/market_state_evaluation.py": "9049a9b558c3d72dbddcf6abde4acbc4a9b0098f",
+    "src/market_state_evaluation_diagnostics.py": "86a384edb4abe567c47b8a82a753b9722c207465",
+    "tests/test_market_state_evaluation_protocol.py": "ae4b9ccdbfba34085566b24395075415e4d77c4e",
+    "tests/test_market_state_evaluation.py": "3734d07afb67cf1bf861b8a71ab7eaaeeea370ed",
+    "notebooks/market_regime_chronological_evaluation.ipynb": "1a9ff63bf890ce505ad23d965ac704308dd01f2b"
+  },
+  "notebook_cell_source_sha256": "72b0e34171e8ff30a4959706e5af76584e0af1cc4ca78ff32b9b7e7dba371083",
+  "notebook_blob": "1a9ff63bf890ce505ad23d965ac704308dd01f2b",
+  "mode": "verify",
+  "price_years_read": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "evaluation_access_authorised": false,
+  "protected_partition_access_authorised": false,
+  "historical_cache_reused": false,
+  "archived_prior_reference_parameters_reused": true,
+  "tracks": {
+    "canonical": {
+      "complete_development_sessions": 246,
+      "smoke_dates": [
+        "2025-12-30",
+        "2025-12-31"
+      ],
+      "principal_readiness": [
+        {
+          "track": "canonical",
+          "session_date": "2025-12-30",
+          "eligible": 270,
+          "scheduled": 256,
+          "geometry_ready": 246,
+          "local_and_reference_ready": 246,
+          "forecast_ready": 246,
+          "prior_path_sessions": 224,
+          "prior_reach_sessions_1": 184,
+          "prior_reach_sessions_15": 184,
+          "prior_paths": 57344,
+          "reference_ready": true,
+          "matched": 246,
+          "outcome_unavailable": 0
+        },
+        {
+          "track": "canonical",
+          "session_date": "2025-12-31",
+          "eligible": 270,
+          "scheduled": 256,
+          "geometry_ready": 246,
+          "local_and_reference_ready": 246,
+          "forecast_ready": 246,
+          "prior_path_sessions": 225,
+          "prior_reach_sessions_1": 185,
+          "prior_reach_sessions_15": 185,
+          "prior_paths": 57600,
+          "reference_ready": true,
+          "matched": 246,
+          "outcome_unavailable": 0
+        }
+      ],
+      "diagnostic_matched": {
+        "Directional response": 447,
+        "Log variance MSE": 510,
+        "Realized variance": 510
+      },
+      "contact_matched": {
+        "Cause or survival": 2028,
+        "First event time and cause": 996,
+        "Terminal response": 795
+      },
+      "reference_parameter_checks": 18,
+      "maximum_parameter_absolute_error": 0.0,
+      "perturbation_origin_checks": 222,
+      "finite_score_rows": 1038,
+      "probability_coherence_checks_completed": true
+    },
+    "extended": {
+      "complete_development_sessions": 742,
+      "smoke_dates": [
+        "2024-12-30",
+        "2024-12-31"
+      ],
+      "principal_readiness": [
+        {
+          "track": "extended",
+          "session_date": "2024-12-30",
+          "eligible": 270,
+          "scheduled": 256,
+          "geometry_ready": 246,
+          "local_and_reference_ready": 246,
+          "forecast_ready": 246,
+          "prior_path_sessions": 720,
+          "prior_reach_sessions_1": 680,
+          "prior_reach_sessions_15": 680,
+          "prior_paths": 184320,
+          "reference_ready": true,
+          "matched": 246,
+          "outcome_unavailable": 0
+        },
+        {
+          "track": "extended",
+          "session_date": "2024-12-31",
+          "eligible": 270,
+          "scheduled": 256,
+          "geometry_ready": 246,
+          "local_and_reference_ready": 246,
+          "forecast_ready": 246,
+          "prior_path_sessions": 721,
+          "prior_reach_sessions_1": 681,
+          "prior_reach_sessions_15": 681,
+          "prior_paths": 184576,
+          "reference_ready": true,
+          "matched": 246,
+          "outcome_unavailable": 0
+        }
+      ],
+      "diagnostic_matched": {
+        "Directional response": 450,
+        "Log variance MSE": 510,
+        "Realized variance": 510
+      },
+      "contact_matched": {
+        "Cause or survival": 2274,
+        "First event time and cause": 1123,
+        "Terminal response": 872
+      },
+      "reference_parameter_checks": 18,
+      "maximum_parameter_absolute_error": 0.0,
+      "perturbation_origin_checks": 222,
+      "finite_score_rows": 1038,
+      "probability_coherence_checks_completed": true
+    }
+  },
+  "simultaneous_interval_rows": 3150,
+  "historical_promotion_screen_run": false,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.3",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1"
+  }
+}

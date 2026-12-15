@@ -1,0 +1,65 @@
+track,contact_horizon,boundary_system,event_family,task,forecast_horizon,episodes,complete,R0_ready,R1_ready,terminal_ready,common_readiness,matched,eligible,full_followup,E0_ready,E1_ready
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,7745,7717,9830.0,9797.0,7745.0,7745.0
+canonical,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,7745,7289,9830.0,9249.0,7745.0,7745.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,14669,14626,18685.0,18630.0,14669.0,14669.0
+canonical,1,Descriptive occupancy,Persistence exit,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,14669,13804,18685.0,17587.0,14669.0,14669.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,14669,14626,18685.0,18630.0,14669.0,14669.0
+canonical,1,Descriptive occupancy,Strict close recross,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,14669,13804,18685.0,17587.0,14669.0,14669.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,1,18685.0,18630.0,14669.0,14669.0,18630.0,14626,14626,0.0,0.0,0.0,0.0
+canonical,1,Descriptive occupancy,Terminal response,Terminal response,15,18685.0,17587.0,14669.0,14669.0,17587.0,13804,13804,0.0,0.0,0.0,0.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,3774,3765,4826.0,4814.0,3774.0,3774.0
+canonical,1,Structural VWAP,Neighbour competition,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,3774,3593,4826.0,4599.0,3774.0,3774.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,3858,3849,4925.0,4913.0,3858.0,3858.0
+canonical,1,Structural VWAP,Persistence exit,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,3858,3676,4925.0,4696.0,3858.0,3858.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,3858,3849,4925.0,4913.0,3858.0,3858.0
+canonical,1,Structural VWAP,Strict close recross,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,3858,3676,4925.0,4696.0,3858.0,3858.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,1,4925.0,4913.0,3858.0,3858.0,4913.0,3849,3849,0.0,0.0,0.0,0.0
+canonical,1,Structural VWAP,Terminal response,Terminal response,15,4925.0,4696.0,3858.0,3858.0,4696.0,3676,3676,0.0,0.0,0.0,0.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,4528,4528,5777.0,5777.0,4528.0,4528.0
+canonical,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,4528,4499,5777.0,5744.0,4528.0,4528.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,8959,8959,11454.0,11454.0,8959.0,8959.0
+canonical,15,Descriptive occupancy,Persistence exit,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,8959,8911,11454.0,11391.0,8959.0,8959.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,8959,8959,11454.0,11454.0,8959.0,8959.0
+canonical,15,Descriptive occupancy,Strict close recross,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,8959,8911,11454.0,11391.0,8959.0,8959.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,1,11454.0,11454.0,8959.0,8959.0,11454.0,8959,8959,0.0,0.0,0.0,0.0
+canonical,15,Descriptive occupancy,Terminal response,Terminal response,15,11454.0,11391.0,8959.0,8959.0,11391.0,8911,8911,0.0,0.0,0.0,0.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,2342,2342,2981.0,2981.0,2342.0,2342.0
+canonical,15,Structural VWAP,Neighbour competition,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,2342,2329,2981.0,2964.0,2342.0,2342.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,2411,2411,3062.0,3062.0,2411.0,2411.0
+canonical,15,Structural VWAP,Persistence exit,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,2411,2398,3062.0,3045.0,2411.0,2411.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,2411,2411,3062.0,3062.0,2411.0,2411.0
+canonical,15,Structural VWAP,Strict close recross,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,2411,2398,3062.0,3045.0,2411.0,2411.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,1,3062.0,3062.0,2411.0,2411.0,3062.0,2411,2411,0.0,0.0,0.0,0.0
+canonical,15,Structural VWAP,Terminal response,Terminal response,15,3062.0,3045.0,2411.0,2411.0,3045.0,2398,2398,0.0,0.0,0.0,0.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,34525,34379,36693.0,36538.0,34525.0,34525.0
+extended,1,Descriptive occupancy,Neighbour competition,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,34525,32500,36693.0,34554.0,34525.0,34525.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,64696,64448,68827.0,68564.0,64696.0,64696.0
+extended,1,Descriptive occupancy,Persistence exit,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,64696,61001,68827.0,64885.0,64696.0,64696.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,64696,64448,68827.0,68564.0,64696.0,64696.0
+extended,1,Descriptive occupancy,Strict close recross,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,64696,61001,68827.0,64885.0,64696.0,64696.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,1,68827.0,68564.0,64696.0,64696.0,68564.0,64448,64448,0.0,0.0,0.0,0.0
+extended,1,Descriptive occupancy,Terminal response,Terminal response,15,68827.0,64885.0,64696.0,64696.0,64885.0,61001,61001,0.0,0.0,0.0,0.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,16414,16370,17455.0,17410.0,16414.0,16414.0
+extended,1,Structural VWAP,Neighbour competition,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,16414,15676,17455.0,16677.0,16414.0,16414.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,16789,16745,17849.0,17804.0,16789.0,16789.0
+extended,1,Structural VWAP,Persistence exit,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,16789,16051,17849.0,17071.0,16789.0,16789.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,16789,16745,17849.0,17804.0,16789.0,16789.0
+extended,1,Structural VWAP,Strict close recross,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,16789,16051,17849.0,17071.0,16789.0,16789.0
+extended,1,Structural VWAP,Terminal response,Terminal response,1,17849.0,17804.0,16789.0,16789.0,17804.0,16745,16745,0.0,0.0,0.0,0.0
+extended,1,Structural VWAP,Terminal response,Terminal response,15,17849.0,17071.0,16789.0,16789.0,17071.0,16051,16051,0.0,0.0,0.0,0.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,20507,20507,21838.0,21838.0,20507.0,20507.0
+extended,15,Descriptive occupancy,Neighbour competition,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,20507,20433,21838.0,21762.0,20507.0,20507.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,40080,40080,42643.0,42643.0,40080.0,40080.0
+extended,15,Descriptive occupancy,Persistence exit,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,40080,39918,42643.0,42478.0,40080.0,40080.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,40080,40080,42643.0,42643.0,40080.0,40080.0
+extended,15,Descriptive occupancy,Strict close recross,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,40080,39918,42643.0,42478.0,40080.0,40080.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,1,42643.0,42643.0,40080.0,40080.0,42643.0,40080,40080,0.0,0.0,0.0,0.0
+extended,15,Descriptive occupancy,Terminal response,Terminal response,15,42643.0,42478.0,40080.0,40080.0,42478.0,39918,39918,0.0,0.0,0.0,0.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,10431,10431,11120.0,11120.0,10431.0,10431.0
+extended,15,Structural VWAP,Neighbour competition,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,10431,10390,11120.0,11078.0,10431.0,10431.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,10747,10747,11451.0,11451.0,10747.0,10747.0
+extended,15,Structural VWAP,Persistence exit,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,10747,10706,11451.0,11409.0,10747.0,10747.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,1,0.0,0.0,0.0,0.0,0.0,10747,10747,11451.0,11451.0,10747.0,10747.0
+extended,15,Structural VWAP,Strict close recross,Cause or survival,15,0.0,0.0,0.0,0.0,0.0,10747,10706,11451.0,11409.0,10747.0,10747.0
+extended,15,Structural VWAP,Terminal response,Terminal response,1,11451.0,11451.0,10747.0,10747.0,11451.0,10747,10747,0.0,0.0,0.0,0.0
+extended,15,Structural VWAP,Terminal response,Terminal response,15,11451.0,11409.0,10747.0,10747.0,11409.0,10706,10706,0.0,0.0,0.0,0.0
