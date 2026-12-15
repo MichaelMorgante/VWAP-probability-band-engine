@@ -1,0 +1,9 @@
+age_limit_s,gate_reason,v4_selected_entry_module,candidates
+2,ELIGIBLE_SIGNAL,v1_green_reclaim_rejection,8
+2,ELIGIBLE_SIGNAL,v3_second_close_green_reclaim_rejection,95
+2,SOURCE_BLOCKED,v1_green_reclaim_rejection,5
+2,SOURCE_BLOCKED,v3_second_close_green_reclaim_rejection,224
+5,ELIGIBLE_SIGNAL,v1_green_reclaim_rejection,8
+5,ELIGIBLE_SIGNAL,v3_second_close_green_reclaim_rejection,95
+5,SOURCE_BLOCKED,v1_green_reclaim_rejection,5
+5,SOURCE_BLOCKED,v3_second_close_green_reclaim_rejection,224
