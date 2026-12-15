@@ -175,3 +175,9 @@ artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
 !artifacts/research_tables/dynamic_distribution/terminal_bridge_*.csv
 !artifacts/research_figures/dynamic_distribution/
 !artifacts/research_figures/dynamic_distribution/terminal_bridge_*.png
+
+# Curated terminal probability transfer evidence
+!artifacts/research_tables/boundary_probability/
+!artifacts/research_tables/boundary_probability/terminal_zone_transfer_*.csv
+!artifacts/research_figures/boundary_probability/
+!artifacts/research_figures/boundary_probability/terminal_zone_transfer_*.png

@@ -1,0 +1,721 @@
+limit,system,metric,month,observations,delta,candidate_model,benchmark_model
+2,Fixed offsets,RPS,2025-04,4598,-0.0002364714930238693,Minute direct,C-SC
+2,Fixed offsets,RPS,2025-05,4068,-8.26486356382973e-05,Minute direct,C-SC
+2,Fixed offsets,RPS,2025-06,2883,0.00010929099626666866,Minute direct,C-SC
+2,Fixed offsets,RPS,2025-07,2057,-0.00022856078191679959,Minute direct,C-SC
+2,Fixed offsets,RPS,2025-08,2898,-0.0002779369564866451,Minute direct,C-SC
+2,Fixed offsets,RPS,2025-09,2514,-0.00012852429530144294,Minute direct,C-SC
+2,Fixed offsets,RPS,2025-10,3811,-0.000166042031212446,Minute direct,C-SC
+2,Fixed offsets,RPS,2025-11,4062,-0.00015493765470546954,Minute direct,C-SC
+2,Fixed offsets,RPS,2025-12,3222,-0.0002204004578897955,Minute direct,C-SC
+2,Fixed offsets,central Brier,2025-04,4598,-0.0009458859720955513,Minute direct,C-SC
+2,Fixed offsets,central Brier,2025-05,4068,-0.0003305945425531333,Minute direct,C-SC
+2,Fixed offsets,central Brier,2025-06,2883,0.0004371639850666746,Minute direct,C-SC
+2,Fixed offsets,central Brier,2025-07,2057,-0.0009142431276672398,Minute direct,C-SC
+2,Fixed offsets,central Brier,2025-08,2898,-0.0011117478259465804,Minute direct,C-SC
+2,Fixed offsets,central Brier,2025-09,2514,-0.0005140971812057718,Minute direct,C-SC
+2,Fixed offsets,central Brier,2025-10,3811,-0.000664168124849784,Minute direct,C-SC
+2,Fixed offsets,central Brier,2025-11,4062,-0.0006197506188218781,Minute direct,C-SC
+2,Fixed offsets,central Brier,2025-12,3222,-0.0008816018315591996,Minute direct,C-SC
+2,Fixed offsets,outer Brier,2025-04,4598,-0.0009617066107767481,Minute direct,C-SC
+2,Fixed offsets,outer Brier,2025-05,4068,-0.00025096383988290545,Minute direct,C-SC
+2,Fixed offsets,outer Brier,2025-06,2883,-0.00035446994604621104,Minute direct,C-SC
+2,Fixed offsets,outer Brier,2025-07,2057,-0.00011219373417557216,Minute direct,C-SC
+2,Fixed offsets,outer Brier,2025-08,2898,-0.0003479287575352067,Minute direct,C-SC
+2,Fixed offsets,outer Brier,2025-09,2514,-2.3814831118214177e-05,Minute direct,C-SC
+2,Fixed offsets,outer Brier,2025-10,3811,-0.0006051275527013157,Minute direct,C-SC
+2,Fixed offsets,outer Brier,2025-11,4062,-0.00023512692339352017,Minute direct,C-SC
+2,Fixed offsets,outer Brier,2025-12,3222,-0.00029740857233645393,Minute direct,C-SC
+2,Fixed offsets,zone Brier,2025-04,4598,-0.0015140854011258828,Minute direct,C-SC
+2,Fixed offsets,zone Brier,2025-05,4068,-0.00023269326283054,Minute direct,C-SC
+2,Fixed offsets,zone Brier,2025-06,2883,0.001410168694972768,Minute direct,C-SC
+2,Fixed offsets,zone Brier,2025-07,2057,-0.0016359998188936334,Minute direct,C-SC
+2,Fixed offsets,zone Brier,2025-08,2898,-0.0019275589800203158,Minute direct,C-SC
+2,Fixed offsets,zone Brier,2025-09,2514,-0.0012399543670393181,Minute direct,C-SC
+2,Fixed offsets,zone Brier,2025-10,3811,-0.0010584787470489443,Minute direct,C-SC
+2,Fixed offsets,zone Brier,2025-11,4062,-0.0011387920980120525,Minute direct,C-SC
+2,Fixed offsets,zone Brier,2025-12,3222,-0.001325595539794589,Minute direct,C-SC
+2,Structural VWAP,RPS,2025-04,4598,-0.00017283059750257035,Minute direct,C-SC
+2,Structural VWAP,RPS,2025-05,4068,-0.0001505156923235339,Minute direct,C-SC
+2,Structural VWAP,RPS,2025-06,2883,0.0001741609073826819,Minute direct,C-SC
+2,Structural VWAP,RPS,2025-07,2057,-0.00013100904765322012,Minute direct,C-SC
+2,Structural VWAP,RPS,2025-08,2898,-8.732745660655682e-05,Minute direct,C-SC
+2,Structural VWAP,RPS,2025-09,2514,-4.2863075690089246e-05,Minute direct,C-SC
+2,Structural VWAP,RPS,2025-10,3811,-6.885626874159824e-05,Minute direct,C-SC
+2,Structural VWAP,RPS,2025-11,4062,-8.644499439829999e-05,Minute direct,C-SC
+2,Structural VWAP,RPS,2025-12,3222,-0.00020879833384343218,Minute direct,C-SC
+2,Structural VWAP,central Brier,2025-04,4598,-0.00037548405871982673,Minute direct,C-SC
+2,Structural VWAP,central Brier,2025-05,4068,-0.0005440077527839068,Minute direct,C-SC
+2,Structural VWAP,central Brier,2025-06,2883,0.0008338898519754086,Minute direct,C-SC
+2,Structural VWAP,central Brier,2025-07,2057,-0.00034924109420388615,Minute direct,C-SC
+2,Structural VWAP,central Brier,2025-08,2898,-0.00013845297597363208,Minute direct,C-SC
+2,Structural VWAP,central Brier,2025-09,2514,-0.0002860253138773035,Minute direct,C-SC
+2,Structural VWAP,central Brier,2025-10,3811,-0.00024768920350974534,Minute direct,C-SC
+2,Structural VWAP,central Brier,2025-11,4062,-0.000267185106307348,Minute direct,C-SC
+2,Structural VWAP,central Brier,2025-12,3222,-0.0006577168027249121,Minute direct,C-SC
+2,Structural VWAP,outer Brier,2025-04,4598,-0.00030981125337009466,Minute direct,C-SC
+2,Structural VWAP,outer Brier,2025-05,4068,-0.0005756881536924254,Minute direct,C-SC
+2,Structural VWAP,outer Brier,2025-06,2883,0.00032960905485744207,Minute direct,C-SC
+2,Structural VWAP,outer Brier,2025-07,2057,-0.0004577233366060349,Minute direct,C-SC
+2,Structural VWAP,outer Brier,2025-08,2898,-3.969616344901297e-05,Minute direct,C-SC
+2,Structural VWAP,outer Brier,2025-09,2514,0.00015972799696739611,Minute direct,C-SC
+2,Structural VWAP,outer Brier,2025-10,3811,-0.0003696775462635588,Minute direct,C-SC
+2,Structural VWAP,outer Brier,2025-11,4062,0.0003717158754449848,Minute direct,C-SC
+2,Structural VWAP,outer Brier,2025-12,3222,-0.0006097274654684606,Minute direct,C-SC
+2,Structural VWAP,zone Brier,2025-04,4598,-0.0015501474898785008,Minute direct,C-SC
+2,Structural VWAP,zone Brier,2025-05,4068,-0.0012563651750628914,Minute direct,C-SC
+2,Structural VWAP,zone Brier,2025-06,2883,0.0013452402988114618,Minute direct,C-SC
+2,Structural VWAP,zone Brier,2025-07,2057,-0.0007625383526777887,Minute direct,C-SC
+2,Structural VWAP,zone Brier,2025-08,2898,-0.0008947874836926584,Minute direct,C-SC
+2,Structural VWAP,zone Brier,2025-09,2514,-0.00020156645998474406,Minute direct,C-SC
+2,Structural VWAP,zone Brier,2025-10,3811,-0.0009102257551433624,Minute direct,C-SC
+2,Structural VWAP,zone Brier,2025-11,4062,-0.0020794186389664266,Minute direct,C-SC
+2,Structural VWAP,zone Brier,2025-12,3222,-0.0012711206087035532,Minute direct,C-SC
+5,Fixed offsets,RPS,2025-04,4783,-0.00022102772588523462,Minute direct,C-SC
+5,Fixed offsets,RPS,2025-05,5295,-0.00012180900309318158,Minute direct,C-SC
+5,Fixed offsets,RPS,2025-06,5022,-3.43142850212796e-05,Minute direct,C-SC
+5,Fixed offsets,RPS,2025-07,5143,-0.00023005956948044792,Minute direct,C-SC
+5,Fixed offsets,RPS,2025-08,5179,-0.00018034559416872366,Minute direct,C-SC
+5,Fixed offsets,RPS,2025-09,5245,-0.00013460805710407387,Minute direct,C-SC
+5,Fixed offsets,RPS,2025-10,5776,-0.00017172076195406388,Minute direct,C-SC
+5,Fixed offsets,RPS,2025-11,4590,-0.0001550782264521757,Minute direct,C-SC
+5,Fixed offsets,RPS,2025-12,4905,-0.0001410373006386122,Minute direct,C-SC
+5,Fixed offsets,central Brier,2025-04,4783,-0.0008841109035409385,Minute direct,C-SC
+5,Fixed offsets,central Brier,2025-05,5295,-0.0004872360123727478,Minute direct,C-SC
+5,Fixed offsets,central Brier,2025-06,5022,-0.00013725714008507313,Minute direct,C-SC
+5,Fixed offsets,central Brier,2025-07,5143,-0.0009202382779217917,Minute direct,C-SC
+5,Fixed offsets,central Brier,2025-08,5179,-0.0007213823766749165,Minute direct,C-SC
+5,Fixed offsets,central Brier,2025-09,5245,-0.0005384322284162846,Minute direct,C-SC
+5,Fixed offsets,central Brier,2025-10,5776,-0.0006868830478162751,Minute direct,C-SC
+5,Fixed offsets,central Brier,2025-11,4590,-0.0006203129058086284,Minute direct,C-SC
+5,Fixed offsets,central Brier,2025-12,4905,-0.0005641492025544951,Minute direct,C-SC
+5,Fixed offsets,outer Brier,2025-04,4783,-0.0010030386792738715,Minute direct,C-SC
+5,Fixed offsets,outer Brier,2025-05,5295,-0.00039697096632918476,Minute direct,C-SC
+5,Fixed offsets,outer Brier,2025-06,5022,-0.0002975247360293809,Minute direct,C-SC
+5,Fixed offsets,outer Brier,2025-07,5143,-8.658889624208309e-05,Minute direct,C-SC
+5,Fixed offsets,outer Brier,2025-08,5179,-0.00010460823299510127,Minute direct,C-SC
+5,Fixed offsets,outer Brier,2025-09,5245,-7.079879750244442e-06,Minute direct,C-SC
+5,Fixed offsets,outer Brier,2025-10,5776,-0.00046826394008067076,Minute direct,C-SC
+5,Fixed offsets,outer Brier,2025-11,4590,-4.73381876405233e-05,Minute direct,C-SC
+5,Fixed offsets,outer Brier,2025-12,4905,-0.0002214302756236297,Minute direct,C-SC
+5,Fixed offsets,zone Brier,2025-04,4783,-0.0013909158823189227,Minute direct,C-SC
+5,Fixed offsets,zone Brier,2025-05,5295,-0.0006583549298568897,Minute direct,C-SC
+5,Fixed offsets,zone Brier,2025-06,5022,-0.00016309320769134606,Minute direct,C-SC
+5,Fixed offsets,zone Brier,2025-07,5143,-0.002061798781718579,Minute direct,C-SC
+5,Fixed offsets,zone Brier,2025-08,5179,-0.0017080455940173204,Minute direct,C-SC
+5,Fixed offsets,zone Brier,2025-09,5245,-0.0014675595210441935,Minute direct,C-SC
+5,Fixed offsets,zone Brier,2025-10,5776,-0.001333988183405504,Minute direct,C-SC
+5,Fixed offsets,zone Brier,2025-11,4590,-0.0016459977059406817,Minute direct,C-SC
+5,Fixed offsets,zone Brier,2025-12,4905,-0.0012059900103422543,Minute direct,C-SC
+5,Structural VWAP,RPS,2025-04,4783,-0.00015807431145409173,Minute direct,C-SC
+5,Structural VWAP,RPS,2025-05,5295,-0.0002062736699686081,Minute direct,C-SC
+5,Structural VWAP,RPS,2025-06,5022,2.568879318602431e-05,Minute direct,C-SC
+5,Structural VWAP,RPS,2025-07,5143,-0.00016675896455186829,Minute direct,C-SC
+5,Structural VWAP,RPS,2025-08,5179,-8.349063458771979e-05,Minute direct,C-SC
+5,Structural VWAP,RPS,2025-09,5245,-0.00011410596800711744,Minute direct,C-SC
+5,Structural VWAP,RPS,2025-10,5776,-7.19046135255014e-05,Minute direct,C-SC
+5,Structural VWAP,RPS,2025-11,4590,-6.535063138404124e-05,Minute direct,C-SC
+5,Structural VWAP,RPS,2025-12,4905,-4.753928689309543e-05,Minute direct,C-SC
+5,Structural VWAP,central Brier,2025-04,4783,-0.00031443595576218273,Minute direct,C-SC
+5,Structural VWAP,central Brier,2025-05,5295,-0.0007285426573085033,Minute direct,C-SC
+5,Structural VWAP,central Brier,2025-06,5022,0.0003127683571202188,Minute direct,C-SC
+5,Structural VWAP,central Brier,2025-07,5143,-0.0004127998916291778,Minute direct,C-SC
+5,Structural VWAP,central Brier,2025-08,5179,-5.391088420210805e-05,Minute direct,C-SC
+5,Structural VWAP,central Brier,2025-09,5245,-0.000282742152287225,Minute direct,C-SC
+5,Structural VWAP,central Brier,2025-10,5776,-5.962399821039664e-05,Minute direct,C-SC
+5,Structural VWAP,central Brier,2025-11,4590,-0.0001440423004161703,Minute direct,C-SC
+5,Structural VWAP,central Brier,2025-12,4905,-7.213209084435596e-05,Minute direct,C-SC
+5,Structural VWAP,outer Brier,2025-04,4783,-0.00018315349452955625,Minute direct,C-SC
+5,Structural VWAP,outer Brier,2025-05,5295,-0.0010023569957227432,Minute direct,C-SC
+5,Structural VWAP,outer Brier,2025-06,5022,0.000223368981459996,Minute direct,C-SC
+5,Structural VWAP,outer Brier,2025-07,5143,-0.00039638077006032177,Minute direct,C-SC
+5,Structural VWAP,outer Brier,2025-08,5179,0.00016938900472773382,Minute direct,C-SC
+5,Structural VWAP,outer Brier,2025-09,5245,0.00011124762401837559,Minute direct,C-SC
+5,Structural VWAP,outer Brier,2025-10,5776,-0.00024792967362337277,Minute direct,C-SC
+5,Structural VWAP,outer Brier,2025-11,4590,0.00038739944241124443,Minute direct,C-SC
+5,Structural VWAP,outer Brier,2025-12,4905,-0.00020445698260102436,Minute direct,C-SC
+5,Structural VWAP,zone Brier,2025-04,4783,-0.0015334909957714614,Minute direct,C-SC
+5,Structural VWAP,zone Brier,2025-05,5295,-0.0013291246619514046,Minute direct,C-SC
+5,Structural VWAP,zone Brier,2025-06,5022,0.00012197514877266159,Minute direct,C-SC
+5,Structural VWAP,zone Brier,2025-07,5143,-0.001567069809087327,Minute direct,C-SC
+5,Structural VWAP,zone Brier,2025-08,5179,-0.0008905122488859798,Minute direct,C-SC
+5,Structural VWAP,zone Brier,2025-09,5245,-0.001223493036049833,Minute direct,C-SC
+5,Structural VWAP,zone Brier,2025-10,5776,-0.0003902479443085637,Minute direct,C-SC
+5,Structural VWAP,zone Brier,2025-11,4590,-0.0021761232019299297,Minute direct,C-SC
+5,Structural VWAP,zone Brier,2025-12,4905,-7.984216134790308e-05,Minute direct,C-SC
+2,Fixed offsets,RPS,2025-04,4598,-0.0004493658099381677,Fine direct,Minute direct
+2,Fixed offsets,RPS,2025-05,4068,-0.00025511845248323787,Fine direct,Minute direct
+2,Fixed offsets,RPS,2025-06,2883,-0.0005361601473015359,Fine direct,Minute direct
+2,Fixed offsets,RPS,2025-07,2057,-0.0006932592266142857,Fine direct,Minute direct
+2,Fixed offsets,RPS,2025-08,2898,-0.00032325032296288763,Fine direct,Minute direct
+2,Fixed offsets,RPS,2025-09,2514,-0.0006948339709750886,Fine direct,Minute direct
+2,Fixed offsets,RPS,2025-10,3811,-0.0006245336644354259,Fine direct,Minute direct
+2,Fixed offsets,RPS,2025-11,4062,-0.000273109022986226,Fine direct,Minute direct
+2,Fixed offsets,RPS,2025-12,3222,-0.0003775968654183788,Fine direct,Minute direct
+2,Fixed offsets,central Brier,2025-04,4598,-0.0017974632397525967,Fine direct,Minute direct
+2,Fixed offsets,central Brier,2025-05,4068,-0.0010204738099329515,Fine direct,Minute direct
+2,Fixed offsets,central Brier,2025-06,2883,-0.0021446405892061437,Fine direct,Minute direct
+2,Fixed offsets,central Brier,2025-07,2057,-0.0027730369064570873,Fine direct,Minute direct
+2,Fixed offsets,central Brier,2025-08,2898,-0.0012930012918515505,Fine direct,Minute direct
+2,Fixed offsets,central Brier,2025-09,2514,-0.002779335883900332,Fine direct,Minute direct
+2,Fixed offsets,central Brier,2025-10,3811,-0.0024981346577417334,Fine direct,Minute direct
+2,Fixed offsets,central Brier,2025-11,4062,-0.001092436091944876,Fine direct,Minute direct
+2,Fixed offsets,central Brier,2025-12,3222,-0.0015103874616734974,Fine direct,Minute direct
+2,Fixed offsets,outer Brier,2025-04,4598,-0.0008557189361781311,Fine direct,Minute direct
+2,Fixed offsets,outer Brier,2025-05,4068,2.392047988138008e-05,Fine direct,Minute direct
+2,Fixed offsets,outer Brier,2025-06,2883,-4.779703423232671e-05,Fine direct,Minute direct
+2,Fixed offsets,outer Brier,2025-07,2057,-0.0003298465470915402,Fine direct,Minute direct
+2,Fixed offsets,outer Brier,2025-08,2898,-0.0005705992620102553,Fine direct,Minute direct
+2,Fixed offsets,outer Brier,2025-09,2514,-0.000359490599776843,Fine direct,Minute direct
+2,Fixed offsets,outer Brier,2025-10,3811,-0.0005647737622553428,Fine direct,Minute direct
+2,Fixed offsets,outer Brier,2025-11,4062,-0.00016085549389203583,Fine direct,Minute direct
+2,Fixed offsets,outer Brier,2025-12,3222,-0.0007066236895249775,Fine direct,Minute direct
+2,Fixed offsets,zone Brier,2025-04,4598,-0.0022121032710664262,Fine direct,Minute direct
+2,Fixed offsets,zone Brier,2025-05,4068,-0.00256237721490024,Fine direct,Minute direct
+2,Fixed offsets,zone Brier,2025-06,2883,-0.005691228473070578,Fine direct,Minute direct
+2,Fixed offsets,zone Brier,2025-07,2057,-0.006246762997037157,Fine direct,Minute direct
+2,Fixed offsets,zone Brier,2025-08,2898,-0.0020534313557161957,Fine direct,Minute direct
+2,Fixed offsets,zone Brier,2025-09,2514,-0.006951864006106266,Fine direct,Minute direct
+2,Fixed offsets,zone Brier,2025-10,3811,-0.0053728300528985695,Fine direct,Minute direct
+2,Fixed offsets,zone Brier,2025-11,4062,-0.0020769016698987644,Fine direct,Minute direct
+2,Fixed offsets,zone Brier,2025-12,3222,-0.0025128821766014944,Fine direct,Minute direct
+2,Structural VWAP,RPS,2025-04,4598,-0.00018062471658721166,Fine direct,Minute direct
+2,Structural VWAP,RPS,2025-05,4068,-0.00023742002262796738,Fine direct,Minute direct
+2,Structural VWAP,RPS,2025-06,2883,-0.00016145111710878289,Fine direct,Minute direct
+2,Structural VWAP,RPS,2025-07,2057,-0.0005496027265066287,Fine direct,Minute direct
+2,Structural VWAP,RPS,2025-08,2898,-0.00017199821347390785,Fine direct,Minute direct
+2,Structural VWAP,RPS,2025-09,2514,-0.0003623360330386309,Fine direct,Minute direct
+2,Structural VWAP,RPS,2025-10,3811,-0.0003991053328101617,Fine direct,Minute direct
+2,Structural VWAP,RPS,2025-11,4062,-5.19882540959573e-05,Fine direct,Minute direct
+2,Structural VWAP,RPS,2025-12,3222,-0.00032033805725574115,Fine direct,Minute direct
+2,Structural VWAP,central Brier,2025-04,4598,-0.0004103265035599115,Fine direct,Minute direct
+2,Structural VWAP,central Brier,2025-05,4068,-0.0007448020755350844,Fine direct,Minute direct
+2,Structural VWAP,central Brier,2025-06,2883,-0.00010057898589794085,Fine direct,Minute direct
+2,Structural VWAP,central Brier,2025-07,2057,-0.0014725437321032792,Fine direct,Minute direct
+2,Structural VWAP,central Brier,2025-08,2898,-0.0005794908638916029,Fine direct,Minute direct
+2,Structural VWAP,central Brier,2025-09,2514,-0.000738528381896805,Fine direct,Minute direct
+2,Structural VWAP,central Brier,2025-10,3811,-0.001165435496353654,Fine direct,Minute direct
+2,Structural VWAP,central Brier,2025-11,4062,0.0001914109212419514,Fine direct,Minute direct
+2,Structural VWAP,central Brier,2025-12,3222,-0.0010403151848696751,Fine direct,Minute direct
+2,Structural VWAP,outer Brier,2025-04,4598,-0.0012147541592498821,Fine direct,Minute direct
+2,Structural VWAP,outer Brier,2025-05,4068,0.00013940699263490118,Fine direct,Minute direct
+2,Structural VWAP,outer Brier,2025-06,2883,0.00017706623921184987,Fine direct,Minute direct
+2,Structural VWAP,outer Brier,2025-07,2057,-0.0011169992552149278,Fine direct,Minute direct
+2,Structural VWAP,outer Brier,2025-08,2898,-4.620335717179123e-05,Fine direct,Minute direct
+2,Structural VWAP,outer Brier,2025-09,2514,-0.00036669149633554156,Fine direct,Minute direct
+2,Structural VWAP,outer Brier,2025-10,3811,-0.0009855521857656088,Fine direct,Minute direct
+2,Structural VWAP,outer Brier,2025-11,4062,0.0011617523052923965,Fine direct,Minute direct
+2,Structural VWAP,outer Brier,2025-12,3222,-0.0003084166657329932,Fine direct,Minute direct
+2,Structural VWAP,zone Brier,2025-04,4598,-0.0017310803786595586,Fine direct,Minute direct
+2,Structural VWAP,zone Brier,2025-05,4068,-0.001791756399200319,Fine direct,Minute direct
+2,Structural VWAP,zone Brier,2025-06,2883,-0.002544726790581733,Fine direct,Minute direct
+2,Structural VWAP,zone Brier,2025-07,2057,-0.005034987774351745,Fine direct,Minute direct
+2,Structural VWAP,zone Brier,2025-08,2898,-0.0018533981544975482,Fine direct,Minute direct
+2,Structural VWAP,zone Brier,2025-09,2514,-0.0024597475826506504,Fine direct,Minute direct
+2,Structural VWAP,zone Brier,2025-10,3811,-0.003506387233621002,Fine direct,Minute direct
+2,Structural VWAP,zone Brier,2025-11,4062,-0.00047864667061422333,Fine direct,Minute direct
+2,Structural VWAP,zone Brier,2025-12,3222,-0.001762870144859376,Fine direct,Minute direct
+5,Fixed offsets,RPS,2025-04,4783,-0.0003811310092755826,Fine direct,Minute direct
+5,Fixed offsets,RPS,2025-05,5295,-0.0003338284035002237,Fine direct,Minute direct
+5,Fixed offsets,RPS,2025-06,5022,-0.0005181911879357207,Fine direct,Minute direct
+5,Fixed offsets,RPS,2025-07,5143,-0.0005662792913773115,Fine direct,Minute direct
+5,Fixed offsets,RPS,2025-08,5179,-0.0005840396592779379,Fine direct,Minute direct
+5,Fixed offsets,RPS,2025-09,5245,-0.000686945779558247,Fine direct,Minute direct
+5,Fixed offsets,RPS,2025-10,5776,-0.0004837321229203223,Fine direct,Minute direct
+5,Fixed offsets,RPS,2025-11,4590,-0.00028680374992834455,Fine direct,Minute direct
+5,Fixed offsets,RPS,2025-12,4905,-0.00034024838314721326,Fine direct,Minute direct
+5,Fixed offsets,central Brier,2025-04,4783,-0.001524524037102354,Fine direct,Minute direct
+5,Fixed offsets,central Brier,2025-05,5295,-0.0013353136140008732,Fine direct,Minute direct
+5,Fixed offsets,central Brier,2025-06,5022,-0.0020727647517429395,Fine direct,Minute direct
+5,Fixed offsets,central Brier,2025-07,5143,-0.002265117165509213,Fine direct,Minute direct
+5,Fixed offsets,central Brier,2025-08,5179,-0.0023361586371117076,Fine direct,Minute direct
+5,Fixed offsets,central Brier,2025-09,5245,-0.002747783118232966,Fine direct,Minute direct
+5,Fixed offsets,central Brier,2025-10,5776,-0.0019349284916812498,Fine direct,Minute direct
+5,Fixed offsets,central Brier,2025-11,4590,-0.0011472149997134526,Fine direct,Minute direct
+5,Fixed offsets,central Brier,2025-12,4905,-0.0013609935325888298,Fine direct,Minute direct
+5,Fixed offsets,outer Brier,2025-04,4783,-0.0006321580409605911,Fine direct,Minute direct
+5,Fixed offsets,outer Brier,2025-05,5295,4.6670338908942765e-05,Fine direct,Minute direct
+5,Fixed offsets,outer Brier,2025-06,5022,-7.686746124455256e-05,Fine direct,Minute direct
+5,Fixed offsets,outer Brier,2025-07,5143,-0.00015080503297616954,Fine direct,Minute direct
+5,Fixed offsets,outer Brier,2025-08,5179,-9.621102359366557e-05,Fine direct,Minute direct
+5,Fixed offsets,outer Brier,2025-09,5245,-0.00014676732213829478,Fine direct,Minute direct
+5,Fixed offsets,outer Brier,2025-10,5776,-0.00040750202367797545,Fine direct,Minute direct
+5,Fixed offsets,outer Brier,2025-11,4590,-1.5246492188237986e-06,Fine direct,Minute direct
+5,Fixed offsets,outer Brier,2025-12,4905,-0.0004740252451517176,Fine direct,Minute direct
+5,Fixed offsets,zone Brier,2025-04,4783,-0.001986022846788413,Fine direct,Minute direct
+5,Fixed offsets,zone Brier,2025-05,5295,-0.004144921839710188,Fine direct,Minute direct
+5,Fixed offsets,zone Brier,2025-06,5022,-0.006125689356250586,Fine direct,Minute direct
+5,Fixed offsets,zone Brier,2025-07,5143,-0.006434318466021657,Fine direct,Minute direct
+5,Fixed offsets,zone Brier,2025-08,5179,-0.006965218801044259,Fine direct,Minute direct
+5,Fixed offsets,zone Brier,2025-09,5245,-0.008734371379532526,Fine direct,Minute direct
+5,Fixed offsets,zone Brier,2025-10,5776,-0.004750599843602253,Fine direct,Minute direct
+5,Fixed offsets,zone Brier,2025-11,4590,-0.002796028910895485,Fine direct,Minute direct
+5,Fixed offsets,zone Brier,2025-12,4905,-0.002721944765742186,Fine direct,Minute direct
+5,Structural VWAP,RPS,2025-04,4783,-0.00011708878286950898,Fine direct,Minute direct
+5,Structural VWAP,RPS,2025-05,5295,-0.0002658940909453859,Fine direct,Minute direct
+5,Structural VWAP,RPS,2025-06,5022,-0.00019572768951127984,Fine direct,Minute direct
+5,Structural VWAP,RPS,2025-07,5143,-0.0003594248264012583,Fine direct,Minute direct
+5,Structural VWAP,RPS,2025-08,5179,-0.0003334326199279105,Fine direct,Minute direct
+5,Structural VWAP,RPS,2025-09,5245,-0.0003355805158711067,Fine direct,Minute direct
+5,Structural VWAP,RPS,2025-10,5776,-0.00023329553053865926,Fine direct,Minute direct
+5,Structural VWAP,RPS,2025-11,4590,-7.886474008320393e-05,Fine direct,Minute direct
+5,Structural VWAP,RPS,2025-12,4905,-0.00034887102126831995,Fine direct,Minute direct
+5,Structural VWAP,central Brier,2025-04,4783,-0.00027982970795433084,Fine direct,Minute direct
+5,Structural VWAP,central Brier,2025-05,5295,-0.0009114058829349116,Fine direct,Minute direct
+5,Structural VWAP,central Brier,2025-06,5022,-0.00027026852606157537,Fine direct,Minute direct
+5,Structural VWAP,central Brier,2025-07,5143,-0.001337586999408311,Fine direct,Minute direct
+5,Structural VWAP,central Brier,2025-08,5179,-0.0010360710814195566,Fine direct,Minute direct
+5,Structural VWAP,central Brier,2025-09,5245,-0.0005456245895580994,Fine direct,Minute direct
+5,Structural VWAP,central Brier,2025-10,5776,-0.0006045544299355672,Fine direct,Minute direct
+5,Structural VWAP,central Brier,2025-11,4590,7.776680418997786e-05,Fine direct,Minute direct
+5,Structural VWAP,central Brier,2025-12,4905,-0.0012378026165730572,Fine direct,Minute direct
+5,Structural VWAP,outer Brier,2025-04,4783,-0.001038407392356765,Fine direct,Minute direct
+5,Structural VWAP,outer Brier,2025-05,5295,-0.00017997181338042631,Fine direct,Minute direct
+5,Structural VWAP,outer Brier,2025-06,5022,0.00010016901521603404,Fine direct,Minute direct
+5,Structural VWAP,outer Brier,2025-07,5143,-0.0005422188508042694,Fine direct,Minute direct
+5,Structural VWAP,outer Brier,2025-08,5179,-0.00010222951091517808,Fine direct,Minute direct
+5,Structural VWAP,outer Brier,2025-09,5245,6.082384432187908e-05,Fine direct,Minute direct
+5,Structural VWAP,outer Brier,2025-10,5776,-0.0005301996583283578,Fine direct,Minute direct
+5,Structural VWAP,outer Brier,2025-11,4590,0.0010048540926798075,Fine direct,Minute direct
+5,Structural VWAP,outer Brier,2025-12,4905,-0.0004115873642433772,Fine direct,Minute direct
+5,Structural VWAP,zone Brier,2025-04,4783,-0.0013253749567820638,Fine direct,Minute direct
+5,Structural VWAP,zone Brier,2025-05,5295,-0.0016691781981630644,Fine direct,Minute direct
+5,Structural VWAP,zone Brier,2025-06,5022,-0.0017032709023436208,Fine direct,Minute direct
+5,Structural VWAP,zone Brier,2025-07,5143,-0.0038968034819186078,Fine direct,Minute direct
+5,Structural VWAP,zone Brier,2025-08,5179,-0.00393639209017628,Fine direct,Minute direct
+5,Structural VWAP,zone Brier,2025-09,5245,-0.0030065788822684963,Fine direct,Minute direct
+5,Structural VWAP,zone Brier,2025-10,5776,-0.0032532669353658936,Fine direct,Minute direct
+5,Structural VWAP,zone Brier,2025-11,4590,-0.0007313850464742758,Fine direct,Minute direct
+5,Structural VWAP,zone Brier,2025-12,4905,-0.002039105409056309,Fine direct,Minute direct
+2,Fixed offsets,RPS,2025-04,4598,-0.000685837302962037,Fine direct,C-SC
+2,Fixed offsets,RPS,2025-05,4068,-0.0003377670881215352,Fine direct,C-SC
+2,Fixed offsets,RPS,2025-06,2883,-0.0004268691510348673,Fine direct,C-SC
+2,Fixed offsets,RPS,2025-07,2057,-0.0009218200085310853,Fine direct,C-SC
+2,Fixed offsets,RPS,2025-08,2898,-0.0006011872794495327,Fine direct,C-SC
+2,Fixed offsets,RPS,2025-09,2514,-0.0008233582662765315,Fine direct,C-SC
+2,Fixed offsets,RPS,2025-10,3811,-0.000790575695647872,Fine direct,C-SC
+2,Fixed offsets,RPS,2025-11,4062,-0.00042804667769169553,Fine direct,C-SC
+2,Fixed offsets,RPS,2025-12,3222,-0.0005979973233081742,Fine direct,C-SC
+2,Fixed offsets,central Brier,2025-04,4598,-0.002743349211848148,Fine direct,C-SC
+2,Fixed offsets,central Brier,2025-05,4068,-0.0013510683524860848,Fine direct,C-SC
+2,Fixed offsets,central Brier,2025-06,2883,-0.0017074766041394692,Fine direct,C-SC
+2,Fixed offsets,central Brier,2025-07,2057,-0.0036872800341243273,Fine direct,C-SC
+2,Fixed offsets,central Brier,2025-08,2898,-0.002404749117798131,Fine direct,C-SC
+2,Fixed offsets,central Brier,2025-09,2514,-0.0032934330651061034,Fine direct,C-SC
+2,Fixed offsets,central Brier,2025-10,3811,-0.0031623027825915173,Fine direct,C-SC
+2,Fixed offsets,central Brier,2025-11,4062,-0.0017121867107667541,Fine direct,C-SC
+2,Fixed offsets,central Brier,2025-12,3222,-0.002391989293232697,Fine direct,C-SC
+2,Fixed offsets,outer Brier,2025-04,4598,-0.001817425546954879,Fine direct,C-SC
+2,Fixed offsets,outer Brier,2025-05,4068,-0.0002270433600015254,Fine direct,C-SC
+2,Fixed offsets,outer Brier,2025-06,2883,-0.00040226698027853773,Fine direct,C-SC
+2,Fixed offsets,outer Brier,2025-07,2057,-0.00044204028126711235,Fine direct,C-SC
+2,Fixed offsets,outer Brier,2025-08,2898,-0.000918528019545462,Fine direct,C-SC
+2,Fixed offsets,outer Brier,2025-09,2514,-0.0003833054308950572,Fine direct,C-SC
+2,Fixed offsets,outer Brier,2025-10,3811,-0.0011699013149566585,Fine direct,C-SC
+2,Fixed offsets,outer Brier,2025-11,4062,-0.000395982417285556,Fine direct,C-SC
+2,Fixed offsets,outer Brier,2025-12,3222,-0.0010040322618614314,Fine direct,C-SC
+2,Fixed offsets,zone Brier,2025-04,4598,-0.003726188672192309,Fine direct,C-SC
+2,Fixed offsets,zone Brier,2025-05,4068,-0.00279507047773078,Fine direct,C-SC
+2,Fixed offsets,zone Brier,2025-06,2883,-0.00428105977809781,Fine direct,C-SC
+2,Fixed offsets,zone Brier,2025-07,2057,-0.00788276281593079,Fine direct,C-SC
+2,Fixed offsets,zone Brier,2025-08,2898,-0.003980990335736512,Fine direct,C-SC
+2,Fixed offsets,zone Brier,2025-09,2514,-0.008191818373145584,Fine direct,C-SC
+2,Fixed offsets,zone Brier,2025-10,3811,-0.006431308799947514,Fine direct,C-SC
+2,Fixed offsets,zone Brier,2025-11,4062,-0.003215693767910817,Fine direct,C-SC
+2,Fixed offsets,zone Brier,2025-12,3222,-0.0038384777163960834,Fine direct,C-SC
+2,Structural VWAP,RPS,2025-04,4598,-0.000353455314089782,Fine direct,C-SC
+2,Structural VWAP,RPS,2025-05,4068,-0.00038793571495150127,Fine direct,C-SC
+2,Structural VWAP,RPS,2025-06,2883,1.2709790273899007e-05,Fine direct,C-SC
+2,Structural VWAP,RPS,2025-07,2057,-0.0006806117741598489,Fine direct,C-SC
+2,Structural VWAP,RPS,2025-08,2898,-0.00025932567008046467,Fine direct,C-SC
+2,Structural VWAP,RPS,2025-09,2514,-0.0004051991087287201,Fine direct,C-SC
+2,Structural VWAP,RPS,2025-10,3811,-0.00046796160155176,Fine direct,C-SC
+2,Structural VWAP,RPS,2025-11,4062,-0.0001384332484942573,Fine direct,C-SC
+2,Structural VWAP,RPS,2025-12,3222,-0.0005291363910991733,Fine direct,C-SC
+2,Structural VWAP,central Brier,2025-04,4598,-0.0007858105622797382,Fine direct,C-SC
+2,Structural VWAP,central Brier,2025-05,4068,-0.0012888098283189912,Fine direct,C-SC
+2,Structural VWAP,central Brier,2025-06,2883,0.0007333108660774678,Fine direct,C-SC
+2,Structural VWAP,central Brier,2025-07,2057,-0.0018217848263071654,Fine direct,C-SC
+2,Structural VWAP,central Brier,2025-08,2898,-0.0007179438398652349,Fine direct,C-SC
+2,Structural VWAP,central Brier,2025-09,2514,-0.0010245536957741086,Fine direct,C-SC
+2,Structural VWAP,central Brier,2025-10,3811,-0.0014131246998633992,Fine direct,C-SC
+2,Structural VWAP,central Brier,2025-11,4062,-7.577418506539662e-05,Fine direct,C-SC
+2,Structural VWAP,central Brier,2025-12,3222,-0.001698031987594587,Fine direct,C-SC
+2,Structural VWAP,outer Brier,2025-04,4598,-0.0015245654126199767,Fine direct,C-SC
+2,Structural VWAP,outer Brier,2025-05,4068,-0.00043628116105752426,Fine direct,C-SC
+2,Structural VWAP,outer Brier,2025-06,2883,0.000506675294069292,Fine direct,C-SC
+2,Structural VWAP,outer Brier,2025-07,2057,-0.0015747225918209626,Fine direct,C-SC
+2,Structural VWAP,outer Brier,2025-08,2898,-8.58995206208042e-05,Fine direct,C-SC
+2,Structural VWAP,outer Brier,2025-09,2514,-0.00020696349936814547,Fine direct,C-SC
+2,Structural VWAP,outer Brier,2025-10,3811,-0.0013552297320291676,Fine direct,C-SC
+2,Structural VWAP,outer Brier,2025-11,4062,0.0015334681807373813,Fine direct,C-SC
+2,Structural VWAP,outer Brier,2025-12,3222,-0.0009181441312014538,Fine direct,C-SC
+2,Structural VWAP,zone Brier,2025-04,4598,-0.0032812278685380595,Fine direct,C-SC
+2,Structural VWAP,zone Brier,2025-05,4068,-0.0030481215742632103,Fine direct,C-SC
+2,Structural VWAP,zone Brier,2025-06,2883,-0.0011994864917702712,Fine direct,C-SC
+2,Structural VWAP,zone Brier,2025-07,2057,-0.005797526127029534,Fine direct,C-SC
+2,Structural VWAP,zone Brier,2025-08,2898,-0.0027481856381902066,Fine direct,C-SC
+2,Structural VWAP,zone Brier,2025-09,2514,-0.0026613140426353945,Fine direct,C-SC
+2,Structural VWAP,zone Brier,2025-10,3811,-0.004416612988764365,Fine direct,C-SC
+2,Structural VWAP,zone Brier,2025-11,4062,-0.0025580653095806497,Fine direct,C-SC
+2,Structural VWAP,zone Brier,2025-12,3222,-0.0030339907535629294,Fine direct,C-SC
+5,Fixed offsets,RPS,2025-04,4783,-0.0006021587351608172,Fine direct,C-SC
+5,Fixed offsets,RPS,2025-05,5295,-0.0004556374065934052,Fine direct,C-SC
+5,Fixed offsets,RPS,2025-06,5022,-0.0005525054729570003,Fine direct,C-SC
+5,Fixed offsets,RPS,2025-07,5143,-0.0007963388608577595,Fine direct,C-SC
+5,Fixed offsets,RPS,2025-08,5179,-0.0007643852534466615,Fine direct,C-SC
+5,Fixed offsets,RPS,2025-09,5245,-0.0008215538366623208,Fine direct,C-SC
+5,Fixed offsets,RPS,2025-10,5776,-0.0006554528848743862,Fine direct,C-SC
+5,Fixed offsets,RPS,2025-11,4590,-0.00044188197638052025,Fine direct,C-SC
+5,Fixed offsets,RPS,2025-12,4905,-0.0004812856837858254,Fine direct,C-SC
+5,Fixed offsets,central Brier,2025-04,4783,-0.0024086349406432926,Fine direct,C-SC
+5,Fixed offsets,central Brier,2025-05,5295,-0.0018225496263736209,Fine direct,C-SC
+5,Fixed offsets,central Brier,2025-06,5022,-0.0022100218918280124,Fine direct,C-SC
+5,Fixed offsets,central Brier,2025-07,5143,-0.0031853554434310045,Fine direct,C-SC
+5,Fixed offsets,central Brier,2025-08,5179,-0.003057541013786624,Fine direct,C-SC
+5,Fixed offsets,central Brier,2025-09,5245,-0.003286215346649251,Fine direct,C-SC
+5,Fixed offsets,central Brier,2025-10,5776,-0.002621811539497525,Fine direct,C-SC
+5,Fixed offsets,central Brier,2025-11,4590,-0.001767527905522081,Fine direct,C-SC
+5,Fixed offsets,central Brier,2025-12,4905,-0.0019251427351433248,Fine direct,C-SC
+5,Fixed offsets,outer Brier,2025-04,4783,-0.0016351967202344626,Fine direct,C-SC
+5,Fixed offsets,outer Brier,2025-05,5295,-0.00035030062742024196,Fine direct,C-SC
+5,Fixed offsets,outer Brier,2025-06,5022,-0.00037439219727393344,Fine direct,C-SC
+5,Fixed offsets,outer Brier,2025-07,5143,-0.00023739392921825263,Fine direct,C-SC
+5,Fixed offsets,outer Brier,2025-08,5179,-0.00020081925658876684,Fine direct,C-SC
+5,Fixed offsets,outer Brier,2025-09,5245,-0.0001538472018885392,Fine direct,C-SC
+5,Fixed offsets,outer Brier,2025-10,5776,-0.0008757659637586462,Fine direct,C-SC
+5,Fixed offsets,outer Brier,2025-11,4590,-4.886283685934709e-05,Fine direct,C-SC
+5,Fixed offsets,outer Brier,2025-12,4905,-0.0006954555207753473,Fine direct,C-SC
+5,Fixed offsets,zone Brier,2025-04,4783,-0.003376938729107335,Fine direct,C-SC
+5,Fixed offsets,zone Brier,2025-05,5295,-0.004803276769567078,Fine direct,C-SC
+5,Fixed offsets,zone Brier,2025-06,5022,-0.006288782563941931,Fine direct,C-SC
+5,Fixed offsets,zone Brier,2025-07,5143,-0.008496117247740236,Fine direct,C-SC
+5,Fixed offsets,zone Brier,2025-08,5179,-0.008673264395061579,Fine direct,C-SC
+5,Fixed offsets,zone Brier,2025-09,5245,-0.010201930900576719,Fine direct,C-SC
+5,Fixed offsets,zone Brier,2025-10,5776,-0.006084588027007756,Fine direct,C-SC
+5,Fixed offsets,zone Brier,2025-11,4590,-0.004442026616836166,Fine direct,C-SC
+5,Fixed offsets,zone Brier,2025-12,4905,-0.00392793477608444,Fine direct,C-SC
+5,Structural VWAP,RPS,2025-04,4783,-0.0002751630943236007,Fine direct,C-SC
+5,Structural VWAP,RPS,2025-05,5295,-0.000472167760913994,Fine direct,C-SC
+5,Structural VWAP,RPS,2025-06,5022,-0.00017003889632525551,Fine direct,C-SC
+5,Structural VWAP,RPS,2025-07,5143,-0.0005261837909531266,Fine direct,C-SC
+5,Structural VWAP,RPS,2025-08,5179,-0.0004169232545156303,Fine direct,C-SC
+5,Structural VWAP,RPS,2025-09,5245,-0.00044968648387822414,Fine direct,C-SC
+5,Structural VWAP,RPS,2025-10,5776,-0.00030520014406416066,Fine direct,C-SC
+5,Structural VWAP,RPS,2025-11,4590,-0.00014421537146724518,Fine direct,C-SC
+5,Structural VWAP,RPS,2025-12,4905,-0.0003964103081614154,Fine direct,C-SC
+5,Structural VWAP,central Brier,2025-04,4783,-0.0005942656637165136,Fine direct,C-SC
+5,Structural VWAP,central Brier,2025-05,5295,-0.001639948540243415,Fine direct,C-SC
+5,Structural VWAP,central Brier,2025-06,5022,4.249983105864342e-05,Fine direct,C-SC
+5,Structural VWAP,central Brier,2025-07,5143,-0.0017503868910374888,Fine direct,C-SC
+5,Structural VWAP,central Brier,2025-08,5179,-0.0010899819656216647,Fine direct,C-SC
+5,Structural VWAP,central Brier,2025-09,5245,-0.0008283667418453243,Fine direct,C-SC
+5,Structural VWAP,central Brier,2025-10,5776,-0.0006641784281459637,Fine direct,C-SC
+5,Structural VWAP,central Brier,2025-11,4590,-6.627549622619243e-05,Fine direct,C-SC
+5,Structural VWAP,central Brier,2025-12,4905,-0.001309934707417413,Fine direct,C-SC
+5,Structural VWAP,outer Brier,2025-04,4783,-0.0012215608868863211,Fine direct,C-SC
+5,Structural VWAP,outer Brier,2025-05,5295,-0.0011823288091031697,Fine direct,C-SC
+5,Structural VWAP,outer Brier,2025-06,5022,0.00032353799667603,Fine direct,C-SC
+5,Structural VWAP,outer Brier,2025-07,5143,-0.0009385996208645911,Fine direct,C-SC
+5,Structural VWAP,outer Brier,2025-08,5179,6.715949381255573e-05,Fine direct,C-SC
+5,Structural VWAP,outer Brier,2025-09,5245,0.00017207146834025467,Fine direct,C-SC
+5,Structural VWAP,outer Brier,2025-10,5776,-0.0007781293319517307,Fine direct,C-SC
+5,Structural VWAP,outer Brier,2025-11,4590,0.001392253535091052,Fine direct,C-SC
+5,Structural VWAP,outer Brier,2025-12,4905,-0.0006160443468444016,Fine direct,C-SC
+5,Structural VWAP,zone Brier,2025-04,4783,-0.002858865952553525,Fine direct,C-SC
+5,Structural VWAP,zone Brier,2025-05,5295,-0.002998302860114469,Fine direct,C-SC
+5,Structural VWAP,zone Brier,2025-06,5022,-0.0015812957535709592,Fine direct,C-SC
+5,Structural VWAP,zone Brier,2025-07,5143,-0.005463873291005935,Fine direct,C-SC
+5,Structural VWAP,zone Brier,2025-08,5179,-0.00482690433906226,Fine direct,C-SC
+5,Structural VWAP,zone Brier,2025-09,5245,-0.0042300719183183295,Fine direct,C-SC
+5,Structural VWAP,zone Brier,2025-10,5776,-0.003643514879674457,Fine direct,C-SC
+5,Structural VWAP,zone Brier,2025-11,4590,-0.0029075082484042052,Fine direct,C-SC
+5,Structural VWAP,zone Brier,2025-12,4905,-0.002118947570404212,Fine direct,C-SC
+2,Fixed offsets,RPS,2025-04,4598,-0.0007034179541354872,Fine RV transfer,C-SC
+2,Fixed offsets,RPS,2025-05,4068,-0.0003541232219858588,Fine RV transfer,C-SC
+2,Fixed offsets,RPS,2025-06,2883,-0.00052117932008573,Fine RV transfer,C-SC
+2,Fixed offsets,RPS,2025-07,2057,-0.0009950556189602911,Fine RV transfer,C-SC
+2,Fixed offsets,RPS,2025-08,2898,-0.0005895947043355691,Fine RV transfer,C-SC
+2,Fixed offsets,RPS,2025-09,2514,-0.0008498175871737819,Fine RV transfer,C-SC
+2,Fixed offsets,RPS,2025-10,3811,-0.0007699681925668447,Fine RV transfer,C-SC
+2,Fixed offsets,RPS,2025-11,4062,-0.0002759540891766533,Fine RV transfer,C-SC
+2,Fixed offsets,RPS,2025-12,3222,-0.0005700261784494679,Fine RV transfer,C-SC
+2,Fixed offsets,central Brier,2025-04,4598,-0.0028136718165419736,Fine RV transfer,C-SC
+2,Fixed offsets,central Brier,2025-05,4068,-0.0014164928879434073,Fine RV transfer,C-SC
+2,Fixed offsets,central Brier,2025-06,2883,-0.0020847172803429397,Fine RV transfer,C-SC
+2,Fixed offsets,central Brier,2025-07,2057,-0.0039802224758411645,Fine RV transfer,C-SC
+2,Fixed offsets,central Brier,2025-08,2898,-0.002358378817342296,Fine RV transfer,C-SC
+2,Fixed offsets,central Brier,2025-09,2514,-0.003399270348695105,Fine RV transfer,C-SC
+2,Fixed offsets,central Brier,2025-10,3811,-0.003079872770267379,Fine RV transfer,C-SC
+2,Fixed offsets,central Brier,2025-11,4062,-0.0011038163567066131,Fine RV transfer,C-SC
+2,Fixed offsets,central Brier,2025-12,3222,-0.0022801047137978895,Fine RV transfer,C-SC
+2,Fixed offsets,outer Brier,2025-04,4598,-0.0016915371048773788,Fine RV transfer,C-SC
+2,Fixed offsets,outer Brier,2025-05,4068,-3.795145555338166e-06,Fine RV transfer,C-SC
+2,Fixed offsets,outer Brier,2025-06,2883,-0.0003217607775199447,Fine RV transfer,C-SC
+2,Fixed offsets,outer Brier,2025-07,2057,-0.0005005860518603283,Fine RV transfer,C-SC
+2,Fixed offsets,outer Brier,2025-08,2898,-0.0009677799781300731,Fine RV transfer,C-SC
+2,Fixed offsets,outer Brier,2025-09,2514,-0.00038425731774180627,Fine RV transfer,C-SC
+2,Fixed offsets,outer Brier,2025-10,3811,-0.0011728121223634374,Fine RV transfer,C-SC
+2,Fixed offsets,outer Brier,2025-11,4062,0.00011779898948252468,Fine RV transfer,C-SC
+2,Fixed offsets,outer Brier,2025-12,3222,-0.0010580752430213126,Fine RV transfer,C-SC
+2,Fixed offsets,zone Brier,2025-04,4598,-0.0036542612933500055,Fine RV transfer,C-SC
+2,Fixed offsets,zone Brier,2025-05,4068,-0.0034105159928980795,Fine RV transfer,C-SC
+2,Fixed offsets,zone Brier,2025-06,2883,-0.005472112920874706,Fine RV transfer,C-SC
+2,Fixed offsets,zone Brier,2025-07,2057,-0.008465691771297575,Fine RV transfer,C-SC
+2,Fixed offsets,zone Brier,2025-08,2898,-0.0038660666853165275,Fine RV transfer,C-SC
+2,Fixed offsets,zone Brier,2025-09,2514,-0.008636502739773531,Fine RV transfer,C-SC
+2,Fixed offsets,zone Brier,2025-10,3811,-0.006356341459655389,Fine RV transfer,C-SC
+2,Fixed offsets,zone Brier,2025-11,4062,-0.0024682004657570395,Fine RV transfer,C-SC
+2,Fixed offsets,zone Brier,2025-12,3222,-0.003578851601199551,Fine RV transfer,C-SC
+2,Structural VWAP,RPS,2025-04,4598,-0.0003244996685165281,Fine RV transfer,C-SC
+2,Structural VWAP,RPS,2025-05,4068,-0.00036886293235547957,Fine RV transfer,C-SC
+2,Structural VWAP,RPS,2025-06,2883,1.5376163338106925e-05,Fine RV transfer,C-SC
+2,Structural VWAP,RPS,2025-07,2057,-0.0007562408107231164,Fine RV transfer,C-SC
+2,Structural VWAP,RPS,2025-08,2898,-0.00025297608586070366,Fine RV transfer,C-SC
+2,Structural VWAP,RPS,2025-09,2514,-0.00041197705548272194,Fine RV transfer,C-SC
+2,Structural VWAP,RPS,2025-10,3811,-0.0004699465073853444,Fine RV transfer,C-SC
+2,Structural VWAP,RPS,2025-11,4062,-4.962077937490086e-05,Fine RV transfer,C-SC
+2,Structural VWAP,RPS,2025-12,3222,-0.0005506285058618574,Fine RV transfer,C-SC
+2,Structural VWAP,central Brier,2025-04,4598,-0.000689189843458454,Fine RV transfer,C-SC
+2,Structural VWAP,central Brier,2025-05,4068,-0.0012121190352209262,Fine RV transfer,C-SC
+2,Structural VWAP,central Brier,2025-06,2883,0.0008463612019674953,Fine RV transfer,C-SC
+2,Structural VWAP,central Brier,2025-07,2057,-0.0020626660094915867,Fine RV transfer,C-SC
+2,Structural VWAP,central Brier,2025-08,2898,-0.0007310006773162561,Fine RV transfer,C-SC
+2,Structural VWAP,central Brier,2025-09,2514,-0.0010359686440623282,Fine RV transfer,C-SC
+2,Structural VWAP,central Brier,2025-10,3811,-0.0014526111187465813,Fine RV transfer,C-SC
+2,Structural VWAP,central Brier,2025-11,4062,0.0002172200684882537,Fine RV transfer,C-SC
+2,Structural VWAP,central Brier,2025-12,3222,-0.0017554817787637752,Fine RV transfer,C-SC
+2,Structural VWAP,outer Brier,2025-04,4598,-0.0016736675051206543,Fine RV transfer,C-SC
+2,Structural VWAP,outer Brier,2025-05,4068,-8.193347993974363e-05,Fine RV transfer,C-SC
+2,Structural VWAP,outer Brier,2025-06,2883,0.0006658604371901492,Fine RV transfer,C-SC
+2,Structural VWAP,outer Brier,2025-07,2057,-0.0017537899228121337,Fine RV transfer,C-SC
+2,Structural VWAP,outer Brier,2025-08,2898,-3.713751961984342e-05,Fine RV transfer,C-SC
+2,Structural VWAP,outer Brier,2025-09,2514,-0.00011859737578216254,Fine RV transfer,C-SC
+2,Structural VWAP,outer Brier,2025-10,3811,-0.0014293717087910814,Fine RV transfer,C-SC
+2,Structural VWAP,outer Brier,2025-11,4062,0.0019096948101798173,Fine RV transfer,C-SC
+2,Structural VWAP,outer Brier,2025-12,3222,-0.0009119275899253665,Fine RV transfer,C-SC
+2,Structural VWAP,zone Brier,2025-04,4598,-0.0030666822319718122,Fine RV transfer,C-SC
+2,Structural VWAP,zone Brier,2025-05,4068,-0.0028959722308937405,Fine RV transfer,C-SC
+2,Structural VWAP,zone Brier,2025-06,2883,-0.0016197054069093026,Fine RV transfer,C-SC
+2,Structural VWAP,zone Brier,2025-07,2057,-0.006496784331047166,Fine RV transfer,C-SC
+2,Structural VWAP,zone Brier,2025-08,2898,-0.0027126590286813625,Fine RV transfer,C-SC
+2,Structural VWAP,zone Brier,2025-09,2514,-0.0027197298849129027,Fine RV transfer,C-SC
+2,Structural VWAP,zone Brier,2025-10,3811,-0.004366578969080254,Fine RV transfer,C-SC
+2,Structural VWAP,zone Brier,2025-11,4062,-0.0016964442922955643,Fine RV transfer,C-SC
+2,Structural VWAP,zone Brier,2025-12,3222,-0.0029045540585716264,Fine RV transfer,C-SC
+5,Fixed offsets,RPS,2025-04,4783,-0.0006016460350920479,Fine RV transfer,C-SC
+5,Fixed offsets,RPS,2025-05,5295,-0.0005186219017788012,Fine RV transfer,C-SC
+5,Fixed offsets,RPS,2025-06,5022,-0.0006342014822207694,Fine RV transfer,C-SC
+5,Fixed offsets,RPS,2025-07,5143,-0.0008349891209655783,Fine RV transfer,C-SC
+5,Fixed offsets,RPS,2025-08,5179,-0.0007749229320469003,Fine RV transfer,C-SC
+5,Fixed offsets,RPS,2025-09,5245,-0.0008259084353994153,Fine RV transfer,C-SC
+5,Fixed offsets,RPS,2025-10,5776,-0.0006262527416842332,Fine RV transfer,C-SC
+5,Fixed offsets,RPS,2025-11,4590,-0.00031183544444724257,Fine RV transfer,C-SC
+5,Fixed offsets,RPS,2025-12,4905,-0.00044272058137360737,Fine RV transfer,C-SC
+5,Fixed offsets,central Brier,2025-04,4783,-0.0024065841403682394,Fine RV transfer,C-SC
+5,Fixed offsets,central Brier,2025-05,5295,-0.0020744876071152048,Fine RV transfer,C-SC
+5,Fixed offsets,central Brier,2025-06,5022,-0.002536805928883055,Fine RV transfer,C-SC
+5,Fixed offsets,central Brier,2025-07,5143,-0.0033399564838623025,Fine RV transfer,C-SC
+5,Fixed offsets,central Brier,2025-08,5179,-0.003099691728187579,Fine RV transfer,C-SC
+5,Fixed offsets,central Brier,2025-09,5245,-0.003303633741597672,Fine RV transfer,C-SC
+5,Fixed offsets,central Brier,2025-10,5776,-0.0025050109667369524,Fine RV transfer,C-SC
+5,Fixed offsets,central Brier,2025-11,4590,-0.001247341777788896,Fine RV transfer,C-SC
+5,Fixed offsets,central Brier,2025-12,4905,-0.0017708823254944759,Fine RV transfer,C-SC
+5,Fixed offsets,outer Brier,2025-04,4783,-0.0014066398545670654,Fine RV transfer,C-SC
+5,Fixed offsets,outer Brier,2025-05,5295,-0.000138905182089917,Fine RV transfer,C-SC
+5,Fixed offsets,outer Brier,2025-06,5022,-0.0003293251411676531,Fine RV transfer,C-SC
+5,Fixed offsets,outer Brier,2025-07,5143,-0.0002621081610344333,Fine RV transfer,C-SC
+5,Fixed offsets,outer Brier,2025-08,5179,-0.0001865634000508583,Fine RV transfer,C-SC
+5,Fixed offsets,outer Brier,2025-09,5245,-0.00014200441399578852,Fine RV transfer,C-SC
+5,Fixed offsets,outer Brier,2025-10,5776,-0.0008794722631215988,Fine RV transfer,C-SC
+5,Fixed offsets,outer Brier,2025-11,4590,0.00038150840007579966,Fine RV transfer,C-SC
+5,Fixed offsets,outer Brier,2025-12,4905,-0.0007263719948631453,Fine RV transfer,C-SC
+5,Fixed offsets,zone Brier,2025-04,4783,-0.003254218765902108,Fine RV transfer,C-SC
+5,Fixed offsets,zone Brier,2025-05,5295,-0.006127022109856065,Fine RV transfer,C-SC
+5,Fixed offsets,zone Brier,2025-06,5022,-0.0074252886890185926,Fine RV transfer,C-SC
+5,Fixed offsets,zone Brier,2025-07,5143,-0.008911659994699575,Fine RV transfer,C-SC
+5,Fixed offsets,zone Brier,2025-08,5179,-0.00897852674507347,Fine RV transfer,C-SC
+5,Fixed offsets,zone Brier,2025-09,5245,-0.010343026809952652,Fine RV transfer,C-SC
+5,Fixed offsets,zone Brier,2025-10,5776,-0.0057894310579077474,Fine RV transfer,C-SC
+5,Fixed offsets,zone Brier,2025-11,4590,-0.0038570130430193262,Fine RV transfer,C-SC
+5,Fixed offsets,zone Brier,2025-12,4905,-0.0033852801083224283,Fine RV transfer,C-SC
+5,Structural VWAP,RPS,2025-04,4783,-0.0002293778831649113,Fine RV transfer,C-SC
+5,Structural VWAP,RPS,2025-05,5295,-0.0004667870809071658,Fine RV transfer,C-SC
+5,Structural VWAP,RPS,2025-06,5022,-0.00017219237395201098,Fine RV transfer,C-SC
+5,Structural VWAP,RPS,2025-07,5143,-0.0005769659527088522,Fine RV transfer,C-SC
+5,Structural VWAP,RPS,2025-08,5179,-0.00042968694903564297,Fine RV transfer,C-SC
+5,Structural VWAP,RPS,2025-09,5245,-0.0004671680616131169,Fine RV transfer,C-SC
+5,Structural VWAP,RPS,2025-10,5776,-0.0003096606483396591,Fine RV transfer,C-SC
+5,Structural VWAP,RPS,2025-11,4590,-7.193530110915961e-05,Fine RV transfer,C-SC
+5,Structural VWAP,RPS,2025-12,4905,-0.0004015721465598512,Fine RV transfer,C-SC
+5,Structural VWAP,central Brier,2025-04,4783,-0.0004624291011667637,Fine RV transfer,C-SC
+5,Structural VWAP,central Brier,2025-05,5295,-0.0016411942102216568,Fine RV transfer,C-SC
+5,Structural VWAP,central Brier,2025-06,5022,0.00011951834455269347,Fine RV transfer,C-SC
+5,Structural VWAP,central Brier,2025-07,5143,-0.0019426608151165512,Fine RV transfer,C-SC
+5,Structural VWAP,central Brier,2025-08,5179,-0.001170014938393231,Fine RV transfer,C-SC
+5,Structural VWAP,central Brier,2025-09,5245,-0.0008616894637411562,Fine RV transfer,C-SC
+5,Structural VWAP,central Brier,2025-10,5776,-0.0007010263646059634,Fine RV transfer,C-SC
+5,Structural VWAP,central Brier,2025-11,4590,0.00016364599148841684,Fine RV transfer,C-SC
+5,Structural VWAP,central Brier,2025-12,4905,-0.0012693709130198784,Fine RV transfer,C-SC
+5,Structural VWAP,outer Brier,2025-04,4783,-0.001331583080881818,Fine RV transfer,C-SC
+5,Structural VWAP,outer Brier,2025-05,5295,-0.0008777088799819936,Fine RV transfer,C-SC
+5,Structural VWAP,outer Brier,2025-06,5022,0.0004600189981412499,Fine RV transfer,C-SC
+5,Structural VWAP,outer Brier,2025-07,5143,-0.0010186882260339166,Fine RV transfer,C-SC
+5,Structural VWAP,outer Brier,2025-08,5179,9.780739341200848e-05,Fine RV transfer,C-SC
+5,Structural VWAP,outer Brier,2025-09,5245,0.00025893755952154096,Fine RV transfer,C-SC
+5,Structural VWAP,outer Brier,2025-10,5776,-0.0008344481946850831,Fine RV transfer,C-SC
+5,Structural VWAP,outer Brier,2025-11,4590,0.0016800575460876293,Fine RV transfer,C-SC
+5,Structural VWAP,outer Brier,2025-12,4905,-0.0005916158248115785,Fine RV transfer,C-SC
+5,Structural VWAP,zone Brier,2025-04,4783,-0.0025345560894544966,Fine RV transfer,C-SC
+5,Structural VWAP,zone Brier,2025-05,5295,-0.0029333640715758676,Fine RV transfer,C-SC
+5,Structural VWAP,zone Brier,2025-06,5022,-0.001648656990867529,Fine RV transfer,C-SC
+5,Structural VWAP,zone Brier,2025-07,5143,-0.006147421844352273,Fine RV transfer,C-SC
+5,Structural VWAP,zone Brier,2025-08,5179,-0.005029806845992277,Fine RV transfer,C-SC
+5,Structural VWAP,zone Brier,2025-09,5245,-0.004397384905027211,Fine RV transfer,C-SC
+5,Structural VWAP,zone Brier,2025-10,5776,-0.003638215868740778,Fine RV transfer,C-SC
+5,Structural VWAP,zone Brier,2025-11,4590,-0.0021432691545915216,Fine RV transfer,C-SC
+5,Structural VWAP,zone Brier,2025-12,4905,-0.0018810519128206907,Fine RV transfer,C-SC
+2,Fixed offsets,RPS,2025-04,4598,1.758065117345014e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,RPS,2025-05,4068,1.6356133864323656e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,RPS,2025-06,2883,9.431016905086273e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,RPS,2025-07,2057,7.323561042920583e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,RPS,2025-08,2898,-1.1592575113963697e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,RPS,2025-09,2514,2.645932089725041e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,RPS,2025-10,3811,-2.0607503081027203e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,RPS,2025-11,4062,-0.00015209258851504228,Fine direct,Fine RV transfer
+2,Fixed offsets,RPS,2025-12,3222,-2.7971144858706282e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,central Brier,2025-04,4598,7.03226046938253e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,central Brier,2025-05,4068,6.542453545732257e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,central Brier,2025-06,2883,0.0003772406762034706,Fine direct,Fine RV transfer
+2,Fixed offsets,central Brier,2025-07,2057,0.0002929424417168371,Fine direct,Fine RV transfer
+2,Fixed offsets,central Brier,2025-08,2898,-4.637030045583517e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,central Brier,2025-09,2514,0.00010583728358900164,Fine direct,Fine RV transfer
+2,Fixed offsets,central Brier,2025-10,3811,-8.243001232413864e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,central Brier,2025-11,4062,-0.0006083703540601411,Fine direct,Fine RV transfer
+2,Fixed offsets,central Brier,2025-12,3222,-0.00011188457943480748,Fine direct,Fine RV transfer
+2,Fixed offsets,outer Brier,2025-04,4598,-0.00012588844207750034,Fine direct,Fine RV transfer
+2,Fixed offsets,outer Brier,2025-05,4068,-0.00022324821444618724,Fine direct,Fine RV transfer
+2,Fixed offsets,outer Brier,2025-06,2883,-8.050620275859304e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,outer Brier,2025-07,2057,5.854577059321593e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,outer Brier,2025-08,2898,4.9251958584611183e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,outer Brier,2025-09,2514,9.51886846749121e-07,Fine direct,Fine RV transfer
+2,Fixed offsets,outer Brier,2025-10,3811,2.9108074067788257e-06,Fine direct,Fine RV transfer
+2,Fixed offsets,outer Brier,2025-11,4062,-0.0005137814067680806,Fine direct,Fine RV transfer
+2,Fixed offsets,outer Brier,2025-12,3222,5.4042981159881106e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,zone Brier,2025-04,4598,-7.192737884230336e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,zone Brier,2025-05,4068,0.0006154455151672995,Fine direct,Fine RV transfer
+2,Fixed offsets,zone Brier,2025-06,2883,0.0011910531427768954,Fine direct,Fine RV transfer
+2,Fixed offsets,zone Brier,2025-07,2057,0.0005829289553667847,Fine direct,Fine RV transfer
+2,Fixed offsets,zone Brier,2025-08,2898,-0.0001149236504199841,Fine direct,Fine RV transfer
+2,Fixed offsets,zone Brier,2025-09,2514,0.0004446843666279467,Fine direct,Fine RV transfer
+2,Fixed offsets,zone Brier,2025-10,3811,-7.49673402921247e-05,Fine direct,Fine RV transfer
+2,Fixed offsets,zone Brier,2025-11,4062,-0.0007474933021537775,Fine direct,Fine RV transfer
+2,Fixed offsets,zone Brier,2025-12,3222,-0.0002596261151965326,Fine direct,Fine RV transfer
+2,Structural VWAP,RPS,2025-04,4598,-2.8955645573253865e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,RPS,2025-05,4068,-1.907278259602171e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,RPS,2025-06,2883,-2.666373064207917e-06,Fine direct,Fine RV transfer
+2,Structural VWAP,RPS,2025-07,2057,7.562903656326757e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,RPS,2025-08,2898,-6.349584219760985e-06,Fine direct,Fine RV transfer
+2,Structural VWAP,RPS,2025-09,2514,6.777946754001786e-06,Fine direct,Fine RV transfer
+2,Structural VWAP,RPS,2025-10,3811,1.984905833584451e-06,Fine direct,Fine RV transfer
+2,Structural VWAP,RPS,2025-11,4062,-8.881246911935643e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,RPS,2025-12,3222,2.1492114762684128e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,central Brier,2025-04,4598,-9.662071882128423e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,central Brier,2025-05,4068,-7.669079309806509e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,central Brier,2025-06,2883,-0.00011305033589002746,Fine direct,Fine RV transfer
+2,Structural VWAP,central Brier,2025-07,2057,0.00024088118318442114,Fine direct,Fine RV transfer
+2,Structural VWAP,central Brier,2025-08,2898,1.305683745102113e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,central Brier,2025-09,2514,1.1414948288219592e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,central Brier,2025-10,3811,3.94864188831819e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,central Brier,2025-11,4062,-0.00029299425355365033,Fine direct,Fine RV transfer
+2,Structural VWAP,central Brier,2025-12,3222,5.7449791169188084e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,outer Brier,2025-04,4598,0.00014910209250067766,Fine direct,Fine RV transfer
+2,Structural VWAP,outer Brier,2025-05,4068,-0.00035434768111778064,Fine direct,Fine RV transfer
+2,Structural VWAP,outer Brier,2025-06,2883,-0.00015918514312085726,Fine direct,Fine RV transfer
+2,Structural VWAP,outer Brier,2025-07,2057,0.00017906733099117103,Fine direct,Fine RV transfer
+2,Structural VWAP,outer Brier,2025-08,2898,-4.876200100096078e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,outer Brier,2025-09,2514,-8.836612358598293e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,outer Brier,2025-10,3811,7.414197676191365e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,outer Brier,2025-11,4062,-0.0003762266294424361,Fine direct,Fine RV transfer
+2,Structural VWAP,outer Brier,2025-12,3222,-6.216541276087322e-06,Fine direct,Fine RV transfer
+2,Structural VWAP,zone Brier,2025-04,4598,-0.00021454563656624732,Fine direct,Fine RV transfer
+2,Structural VWAP,zone Brier,2025-05,4068,-0.00015214934336946984,Fine direct,Fine RV transfer
+2,Structural VWAP,zone Brier,2025-06,2883,0.0004202189151390313,Fine direct,Fine RV transfer
+2,Structural VWAP,zone Brier,2025-07,2057,0.0006992582040176315,Fine direct,Fine RV transfer
+2,Structural VWAP,zone Brier,2025-08,2898,-3.552660950884395e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,zone Brier,2025-09,2514,5.841584227750853e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,zone Brier,2025-10,3811,-5.003401968411096e-05,Fine direct,Fine RV transfer
+2,Structural VWAP,zone Brier,2025-11,4062,-0.0008616210172850855,Fine direct,Fine RV transfer
+2,Structural VWAP,zone Brier,2025-12,3222,-0.00012943669499130284,Fine direct,Fine RV transfer
+5,Fixed offsets,RPS,2025-04,4783,-5.127000687692291e-07,Fine direct,Fine RV transfer
+5,Fixed offsets,RPS,2025-05,5295,6.298449518539591e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,RPS,2025-06,5022,8.169600926376915e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,RPS,2025-07,5143,3.8650260107818894e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,RPS,2025-08,5179,1.053767860023882e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,RPS,2025-09,5245,4.35459873709445e-06,Fine direct,Fine RV transfer
+5,Fixed offsets,RPS,2025-10,5776,-2.920014319015295e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,RPS,2025-11,4590,-0.00013004653193327768,Fine direct,Fine RV transfer
+5,Fixed offsets,RPS,2025-12,4905,-3.856510241221805e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,central Brier,2025-04,4783,-2.0508002750531473e-06,Fine direct,Fine RV transfer
+5,Fixed offsets,central Brier,2025-05,5295,0.00025193798074158363,Fine direct,Fine RV transfer
+5,Fixed offsets,central Brier,2025-06,5022,0.0003267840370550427,Fine direct,Fine RV transfer
+5,Fixed offsets,central Brier,2025-07,5143,0.00015460104043129767,Fine direct,Fine RV transfer
+5,Fixed offsets,central Brier,2025-08,5179,4.215071440095528e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,central Brier,2025-09,5245,1.741839494842115e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,central Brier,2025-10,5776,-0.00011680057276057243,Fine direct,Fine RV transfer
+5,Fixed offsets,central Brier,2025-11,4590,-0.000520186127733185,Fine direct,Fine RV transfer
+5,Fixed offsets,central Brier,2025-12,4905,-0.00015426040964884903,Fine direct,Fine RV transfer
+5,Fixed offsets,outer Brier,2025-04,4783,-0.00022855686566739713,Fine direct,Fine RV transfer
+5,Fixed offsets,outer Brier,2025-05,5295,-0.00021139544533032496,Fine direct,Fine RV transfer
+5,Fixed offsets,outer Brier,2025-06,5022,-4.506705610628037e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,outer Brier,2025-07,5143,2.4714231816180636e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,outer Brier,2025-08,5179,-1.425585653790855e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,outer Brier,2025-09,5245,-1.184278789275069e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,outer Brier,2025-10,5776,3.7062993629526135e-06,Fine direct,Fine RV transfer
+5,Fixed offsets,outer Brier,2025-11,4590,-0.0004303712369351467,Fine direct,Fine RV transfer
+5,Fixed offsets,outer Brier,2025-12,4905,3.0916474087797964e-05,Fine direct,Fine RV transfer
+5,Fixed offsets,zone Brier,2025-04,4783,-0.00012271996320522752,Fine direct,Fine RV transfer
+5,Fixed offsets,zone Brier,2025-05,5295,0.0013237453402889874,Fine direct,Fine RV transfer
+5,Fixed offsets,zone Brier,2025-06,5022,0.0011365061250766613,Fine direct,Fine RV transfer
+5,Fixed offsets,zone Brier,2025-07,5143,0.00041554274695934006,Fine direct,Fine RV transfer
+5,Fixed offsets,zone Brier,2025-08,5179,0.0003052623500118909,Fine direct,Fine RV transfer
+5,Fixed offsets,zone Brier,2025-09,5245,0.00014109590937593303,Fine direct,Fine RV transfer
+5,Fixed offsets,zone Brier,2025-10,5776,-0.0002951569691000086,Fine direct,Fine RV transfer
+5,Fixed offsets,zone Brier,2025-11,4590,-0.0005850135738168406,Fine direct,Fine RV transfer
+5,Fixed offsets,zone Brier,2025-12,4905,-0.0005426546677620115,Fine direct,Fine RV transfer
+5,Structural VWAP,RPS,2025-04,4783,-4.5785211158689414e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,RPS,2025-05,5295,-5.3806800068281396e-06,Fine direct,Fine RV transfer
+5,Structural VWAP,RPS,2025-06,5022,2.1534776267554646e-06,Fine direct,Fine RV transfer
+5,Structural VWAP,RPS,2025-07,5143,5.0782161755725584e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,RPS,2025-08,5179,1.27636945200127e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,RPS,2025-09,5245,1.748157773489279e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,RPS,2025-10,5776,4.460504275498465e-06,Fine direct,Fine RV transfer
+5,Structural VWAP,RPS,2025-11,4590,-7.228007035808556e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,RPS,2025-12,4905,5.161838398435826e-06,Fine direct,Fine RV transfer
+5,Structural VWAP,central Brier,2025-04,4783,-0.00013183656254974987,Fine direct,Fine RV transfer
+5,Structural VWAP,central Brier,2025-05,5295,1.2456699782419822e-06,Fine direct,Fine RV transfer
+5,Structural VWAP,central Brier,2025-06,5022,-7.701851349405004e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,central Brier,2025-07,5143,0.0001922739240790623,Fine direct,Fine RV transfer
+5,Structural VWAP,central Brier,2025-08,5179,8.00329727715663e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,central Brier,2025-09,5245,3.3322721895831785e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,central Brier,2025-10,5776,3.684793645999963e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,central Brier,2025-11,4590,-0.00022992148771460924,Fine direct,Fine RV transfer
+5,Structural VWAP,central Brier,2025-12,4905,-4.056379439753462e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,outer Brier,2025-04,4783,0.0001100221939954968,Fine direct,Fine RV transfer
+5,Structural VWAP,outer Brier,2025-05,5295,-0.000304619929121176,Fine direct,Fine RV transfer
+5,Structural VWAP,outer Brier,2025-06,5022,-0.00013648100146521988,Fine direct,Fine RV transfer
+5,Structural VWAP,outer Brier,2025-07,5143,8.008860516932547e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,outer Brier,2025-08,5179,-3.0647899599452744e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,outer Brier,2025-09,5245,-8.686609118128631e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,outer Brier,2025-10,5776,5.6318862733352394e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,outer Brier,2025-11,4590,-0.00028780401099657736,Fine direct,Fine RV transfer
+5,Structural VWAP,outer Brier,2025-12,4905,-2.4428522032823094e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,zone Brier,2025-04,4783,-0.00032430986309902834,Fine direct,Fine RV transfer
+5,Structural VWAP,zone Brier,2025-05,5295,-6.493878853860145e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,zone Brier,2025-06,5022,6.736123729656955e-05,Fine direct,Fine RV transfer
+5,Structural VWAP,zone Brier,2025-07,5143,0.0006835485533463383,Fine direct,Fine RV transfer
+5,Structural VWAP,zone Brier,2025-08,5179,0.0002029025069300174,Fine direct,Fine RV transfer
+5,Structural VWAP,zone Brier,2025-09,5245,0.00016731298670888192,Fine direct,Fine RV transfer
+5,Structural VWAP,zone Brier,2025-10,5776,-5.2990109336790224e-06,Fine direct,Fine RV transfer
+5,Structural VWAP,zone Brier,2025-11,4590,-0.0007642390938126839,Fine direct,Fine RV transfer
+5,Structural VWAP,zone Brier,2025-12,4905,-0.00023789565758352137,Fine direct,Fine RV transfer

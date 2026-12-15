@@ -1,0 +1,145 @@
+release,limit,system,model,issued,scored
+2025-04-03,2,Fixed offsets,C-SC,4684,4598
+2025-04-03,2,Fixed offsets,Fine RV transfer,4684,4598
+2025-04-03,2,Fixed offsets,Fine direct,4684,4598
+2025-04-03,2,Fixed offsets,Minute direct,4684,4598
+2025-04-03,2,Structural VWAP,C-SC,4684,4598
+2025-04-03,2,Structural VWAP,Fine RV transfer,4684,4598
+2025-04-03,2,Structural VWAP,Fine direct,4684,4598
+2025-04-03,2,Structural VWAP,Minute direct,4684,4598
+2025-04-03,5,Fixed offsets,C-SC,4813,4783
+2025-04-03,5,Fixed offsets,Fine RV transfer,4813,4783
+2025-04-03,5,Fixed offsets,Fine direct,4813,4783
+2025-04-03,5,Fixed offsets,Minute direct,4813,4783
+2025-04-03,5,Structural VWAP,C-SC,4813,4783
+2025-04-03,5,Structural VWAP,Fine RV transfer,4813,4783
+2025-04-03,5,Structural VWAP,Fine direct,4813,4783
+2025-04-03,5,Structural VWAP,Minute direct,4813,4783
+2025-05-01,2,Fixed offsets,C-SC,4439,4068
+2025-05-01,2,Fixed offsets,Fine RV transfer,4439,4068
+2025-05-01,2,Fixed offsets,Fine direct,4439,4068
+2025-05-01,2,Fixed offsets,Minute direct,4439,4068
+2025-05-01,2,Structural VWAP,C-SC,4439,4068
+2025-05-01,2,Structural VWAP,Fine RV transfer,4439,4068
+2025-05-01,2,Structural VWAP,Fine direct,4439,4068
+2025-05-01,2,Structural VWAP,Minute direct,4439,4068
+2025-05-01,5,Fixed offsets,C-SC,5325,5295
+2025-05-01,5,Fixed offsets,Fine RV transfer,5325,5295
+2025-05-01,5,Fixed offsets,Fine direct,5325,5295
+2025-05-01,5,Fixed offsets,Minute direct,5325,5295
+2025-05-01,5,Structural VWAP,C-SC,5325,5295
+2025-05-01,5,Structural VWAP,Fine RV transfer,5325,5295
+2025-05-01,5,Structural VWAP,Fine direct,5325,5295
+2025-05-01,5,Structural VWAP,Minute direct,5325,5295
+2025-06-02,2,Fixed offsets,C-SC,3427,2883
+2025-06-02,2,Fixed offsets,Fine RV transfer,3427,2883
+2025-06-02,2,Fixed offsets,Fine direct,3427,2883
+2025-06-02,2,Fixed offsets,Minute direct,3427,2883
+2025-06-02,2,Structural VWAP,C-SC,3427,2883
+2025-06-02,2,Structural VWAP,Fine RV transfer,3427,2883
+2025-06-02,2,Structural VWAP,Fine direct,3427,2883
+2025-06-02,2,Structural VWAP,Minute direct,3427,2883
+2025-06-02,5,Fixed offsets,C-SC,5037,5022
+2025-06-02,5,Fixed offsets,Fine RV transfer,5037,5022
+2025-06-02,5,Fixed offsets,Fine direct,5037,5022
+2025-06-02,5,Fixed offsets,Minute direct,5037,5022
+2025-06-02,5,Structural VWAP,C-SC,5037,5022
+2025-06-02,5,Structural VWAP,Fine RV transfer,5037,5022
+2025-06-02,5,Structural VWAP,Fine direct,5037,5022
+2025-06-02,5,Structural VWAP,Minute direct,5037,5022
+2025-07-01,2,Fixed offsets,C-SC,2647,2057
+2025-07-01,2,Fixed offsets,Fine RV transfer,2647,2057
+2025-07-01,2,Fixed offsets,Fine direct,2647,2057
+2025-07-01,2,Fixed offsets,Minute direct,2647,2057
+2025-07-01,2,Structural VWAP,C-SC,2647,2057
+2025-07-01,2,Structural VWAP,Fine RV transfer,2647,2057
+2025-07-01,2,Structural VWAP,Fine direct,2647,2057
+2025-07-01,2,Structural VWAP,Minute direct,2647,2057
+2025-07-01,5,Fixed offsets,C-SC,5220,5143
+2025-07-01,5,Fixed offsets,Fine RV transfer,5220,5143
+2025-07-01,5,Fixed offsets,Fine direct,5220,5143
+2025-07-01,5,Fixed offsets,Minute direct,5220,5143
+2025-07-01,5,Structural VWAP,C-SC,5220,5143
+2025-07-01,5,Structural VWAP,Fine RV transfer,5220,5143
+2025-07-01,5,Structural VWAP,Fine direct,5220,5143
+2025-07-01,5,Structural VWAP,Minute direct,5220,5143
+2025-08-01,2,Fixed offsets,C-SC,3427,2898
+2025-08-01,2,Fixed offsets,Fine RV transfer,3427,2898
+2025-08-01,2,Fixed offsets,Fine direct,3427,2898
+2025-08-01,2,Fixed offsets,Minute direct,3427,2898
+2025-08-01,2,Structural VWAP,C-SC,3427,2898
+2025-08-01,2,Structural VWAP,Fine RV transfer,3427,2898
+2025-08-01,2,Structural VWAP,Fine direct,3427,2898
+2025-08-01,2,Structural VWAP,Minute direct,3427,2898
+2025-08-01,5,Fixed offsets,C-SC,5242,5179
+2025-08-01,5,Fixed offsets,Fine RV transfer,5242,5179
+2025-08-01,5,Fixed offsets,Fine direct,5242,5179
+2025-08-01,5,Fixed offsets,Minute direct,5242,5179
+2025-08-01,5,Structural VWAP,C-SC,5242,5179
+2025-08-01,5,Structural VWAP,Fine RV transfer,5242,5179
+2025-08-01,5,Structural VWAP,Fine direct,5242,5179
+2025-08-01,5,Structural VWAP,Minute direct,5242,5179
+2025-09-02,2,Fixed offsets,C-SC,3118,2514
+2025-09-02,2,Fixed offsets,Fine RV transfer,3118,2514
+2025-09-02,2,Fixed offsets,Fine direct,3118,2514
+2025-09-02,2,Fixed offsets,Minute direct,3118,2514
+2025-09-02,2,Structural VWAP,C-SC,3118,2514
+2025-09-02,2,Structural VWAP,Fine RV transfer,3118,2514
+2025-09-02,2,Structural VWAP,Fine direct,3118,2514
+2025-09-02,2,Structural VWAP,Minute direct,3118,2514
+2025-09-02,5,Fixed offsets,C-SC,5277,5245
+2025-09-02,5,Fixed offsets,Fine RV transfer,5277,5245
+2025-09-02,5,Fixed offsets,Fine direct,5277,5245
+2025-09-02,5,Fixed offsets,Minute direct,5277,5245
+2025-09-02,5,Structural VWAP,C-SC,5277,5245
+2025-09-02,5,Structural VWAP,Fine RV transfer,5277,5245
+2025-09-02,5,Structural VWAP,Fine direct,5277,5245
+2025-09-02,5,Structural VWAP,Minute direct,5277,5245
+2025-10-01,2,Fixed offsets,C-SC,4232,3811
+2025-10-01,2,Fixed offsets,Fine RV transfer,4232,3811
+2025-10-01,2,Fixed offsets,Fine direct,4232,3811
+2025-10-01,2,Fixed offsets,Minute direct,4232,3811
+2025-10-01,2,Structural VWAP,C-SC,4232,3811
+2025-10-01,2,Structural VWAP,Fine RV transfer,4232,3811
+2025-10-01,2,Structural VWAP,Fine direct,4232,3811
+2025-10-01,2,Structural VWAP,Minute direct,4232,3811
+2025-10-01,5,Fixed offsets,C-SC,5814,5776
+2025-10-01,5,Fixed offsets,Fine RV transfer,5814,5776
+2025-10-01,5,Fixed offsets,Fine direct,5814,5776
+2025-10-01,5,Fixed offsets,Minute direct,5814,5776
+2025-10-01,5,Structural VWAP,C-SC,5814,5776
+2025-10-01,5,Structural VWAP,Fine RV transfer,5814,5776
+2025-10-01,5,Structural VWAP,Fine direct,5814,5776
+2025-10-01,5,Structural VWAP,Minute direct,5814,5776
+2025-11-03,2,Fixed offsets,C-SC,4213,4062
+2025-11-03,2,Fixed offsets,Fine RV transfer,4213,4062
+2025-11-03,2,Fixed offsets,Fine direct,4213,4062
+2025-11-03,2,Fixed offsets,Minute direct,4213,4062
+2025-11-03,2,Structural VWAP,C-SC,4213,4062
+2025-11-03,2,Structural VWAP,Fine RV transfer,4213,4062
+2025-11-03,2,Structural VWAP,Fine direct,4213,4062
+2025-11-03,2,Structural VWAP,Minute direct,4213,4062
+2025-11-03,5,Fixed offsets,C-SC,4590,4590
+2025-11-03,5,Fixed offsets,Fine RV transfer,4590,4590
+2025-11-03,5,Fixed offsets,Fine direct,4590,4590
+2025-11-03,5,Fixed offsets,Minute direct,4590,4590
+2025-11-03,5,Structural VWAP,C-SC,4590,4590
+2025-11-03,5,Structural VWAP,Fine RV transfer,4590,4590
+2025-11-03,5,Structural VWAP,Fine direct,4590,4590
+2025-11-03,5,Structural VWAP,Minute direct,4590,4590
+2025-12-01,2,Fixed offsets,C-SC,3574,3222
+2025-12-01,2,Fixed offsets,Fine RV transfer,3574,3222
+2025-12-01,2,Fixed offsets,Fine direct,3574,3222
+2025-12-01,2,Fixed offsets,Minute direct,3574,3222
+2025-12-01,2,Structural VWAP,C-SC,3574,3222
+2025-12-01,2,Structural VWAP,Fine RV transfer,3574,3222
+2025-12-01,2,Structural VWAP,Fine direct,3574,3222
+2025-12-01,2,Structural VWAP,Minute direct,3574,3222
+2025-12-01,5,Fixed offsets,C-SC,4991,4905
+2025-12-01,5,Fixed offsets,Fine RV transfer,4991,4905
+2025-12-01,5,Fixed offsets,Fine direct,4991,4905
+2025-12-01,5,Fixed offsets,Minute direct,4991,4905
+2025-12-01,5,Structural VWAP,C-SC,4991,4905
+2025-12-01,5,Structural VWAP,Fine RV transfer,4991,4905
+2025-12-01,5,Structural VWAP,Fine direct,4991,4905
+2025-12-01,5,Structural VWAP,Minute direct,4991,4905
