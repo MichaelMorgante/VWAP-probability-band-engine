@@ -1,0 +1,13 @@
+session_date,release,test,values,passed
+2025-07-09,2025-07-01,prefix and earlier fit,93366,True
+2025-07-09,2025-07-01,future bid and history,93366,True
+2025-07-09,2025-07-01,future candles and activity,93366,True
+2025-07-09,2025-07-01,direct path weights Uniform,25333,True
+2025-07-09,2025-07-01,direct path weights Minute,25333,True
+2025-07-09,2025-07-01,direct path weights Five-second,25333,True
+2025-10-31,2025-10-01,prefix and earlier fit,93366,True
+2025-10-31,2025-10-01,future bid and history,93366,True
+2025-10-31,2025-10-01,future candles and activity,93366,True
+2025-10-31,2025-10-01,direct path weights Uniform,41211,True
+2025-10-31,2025-10-01,direct path weights Minute,41211,True
+2025-10-31,2025-10-01,direct path weights Five-second,41211,True
