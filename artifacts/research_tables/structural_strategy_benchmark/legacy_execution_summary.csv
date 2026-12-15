@@ -1,5 +1,0 @@
-age_limit_s,scenario,sessions,eligible,entries,skips,no_fills,resolved,unresolved,positive_resolved,known_r_contribution,complete_net_r,complete_mean_r_per_entry,complete_mean_r_per_opportunity,complete_net_points,recovery_proxy_r,compound_account_return,realised_max_drawdown
-5,quote,184,103,93,10,0,89,4,37,-17.618055555554648,,,,,-13.226388888887918,,
-5,stress,184,103,93,10,0,89,4,35,-24.81805555555497,,,,,-20.56805555555487,,
-2,quote,184,103,92,11,0,67,25,25,-17.55138888888824,,,,,-14.23749999999907,,
-2,stress,184,103,92,11,0,67,25,23,-23.970833333333054,,,,,-21.690277777777233,,
