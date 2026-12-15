@@ -169,3 +169,9 @@ artifacts/research_tables/cross_timescale_economic/common_origin_failed_checks.c
 !artifacts/research_figures/stochastic_boundary/ordered_paths/*.png
 
 artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
+
+# Curated terminal-dispersion and multiscale moment evidence
+!artifacts/research_tables/dynamic_distribution/
+!artifacts/research_tables/dynamic_distribution/terminal_bridge_*.csv
+!artifacts/research_figures/dynamic_distribution/
+!artifacts/research_figures/dynamic_distribution/terminal_bridge_*.png
