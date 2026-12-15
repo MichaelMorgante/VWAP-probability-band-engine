@@ -1,0 +1,19 @@
+{
+  "fit_identity": "3742694dca3b3e3656a0d640de58c978b7713ba5c8d6252e2da5007d8efca801",
+  "path_identity": "436cd9bc645f4990be0eaa95",
+  "archive_identity": "75c1694cff0f0c192dfbea64e21dca535072c030d854838bf7522e8711d2fe92",
+  "releases": [
+    "2025-04-03",
+    "2025-05-01",
+    "2025-06-02",
+    "2025-07-01",
+    "2025-08-01",
+    "2025-09-02",
+    "2025-10-01",
+    "2025-11-03",
+    "2025-12-01"
+  ],
+  "primary_training_only": true,
+  "bootstrap_seed": 42,
+  "replications": 2000
+}

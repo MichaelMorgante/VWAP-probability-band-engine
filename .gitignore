@@ -158,3 +158,14 @@ artifacts/research_tables/sequential_entry/structural_timing_failed_checks.csv
 !artifacts/research_tables/cross_timescale_economic/
 !artifacts/research_tables/cross_timescale_economic/common_origin_*.csv
 artifacts/research_tables/cross_timescale_economic/common_origin_failed_checks.csv
+
+# Curated high-resolution common-path research artifacts
+!artifacts/research_tables/stochastic_boundary/ordered_paths/
+!artifacts/research_tables/stochastic_boundary/ordered_paths/*.csv
+!artifacts/research_tables/stochastic_boundary/ordered_paths/path_identity.json
+!artifacts/research_tables/stochastic_boundary/ordered_paths/law_identity.json
+
+!artifacts/research_figures/stochastic_boundary/ordered_paths/
+!artifacts/research_figures/stochastic_boundary/ordered_paths/*.png
+
+artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
