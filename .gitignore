@@ -145,3 +145,9 @@ artifacts/research_tables/ghost_opportunity/ghost_failed_checks.csv
 !artifacts/research_tables/sequential_entry/
 !artifacts/research_tables/sequential_entry/ghost_timing_*.csv
 artifacts/research_tables/sequential_entry/ghost_timing_failed_checks.csv
+
+
+# Curated structural sequential timing research artifacts
+!artifacts/research_figures/sequential_entry/structural_sequential_timing.png
+!artifacts/research_tables/sequential_entry/structural_timing_*.csv
+artifacts/research_tables/sequential_entry/structural_timing_failed_checks.csv
