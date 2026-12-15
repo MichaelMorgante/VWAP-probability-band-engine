@@ -151,3 +151,10 @@ artifacts/research_tables/sequential_entry/ghost_timing_failed_checks.csv
 !artifacts/research_figures/sequential_entry/structural_sequential_timing.png
 !artifacts/research_tables/sequential_entry/structural_timing_*.csv
 artifacts/research_tables/sequential_entry/structural_timing_failed_checks.csv
+
+# Curated common-origin economic information research artifacts
+!artifacts/research_figures/cross_timescale_economic/
+!artifacts/research_figures/cross_timescale_economic/common_origin_economic_information.png
+!artifacts/research_tables/cross_timescale_economic/
+!artifacts/research_tables/cross_timescale_economic/common_origin_*.csv
+artifacts/research_tables/cross_timescale_economic/common_origin_failed_checks.csv
