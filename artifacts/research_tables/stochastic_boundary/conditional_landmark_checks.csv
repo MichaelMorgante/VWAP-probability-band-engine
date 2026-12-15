@@ -1,0 +1,31 @@
+check,passed
+prefix boundary and tied exit envelope,True
+unique landmark cache origins,True
+2025-07-09 prefix landmark features,True
+2025-07-09 future bid landmark features,True
+2025-07-09 future ask landmark features,True
+2025-10-31 prefix landmark features,True
+2025-10-31 future bid landmark features,True
+2025-10-31 future ask landmark features,True
+finite ready landmark features,True
+no future endpoint labels in feature ledger,True
+archived hold action and payoff parity Structural VWAP 5 Price,True
+archived hold action and payoff parity Structural VWAP 5 Ordered,True
+archived hold action and payoff parity Structural VWAP 5 Ordered + Fine,True
+archived hold action and payoff parity Structural VWAP 2 Price,True
+archived hold action and payoff parity Structural VWAP 2 Ordered,True
+archived hold action and payoff parity Structural VWAP 2 Ordered + Fine,True
+archived hold action and payoff parity Descriptive occupancy 5 Price,True
+archived hold action and payoff parity Descriptive occupancy 5 Ordered,True
+archived hold action and payoff parity Descriptive occupancy 5 Ordered + Fine,True
+archived hold action and payoff parity Descriptive occupancy 2 Price,True
+archived hold action and payoff parity Descriptive occupancy 2 Ordered,True
+archived hold action and payoff parity Descriptive occupancy 2 Ordered + Fine,True
+issuance contains no future labels,True
+legal actions and no early exit for flat probes,True
+prefix release and future-label mutation Structural VWAP,True
+prefix release and future-label mutation Descriptive occupancy,True
+composed landmark action prefix,True
+strict support nested and unchanged actions/payoffs,True
+matched unchanged entry decisions across managers,True
+complete declared simultaneous contrast family,True
