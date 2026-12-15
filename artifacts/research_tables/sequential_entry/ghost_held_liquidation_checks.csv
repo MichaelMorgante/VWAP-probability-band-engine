@@ -1,0 +1,23 @@
+check,passed
+"early liquidation latency, costs and maturity fixture",True
+2025-07-09 5 long prefix and later-quote mutation,True
+2025-07-09 5 short prefix and later-quote mutation,True
+2025-07-09 2 long prefix and later-quote mutation,True
+2025-07-09 2 short prefix and later-quote mutation,True
+2025-10-31 5 long prefix and later-quote mutation,True
+2025-10-31 5 short prefix and later-quote mutation,True
+2025-10-31 2 long prefix and later-quote mutation,True
+2025-10-31 2 short prefix and later-quote mutation,True
+feature and outcome ledgers separate,True
+long 2025-04-03 earlier release/payoff mutation,True
+short 2025-04-03 earlier release/payoff mutation,True
+long 2025-04-03 earlier release/payoff mutation,True
+short 2025-04-03 earlier release/payoff mutation,True
+2025-07-09 long independent landmark action fixtures,True
+2025-07-09 short independent landmark action fixtures,True
+2025-10-31 long independent landmark action fixtures,True
+2025-10-31 short independent landmark action fixtures,True
+long 2025-12-01 earlier release/payoff mutation,True
+short 2025-12-01 earlier release/payoff mutation,True
+archived stressed 15s proper-score parity,True
+complete fixed contrast family,True
