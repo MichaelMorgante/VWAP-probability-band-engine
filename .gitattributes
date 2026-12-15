@@ -1,10 +1,2 @@
 # Exclude Jupyter notebooks from GitHub language statistics
 *.ipynb linguist-vendored
-
-# Preserve research artifact checksums
-artifacts/research_tables/*.csv -text
-artifacts/research_tables/*.json -text
-# Preserve Phase 3 adaptive distribution artifact checksums
-artifacts/research_tables/adaptive_distribution/*.csv -text
-artifacts/research_tables/adaptive_distribution/*.json -text
-artifacts/research_tables/adaptive_distribution/*.md -text
