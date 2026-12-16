@@ -1,0 +1,2 @@
+horizon_seconds,relative_crps_improvement,lower,upper,strict_delta,favourable_months,grid_rps_lower,grid_rps_upper,passes_screen
+300,0.003721520271043535,-0.059692343953058995,-0.03392473938010709,-0.04292515017902739,9,-0.0002617412843756466,-0.00015974365780637958,True
