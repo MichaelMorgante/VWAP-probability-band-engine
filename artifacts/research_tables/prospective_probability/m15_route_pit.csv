@@ -1,0 +1,181 @@
+limit,cohort,model,decile,n,count,frequency
+2,all,Causal route,0,34033,3717,0.10921752416771957
+2,all,Causal route,1,34033,3234,0.09502541650750741
+2,all,Causal route,2,34033,3245,0.09534863220991391
+2,all,Causal route,3,34033,3173,0.09323303852143508
+2,all,Causal route,4,34033,3203,0.09411453589163458
+2,all,Causal route,5,34033,3396,0.09978550230658478
+2,all,Causal route,6,34033,3516,0.10331149178738283
+2,all,Causal route,7,34033,3620,0.10636734933740781
+2,all,Causal route,8,34033,3659,0.10751329591866718
+2,all,Causal route,9,34033,3270,0.09608321335174684
+2,all,Empirical common path,0,34033,3438,0.10101959862486411
+2,all,Empirical common path,1,34033,3280,0.09637704580848
+2,all,Empirical common path,2,34033,3415,0.1003437839743778
+2,all,Empirical common path,3,34033,3415,0.1003437839743778
+2,all,Empirical common path,4,34033,3485,0.10240061117151
+2,all,Empirical common path,5,34033,3540,0.10401668968354244
+2,all,Empirical common path,6,34033,3518,0.10337025827872946
+2,all,Empirical common path,7,34033,3386,0.09949166984985161
+2,all,Empirical common path,8,34033,3265,0.09593629712338025
+2,all,Empirical common path,9,34033,3291,0.0967002615108865
+2,all,Gaussian same-history,0,34033,3156,0.09273352334498869
+2,all,Gaussian same-history,1,34033,2824,0.08297828578144742
+2,all,Gaussian same-history,2,34033,3303,0.0970528604589663
+2,all,Gaussian same-history,3,34033,3509,0.10310580906766961
+2,all,Gaussian same-history,4,34033,3693,0.10851232627155996
+2,all,Gaussian same-history,5,34033,4018,0.11806188111538801
+2,all,Gaussian same-history,6,34033,3914,0.11500602356536303
+2,all,Gaussian same-history,7,34033,3749,0.11015778802926571
+2,all,Gaussian same-history,8,34033,3289,0.09664149501953986
+2,all,Gaussian same-history,9,34033,2578,0.07575000734581142
+2,fallback-issued,Causal route,0,3920,524,0.1336734693877551
+2,fallback-issued,Causal route,1,3920,405,0.10331632653061225
+2,fallback-issued,Causal route,2,3920,428,0.10918367346938776
+2,fallback-issued,Causal route,3,3920,366,0.0933673469387755
+2,fallback-issued,Causal route,4,3920,385,0.09821428571428571
+2,fallback-issued,Causal route,5,3920,372,0.09489795918367347
+2,fallback-issued,Causal route,6,3920,338,0.08622448979591837
+2,fallback-issued,Causal route,7,3920,368,0.09387755102040816
+2,fallback-issued,Causal route,8,3920,349,0.08903061224489796
+2,fallback-issued,Causal route,9,3920,385,0.09821428571428571
+2,fallback-issued,Empirical common path,0,3920,524,0.1336734693877551
+2,fallback-issued,Empirical common path,1,3920,405,0.10331632653061225
+2,fallback-issued,Empirical common path,2,3920,428,0.10918367346938776
+2,fallback-issued,Empirical common path,3,3920,366,0.0933673469387755
+2,fallback-issued,Empirical common path,4,3920,385,0.09821428571428571
+2,fallback-issued,Empirical common path,5,3920,372,0.09489795918367347
+2,fallback-issued,Empirical common path,6,3920,338,0.08622448979591837
+2,fallback-issued,Empirical common path,7,3920,368,0.09387755102040816
+2,fallback-issued,Empirical common path,8,3920,349,0.08903061224489796
+2,fallback-issued,Empirical common path,9,3920,385,0.09821428571428571
+2,fallback-issued,Gaussian same-history,0,3920,483,0.12321428571428572
+2,fallback-issued,Gaussian same-history,1,3920,359,0.09158163265306123
+2,fallback-issued,Gaussian same-history,2,3920,396,0.10102040816326531
+2,fallback-issued,Gaussian same-history,3,3920,380,0.09693877551020408
+2,fallback-issued,Gaussian same-history,4,3920,403,0.10280612244897959
+2,fallback-issued,Gaussian same-history,5,3920,437,0.1114795918367347
+2,fallback-issued,Gaussian same-history,6,3920,390,0.09948979591836735
+2,fallback-issued,Gaussian same-history,7,3920,411,0.1048469387755102
+2,fallback-issued,Gaussian same-history,8,3920,350,0.08928571428571429
+2,fallback-issued,Gaussian same-history,9,3920,311,0.07933673469387754
+2,fine-issued,Causal route,0,30113,3193,0.10603393883040547
+2,fine-issued,Causal route,1,30113,2829,0.0939461362202371
+2,fine-issued,Causal route,2,30113,2817,0.0935476372330887
+2,fine-issued,Causal route,3,30113,2807,0.09321555474379836
+2,fine-issued,Causal route,4,30113,2818,0.09358084548201773
+2,fine-issued,Causal route,5,30113,3024,0.10042174476139873
+2,fine-issued,Causal route,6,30113,3178,0.10553581509646996
+2,fine-issued,Causal route,7,30113,3252,0.10799322551721847
+2,fine-issued,Causal route,8,30113,3310,0.10991930395510245
+2,fine-issued,Causal route,9,30113,2885,0.09580579816026301
+2,fine-issued,Empirical common path,0,30113,2914,0.096768837379205
+2,fine-issued,Empirical common path,1,30113,2875,0.09547371567097267
+2,fine-issued,Empirical common path,2,30113,2987,0.09919303955102447
+2,fine-issued,Empirical common path,3,30113,3049,0.10125195098462458
+2,fine-issued,Empirical common path,4,30113,3100,0.10294557168000532
+2,fine-issued,Empirical common path,5,30113,3168,0.10520373260717962
+2,fine-issued,Empirical common path,6,30113,3180,0.10560223159432804
+2,fine-issued,Empirical common path,7,30113,3018,0.10022249526782452
+2,fine-issued,Empirical common path,8,30113,2916,0.09683525387706306
+2,fine-issued,Empirical common path,9,30113,2906,0.09650317138777273
+2,fine-issued,Gaussian same-history,0,30113,2673,0.08876564938730781
+2,fine-issued,Gaussian same-history,1,30113,2465,0.08185833361006874
+2,fine-issued,Gaussian same-history,2,30113,2907,0.09653637963670175
+2,fine-issued,Gaussian same-history,3,30113,3129,0.1039086108989473
+2,fine-issued,Gaussian same-history,4,30113,3290,0.10925513897652177
+2,fine-issued,Gaussian same-history,5,30113,3581,0.11891873941487065
+2,fine-issued,Gaussian same-history,6,30113,3524,0.11702586922591572
+2,fine-issued,Gaussian same-history,7,30113,3338,0.1108491349251154
+2,fine-issued,Gaussian same-history,8,30113,2939,0.09759904360243084
+2,fine-issued,Gaussian same-history,9,30113,2267,0.07528310032212002
+5,all,Causal route,0,46520,4592,0.09871023215821152
+5,all,Causal route,1,46520,4215,0.09060619088564058
+5,all,Causal route,2,46520,4351,0.09352966466036114
+5,all,Causal route,3,46520,4364,0.0938091143594153
+5,all,Causal route,4,46520,4499,0.09671109200343939
+5,all,Causal route,5,46520,4793,0.10303095442820293
+5,all,Causal route,6,46520,5022,0.10795356835769561
+5,all,Causal route,7,46520,5146,0.11061908856405847
+5,all,Causal route,8,46520,5194,0.11165090283748925
+5,all,Causal route,9,46520,4344,0.09337919174548581
+5,all,Empirical common path,0,46520,4252,0.09140154772141014
+5,all,Empirical common path,1,46520,4339,0.09327171109200344
+5,all,Empirical common path,2,46520,4639,0.09972055030094583
+5,all,Empirical common path,3,46520,4726,0.10159071367153913
+5,all,Empirical common path,4,46520,4890,0.10511607910576096
+5,all,Empirical common path,5,46520,4933,0.10604041272570937
+5,all,Empirical common path,6,46520,4940,0.1061908856405847
+5,all,Empirical common path,7,46520,4717,0.10139724849527085
+5,all,Empirical common path,8,46520,4578,0.09840928632846088
+5,all,Empirical common path,9,46520,4506,0.0968615649183147
+5,all,Gaussian same-history,0,46520,3891,0.0836414445399828
+5,all,Gaussian same-history,1,46520,3678,0.0790627687016337
+5,all,Gaussian same-history,2,46520,4399,0.09456147893379192
+5,all,Gaussian same-history,3,46520,4885,0.10500859845227858
+5,all,Gaussian same-history,4,46520,5151,0.11072656921754084
+5,all,Gaussian same-history,5,46520,5603,0.12044282029234737
+5,all,Gaussian same-history,6,46520,5518,0.11861564918314703
+5,all,Gaussian same-history,7,46520,5264,0.11315563198624248
+5,all,Gaussian same-history,8,46520,4601,0.09890369733447979
+5,all,Gaussian same-history,9,46520,3530,0.07588134135855545
+5,fallback-issued,Causal route,0,582,46,0.07903780068728522
+5,fallback-issued,Causal route,1,582,41,0.070446735395189
+5,fallback-issued,Causal route,2,582,49,0.08419243986254296
+5,fallback-issued,Causal route,3,582,59,0.1013745704467354
+5,fallback-issued,Causal route,4,582,67,0.11512027491408934
+5,fallback-issued,Causal route,5,582,62,0.10652920962199312
+5,fallback-issued,Causal route,6,582,73,0.1254295532646048
+5,fallback-issued,Causal route,7,582,72,0.12371134020618557
+5,fallback-issued,Causal route,8,582,48,0.08247422680412371
+5,fallback-issued,Causal route,9,582,65,0.11168384879725086
+5,fallback-issued,Empirical common path,0,582,46,0.07903780068728522
+5,fallback-issued,Empirical common path,1,582,41,0.070446735395189
+5,fallback-issued,Empirical common path,2,582,49,0.08419243986254296
+5,fallback-issued,Empirical common path,3,582,59,0.1013745704467354
+5,fallback-issued,Empirical common path,4,582,67,0.11512027491408934
+5,fallback-issued,Empirical common path,5,582,62,0.10652920962199312
+5,fallback-issued,Empirical common path,6,582,73,0.1254295532646048
+5,fallback-issued,Empirical common path,7,582,72,0.12371134020618557
+5,fallback-issued,Empirical common path,8,582,48,0.08247422680412371
+5,fallback-issued,Empirical common path,9,582,65,0.11168384879725086
+5,fallback-issued,Gaussian same-history,0,582,44,0.07560137457044673
+5,fallback-issued,Gaussian same-history,1,582,32,0.054982817869415807
+5,fallback-issued,Gaussian same-history,2,582,45,0.07731958762886598
+5,fallback-issued,Gaussian same-history,3,582,60,0.10309278350515463
+5,fallback-issued,Gaussian same-history,4,582,64,0.10996563573883161
+5,fallback-issued,Gaussian same-history,5,582,76,0.13058419243986255
+5,fallback-issued,Gaussian same-history,6,582,84,0.14432989690721648
+5,fallback-issued,Gaussian same-history,7,582,75,0.12886597938144329
+5,fallback-issued,Gaussian same-history,8,582,47,0.08075601374570447
+5,fallback-issued,Gaussian same-history,9,582,55,0.09450171821305842
+5,fine-issued,Causal route,0,45938,4546,0.09895946710784101
+5,fine-issued,Causal route,1,45938,4174,0.09086159606426053
+5,fine-issued,Causal route,2,45938,4302,0.09364796029430972
+5,fine-issued,Causal route,3,45938,4305,0.0937132657059515
+5,fine-issued,Causal route,4,45938,4432,0.09647786146545344
+5,fine-issued,Causal route,5,45938,4731,0.10298663415908399
+5,fine-issued,Causal route,6,45938,4949,0.10773216073838653
+5,fine-issued,Causal route,7,45938,5074,0.11045321955679394
+5,fine-issued,Causal route,8,45938,5146,0.11202054943619662
+5,fine-issued,Causal route,9,45938,4279,0.09314728547172275
+5,fine-issued,Empirical common path,0,45938,4206,0.09155818712177283
+5,fine-issued,Empirical common path,1,45938,4298,0.09356088641212068
+5,fine-issued,Empirical common path,2,45938,4590,0.09991727981192042
+5,fine-issued,Empirical common path,3,45938,4667,0.10159345204405938
+5,fine-issued,Empirical common path,4,45938,4823,0.10498933344943184
+5,fine-issued,Empirical common path,5,45938,4871,0.10603422003570029
+5,fine-issued,Empirical common path,6,45938,4867,0.10594714615351125
+5,fine-issued,Empirical common path,7,45938,4645,0.10111454569201968
+5,fine-issued,Empirical common path,8,45938,4530,0.09861117157908485
+5,fine-issued,Empirical common path,9,45938,4441,0.09667377770037877
+5,fine-issued,Gaussian same-history,0,45938,3847,0.08374330619530672
+5,fine-issued,Gaussian same-history,1,45938,3646,0.07936784361530759
+5,fine-issued,Gaussian same-history,2,45938,4354,0.09477992076276721
+5,fine-issued,Gaussian same-history,3,45938,4825,0.10503287039052636
+5,fine-issued,Gaussian same-history,4,45938,5087,0.1107362096739083
+5,fine-issued,Gaussian same-history,5,45938,5527,0.12031433671470243
+5,fine-issued,Gaussian same-history,6,45938,5434,0.1182898689538073
+5,fine-issued,Gaussian same-history,7,45938,5189,0.11295659366972877
+5,fine-issued,Gaussian same-history,8,45938,4554,0.09913361487221908
+5,fine-issued,Gaussian same-history,9,45938,3475,0.07564543515172624
