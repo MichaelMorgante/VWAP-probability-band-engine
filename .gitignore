@@ -181,3 +181,7 @@ artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
 !artifacts/research_tables/boundary_probability/terminal_zone_transfer_*.csv
 !artifacts/research_figures/boundary_probability/
 !artifacts/research_figures/boundary_probability/terminal_zone_transfer_*.png
+
+# Curated implementation parity evidence
+!artifacts/validation/
+!artifacts/validation/adaptive_geometry_parity.csv
