@@ -1,0 +1,51 @@
+session_date,cutoff,test,features,mature,passed
+2025-07-09,7200000,prefix,1,0,True
+2025-07-09,7200000,future bid,1,0,True
+2025-07-09,7200000,future ask,1,0,True
+2025-07-09,7200000,future candles/activity,1,0,True
+2025-07-09,7200001,prefix,1,0,True
+2025-07-09,7200001,future bid,1,0,True
+2025-07-09,7200001,future ask,1,0,True
+2025-07-09,7200001,future candles/activity,1,0,True
+2025-07-09,8099999,prefix,15,0,True
+2025-07-09,8099999,future bid,15,0,True
+2025-07-09,8099999,future ask,15,0,True
+2025-07-09,8099999,future candles/activity,15,0,True
+2025-07-09,8100000,prefix,16,1,True
+2025-07-09,8100000,future bid,16,1,True
+2025-07-09,8100000,future ask,16,1,True
+2025-07-09,8100000,future candles/activity,16,1,True
+2025-07-09,8100001,prefix,16,1,True
+2025-07-09,8100001,future bid,16,1,True
+2025-07-09,8100001,future ask,16,1,True
+2025-07-09,8100001,future candles/activity,16,1,True
+2025-07-09,12600000,prefix,91,76,True
+2025-07-09,12600000,future bid,91,76,True
+2025-07-09,12600000,future ask,91,76,True
+2025-07-09,12600000,future candles/activity,91,76,True
+2025-07-09,0,future seasonal history,300,0,True
+2025-10-31,7200000,prefix,1,0,True
+2025-10-31,7200000,future bid,1,0,True
+2025-10-31,7200000,future ask,1,0,True
+2025-10-31,7200000,future candles/activity,1,0,True
+2025-10-31,7200001,prefix,1,0,True
+2025-10-31,7200001,future bid,1,0,True
+2025-10-31,7200001,future ask,1,0,True
+2025-10-31,7200001,future candles/activity,1,0,True
+2025-10-31,8099999,prefix,15,0,True
+2025-10-31,8099999,future bid,15,0,True
+2025-10-31,8099999,future ask,15,0,True
+2025-10-31,8099999,future candles/activity,15,0,True
+2025-10-31,8100000,prefix,16,1,True
+2025-10-31,8100000,future bid,16,1,True
+2025-10-31,8100000,future ask,16,1,True
+2025-10-31,8100000,future candles/activity,16,1,True
+2025-10-31,8100001,prefix,16,1,True
+2025-10-31,8100001,future bid,16,1,True
+2025-10-31,8100001,future ask,16,1,True
+2025-10-31,8100001,future candles/activity,16,1,True
+2025-10-31,12600000,prefix,91,76,True
+2025-10-31,12600000,future bid,91,76,True
+2025-10-31,12600000,future ask,91,76,True
+2025-10-31,12600000,future candles/activity,91,76,True
+2025-10-31,0,future seasonal history,300,0,True

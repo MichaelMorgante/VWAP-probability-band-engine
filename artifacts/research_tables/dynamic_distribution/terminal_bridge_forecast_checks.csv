@@ -1,0 +1,21 @@
+session_date,limit,test,forecasts,passed
+2025-07-09,5,earlier fit and future label mutation,85,True
+2025-07-09,5,independent prefix,85,True
+2025-07-09,5,future bid,85,True
+2025-07-09,5,future ask,85,True
+2025-07-09,5,future candle/activity,85,True
+2025-07-09,2,earlier fit and future label mutation,76,True
+2025-07-09,2,independent prefix,76,True
+2025-07-09,2,future bid,76,True
+2025-07-09,2,future ask,76,True
+2025-07-09,2,future candle/activity,76,True
+2025-10-31,5,earlier fit and future label mutation,91,True
+2025-10-31,5,independent prefix,91,True
+2025-10-31,5,future bid,91,True
+2025-10-31,5,future ask,91,True
+2025-10-31,5,future candle/activity,91,True
+2025-10-31,2,earlier fit and future label mutation,82,True
+2025-10-31,2,independent prefix,82,True
+2025-10-31,2,future bid,82,True
+2025-10-31,2,future ask,82,True
+2025-10-31,2,future candle/activity,82,True

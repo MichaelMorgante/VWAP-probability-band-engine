@@ -1,0 +1,23 @@
+check,passed
+quote endpoint and tie fixture,True
+unique restored endpoint origins,True
+2025-07-09 prefix prior inputs,True
+2025-07-09 bid prior inputs,True
+2025-07-09 ask prior inputs,True
+"2025-07-09 unavailable ['open', 'high', 'low', 'close']",True
+2025-07-09 unavailable ['tick_volume'],True
+2025-10-31 prefix prior inputs,True
+2025-10-31 bid prior inputs,True
+2025-10-31 ask prior inputs,True
+"2025-10-31 unavailable ['open', 'high', 'low', 'close']",True
+2025-10-31 unavailable ['tick_volume'],True
+finite immutable features,True
+no later endpoint fields in features,True
+unique prospective actions,True
+issuance excludes future labels,True
+all policy actions legal,True
+Structural VWAP prior fit and future endpoint invariance,True
+Descriptive occupancy prior fit and future endpoint invariance,True
+prefix actions on actual scoring session,True
+"strict resolved nested, unchanged decisions and payoffs",True
+complete predeclared contrast family,True

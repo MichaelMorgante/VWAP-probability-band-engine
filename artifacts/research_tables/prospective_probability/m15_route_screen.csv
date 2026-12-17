@@ -1,0 +1,2 @@
+candidate,benchmark,relative_crps_gain,primary_lower,primary_upper,strict_delta,favourable_months,rps_lower,rps_upper,passes_screen
+Causal route,Empirical common path,0.0035630340893920472,-0.12117782427781522,-0.03214955757444822,-0.08582650373581382,8,-0.0004402646843775538,-0.00010428287286117166,True

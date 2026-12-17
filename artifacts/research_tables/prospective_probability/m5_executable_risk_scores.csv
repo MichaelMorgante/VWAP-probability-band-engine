@@ -1,0 +1,129 @@
+limit,scenario,side,model,metric,n,sessions,loss_sum,mean_loss
+2,quote,long,Bid Gaussian transfer,CRPS,33678,184,493723.4685594557,14.660118432194777
+2,quote,long,Bid Gaussian transfer,downside moment SE,33678,184,11896560.194165614,353.2442601747614
+2,quote,long,Bid Gaussian transfer,loss Brier,33678,184,8428.061102580948,0.2502542046018454
+2,quote,long,Bid Gaussian transfer,lower 5% pinball,33678,184,100886.03599625535,2.995606508588852
+2,quote,long,Bid empirical transfer,CRPS,33678,184,492070.2458154903,14.611029331180305
+2,quote,long,Bid empirical transfer,downside moment SE,33678,184,11856795.777033139,352.06353634518496
+2,quote,long,Bid empirical transfer,loss Brier,33678,184,8426.046824250063,0.25019439468644405
+2,quote,long,Bid empirical transfer,lower 5% pinball,33678,184,100974.62564812909,2.9982369988755
+2,quote,long,Pooled executable,CRPS,33678,184,515575.73975374614,15.308977366641313
+2,quote,long,Pooled executable,downside moment SE,33678,184,13273320.085215371,394.1243567080994
+2,quote,long,Pooled executable,loss Brier,33678,184,8422.845853641114,0.2500993483473221
+2,quote,long,Pooled executable,lower 5% pinball,33678,184,122698.93749999968,3.643296439812331
+2,quote,long,Scaled executable,CRPS,33678,184,492081.2273055026,14.611355404284772
+2,quote,long,Scaled executable,downside moment SE,33678,184,11859595.691144735,352.1466741239009
+2,quote,long,Scaled executable,loss Brier,33678,184,8425.893525045185,0.2501898427770409
+2,quote,long,Scaled executable,lower 5% pinball,33678,184,101001.01052326345,2.9990204443038024
+2,quote,short,Bid Gaussian transfer,CRPS,33678,184,493453.0529502323,14.652088988367252
+2,quote,short,Bid Gaussian transfer,downside moment SE,33678,184,12370990.740562715,367.3315143584154
+2,quote,short,Bid Gaussian transfer,loss Brier,33678,184,8385.200799589444,0.24898155471196162
+2,quote,short,Bid Gaussian transfer,lower 5% pinball,33678,184,93799.28585542669,2.7851798163616213
+2,quote,short,Bid empirical transfer,CRPS,33678,184,491791.89019550453,14.602764124814554
+2,quote,short,Bid empirical transfer,downside moment SE,33678,184,12290015.545636185,364.9271199488148
+2,quote,short,Bid empirical transfer,loss Brier,33678,184,8381.666782329792,0.2488766192270857
+2,quote,short,Bid empirical transfer,lower 5% pinball,33678,184,92488.50199465013,2.7462587444221787
+2,quote,short,Pooled executable,CRPS,33678,184,515458.8649728175,15.305507006734885
+2,quote,short,Pooled executable,downside moment SE,33678,184,13545985.050380964,402.2205906045776
+2,quote,short,Pooled executable,loss Brier,33678,184,8386.947579058155,0.24903342179043159
+2,quote,short,Pooled executable,lower 5% pinball,33678,184,118281.43249999975,3.512127575865543
+2,quote,short,Scaled executable,CRPS,33678,184,491795.8529236632,14.602881790001284
+2,quote,short,Scaled executable,downside moment SE,33678,184,12290171.98391356,364.93176506661797
+2,quote,short,Scaled executable,loss Brier,33678,184,8381.254146555251,0.2488643668434958
+2,quote,short,Scaled executable,lower 5% pinball,33678,184,92531.50157882518,2.7475355299847135
+2,stress,long,Bid Gaussian transfer,CRPS,33677,184,495413.7443695863,14.71074455472834
+2,stress,long,Bid Gaussian transfer,downside moment SE,33677,184,12523603.841635237,371.8740933466531
+2,stress,long,Bid Gaussian transfer,loss Brier,33677,184,8381.446852826772,0.24887747877859584
+2,stress,long,Bid Gaussian transfer,lower 5% pinball,33677,184,101379.56896772711,3.0103503568526624
+2,stress,long,Bid empirical transfer,CRPS,33677,184,493804.46077504556,14.66295871885992
+2,stress,long,Bid empirical transfer,downside moment SE,33677,184,12483725.661433829,370.6899563926071
+2,stress,long,Bid empirical transfer,loss Brier,33677,184,8382.33201647631,0.2489037627008436
+2,stress,long,Bid empirical transfer,lower 5% pinball,33677,184,101479.7132905791,3.013324027988808
+2,stress,long,Pooled executable,CRPS,33677,184,517360.50454356294,15.362428498487482
+2,stress,long,Pooled executable,downside moment SE,33677,184,13887749.786988586,412.38084707630094
+2,stress,long,Pooled executable,loss Brier,33677,184,8385.857001435794,0.24900843309783513
+2,stress,long,Pooled executable,lower 5% pinball,33677,184,123272.40749999981,3.6604331591293704
+2,stress,long,Scaled executable,CRPS,33677,184,493865.07786758925,14.66475867409773
+2,stress,long,Scaled executable,downside moment SE,33677,184,12490528.448999522,370.891957389302
+2,stress,long,Scaled executable,loss Brier,33677,184,8382.230831549512,0.24890075813016338
+2,stress,long,Scaled executable,lower 5% pinball,33677,184,101507.06831391154,3.01413630412185
+2,stress,short,Bid Gaussian transfer,CRPS,33677,184,495148.3759869078,14.702864744095608
+2,stress,short,Bid Gaussian transfer,downside moment SE,33677,184,12993182.5898918,385.8176972382279
+2,stress,short,Bid Gaussian transfer,loss Brier,33677,184,8282.47231134564,0.2459385429624266
+2,stress,short,Bid Gaussian transfer,lower 5% pinball,33677,184,94171.01977704311,2.796300732756573
+2,stress,short,Bid empirical transfer,CRPS,33677,184,493532.47078957845,14.654882287305236
+2,stress,short,Bid empirical transfer,downside moment SE,33677,184,12914670.53056215,383.4863714274475
+2,stress,short,Bid empirical transfer,loss Brier,33677,184,8276.882223100061,0.24577255168512815
+2,stress,short,Bid empirical transfer,lower 5% pinball,33677,184,92913.78940887617,2.7589687148165267
+2,stress,short,Pooled executable,CRPS,33677,184,517249.66516016587,15.35913724975995
+2,stress,short,Pooled executable,downside moment SE,33677,184,14158116.604409097,420.4090805121922
+2,stress,short,Pooled executable,loss Brier,33677,184,8297.462129391859,0.24638364846607058
+2,stress,short,Pooled executable,lower 5% pinball,33677,184,118838.23750000077,3.5287655521572816
+2,stress,short,Scaled executable,CRPS,33677,184,493586.1148881495,14.656475187461753
+2,stress,short,Scaled executable,downside moment SE,33677,184,12917852.06254546,383.5808433811046
+2,stress,short,Scaled executable,loss Brier,33677,184,8276.125166835269,0.24575007176515928
+2,stress,short,Scaled executable,lower 5% pinball,33677,184,92970.3901557078,2.7606494092617457
+5,quote,long,Bid Gaussian transfer,CRPS,46408,184,583767.2352775475,12.579021618633586
+5,quote,long,Bid Gaussian transfer,downside moment SE,46408,184,12964773.147365075,279.36504799528257
+5,quote,long,Bid Gaussian transfer,loss Brier,46408,184,11612.03232132332,0.2502161765498044
+5,quote,long,Bid Gaussian transfer,lower 5% pinball,46408,184,120015.23880969179,2.586089441684446
+5,quote,long,Bid empirical transfer,CRPS,46408,184,581646.8600234875,12.533331753652117
+5,quote,long,Bid empirical transfer,downside moment SE,46408,184,12918400.318557087,278.36580586444336
+5,quote,long,Bid empirical transfer,loss Brier,46408,184,11607.401150949188,0.2501163840490689
+5,quote,long,Bid empirical transfer,lower 5% pinball,46408,184,120098.79498888127,2.5878899109826166
+5,quote,long,Pooled executable,CRPS,46408,184,619209.8940004976,13.342740346502707
+5,quote,long,Pooled executable,downside moment SE,46408,184,14779596.044190437,318.4708680440966
+5,quote,long,Pooled executable,loss Brier,46408,184,11605.89190751556,0.25008386285803225
+5,quote,long,Pooled executable,lower 5% pinball,46408,184,154146.00349999953,3.3215394651784074
+5,quote,long,Scaled executable,CRPS,46408,184,581662.8512279697,12.533676332269646
+5,quote,long,Scaled executable,downside moment SE,46408,184,12921595.538175678,278.4346564854266
+5,quote,long,Scaled executable,loss Brier,46408,184,11607.23242241427,0.250112748285086
+5,quote,long,Scaled executable,lower 5% pinball,46408,184,120132.68847933564,2.588620248218748
+5,quote,short,Bid Gaussian transfer,CRPS,46408,184,583447.2527420961,12.572126632091365
+5,quote,short,Bid Gaussian transfer,downside moment SE,46408,184,13530943.426931743,291.5648902545195
+5,quote,short,Bid Gaussian transfer,loss Brier,46408,184,11540.630962924999,0.24867761943899758
+5,quote,short,Bid Gaussian transfer,lower 5% pinball,46408,184,111612.83215799478,2.4050343078347436
+5,quote,short,Bid empirical transfer,CRPS,46408,184,581318.0962214964,12.526247548299784
+5,quote,short,Bid empirical transfer,downside moment SE,46408,184,13444718.063971614,289.70690536053297
+5,quote,short,Bid empirical transfer,loss Brier,46408,184,11533.04552183522,0.24851416828639933
+5,quote,short,Bid empirical transfer,lower 5% pinball,46408,184,110070.69650598042,2.3718043549814776
+5,quote,short,Pooled executable,CRPS,46408,184,619016.212105081,13.33856688728411
+5,quote,short,Pooled executable,downside moment SE,46408,184,15155708.562831067,326.5753439672269
+5,quote,short,Pooled executable,loss Brier,46408,184,11540.505597612817,0.2486749180661269
+5,quote,short,Pooled executable,lower 5% pinball,46408,184,148454.32850000027,3.1988952012584093
+5,quote,short,Scaled executable,CRPS,46408,184,581324.9705318396,12.526395676000682
+5,quote,short,Scaled executable,downside moment SE,46408,184,13444959.292183386,289.7121033482026
+5,quote,short,Scaled executable,loss Brier,46408,184,11532.709452209463,0.248506926655091
+5,quote,short,Scaled executable,lower 5% pinball,46408,184,110124.08312652305,2.3729547303594867
+5,stress,long,Bid Gaussian transfer,CRPS,46407,184,585627.1695581025,12.619371421511895
+5,stress,long,Bid Gaussian transfer,downside moment SE,46407,184,13698235.186960982,295.17605505550847
+5,stress,long,Bid Gaussian transfer,loss Brier,46407,184,11493.313491833742,0.24766335880004614
+5,stress,long,Bid Gaussian transfer,lower 5% pinball,46407,184,120583.78415914856,2.59839645224101
+5,stress,long,Bid empirical transfer,CRPS,46407,184,583551.1726245643,12.574636857038039
+5,stress,long,Bid empirical transfer,downside moment SE,46407,184,13651418.075374946,294.16721777695057
+5,stress,long,Bid empirical transfer,loss Brier,46407,184,11495.091231248356,0.24770166637033975
+5,stress,long,Bid empirical transfer,lower 5% pinball,46407,184,120677.66916696272,2.6004195308242877
+5,stress,long,Pooled executable,CRPS,46407,184,621233.3733796073,13.386630753541649
+5,stress,long,Pooled executable,downside moment SE,46407,184,15497800.110058155,333.95393173568976
+5,stress,long,Pooled executable,loss Brier,46407,184,11516.413801628674,0.2481611352086684
+5,stress,long,Pooled executable,lower 5% pinball,46407,184,154851.93649999955,3.3368228176783576
+5,stress,long,Scaled executable,CRPS,46407,184,583629.6871526149,12.576328725248668
+5,stress,long,Scaled executable,downside moment SE,46407,184,13659191.4684273,294.3347225295171
+5,stress,long,Scaled executable,loss Brier,46407,184,11495.160652384568,0.24770316228983918
+5,stress,long,Scaled executable,lower 5% pinball,46407,184,120715.10417993178,2.6012261982013873
+5,stress,short,Bid Gaussian transfer,CRPS,46407,184,585317.6128616489,12.612700947306417
+5,stress,short,Bid Gaussian transfer,downside moment SE,46407,184,14249168.82251365,307.0478337861454
+5,stress,short,Bid Gaussian transfer,loss Brier,46407,184,11312.717901188664,0.24377179953861838
+5,stress,short,Bid Gaussian transfer,lower 5% pinball,46407,184,112029.04003348832,2.414054776940727
+5,stress,short,Bid empirical transfer,CRPS,46407,184,583234.7099482513,12.567817569510014
+5,stress,short,Bid empirical transfer,downside moment SE,46407,184,14165858.952258036,305.25263327209336
+5,stress,short,Bid empirical transfer,loss Brier,46407,184,11298.641986506935,0.24346848506705746
+5,stress,short,Bid empirical transfer,lower 5% pinball,46407,184,110536.31051086549,2.381888734692298
+5,stress,short,Pooled executable,CRPS,46407,184,621053.0088064834,13.382744172355105
+5,stress,short,Pooled executable,downside moment SE,46407,184,15859384.671050088,341.74552699054215
+5,stress,short,Pooled executable,loss Brier,46407,184,11346.471843984957,0.24449914547341903
+5,stress,short,Pooled executable,lower 5% pinball,46407,184,149135.9065000011,3.2136510978947377
+5,stress,short,Scaled executable,CRPS,46407,184,583304.2109556135,12.569315210110835
+5,stress,short,Scaled executable,downside moment SE,46407,184,14169385.278163685,305.3286202116854
+5,stress,short,Scaled executable,loss Brier,46407,184,11297.800399645452,0.243450350155051
+5,stress,short,Scaled executable,lower 5% pinball,46407,184,110607.78799199489,2.3834289652852996

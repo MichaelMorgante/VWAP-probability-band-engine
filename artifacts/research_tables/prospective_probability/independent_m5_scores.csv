@@ -1,0 +1,97 @@
+limit,cohort,model,metric,n,sessions,loss_sum,mean_loss
+2,common,Empirical common path,CRPS,34033,184,510323.91325739917,14.994972916210711
+2,common,Empirical common path,grid Brier,34033,184,31819.930279763215,0.9349728287181035
+2,common,Empirical common path,grid RPS,34033,184,2406.5319203540103,0.0707117186364414
+2,common,Empirical common path,pinball,34033,184,145665.6129542093,4.28012849158785
+2,common,Empirical independent M5,CRPS,34033,184,510326.96074119926,14.995062461175896
+2,common,Empirical independent M5,grid Brier,34033,184,31819.846005725834,0.9349703524733592
+2,common,Empirical independent M5,grid RPS,34033,184,2406.534228553263,0.0707117864588271
+2,common,Empirical independent M5,pinball,34033,184,145669.8509897827,4.280253018828275
+2,common,Gaussian common history,CRPS,34033,184,511784.784893442,15.03789806638974
+2,common,Gaussian common history,grid Brier,34033,184,31826.876055854147,0.9351769181633751
+2,common,Gaussian common history,grid RPS,34033,184,2413.002447333284,0.07090184372030923
+2,common,Gaussian common history,pinball,34033,184,146278.1324088707,4.298126301203852
+2,common,Gaussian independent history,CRPS,34033,184,511824.8734659017,15.039075998763016
+2,common,Gaussian independent history,grid Brier,34033,184,31827.26016252623,0.9351882044640857
+2,common,Gaussian independent history,grid RPS,34033,184,2413.189855157476,0.07090735037044857
+2,common,Gaussian independent history,pinball,34033,184,146295.11150141066,4.298625202051264
+2,independent,Empirical common path,CRPS,38759,184,544218.1480965919,14.041078152083179
+2,independent,Empirical common path,grid Brier,38759,184,35963.032751818726,0.9278627609540682
+2,independent,Empirical common path,grid RPS,38759,184,2568.435469007969,0.06626681464970637
+2,independent,Empirical common path,pinball,38759,184,155519.58520942202,4.012476720488713
+2,independent,Empirical independent M5,CRPS,38759,184,544224.4412198858,14.041240517554266
+2,independent,Empirical independent M5,grid Brier,38759,184,35963.00638224184,0.9278620806068743
+2,independent,Empirical independent M5,grid RPS,38759,184,2568.452780491489,0.06626726129393146
+2,independent,Empirical independent M5,pinball,38759,184,155524.8484655854,4.012612514914869
+2,independent,Gaussian common history,CRPS,38759,184,546014.5728453856,14.087426735606844
+2,independent,Gaussian common history,grid Brier,38759,184,35981.66036855067,0.9283433620204513
+2,independent,Gaussian common history,grid RPS,38759,184,2576.429331093483,0.0664730599626792
+2,independent,Gaussian common history,pinball,38759,184,156220.07255874897,4.0305496157988845
+2,independent,Gaussian independent history,CRPS,38759,184,546060.49929779,14.088611659170516
+2,independent,Gaussian independent history,grid Brier,38759,184,35982.22879849018,0.9283580277739409
+2,independent,Gaussian independent history,grid RPS,38759,184,2576.644760887036,0.0664786181502886
+2,independent,Gaussian independent history,pinball,38759,184,156239.75204802086,4.031057355659869
+2,recovered only,Empirical common path,CRPS,4726,137,33894.234839192744,7.1718651796853035
+2,recovered only,Empirical common path,grid Brier,4726,137,4143.1024720555115,0.8766615471975268
+2,recovered only,Empirical common path,grid RPS,4726,137,161.90354865395847,0.03425805092127771
+2,recovered only,Empirical common path,pinball,4726,137,9853.972255212719,2.085055492004384
+2,recovered only,Empirical independent M5,CRPS,4726,137,33897.48047868652,7.172551942168117
+2,recovered only,Empirical independent M5,grid Brier,4726,137,4143.160376516005,0.8766737995167172
+2,recovered only,Empirical independent M5,grid RPS,4726,137,161.91855193822613,0.03426122554765682
+2,recovered only,Empirical independent M5,pinball,4726,137,9854.997475802724,2.085272423995498
+2,recovered only,Gaussian common history,CRPS,4726,137,34229.78795194368,7.242866684710894
+2,recovered only,Gaussian common history,grid Brier,4726,137,4154.784312696521,0.8791333712857641
+2,recovered only,Gaussian common history,grid RPS,4726,137,163.42688376019905,0.0345803816674141
+2,recovered only,Gaussian common history,pinball,4726,137,9941.94014987829,2.1036690964617626
+2,recovered only,Gaussian independent history,CRPS,4726,137,34235.62583188834,7.244101953425379
+2,recovered only,Gaussian independent history,grid Brier,4726,137,4154.968635963946,0.8791723732467089
+2,recovered only,Gaussian independent history,grid RPS,4726,137,163.45490572956027,0.03458631098805761
+2,recovered only,Gaussian independent history,pinball,4726,137,9944.640546610195,2.104240488068175
+5,common,Empirical common path,CRPS,46520,184,582941.7726608879,12.53099253355305
+5,common,Empirical common path,grid Brier,46520,184,42484.57598616641,0.9132539979829409
+5,common,Empirical common path,grid RPS,46520,184,2760.0137460356373,0.05932961620884861
+5,common,Empirical common path,pinball,46520,184,166561.85706029006,3.5804354484155216
+5,common,Empirical independent M5,CRPS,46520,184,582950.426550684,12.53117855869914
+5,common,Empirical independent M5,grid Brier,46520,184,42484.61143940354,0.9132547600903599
+5,common,Empirical independent M5,grid RPS,46520,184,2760.040741588266,0.05933019650877614
+5,common,Empirical independent M5,pinball,46520,184,166568.07257600146,3.5805690579536
+5,common,Gaussian common history,CRPS,46520,184,585119.3060192174,12.577801075219634
+5,common,Gaussian common history,grid Brier,46520,184,42528.509986542136,0.9141984089970364
+5,common,Gaussian common history,grid RPS,46520,184,2769.817485790791,0.05954035867993962
+5,common,Gaussian common history,pinball,46520,184,167379.40544498895,3.5980095753437005
+5,common,Gaussian independent history,CRPS,46520,184,585173.09726931,12.578957378961952
+5,common,Gaussian independent history,grid Brier,46520,184,42529.51188657865,0.9142199459711662
+5,common,Gaussian independent history,grid RPS,46520,184,2770.0714515405543,0.05954581796088896
+5,common,Gaussian independent history,pinball,46520,184,167402.8907242475,3.5985144179760855
+5,independent,Empirical common path,CRPS,46783,184,586876.1678037088,12.544645871442807
+5,independent,Empirical common path,grid Brier,46783,184,42710.65041785407,0.9129523634194915
+5,independent,Empirical common path,grid RPS,46783,184,2774.916780098587,0.059314639507910716
+5,independent,Empirical common path,pinball,46783,184,167869.6306237003,3.588261347577118
+5,independent,Empirical independent M5,CRPS,46783,184,586885.4813664301,12.544844951508669
+5,independent,Empirical independent M5,grid Brier,46783,184,42710.695195985245,0.9129533205648471
+5,independent,Empirical independent M5,grid RPS,46783,184,2774.946886934276,0.059315283050130944
+5,independent,Empirical independent M5,pinball,46783,184,167875.9308699807,3.5883960171425664
+5,independent,Gaussian common history,CRPS,46783,184,589066.5371903095,12.591465643295845
+5,independent,Gaussian common history,grid Brier,46783,184,42756.14121188067,0.9139247421473755
+5,independent,Gaussian common history,grid RPS,46783,184,2784.7551155406663,0.05952493674071065
+5,independent,Gaussian common history,pinball,46783,184,168691.52233146213,3.6058295178048034
+5,independent,Gaussian independent history,CRPS,46783,184,589120.392262777,12.592616810866703
+5,independent,Gaussian independent history,grid Brier,46783,184,42757.15422727995,0.9139463956411507
+5,independent,Gaussian independent history,grid RPS,46783,184,2785.009275026333,0.05953036947237956
+5,independent,Gaussian independent history,pinball,46783,184,168715.04091540686,3.606332234260455
+5,recovered only,Empirical common path,CRPS,263,25,3934.395142820923,14.959677349128985
+5,recovered only,Empirical common path,grid Brier,263,25,226.074431687664,0.8595985995728669
+5,recovered only,Empirical common path,grid RPS,263,25,14.903034062949775,0.056665528756463024
+5,recovered only,Empirical common path,pinball,263,25,1307.7735634102323,4.972523054791758
+5,recovered only,Empirical independent M5,CRPS,263,25,3935.054815746007,14.962185611201548
+5,recovered only,Empirical independent M5,grid Brier,263,25,226.0837565817016,0.8596340554437324
+5,recovered only,Empirical independent M5,grid RPS,263,25,14.906145346010028,0.05667735873007615
+5,recovered only,Empirical independent M5,pinball,263,25,1307.858293979234,4.972845224255643
+5,recovered only,Gaussian common history,CRPS,263,25,3947.231171092171,15.008483540274414
+5,recovered only,Gaussian common history,grid Brier,263,25,227.63122533852874,0.8655179670666492
+5,recovered only,Gaussian common history,grid RPS,263,25,14.937629749875445,0.05679707129230207
+5,recovered only,Gaussian common history,pinball,263,25,1312.1168864731683,4.989037591152731
+5,recovered only,Gaussian independent history,CRPS,263,25,3947.2949934668936,15.008726210900736
+5,recovered only,Gaussian independent history,grid Brier,263,25,227.6423407012967,0.8655602308034095
+5,recovered only,Gaussian independent history,grid RPS,263,25,14.937823485778662,0.05679780793071734
+5,recovered only,Gaussian independent history,pinball,263,25,1312.1501911593648,4.98916422494055

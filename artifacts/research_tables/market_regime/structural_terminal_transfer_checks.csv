@@ -1,0 +1,91 @@
+check,passed
+verified complete upstream archive,True
+unique features,True
+unique labels,True
+feature ledger contains no future labels,True
+structural geometry parity 2025-07-09,True
+structural geometry parity 2025-10-31,True
+unique prospective issuance,True
+no future labels in issuance,True
+prior fit and later label invariance 2025-07-09,True
+2025-07-09 12599999 prefix,True
+2025-07-09 12599999 future bid,True
+2025-07-09 12599999 future ask,True
+2025-07-09 12599999 future OHLC,True
+2025-07-09 12599999 future activity,True
+2025-07-09 12600000 prefix,True
+2025-07-09 12600000 future bid,True
+2025-07-09 12600000 future ask,True
+2025-07-09 12600000 future OHLC,True
+2025-07-09 12600000 future activity,True
+2025-07-09 12600001 prefix,True
+2025-07-09 12600001 future bid,True
+2025-07-09 12600001 future ask,True
+2025-07-09 12600001 future OHLC,True
+2025-07-09 12600001 future activity,True
+prior fit and later label invariance 2025-10-31,True
+2025-10-31 12599999 prefix,True
+2025-10-31 12599999 future bid,True
+2025-10-31 12599999 future ask,True
+2025-10-31 12599999 future OHLC,True
+2025-10-31 12599999 future activity,True
+2025-10-31 12600000 prefix,True
+2025-10-31 12600000 future bid,True
+2025-10-31 12600000 future ask,True
+2025-10-31 12600000 future OHLC,True
+2025-10-31 12600000 future activity,True
+2025-10-31 12600001 prefix,True
+2025-10-31 12600001 future bid,True
+2025-10-31 12600001 future ask,True
+2025-10-31 12600001 future OHLC,True
+2025-10-31 12600001 future activity,True
+archived matched support reproduction,True
+nonempty matured support 2025-07-09,True
+nonempty matured support 2025-10-31,True
+strict unchanged fits and nested support,True
+archived CRPS parity 5,True
+archived CRPS parity 2,True
+archived RPS parity 5,True
+archived RPS parity 2,True
+unique prospective issuance,True
+no future labels in issuance,True
+prior fit and later label invariance 2025-07-09,True
+2025-07-09 12599999 prefix,True
+2025-07-09 12599999 future bid,True
+2025-07-09 12599999 future ask,True
+2025-07-09 12599999 future OHLC,True
+2025-07-09 12599999 future activity,True
+2025-07-09 12600000 prefix,True
+2025-07-09 12600000 future bid,True
+2025-07-09 12600000 future ask,True
+2025-07-09 12600000 future OHLC,True
+2025-07-09 12600000 future activity,True
+2025-07-09 12600001 prefix,True
+2025-07-09 12600001 future bid,True
+2025-07-09 12600001 future ask,True
+2025-07-09 12600001 future OHLC,True
+2025-07-09 12600001 future activity,True
+prior fit and later label invariance 2025-10-31,True
+2025-10-31 12599999 prefix,True
+2025-10-31 12599999 future bid,True
+2025-10-31 12599999 future ask,True
+2025-10-31 12599999 future OHLC,True
+2025-10-31 12599999 future activity,True
+2025-10-31 12600000 prefix,True
+2025-10-31 12600000 future bid,True
+2025-10-31 12600000 future ask,True
+2025-10-31 12600000 future OHLC,True
+2025-10-31 12600000 future activity,True
+2025-10-31 12600001 prefix,True
+2025-10-31 12600001 future bid,True
+2025-10-31 12600001 future ask,True
+2025-10-31 12600001 future OHLC,True
+2025-10-31 12600001 future activity,True
+archived matched support reproduction,True
+nonempty matured support 2025-07-09,True
+nonempty matured support 2025-10-31,True
+strict unchanged fits and nested support,True
+archived CRPS parity 5,True
+archived CRPS parity 2,True
+archived RPS parity 5,True
+archived RPS parity 2,True

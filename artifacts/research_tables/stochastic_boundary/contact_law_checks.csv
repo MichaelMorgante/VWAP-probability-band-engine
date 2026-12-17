@@ -1,0 +1,33 @@
+check,passed
+unique origin keys,True
+unique outcome keys,True
+maturity of matched labels,True
+no observed equality or exit tie in inherited archive,True
+observed persistence exit and strict recross coincide,True
+June pooled laws ready,True
+June support Structural VWAP recross,True
+June support Structural VWAP competition,True
+June support Descriptive occupancy recross,True
+June support Descriptive occupancy competition,True
+nonempty prospective ledger,True
+ledger contains no future label fields,True
+unique episode-family issuance,True
+prefix issuance 2025-07-09 12599999,True
+prefix issuance 2025-07-09 12600000,True
+prefix issuance 2025-07-09 12600001,True
+future candle and activity invariance 2025-07-09,True
+independent prior fit and future-label mutation 2025-07-09,True
+prefix issuance 2025-10-31 12599999,True
+prefix issuance 2025-10-31 12600000,True
+prefix issuance 2025-10-31 12600001,True
+future candle and activity invariance 2025-10-31,True
+independent prior fit and future-label mutation 2025-10-31,True
+"origin, minute boundary, expiry and ambiguity bins",True
+independent M1 projection reproduction recross,True
+independent M1 projection reproduction competition,True
+exactly two support rows per issued episode-family,True
+common scored support nonempty,True
+nonempty ready and matured scoring 2025-07-09,True
+nonempty ready and matured scoring 2025-10-31,True
+strict evaluation nested and identical labels,True
+complete simultaneous family,True

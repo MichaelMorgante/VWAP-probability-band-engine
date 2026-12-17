@@ -1,0 +1,58 @@
+session_date,test,cutoff,forecasts,passed
+2025-07-09,prefix,12599999,1272,True
+2025-07-09,future bid,12599999,1272,True
+2025-07-09,future ask,12599999,1272,True
+2025-07-09,future candles/activity,12599999,1272,True
+2025-07-09,prefix,12600000,1288,True
+2025-07-09,future bid,12600000,1288,True
+2025-07-09,future ask,12600000,1288,True
+2025-07-09,future candles/activity,12600000,1288,True
+2025-07-09,prefix,12600001,1288,True
+2025-07-09,future bid,12600001,1288,True
+2025-07-09,future ask,12600001,1288,True
+2025-07-09,future candles/activity,12600001,1288,True
+2025-07-09,scalar parity 2 Fixed offsets C-SC,23340000,3,True
+2025-07-09,scalar parity 2 Fixed offsets Fine RV transfer,23340000,3,True
+2025-07-09,scalar parity 2 Fixed offsets Fine direct,23340000,3,True
+2025-07-09,scalar parity 2 Fixed offsets Minute direct,23340000,3,True
+2025-07-09,scalar parity 2 Structural VWAP C-SC,23340000,3,True
+2025-07-09,scalar parity 2 Structural VWAP Fine RV transfer,23340000,3,True
+2025-07-09,scalar parity 2 Structural VWAP Fine direct,23340000,3,True
+2025-07-09,scalar parity 2 Structural VWAP Minute direct,23340000,3,True
+2025-07-09,scalar parity 5 Fixed offsets C-SC,23340000,3,True
+2025-07-09,scalar parity 5 Fixed offsets Fine RV transfer,23340000,3,True
+2025-07-09,scalar parity 5 Fixed offsets Fine direct,23340000,3,True
+2025-07-09,scalar parity 5 Fixed offsets Minute direct,23340000,3,True
+2025-07-09,scalar parity 5 Structural VWAP C-SC,23340000,3,True
+2025-07-09,scalar parity 5 Structural VWAP Fine RV transfer,23340000,3,True
+2025-07-09,scalar parity 5 Structural VWAP Fine direct,23340000,3,True
+2025-07-09,scalar parity 5 Structural VWAP Minute direct,23340000,3,True
+2025-10-31,prefix,12599999,1368,True
+2025-10-31,future bid,12599999,1368,True
+2025-10-31,future ask,12599999,1368,True
+2025-10-31,future candles/activity,12599999,1368,True
+2025-10-31,prefix,12600000,1384,True
+2025-10-31,future bid,12600000,1384,True
+2025-10-31,future ask,12600000,1384,True
+2025-10-31,future candles/activity,12600000,1384,True
+2025-10-31,prefix,12600001,1384,True
+2025-10-31,future bid,12600001,1384,True
+2025-10-31,future ask,12600001,1384,True
+2025-10-31,future candles/activity,12600001,1384,True
+2025-10-31,scalar parity 2 Fixed offsets C-SC,23340000,3,True
+2025-10-31,scalar parity 2 Fixed offsets Fine RV transfer,23340000,3,True
+2025-10-31,scalar parity 2 Fixed offsets Fine direct,23340000,3,True
+2025-10-31,scalar parity 2 Fixed offsets Minute direct,23340000,3,True
+2025-10-31,scalar parity 2 Structural VWAP C-SC,23340000,3,True
+2025-10-31,scalar parity 2 Structural VWAP Fine RV transfer,23340000,3,True
+2025-10-31,scalar parity 2 Structural VWAP Fine direct,23340000,3,True
+2025-10-31,scalar parity 2 Structural VWAP Minute direct,23340000,3,True
+2025-10-31,scalar parity 5 Fixed offsets C-SC,23340000,3,True
+2025-10-31,scalar parity 5 Fixed offsets Fine RV transfer,23340000,3,True
+2025-10-31,scalar parity 5 Fixed offsets Fine direct,23340000,3,True
+2025-10-31,scalar parity 5 Fixed offsets Minute direct,23340000,3,True
+2025-10-31,scalar parity 5 Structural VWAP C-SC,23340000,3,True
+2025-10-31,scalar parity 5 Structural VWAP Fine RV transfer,23340000,3,True
+2025-10-31,scalar parity 5 Structural VWAP Fine direct,23340000,3,True
+2025-10-31,scalar parity 5 Structural VWAP Minute direct,23340000,3,True
+all scoring dates,archived CRPS and support reproduction,23340000,304204,True

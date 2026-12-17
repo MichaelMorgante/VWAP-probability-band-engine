@@ -1,0 +1,13 @@
+session_date,release,test,compared,passed
+2025-07-09,2025-07-01,independent earlier fit,2296,True
+2025-07-09,2025-07-01,future label and support mutation,2296,True
+2025-07-09,2025-07-01,independent prefix forecast,414960,True
+2025-07-09,2025-07-01,future bid forecast,414960,True
+2025-07-09,2025-07-01,future ask forecast,414960,True
+2025-07-09,2025-07-01,future candle forecast,414960,True
+2025-10-31,2025-10-01,independent earlier fit,2296,True
+2025-10-31,2025-10-01,future label and support mutation,2296,True
+2025-10-31,2025-10-01,independent prefix forecast,414960,True
+2025-10-31,2025-10-01,future bid forecast,414960,True
+2025-10-31,2025-10-01,future ask forecast,414960,True
+2025-10-31,2025-10-01,future candle forecast,414960,True

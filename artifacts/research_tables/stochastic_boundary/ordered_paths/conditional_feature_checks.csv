@@ -1,0 +1,33 @@
+session_date,cutoff_ms,test,rows,passed
+2025-07-09,7200000,independent prefix,2,True
+2025-07-09,7200000,future bid,2,True
+2025-07-09,7200000,future candles/activity,2,True
+2025-07-09,7200001,independent prefix,2,True
+2025-07-09,7200001,future bid,2,True
+2025-07-09,7200001,future candles/activity,2,True
+2025-07-09,12599999,independent prefix,180,True
+2025-07-09,12599999,future bid,180,True
+2025-07-09,12599999,future candles/activity,180,True
+2025-07-09,12600000,independent prefix,182,True
+2025-07-09,12600000,future bid,182,True
+2025-07-09,12600000,future candles/activity,182,True
+2025-07-09,12600001,independent prefix,182,True
+2025-07-09,12600001,future bid,182,True
+2025-07-09,12600001,future candles/activity,182,True
+2025-07-09,23340000,"restore, dependency invalidation and corrupt payload",510,True
+2025-10-31,7200000,independent prefix,2,True
+2025-10-31,7200000,future bid,2,True
+2025-10-31,7200000,future candles/activity,2,True
+2025-10-31,7200001,independent prefix,2,True
+2025-10-31,7200001,future bid,2,True
+2025-10-31,7200001,future candles/activity,2,True
+2025-10-31,12599999,independent prefix,180,True
+2025-10-31,12599999,future bid,180,True
+2025-10-31,12599999,future candles/activity,180,True
+2025-10-31,12600000,independent prefix,182,True
+2025-10-31,12600000,future bid,182,True
+2025-10-31,12600000,future candles/activity,182,True
+2025-10-31,12600001,independent prefix,182,True
+2025-10-31,12600001,future bid,182,True
+2025-10-31,12600001,future candles/activity,182,True
+2025-10-31,23340000,"restore, dependency invalidation and corrupt payload",510,True

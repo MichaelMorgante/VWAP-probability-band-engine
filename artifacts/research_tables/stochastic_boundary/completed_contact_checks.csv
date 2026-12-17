@@ -1,0 +1,35 @@
+session_date,test,cutoff_ms,features,mature,passed
+2025-07-09,independent prefix,12599999,120,106,True
+2025-07-09,future bid,12599999,120,106,True
+2025-07-09,future ask,12599999,120,106,True
+2025-07-09,future candles/activity,12599999,120,106,True
+2025-07-09,independent prefix,12600000,128,106,True
+2025-07-09,future bid,12600000,128,106,True
+2025-07-09,future ask,12600000,128,106,True
+2025-07-09,future candles/activity,12600000,128,106,True
+2025-07-09,independent prefix,12600001,128,106,True
+2025-07-09,future bid,12600001,128,106,True
+2025-07-09,future ask,12600001,128,106,True
+2025-07-09,future candles/activity,12600001,128,106,True
+2025-07-09,independent prefix,22500000,456,434,True
+2025-07-09,future bid,22500000,456,434,True
+2025-07-09,future ask,22500000,456,434,True
+2025-07-09,future candles/activity,22500000,456,434,True
+2025-07-09,"earlier history, restore and invalidation",23400000,504,480,True
+2025-10-31,independent prefix,12599999,120,108,True
+2025-10-31,future bid,12599999,120,108,True
+2025-10-31,future ask,12599999,120,108,True
+2025-10-31,future candles/activity,12599999,120,108,True
+2025-10-31,independent prefix,12600000,120,110,True
+2025-10-31,future bid,12600000,120,110,True
+2025-10-31,future ask,12600000,120,110,True
+2025-10-31,future candles/activity,12600000,120,110,True
+2025-10-31,independent prefix,12600001,120,110,True
+2025-10-31,future bid,12600001,120,110,True
+2025-10-31,future ask,12600001,120,110,True
+2025-10-31,future candles/activity,12600001,120,110,True
+2025-10-31,independent prefix,22500000,472,452,True
+2025-10-31,future bid,22500000,472,452,True
+2025-10-31,future ask,22500000,472,452,True
+2025-10-31,future candles/activity,22500000,472,452,True
+2025-10-31,"earlier history, restore and invalidation",23400000,492,482,True

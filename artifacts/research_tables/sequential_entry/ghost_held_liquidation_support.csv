@@ -1,0 +1,3681 @@
+session_date,limit,side,policy,issued,hold,paired_known,hold_unknown,early_unknown,chosen_unknown
+2025-04-03,2,long,Hold,675,675,675,0,0,0
+2025-04-03,2,long,Liquidate,675,0,675,0,0,0
+2025-04-03,2,long,Price probability,675,342,675,0,0,0
+2025-04-03,2,long,Geometry probability,675,340,675,0,0,0
+2025-04-03,2,long,Direct Price,675,160,675,0,0,0
+2025-04-03,2,short,Hold,668,668,668,0,0,0
+2025-04-03,2,short,Liquidate,668,0,668,0,0,0
+2025-04-03,2,short,Price probability,668,356,668,0,0,0
+2025-04-03,2,short,Geometry probability,668,364,668,0,0,0
+2025-04-03,2,short,Direct Price,668,303,668,0,0,0
+2025-04-03,5,long,Hold,675,675,675,0,0,0
+2025-04-03,5,long,Liquidate,675,0,675,0,0,0
+2025-04-03,5,long,Price probability,675,342,675,0,0,0
+2025-04-03,5,long,Geometry probability,675,340,675,0,0,0
+2025-04-03,5,long,Direct Price,675,160,675,0,0,0
+2025-04-03,5,short,Hold,668,668,668,0,0,0
+2025-04-03,5,short,Liquidate,668,0,668,0,0,0
+2025-04-03,5,short,Price probability,668,356,668,0,0,0
+2025-04-03,5,short,Geometry probability,668,364,668,0,0,0
+2025-04-03,5,short,Direct Price,668,303,668,0,0,0
+2025-04-04,2,long,Hold,626,626,623,3,0,3
+2025-04-04,2,long,Liquidate,626,0,623,0,0,0
+2025-04-04,2,long,Price probability,626,299,623,0,0,0
+2025-04-04,2,long,Geometry probability,626,302,623,0,0,0
+2025-04-04,2,long,Direct Price,626,69,623,0,0,0
+2025-04-04,2,short,Hold,621,621,618,3,0,3
+2025-04-04,2,short,Liquidate,621,0,618,0,0,0
+2025-04-04,2,short,Price probability,621,396,618,3,0,3
+2025-04-04,2,short,Geometry probability,621,402,618,3,0,3
+2025-04-04,2,short,Direct Price,621,314,618,0,0,0
+2025-04-04,5,long,Hold,657,657,657,0,0,0
+2025-04-04,5,long,Liquidate,657,0,657,0,0,0
+2025-04-04,5,long,Price probability,657,318,657,0,0,0
+2025-04-04,5,long,Geometry probability,657,321,657,0,0,0
+2025-04-04,5,long,Direct Price,657,72,657,0,0,0
+2025-04-04,5,short,Hold,652,652,652,0,0,0
+2025-04-04,5,short,Liquidate,652,0,652,0,0,0
+2025-04-04,5,short,Price probability,652,410,652,0,0,0
+2025-04-04,5,short,Geometry probability,652,416,652,0,0,0
+2025-04-04,5,short,Direct Price,652,326,652,0,0,0
+2025-04-07,2,long,Hold,623,623,623,0,0,0
+2025-04-07,2,long,Liquidate,623,0,623,0,0,0
+2025-04-07,2,long,Price probability,623,334,623,0,0,0
+2025-04-07,2,long,Geometry probability,623,340,623,0,0,0
+2025-04-07,2,long,Direct Price,623,67,623,0,0,0
+2025-04-07,2,short,Hold,624,624,624,0,0,0
+2025-04-07,2,short,Liquidate,624,0,624,0,0,0
+2025-04-07,2,short,Price probability,624,352,624,0,0,0
+2025-04-07,2,short,Geometry probability,624,363,624,0,0,0
+2025-04-07,2,short,Direct Price,624,333,624,0,0,0
+2025-04-07,5,long,Hold,623,623,623,0,0,0
+2025-04-07,5,long,Liquidate,623,0,623,0,0,0
+2025-04-07,5,long,Price probability,623,334,623,0,0,0
+2025-04-07,5,long,Geometry probability,623,340,623,0,0,0
+2025-04-07,5,long,Direct Price,623,67,623,0,0,0
+2025-04-07,5,short,Hold,624,624,624,0,0,0
+2025-04-07,5,short,Liquidate,624,0,624,0,0,0
+2025-04-07,5,short,Price probability,624,352,624,0,0,0
+2025-04-07,5,short,Geometry probability,624,363,624,0,0,0
+2025-04-07,5,short,Direct Price,624,333,624,0,0,0
+2025-04-08,2,long,Hold,683,683,683,0,0,0
+2025-04-08,2,long,Liquidate,683,0,683,0,0,0
+2025-04-08,2,long,Price probability,683,374,683,0,0,0
+2025-04-08,2,long,Geometry probability,683,380,683,0,0,0
+2025-04-08,2,long,Direct Price,683,77,683,0,0,0
+2025-04-08,2,short,Hold,676,676,676,0,0,0
+2025-04-08,2,short,Liquidate,676,0,676,0,0,0
+2025-04-08,2,short,Price probability,676,372,676,0,0,0
+2025-04-08,2,short,Geometry probability,676,379,676,0,0,0
+2025-04-08,2,short,Direct Price,676,322,676,0,0,0
+2025-04-08,5,long,Hold,683,683,683,0,0,0
+2025-04-08,5,long,Liquidate,683,0,683,0,0,0
+2025-04-08,5,long,Price probability,683,374,683,0,0,0
+2025-04-08,5,long,Geometry probability,683,380,683,0,0,0
+2025-04-08,5,long,Direct Price,683,77,683,0,0,0
+2025-04-08,5,short,Hold,676,676,676,0,0,0
+2025-04-08,5,short,Liquidate,676,0,676,0,0,0
+2025-04-08,5,short,Price probability,676,372,676,0,0,0
+2025-04-08,5,short,Geometry probability,676,379,676,0,0,0
+2025-04-08,5,short,Direct Price,676,322,676,0,0,0
+2025-04-09,2,long,Hold,603,603,603,0,0,0
+2025-04-09,2,long,Liquidate,603,0,603,0,0,0
+2025-04-09,2,long,Price probability,603,336,603,0,0,0
+2025-04-09,2,long,Geometry probability,603,349,603,0,0,0
+2025-04-09,2,long,Direct Price,603,58,603,0,0,0
+2025-04-09,2,short,Hold,593,593,593,0,0,0
+2025-04-09,2,short,Liquidate,593,0,593,0,0,0
+2025-04-09,2,short,Price probability,593,313,593,0,0,0
+2025-04-09,2,short,Geometry probability,593,324,593,0,0,0
+2025-04-09,2,short,Direct Price,593,315,593,0,0,0
+2025-04-09,5,long,Hold,613,613,613,0,0,0
+2025-04-09,5,long,Liquidate,613,0,613,0,0,0
+2025-04-09,5,long,Price probability,613,343,613,0,0,0
+2025-04-09,5,long,Geometry probability,613,356,613,0,0,0
+2025-04-09,5,long,Direct Price,613,57,613,0,0,0
+2025-04-09,5,short,Hold,602,602,602,0,0,0
+2025-04-09,5,short,Liquidate,602,0,602,0,0,0
+2025-04-09,5,short,Price probability,602,317,602,0,0,0
+2025-04-09,5,short,Geometry probability,602,328,602,0,0,0
+2025-04-09,5,short,Direct Price,602,320,602,0,0,0
+2025-04-10,2,long,Hold,641,641,638,3,0,3
+2025-04-10,2,long,Liquidate,641,0,638,0,0,0
+2025-04-10,2,long,Price probability,641,354,638,3,0,3
+2025-04-10,2,long,Geometry probability,641,360,638,3,0,3
+2025-04-10,2,long,Direct Price,641,66,638,0,0,0
+2025-04-10,2,short,Hold,646,646,643,3,0,3
+2025-04-10,2,short,Liquidate,646,0,643,0,0,0
+2025-04-10,2,short,Price probability,646,353,643,1,0,1
+2025-04-10,2,short,Geometry probability,646,368,643,1,0,1
+2025-04-10,2,short,Direct Price,646,303,643,3,0,3
+2025-04-10,5,long,Hold,642,642,641,1,0,1
+2025-04-10,5,long,Liquidate,642,0,641,0,0,0
+2025-04-10,5,long,Price probability,642,354,641,0,0,0
+2025-04-10,5,long,Geometry probability,642,360,641,0,0,0
+2025-04-10,5,long,Direct Price,642,66,641,0,0,0
+2025-04-10,5,short,Hold,648,648,647,1,0,1
+2025-04-10,5,short,Liquidate,648,0,647,0,0,0
+2025-04-10,5,short,Price probability,648,355,647,1,0,1
+2025-04-10,5,short,Geometry probability,648,370,647,1,0,1
+2025-04-10,5,short,Direct Price,648,303,647,0,0,0
+2025-04-11,2,long,Hold,683,683,683,0,0,0
+2025-04-11,2,long,Liquidate,683,0,683,0,0,0
+2025-04-11,2,long,Price probability,683,379,683,0,0,0
+2025-04-11,2,long,Geometry probability,683,391,683,0,0,0
+2025-04-11,2,long,Direct Price,683,41,683,0,0,0
+2025-04-11,2,short,Hold,672,672,672,0,0,0
+2025-04-11,2,short,Liquidate,672,0,672,0,0,0
+2025-04-11,2,short,Price probability,672,362,672,0,0,0
+2025-04-11,2,short,Geometry probability,672,369,672,0,0,0
+2025-04-11,2,short,Direct Price,672,372,672,0,0,0
+2025-04-11,5,long,Hold,683,683,683,0,0,0
+2025-04-11,5,long,Liquidate,683,0,683,0,0,0
+2025-04-11,5,long,Price probability,683,379,683,0,0,0
+2025-04-11,5,long,Geometry probability,683,391,683,0,0,0
+2025-04-11,5,long,Direct Price,683,41,683,0,0,0
+2025-04-11,5,short,Hold,672,672,672,0,0,0
+2025-04-11,5,short,Liquidate,672,0,672,0,0,0
+2025-04-11,5,short,Price probability,672,362,672,0,0,0
+2025-04-11,5,short,Geometry probability,672,369,672,0,0,0
+2025-04-11,5,short,Direct Price,672,372,672,0,0,0
+2025-04-14,2,long,Hold,610,610,610,0,0,0
+2025-04-14,2,long,Liquidate,610,0,610,0,0,0
+2025-04-14,2,long,Price probability,610,324,610,0,0,0
+2025-04-14,2,long,Geometry probability,610,332,610,0,0,0
+2025-04-14,2,long,Direct Price,610,123,610,0,0,0
+2025-04-14,2,short,Hold,620,620,620,0,0,0
+2025-04-14,2,short,Liquidate,620,0,620,0,0,0
+2025-04-14,2,short,Price probability,620,332,620,0,0,0
+2025-04-14,2,short,Geometry probability,620,333,620,0,0,0
+2025-04-14,2,short,Direct Price,620,268,620,0,0,0
+2025-04-14,5,long,Hold,625,625,625,0,0,0
+2025-04-14,5,long,Liquidate,625,0,625,0,0,0
+2025-04-14,5,long,Price probability,625,327,625,0,0,0
+2025-04-14,5,long,Geometry probability,625,334,625,0,0,0
+2025-04-14,5,long,Direct Price,625,123,625,0,0,0
+2025-04-14,5,short,Hold,637,637,637,0,0,0
+2025-04-14,5,short,Liquidate,637,0,637,0,0,0
+2025-04-14,5,short,Price probability,637,348,637,0,0,0
+2025-04-14,5,short,Geometry probability,637,349,637,0,0,0
+2025-04-14,5,short,Direct Price,637,270,637,0,0,0
+2025-04-15,2,long,Hold,646,646,646,0,0,0
+2025-04-15,2,long,Liquidate,646,0,646,0,0,0
+2025-04-15,2,long,Price probability,646,316,646,0,0,0
+2025-04-15,2,long,Geometry probability,646,318,646,0,0,0
+2025-04-15,2,long,Direct Price,646,196,646,0,0,0
+2025-04-15,2,short,Hold,661,661,661,0,0,0
+2025-04-15,2,short,Liquidate,661,0,661,0,0,0
+2025-04-15,2,short,Price probability,661,356,661,0,0,0
+2025-04-15,2,short,Geometry probability,661,354,661,0,0,0
+2025-04-15,2,short,Direct Price,661,304,661,0,0,0
+2025-04-15,5,long,Hold,651,651,651,0,0,0
+2025-04-15,5,long,Liquidate,651,0,651,0,0,0
+2025-04-15,5,long,Price probability,651,317,651,0,0,0
+2025-04-15,5,long,Geometry probability,651,319,651,0,0,0
+2025-04-15,5,long,Direct Price,651,200,651,0,0,0
+2025-04-15,5,short,Hold,666,666,666,0,0,0
+2025-04-15,5,short,Liquidate,666,0,666,0,0,0
+2025-04-15,5,short,Price probability,666,360,666,0,0,0
+2025-04-15,5,short,Geometry probability,666,358,666,0,0,0
+2025-04-15,5,short,Direct Price,666,303,666,0,0,0
+2025-04-16,2,long,Hold,637,637,637,0,0,0
+2025-04-16,2,long,Liquidate,637,0,637,0,0,0
+2025-04-16,2,long,Price probability,637,303,637,0,0,0
+2025-04-16,2,long,Geometry probability,637,310,637,0,0,0
+2025-04-16,2,long,Direct Price,637,242,637,0,0,0
+2025-04-16,2,short,Hold,643,643,643,0,0,0
+2025-04-16,2,short,Liquidate,643,0,643,0,0,0
+2025-04-16,2,short,Price probability,643,331,643,0,0,0
+2025-04-16,2,short,Geometry probability,643,327,643,0,0,0
+2025-04-16,2,short,Direct Price,643,275,643,0,0,0
+2025-04-16,5,long,Hold,637,637,637,0,0,0
+2025-04-16,5,long,Liquidate,637,0,637,0,0,0
+2025-04-16,5,long,Price probability,637,303,637,0,0,0
+2025-04-16,5,long,Geometry probability,637,310,637,0,0,0
+2025-04-16,5,long,Direct Price,637,242,637,0,0,0
+2025-04-16,5,short,Hold,643,643,643,0,0,0
+2025-04-16,5,short,Liquidate,643,0,643,0,0,0
+2025-04-16,5,short,Price probability,643,331,643,0,0,0
+2025-04-16,5,short,Geometry probability,643,327,643,0,0,0
+2025-04-16,5,short,Direct Price,643,275,643,0,0,0
+2025-04-17,2,long,Hold,630,630,630,0,0,0
+2025-04-17,2,long,Liquidate,630,0,630,0,0,0
+2025-04-17,2,long,Price probability,630,306,630,0,0,0
+2025-04-17,2,long,Geometry probability,630,303,630,0,0,0
+2025-04-17,2,long,Direct Price,630,182,630,0,0,0
+2025-04-17,2,short,Hold,617,617,617,0,0,0
+2025-04-17,2,short,Liquidate,617,0,617,0,0,0
+2025-04-17,2,short,Price probability,617,339,617,0,0,0
+2025-04-17,2,short,Geometry probability,617,343,617,0,0,0
+2025-04-17,2,short,Direct Price,617,281,617,0,0,0
+2025-04-17,5,long,Hold,630,630,630,0,0,0
+2025-04-17,5,long,Liquidate,630,0,630,0,0,0
+2025-04-17,5,long,Price probability,630,306,630,0,0,0
+2025-04-17,5,long,Geometry probability,630,303,630,0,0,0
+2025-04-17,5,long,Direct Price,630,182,630,0,0,0
+2025-04-17,5,short,Hold,617,617,617,0,0,0
+2025-04-17,5,short,Liquidate,617,0,617,0,0,0
+2025-04-17,5,short,Price probability,617,339,617,0,0,0
+2025-04-17,5,short,Geometry probability,617,343,617,0,0,0
+2025-04-17,5,short,Direct Price,617,281,617,0,0,0
+2025-04-21,2,long,Hold,580,580,580,0,0,0
+2025-04-21,2,long,Liquidate,580,0,580,0,0,0
+2025-04-21,2,long,Price probability,580,259,580,0,0,0
+2025-04-21,2,long,Geometry probability,580,252,580,0,0,0
+2025-04-21,2,long,Direct Price,580,242,580,0,0,0
+2025-04-21,2,short,Hold,596,596,596,0,0,0
+2025-04-21,2,short,Liquidate,596,0,596,0,0,0
+2025-04-21,2,short,Price probability,596,297,596,0,0,0
+2025-04-21,2,short,Geometry probability,596,293,596,0,0,0
+2025-04-21,2,short,Direct Price,596,311,596,0,0,0
+2025-04-21,5,long,Hold,604,604,604,0,0,0
+2025-04-21,5,long,Liquidate,604,0,604,0,0,0
+2025-04-21,5,long,Price probability,604,271,604,0,0,0
+2025-04-21,5,long,Geometry probability,604,264,604,0,0,0
+2025-04-21,5,long,Direct Price,604,251,604,0,0,0
+2025-04-21,5,short,Hold,620,620,620,0,0,0
+2025-04-21,5,short,Liquidate,620,0,620,0,0,0
+2025-04-21,5,short,Price probability,620,311,620,0,0,0
+2025-04-21,5,short,Geometry probability,620,307,620,0,0,0
+2025-04-21,5,short,Direct Price,620,312,620,0,0,0
+2025-04-22,2,long,Hold,629,629,629,0,0,0
+2025-04-22,2,long,Liquidate,629,0,629,0,0,0
+2025-04-22,2,long,Price probability,629,289,629,0,0,0
+2025-04-22,2,long,Geometry probability,629,294,629,0,0,0
+2025-04-22,2,long,Direct Price,629,265,629,0,0,0
+2025-04-22,2,short,Hold,615,615,615,0,0,0
+2025-04-22,2,short,Liquidate,615,0,615,0,0,0
+2025-04-22,2,short,Price probability,615,310,615,0,0,0
+2025-04-22,2,short,Geometry probability,615,316,615,0,0,0
+2025-04-22,2,short,Direct Price,615,310,615,0,0,0
+2025-04-22,5,long,Hold,632,632,632,0,0,0
+2025-04-22,5,long,Liquidate,632,0,632,0,0,0
+2025-04-22,5,long,Price probability,632,291,632,0,0,0
+2025-04-22,5,long,Geometry probability,632,296,632,0,0,0
+2025-04-22,5,long,Direct Price,632,265,632,0,0,0
+2025-04-22,5,short,Hold,620,620,620,0,0,0
+2025-04-22,5,short,Liquidate,620,0,620,0,0,0
+2025-04-22,5,short,Price probability,620,313,620,0,0,0
+2025-04-22,5,short,Geometry probability,620,320,620,0,0,0
+2025-04-22,5,short,Direct Price,620,311,620,0,0,0
+2025-04-23,2,long,Hold,569,569,567,2,0,2
+2025-04-23,2,long,Liquidate,569,0,567,0,0,0
+2025-04-23,2,long,Price probability,569,306,567,1,0,1
+2025-04-23,2,long,Geometry probability,569,309,567,1,0,1
+2025-04-23,2,long,Direct Price,569,171,567,1,0,1
+2025-04-23,2,short,Hold,577,577,574,3,0,3
+2025-04-23,2,short,Liquidate,577,0,574,0,0,0
+2025-04-23,2,short,Price probability,577,293,574,2,0,2
+2025-04-23,2,short,Geometry probability,577,291,574,2,0,2
+2025-04-23,2,short,Direct Price,577,280,574,0,0,0
+2025-04-23,5,long,Hold,600,600,600,0,0,0
+2025-04-23,5,long,Liquidate,600,0,600,0,0,0
+2025-04-23,5,long,Price probability,600,323,600,0,0,0
+2025-04-23,5,long,Geometry probability,600,326,600,0,0,0
+2025-04-23,5,long,Direct Price,600,171,600,0,0,0
+2025-04-23,5,short,Hold,607,607,607,0,0,0
+2025-04-23,5,short,Liquidate,607,0,607,0,0,0
+2025-04-23,5,short,Price probability,607,310,607,0,0,0
+2025-04-23,5,short,Geometry probability,607,308,607,0,0,0
+2025-04-23,5,short,Direct Price,607,294,607,0,0,0
+2025-04-24,2,long,Hold,581,581,580,1,0,1
+2025-04-24,2,long,Liquidate,581,0,580,0,0,0
+2025-04-24,2,long,Price probability,581,289,580,0,0,0
+2025-04-24,2,long,Geometry probability,581,290,580,0,0,0
+2025-04-24,2,long,Direct Price,581,257,580,0,0,0
+2025-04-24,2,short,Hold,584,584,583,1,0,1
+2025-04-24,2,short,Liquidate,584,0,583,0,0,0
+2025-04-24,2,short,Price probability,584,259,583,1,0,1
+2025-04-24,2,short,Geometry probability,584,256,583,1,0,1
+2025-04-24,2,short,Direct Price,584,276,583,1,0,1
+2025-04-24,5,long,Hold,618,618,618,0,0,0
+2025-04-24,5,long,Liquidate,618,0,618,0,0,0
+2025-04-24,5,long,Price probability,618,306,618,0,0,0
+2025-04-24,5,long,Geometry probability,618,309,618,0,0,0
+2025-04-24,5,long,Direct Price,618,269,618,0,0,0
+2025-04-24,5,short,Hold,622,622,622,0,0,0
+2025-04-24,5,short,Liquidate,622,0,622,0,0,0
+2025-04-24,5,short,Price probability,622,274,622,0,0,0
+2025-04-24,5,short,Geometry probability,622,270,622,0,0,0
+2025-04-24,5,short,Direct Price,622,302,622,0,0,0
+2025-04-25,2,long,Hold,618,618,618,0,0,0
+2025-04-25,2,long,Liquidate,618,0,618,0,0,0
+2025-04-25,2,long,Price probability,618,312,618,0,0,0
+2025-04-25,2,long,Geometry probability,618,315,618,0,0,0
+2025-04-25,2,long,Direct Price,618,225,618,0,0,0
+2025-04-25,2,short,Hold,602,602,602,0,0,0
+2025-04-25,2,short,Liquidate,602,0,602,0,0,0
+2025-04-25,2,short,Price probability,602,268,602,0,0,0
+2025-04-25,2,short,Geometry probability,602,267,602,0,0,0
+2025-04-25,2,short,Direct Price,602,323,602,0,0,0
+2025-04-25,5,long,Hold,638,638,638,0,0,0
+2025-04-25,5,long,Liquidate,638,0,638,0,0,0
+2025-04-25,5,long,Price probability,638,321,638,0,0,0
+2025-04-25,5,long,Geometry probability,638,324,638,0,0,0
+2025-04-25,5,long,Direct Price,638,227,638,0,0,0
+2025-04-25,5,short,Hold,619,619,619,0,0,0
+2025-04-25,5,short,Liquidate,619,0,619,0,0,0
+2025-04-25,5,short,Price probability,619,280,619,0,0,0
+2025-04-25,5,short,Geometry probability,619,278,619,0,0,0
+2025-04-25,5,short,Direct Price,619,324,619,0,0,0
+2025-04-28,2,long,Hold,584,584,584,0,0,0
+2025-04-28,2,long,Liquidate,584,0,584,0,0,0
+2025-04-28,2,long,Price probability,584,286,584,0,0,0
+2025-04-28,2,long,Geometry probability,584,292,584,0,0,0
+2025-04-28,2,long,Direct Price,584,261,584,0,0,0
+2025-04-28,2,short,Hold,596,596,596,0,0,0
+2025-04-28,2,short,Liquidate,596,0,596,0,0,0
+2025-04-28,2,short,Price probability,596,288,596,0,0,0
+2025-04-28,2,short,Geometry probability,596,292,596,0,0,0
+2025-04-28,2,short,Direct Price,596,280,596,0,0,0
+2025-04-28,5,long,Hold,607,607,607,0,0,0
+2025-04-28,5,long,Liquidate,607,0,607,0,0,0
+2025-04-28,5,long,Price probability,607,297,607,0,0,0
+2025-04-28,5,long,Geometry probability,607,303,607,0,0,0
+2025-04-28,5,long,Direct Price,607,270,607,0,0,0
+2025-04-28,5,short,Hold,621,621,621,0,0,0
+2025-04-28,5,short,Liquidate,621,0,621,0,0,0
+2025-04-28,5,short,Price probability,621,303,621,0,0,0
+2025-04-28,5,short,Geometry probability,621,307,621,0,0,0
+2025-04-28,5,short,Direct Price,621,284,621,0,0,0
+2025-04-29,2,long,Hold,581,581,579,2,0,2
+2025-04-29,2,long,Liquidate,581,0,579,0,0,0
+2025-04-29,2,long,Price probability,581,302,579,2,0,2
+2025-04-29,2,long,Geometry probability,581,305,579,2,0,2
+2025-04-29,2,long,Direct Price,581,253,579,2,0,2
+2025-04-29,2,short,Hold,594,594,594,0,0,0
+2025-04-29,2,short,Liquidate,594,0,594,0,0,0
+2025-04-29,2,short,Price probability,594,256,594,0,0,0
+2025-04-29,2,short,Geometry probability,594,261,594,0,0,0
+2025-04-29,2,short,Direct Price,594,288,594,0,0,0
+2025-04-29,5,long,Hold,600,600,600,0,0,0
+2025-04-29,5,long,Liquidate,600,0,600,0,0,0
+2025-04-29,5,long,Price probability,600,312,600,0,0,0
+2025-04-29,5,long,Geometry probability,600,315,600,0,0,0
+2025-04-29,5,long,Direct Price,600,260,600,0,0,0
+2025-04-29,5,short,Hold,612,612,612,0,0,0
+2025-04-29,5,short,Liquidate,612,0,612,0,0,0
+2025-04-29,5,short,Price probability,612,267,612,0,0,0
+2025-04-29,5,short,Geometry probability,612,273,612,0,0,0
+2025-04-29,5,short,Direct Price,612,291,612,0,0,0
+2025-04-30,2,long,Hold,615,615,615,0,0,0
+2025-04-30,2,long,Liquidate,615,0,615,0,0,0
+2025-04-30,2,long,Price probability,615,326,615,0,0,0
+2025-04-30,2,long,Geometry probability,615,323,615,0,0,0
+2025-04-30,2,long,Direct Price,615,259,615,0,0,0
+2025-04-30,2,short,Hold,604,604,604,0,0,0
+2025-04-30,2,short,Liquidate,604,0,604,0,0,0
+2025-04-30,2,short,Price probability,604,283,604,0,0,0
+2025-04-30,2,short,Geometry probability,604,289,604,0,0,0
+2025-04-30,2,short,Direct Price,604,278,604,0,0,0
+2025-04-30,5,long,Hold,615,615,615,0,0,0
+2025-04-30,5,long,Liquidate,615,0,615,0,0,0
+2025-04-30,5,long,Price probability,615,326,615,0,0,0
+2025-04-30,5,long,Geometry probability,615,323,615,0,0,0
+2025-04-30,5,long,Direct Price,615,259,615,0,0,0
+2025-04-30,5,short,Hold,604,604,604,0,0,0
+2025-04-30,5,short,Liquidate,604,0,604,0,0,0
+2025-04-30,5,short,Price probability,604,283,604,0,0,0
+2025-04-30,5,short,Geometry probability,604,289,604,0,0,0
+2025-04-30,5,short,Direct Price,604,278,604,0,0,0
+2025-05-01,2,long,Hold,606,606,604,2,0,2
+2025-05-01,2,long,Liquidate,606,0,604,0,0,0
+2025-05-01,2,long,Price probability,606,267,604,1,0,1
+2025-05-01,2,long,Geometry probability,606,275,604,1,0,1
+2025-05-01,2,long,Direct Price,606,196,604,1,0,1
+2025-05-01,2,short,Hold,609,609,607,2,0,2
+2025-05-01,2,short,Liquidate,609,0,607,0,0,0
+2025-05-01,2,short,Price probability,609,278,607,1,0,1
+2025-05-01,2,short,Geometry probability,609,281,607,1,0,1
+2025-05-01,2,short,Direct Price,609,338,607,0,0,0
+2025-05-01,5,long,Hold,612,612,610,2,0,2
+2025-05-01,5,long,Liquidate,612,0,610,0,0,0
+2025-05-01,5,long,Price probability,612,269,610,1,0,1
+2025-05-01,5,long,Geometry probability,612,277,610,1,0,1
+2025-05-01,5,long,Direct Price,612,195,610,1,0,1
+2025-05-01,5,short,Hold,618,618,616,2,0,2
+2025-05-01,5,short,Liquidate,618,0,616,0,0,0
+2025-05-01,5,short,Price probability,618,285,616,1,0,1
+2025-05-01,5,short,Geometry probability,618,289,616,1,0,1
+2025-05-01,5,short,Direct Price,618,339,616,0,0,0
+2025-05-02,2,long,Hold,660,660,660,0,0,0
+2025-05-02,2,long,Liquidate,660,0,660,0,0,0
+2025-05-02,2,long,Price probability,660,317,660,0,0,0
+2025-05-02,2,long,Geometry probability,660,321,660,0,0,0
+2025-05-02,2,long,Direct Price,660,149,660,0,0,0
+2025-05-02,2,short,Hold,666,666,666,0,0,0
+2025-05-02,2,short,Liquidate,666,0,666,0,0,0
+2025-05-02,2,short,Price probability,666,273,666,0,0,0
+2025-05-02,2,short,Geometry probability,666,274,666,0,0,0
+2025-05-02,2,short,Direct Price,666,417,666,0,0,0
+2025-05-02,5,long,Hold,660,660,660,0,0,0
+2025-05-02,5,long,Liquidate,660,0,660,0,0,0
+2025-05-02,5,long,Price probability,660,317,660,0,0,0
+2025-05-02,5,long,Geometry probability,660,321,660,0,0,0
+2025-05-02,5,long,Direct Price,660,149,660,0,0,0
+2025-05-02,5,short,Hold,666,666,666,0,0,0
+2025-05-02,5,short,Liquidate,666,0,666,0,0,0
+2025-05-02,5,short,Price probability,666,273,666,0,0,0
+2025-05-02,5,short,Geometry probability,666,274,666,0,0,0
+2025-05-02,5,short,Direct Price,666,417,666,0,0,0
+2025-05-05,2,long,Hold,514,514,508,6,0,6
+2025-05-05,2,long,Liquidate,514,0,508,0,2,2
+2025-05-05,2,long,Price probability,514,218,508,1,1,2
+2025-05-05,2,long,Geometry probability,514,239,508,1,1,2
+2025-05-05,2,long,Direct Price,514,116,508,0,2,2
+2025-05-05,2,short,Hold,506,506,502,4,0,4
+2025-05-05,2,short,Liquidate,506,0,502,0,1,1
+2025-05-05,2,short,Price probability,506,220,502,1,1,2
+2025-05-05,2,short,Geometry probability,506,231,502,1,1,2
+2025-05-05,2,short,Direct Price,506,325,502,4,0,4
+2025-05-05,5,long,Hold,702,702,702,0,0,0
+2025-05-05,5,long,Liquidate,702,0,702,0,0,0
+2025-05-05,5,long,Price probability,702,282,702,0,0,0
+2025-05-05,5,long,Geometry probability,702,319,702,0,0,0
+2025-05-05,5,long,Direct Price,702,139,702,0,0,0
+2025-05-05,5,short,Hold,694,694,694,0,0,0
+2025-05-05,5,short,Liquidate,694,0,694,0,0,0
+2025-05-05,5,short,Price probability,694,283,694,0,0,0
+2025-05-05,5,short,Geometry probability,694,306,694,0,0,0
+2025-05-05,5,short,Direct Price,694,483,694,0,0,0
+2025-05-06,2,long,Hold,595,595,595,0,0,0
+2025-05-06,2,long,Liquidate,595,0,595,0,0,0
+2025-05-06,2,long,Price probability,595,255,595,0,0,0
+2025-05-06,2,long,Geometry probability,595,266,595,0,0,0
+2025-05-06,2,long,Direct Price,595,194,595,0,0,0
+2025-05-06,2,short,Hold,593,593,593,0,0,0
+2025-05-06,2,short,Liquidate,593,0,593,0,0,0
+2025-05-06,2,short,Price probability,593,276,593,0,0,0
+2025-05-06,2,short,Geometry probability,593,279,593,0,0,0
+2025-05-06,2,short,Direct Price,593,328,593,0,0,0
+2025-05-06,5,long,Hold,622,622,622,0,0,0
+2025-05-06,5,long,Liquidate,622,0,622,0,0,0
+2025-05-06,5,long,Price probability,622,272,622,0,0,0
+2025-05-06,5,long,Geometry probability,622,281,622,0,0,0
+2025-05-06,5,long,Direct Price,622,198,622,0,0,0
+2025-05-06,5,short,Hold,620,620,620,0,0,0
+2025-05-06,5,short,Liquidate,620,0,620,0,0,0
+2025-05-06,5,short,Price probability,620,288,620,0,0,0
+2025-05-06,5,short,Geometry probability,620,291,620,0,0,0
+2025-05-06,5,short,Direct Price,620,333,620,0,0,0
+2025-05-07,2,long,Hold,661,661,660,1,0,1
+2025-05-07,2,long,Liquidate,661,0,660,0,0,0
+2025-05-07,2,long,Price probability,661,294,660,0,0,0
+2025-05-07,2,long,Geometry probability,661,309,660,0,0,0
+2025-05-07,2,long,Direct Price,661,154,660,0,0,0
+2025-05-07,2,short,Hold,650,650,649,1,0,1
+2025-05-07,2,short,Liquidate,650,0,649,0,0,0
+2025-05-07,2,short,Price probability,650,290,649,0,0,0
+2025-05-07,2,short,Geometry probability,650,292,649,1,0,1
+2025-05-07,2,short,Direct Price,650,377,649,1,0,1
+2025-05-07,5,long,Hold,719,719,719,0,0,0
+2025-05-07,5,long,Liquidate,719,0,719,0,0,0
+2025-05-07,5,long,Price probability,719,317,719,0,0,0
+2025-05-07,5,long,Geometry probability,719,334,719,0,0,0
+2025-05-07,5,long,Direct Price,719,171,719,0,0,0
+2025-05-07,5,short,Hold,711,711,711,0,0,0
+2025-05-07,5,short,Liquidate,711,0,711,0,0,0
+2025-05-07,5,short,Price probability,711,314,711,0,0,0
+2025-05-07,5,short,Geometry probability,711,313,711,0,0,0
+2025-05-07,5,short,Direct Price,711,435,711,0,0,0
+2025-05-08,2,long,Hold,652,652,651,1,0,1
+2025-05-08,2,long,Liquidate,652,0,651,0,0,0
+2025-05-08,2,long,Price probability,652,307,651,0,0,0
+2025-05-08,2,long,Geometry probability,652,328,651,0,0,0
+2025-05-08,2,long,Direct Price,652,154,651,1,0,1
+2025-05-08,2,short,Hold,635,635,633,2,0,2
+2025-05-08,2,short,Liquidate,635,0,633,0,0,0
+2025-05-08,2,short,Price probability,635,286,633,2,0,2
+2025-05-08,2,short,Geometry probability,635,297,633,2,0,2
+2025-05-08,2,short,Direct Price,635,362,633,2,0,2
+2025-05-08,5,long,Hold,666,666,666,0,0,0
+2025-05-08,5,long,Liquidate,666,0,666,0,0,0
+2025-05-08,5,long,Price probability,666,312,666,0,0,0
+2025-05-08,5,long,Geometry probability,666,333,666,0,0,0
+2025-05-08,5,long,Direct Price,666,156,666,0,0,0
+2025-05-08,5,short,Hold,649,649,649,0,0,0
+2025-05-08,5,short,Liquidate,649,0,649,0,0,0
+2025-05-08,5,short,Price probability,649,294,649,0,0,0
+2025-05-08,5,short,Geometry probability,649,305,649,0,0,0
+2025-05-08,5,short,Direct Price,649,362,649,0,0,0
+2025-05-09,2,long,Hold,576,576,575,1,0,1
+2025-05-09,2,long,Liquidate,576,0,575,0,0,0
+2025-05-09,2,long,Price probability,576,248,575,0,0,0
+2025-05-09,2,long,Geometry probability,576,262,575,0,0,0
+2025-05-09,2,long,Direct Price,576,161,575,0,0,0
+2025-05-09,2,short,Hold,582,582,580,2,0,2
+2025-05-09,2,short,Liquidate,582,0,580,0,0,0
+2025-05-09,2,short,Price probability,582,265,580,0,0,0
+2025-05-09,2,short,Geometry probability,582,278,580,0,0,0
+2025-05-09,2,short,Direct Price,582,321,580,2,0,2
+2025-05-09,5,long,Hold,599,599,599,0,0,0
+2025-05-09,5,long,Liquidate,599,0,599,0,0,0
+2025-05-09,5,long,Price probability,599,261,599,0,0,0
+2025-05-09,5,long,Geometry probability,599,274,599,0,0,0
+2025-05-09,5,long,Direct Price,599,163,599,0,0,0
+2025-05-09,5,short,Hold,605,605,605,0,0,0
+2025-05-09,5,short,Liquidate,605,0,605,0,0,0
+2025-05-09,5,short,Price probability,605,271,605,0,0,0
+2025-05-09,5,short,Geometry probability,605,285,605,0,0,0
+2025-05-09,5,short,Direct Price,605,334,605,0,0,0
+2025-05-12,2,long,Hold,583,583,581,2,0,2
+2025-05-12,2,long,Liquidate,583,0,581,0,0,0
+2025-05-12,2,long,Price probability,583,272,581,1,0,1
+2025-05-12,2,long,Geometry probability,583,285,581,1,0,1
+2025-05-12,2,long,Direct Price,583,112,581,0,0,0
+2025-05-12,2,short,Hold,582,582,580,2,0,2
+2025-05-12,2,short,Liquidate,582,0,580,0,0,0
+2025-05-12,2,short,Price probability,582,243,580,1,0,1
+2025-05-12,2,short,Geometry probability,582,248,580,1,0,1
+2025-05-12,2,short,Direct Price,582,343,580,2,0,2
+2025-05-12,5,long,Hold,668,668,668,0,0,0
+2025-05-12,5,long,Liquidate,668,0,668,0,0,0
+2025-05-12,5,long,Price probability,668,297,668,0,0,0
+2025-05-12,5,long,Geometry probability,668,319,668,0,0,0
+2025-05-12,5,long,Direct Price,668,124,668,0,0,0
+2025-05-12,5,short,Hold,674,674,674,0,0,0
+2025-05-12,5,short,Liquidate,674,0,674,0,0,0
+2025-05-12,5,short,Price probability,674,273,674,0,0,0
+2025-05-12,5,short,Geometry probability,674,286,674,0,0,0
+2025-05-12,5,short,Direct Price,674,432,674,0,0,0
+2025-05-13,2,long,Hold,580,580,575,5,0,5
+2025-05-13,2,long,Liquidate,580,0,575,0,1,1
+2025-05-13,2,long,Price probability,580,237,575,2,1,3
+2025-05-13,2,long,Geometry probability,580,264,575,1,1,2
+2025-05-13,2,long,Direct Price,580,115,575,0,1,1
+2025-05-13,2,short,Hold,571,571,567,4,0,4
+2025-05-13,2,short,Liquidate,571,0,567,0,1,1
+2025-05-13,2,short,Price probability,571,232,567,2,0,2
+2025-05-13,2,short,Geometry probability,571,245,567,1,1,2
+2025-05-13,2,short,Direct Price,571,421,567,4,0,4
+2025-05-13,5,long,Hold,668,668,668,0,0,0
+2025-05-13,5,long,Liquidate,668,0,668,0,0,0
+2025-05-13,5,long,Price probability,668,267,668,0,0,0
+2025-05-13,5,long,Geometry probability,668,301,668,0,0,0
+2025-05-13,5,long,Direct Price,668,126,668,0,0,0
+2025-05-13,5,short,Hold,657,657,657,0,0,0
+2025-05-13,5,short,Liquidate,657,0,657,0,0,0
+2025-05-13,5,short,Price probability,657,267,657,0,0,0
+2025-05-13,5,short,Geometry probability,657,280,657,0,0,0
+2025-05-13,5,short,Direct Price,657,482,657,0,0,0
+2025-05-14,2,long,Hold,650,650,648,2,0,2
+2025-05-14,2,long,Liquidate,650,0,648,0,0,0
+2025-05-14,2,long,Price probability,650,258,648,2,0,2
+2025-05-14,2,long,Geometry probability,650,290,648,2,0,2
+2025-05-14,2,long,Direct Price,650,150,648,0,0,0
+2025-05-14,2,short,Hold,640,640,638,2,0,2
+2025-05-14,2,short,Liquidate,640,0,638,0,0,0
+2025-05-14,2,short,Price probability,640,282,638,0,0,0
+2025-05-14,2,short,Geometry probability,640,296,638,0,0,0
+2025-05-14,2,short,Direct Price,640,424,638,2,0,2
+2025-05-14,5,long,Hold,697,697,697,0,0,0
+2025-05-14,5,long,Liquidate,697,0,697,0,0,0
+2025-05-14,5,long,Price probability,697,283,697,0,0,0
+2025-05-14,5,long,Geometry probability,697,315,697,0,0,0
+2025-05-14,5,long,Direct Price,697,163,697,0,0,0
+2025-05-14,5,short,Hold,689,689,689,0,0,0
+2025-05-14,5,short,Liquidate,689,0,689,0,0,0
+2025-05-14,5,short,Price probability,689,305,689,0,0,0
+2025-05-14,5,short,Geometry probability,689,320,689,0,0,0
+2025-05-14,5,short,Direct Price,689,456,689,0,0,0
+2025-05-15,2,long,Hold,519,519,512,7,0,7
+2025-05-15,2,long,Liquidate,519,0,512,0,0,0
+2025-05-15,2,long,Price probability,519,210,512,2,0,2
+2025-05-15,2,long,Geometry probability,519,229,512,2,0,2
+2025-05-15,2,long,Direct Price,519,102,512,1,0,1
+2025-05-15,2,short,Hold,511,511,506,5,0,5
+2025-05-15,2,short,Liquidate,511,0,506,0,0,0
+2025-05-15,2,short,Price probability,511,215,506,2,0,2
+2025-05-15,2,short,Geometry probability,511,225,506,2,0,2
+2025-05-15,2,short,Direct Price,511,340,506,5,0,5
+2025-05-15,5,long,Hold,633,633,633,0,0,0
+2025-05-15,5,long,Liquidate,633,0,633,0,0,0
+2025-05-15,5,long,Price probability,633,252,633,0,0,0
+2025-05-15,5,long,Geometry probability,633,281,633,0,0,0
+2025-05-15,5,long,Direct Price,633,136,633,0,0,0
+2025-05-15,5,short,Hold,631,631,631,0,0,0
+2025-05-15,5,short,Liquidate,631,0,631,0,0,0
+2025-05-15,5,short,Price probability,631,265,631,0,0,0
+2025-05-15,5,short,Geometry probability,631,275,631,0,0,0
+2025-05-15,5,short,Direct Price,631,430,631,0,0,0
+2025-05-16,2,long,Hold,435,435,430,5,0,5
+2025-05-16,2,long,Liquidate,435,0,430,0,0,0
+2025-05-16,2,long,Price probability,435,165,430,0,0,0
+2025-05-16,2,long,Geometry probability,435,178,430,2,0,2
+2025-05-16,2,long,Direct Price,435,87,430,0,0,0
+2025-05-16,2,short,Hold,428,428,422,6,0,6
+2025-05-16,2,short,Liquidate,428,0,422,0,0,0
+2025-05-16,2,short,Price probability,428,190,422,3,0,3
+2025-05-16,2,short,Geometry probability,428,209,422,4,0,4
+2025-05-16,2,short,Direct Price,428,295,422,6,0,6
+2025-05-16,5,long,Hold,607,607,607,0,0,0
+2025-05-16,5,long,Liquidate,607,0,607,0,0,0
+2025-05-16,5,long,Price probability,607,213,607,0,0,0
+2025-05-16,5,long,Geometry probability,607,235,607,0,0,0
+2025-05-16,5,long,Direct Price,607,114,607,0,0,0
+2025-05-16,5,short,Hold,608,608,608,0,0,0
+2025-05-16,5,short,Liquidate,608,0,608,0,0,0
+2025-05-16,5,short,Price probability,608,263,608,0,0,0
+2025-05-16,5,short,Geometry probability,608,287,608,0,0,0
+2025-05-16,5,short,Direct Price,608,458,608,0,0,0
+2025-05-19,2,long,Hold,441,441,430,11,0,11
+2025-05-19,2,long,Liquidate,441,0,430,0,1,1
+2025-05-19,2,long,Price probability,441,192,430,5,0,5
+2025-05-19,2,long,Geometry probability,441,199,430,5,0,5
+2025-05-19,2,long,Direct Price,441,100,430,2,1,3
+2025-05-19,2,short,Hold,437,437,428,9,0,9
+2025-05-19,2,short,Liquidate,437,0,428,0,1,1
+2025-05-19,2,short,Price probability,437,202,428,5,1,6
+2025-05-19,2,short,Geometry probability,437,212,428,5,1,6
+2025-05-19,2,short,Direct Price,437,315,428,9,0,9
+2025-05-19,5,long,Hold,597,597,595,2,0,2
+2025-05-19,5,long,Liquidate,597,0,595,0,0,0
+2025-05-19,5,long,Price probability,597,253,595,1,0,1
+2025-05-19,5,long,Geometry probability,597,274,595,1,0,1
+2025-05-19,5,long,Direct Price,597,123,595,1,0,1
+2025-05-19,5,short,Hold,594,594,593,1,0,1
+2025-05-19,5,short,Liquidate,594,0,593,0,0,0
+2025-05-19,5,short,Price probability,594,258,593,0,0,0
+2025-05-19,5,short,Geometry probability,594,271,593,0,0,0
+2025-05-19,5,short,Direct Price,594,449,593,1,0,1
+2025-05-20,2,long,Hold,429,429,419,10,0,10
+2025-05-20,2,long,Liquidate,429,0,419,0,0,0
+2025-05-20,2,long,Price probability,429,191,419,1,0,1
+2025-05-20,2,long,Geometry probability,429,205,419,3,0,3
+2025-05-20,2,long,Direct Price,429,56,419,0,0,0
+2025-05-20,2,short,Hold,412,412,403,9,0,9
+2025-05-20,2,short,Liquidate,412,0,403,0,0,0
+2025-05-20,2,short,Price probability,412,176,403,3,0,3
+2025-05-20,2,short,Geometry probability,412,182,403,3,0,3
+2025-05-20,2,short,Direct Price,412,298,403,9,0,9
+2025-05-20,5,long,Hold,679,679,679,0,0,0
+2025-05-20,5,long,Liquidate,679,0,679,0,0,0
+2025-05-20,5,long,Price probability,679,272,679,0,0,0
+2025-05-20,5,long,Geometry probability,679,306,679,0,0,0
+2025-05-20,5,long,Direct Price,679,88,679,0,0,0
+2025-05-20,5,short,Hold,665,665,665,0,0,0
+2025-05-20,5,short,Liquidate,665,0,665,0,0,0
+2025-05-20,5,short,Price probability,665,282,665,0,0,0
+2025-05-20,5,short,Geometry probability,665,298,665,0,0,0
+2025-05-20,5,short,Direct Price,665,529,665,0,0,0
+2025-05-21,2,long,Hold,568,568,567,1,0,1
+2025-05-21,2,long,Liquidate,568,0,567,0,0,0
+2025-05-21,2,long,Price probability,568,243,567,0,0,0
+2025-05-21,2,long,Geometry probability,568,254,567,0,0,0
+2025-05-21,2,long,Direct Price,568,176,567,1,0,1
+2025-05-21,2,short,Hold,550,550,549,1,0,1
+2025-05-21,2,short,Liquidate,550,0,549,0,0,0
+2025-05-21,2,short,Price probability,550,278,549,1,0,1
+2025-05-21,2,short,Geometry probability,550,282,549,1,0,1
+2025-05-21,2,short,Direct Price,550,285,549,1,0,1
+2025-05-21,5,long,Hold,643,643,643,0,0,0
+2025-05-21,5,long,Liquidate,643,0,643,0,0,0
+2025-05-21,5,long,Price probability,643,268,643,0,0,0
+2025-05-21,5,long,Geometry probability,643,284,643,0,0,0
+2025-05-21,5,long,Direct Price,643,187,643,0,0,0
+2025-05-21,5,short,Hold,632,632,632,0,0,0
+2025-05-21,5,short,Liquidate,632,0,632,0,0,0
+2025-05-21,5,short,Price probability,632,311,632,0,0,0
+2025-05-21,5,short,Geometry probability,632,317,632,0,0,0
+2025-05-21,5,short,Direct Price,632,364,632,0,0,0
+2025-05-22,2,long,Hold,621,621,619,2,0,2
+2025-05-22,2,long,Liquidate,621,0,619,0,0,0
+2025-05-22,2,long,Price probability,621,290,619,1,0,1
+2025-05-22,2,long,Geometry probability,621,301,619,1,0,1
+2025-05-22,2,long,Direct Price,621,159,619,0,0,0
+2025-05-22,2,short,Hold,600,600,597,3,0,3
+2025-05-22,2,short,Liquidate,600,0,597,0,0,0
+2025-05-22,2,short,Price probability,600,295,597,0,0,0
+2025-05-22,2,short,Geometry probability,600,295,597,0,0,0
+2025-05-22,2,short,Direct Price,600,335,597,2,0,2
+2025-05-22,5,long,Hold,684,684,684,0,0,0
+2025-05-22,5,long,Liquidate,684,0,684,0,0,0
+2025-05-22,5,long,Price probability,684,326,684,0,0,0
+2025-05-22,5,long,Geometry probability,684,337,684,0,0,0
+2025-05-22,5,long,Direct Price,684,176,684,0,0,0
+2025-05-22,5,short,Hold,660,660,660,0,0,0
+2025-05-22,5,short,Liquidate,660,0,660,0,0,0
+2025-05-22,5,short,Price probability,660,312,660,0,0,0
+2025-05-22,5,short,Geometry probability,660,315,660,0,0,0
+2025-05-22,5,short,Direct Price,660,366,660,0,0,0
+2025-05-23,2,long,Hold,663,663,663,0,0,0
+2025-05-23,2,long,Liquidate,663,0,663,0,0,0
+2025-05-23,2,long,Price probability,663,330,663,0,0,0
+2025-05-23,2,long,Geometry probability,663,345,663,0,0,0
+2025-05-23,2,long,Direct Price,663,167,663,0,0,0
+2025-05-23,2,short,Hold,645,645,645,0,0,0
+2025-05-23,2,short,Liquidate,645,0,645,0,0,0
+2025-05-23,2,short,Price probability,645,275,645,0,0,0
+2025-05-23,2,short,Geometry probability,645,285,645,0,0,0
+2025-05-23,2,short,Direct Price,645,335,645,0,0,0
+2025-05-23,5,long,Hold,663,663,663,0,0,0
+2025-05-23,5,long,Liquidate,663,0,663,0,0,0
+2025-05-23,5,long,Price probability,663,330,663,0,0,0
+2025-05-23,5,long,Geometry probability,663,345,663,0,0,0
+2025-05-23,5,long,Direct Price,663,167,663,0,0,0
+2025-05-23,5,short,Hold,645,645,645,0,0,0
+2025-05-23,5,short,Liquidate,645,0,645,0,0,0
+2025-05-23,5,short,Price probability,645,275,645,0,0,0
+2025-05-23,5,short,Geometry probability,645,285,645,0,0,0
+2025-05-23,5,short,Direct Price,645,335,645,0,0,0
+2025-05-27,2,long,Hold,324,324,317,7,0,7
+2025-05-27,2,long,Liquidate,324,0,317,0,0,0
+2025-05-27,2,long,Price probability,324,118,317,3,0,3
+2025-05-27,2,long,Geometry probability,324,124,317,4,0,4
+2025-05-27,2,long,Direct Price,324,27,317,0,0,0
+2025-05-27,2,short,Hold,317,317,308,9,0,9
+2025-05-27,2,short,Liquidate,317,0,308,0,0,0
+2025-05-27,2,short,Price probability,317,128,308,2,0,2
+2025-05-27,2,short,Geometry probability,317,141,308,4,0,4
+2025-05-27,2,short,Direct Price,317,249,308,9,0,9
+2025-05-27,5,long,Hold,659,659,659,0,0,0
+2025-05-27,5,long,Liquidate,659,0,659,0,0,0
+2025-05-27,5,long,Price probability,659,204,659,0,0,0
+2025-05-27,5,long,Geometry probability,659,235,659,0,0,0
+2025-05-27,5,long,Direct Price,659,52,659,0,0,0
+2025-05-27,5,short,Hold,653,653,653,0,0,0
+2025-05-27,5,short,Liquidate,653,0,653,0,0,0
+2025-05-27,5,short,Price probability,653,242,653,0,0,0
+2025-05-27,5,short,Geometry probability,653,280,653,0,0,0
+2025-05-27,5,short,Direct Price,653,562,653,0,0,0
+2025-05-28,2,long,Hold,298,298,296,2,0,2
+2025-05-28,2,long,Liquidate,298,0,296,0,0,0
+2025-05-28,2,long,Price probability,298,113,296,2,0,2
+2025-05-28,2,long,Geometry probability,298,127,296,2,0,2
+2025-05-28,2,long,Direct Price,298,33,296,0,0,0
+2025-05-28,2,short,Hold,313,313,309,4,0,4
+2025-05-28,2,short,Liquidate,313,0,309,0,0,0
+2025-05-28,2,short,Price probability,313,144,309,2,0,2
+2025-05-28,2,short,Geometry probability,313,148,309,2,0,2
+2025-05-28,2,short,Direct Price,313,226,309,4,0,4
+2025-05-28,5,long,Hold,633,633,633,0,0,0
+2025-05-28,5,long,Liquidate,633,0,633,0,0,0
+2025-05-28,5,long,Price probability,633,196,633,0,0,0
+2025-05-28,5,long,Geometry probability,633,249,633,0,0,0
+2025-05-28,5,long,Direct Price,633,53,633,0,0,0
+2025-05-28,5,short,Hold,656,656,656,0,0,0
+2025-05-28,5,short,Liquidate,656,0,656,0,0,0
+2025-05-28,5,short,Price probability,656,237,656,0,0,0
+2025-05-28,5,short,Geometry probability,656,263,656,0,0,0
+2025-05-28,5,short,Direct Price,656,549,656,0,0,0
+2025-05-29,2,long,Hold,637,637,637,0,0,0
+2025-05-29,2,long,Liquidate,637,0,637,0,0,0
+2025-05-29,2,long,Price probability,637,280,637,0,0,0
+2025-05-29,2,long,Geometry probability,637,291,637,0,0,0
+2025-05-29,2,long,Direct Price,637,208,637,0,0,0
+2025-05-29,2,short,Hold,634,634,634,0,0,0
+2025-05-29,2,short,Liquidate,634,0,634,0,0,0
+2025-05-29,2,short,Price probability,634,309,634,0,0,0
+2025-05-29,2,short,Geometry probability,634,320,634,0,0,0
+2025-05-29,2,short,Direct Price,634,348,634,0,0,0
+2025-05-29,5,long,Hold,642,642,642,0,0,0
+2025-05-29,5,long,Liquidate,642,0,642,0,0,0
+2025-05-29,5,long,Price probability,642,284,642,0,0,0
+2025-05-29,5,long,Geometry probability,642,295,642,0,0,0
+2025-05-29,5,long,Direct Price,642,209,642,0,0,0
+2025-05-29,5,short,Hold,639,639,639,0,0,0
+2025-05-29,5,short,Liquidate,639,0,639,0,0,0
+2025-05-29,5,short,Price probability,639,310,639,0,0,0
+2025-05-29,5,short,Geometry probability,639,321,639,0,0,0
+2025-05-29,5,short,Direct Price,639,348,639,0,0,0
+2025-05-30,2,long,Hold,599,599,599,0,0,0
+2025-05-30,2,long,Liquidate,599,0,599,0,0,0
+2025-05-30,2,long,Price probability,599,269,599,0,0,0
+2025-05-30,2,long,Geometry probability,599,278,599,0,0,0
+2025-05-30,2,long,Direct Price,599,212,599,0,0,0
+2025-05-30,2,short,Hold,607,607,607,0,0,0
+2025-05-30,2,short,Liquidate,607,0,607,0,0,0
+2025-05-30,2,short,Price probability,607,290,607,0,0,0
+2025-05-30,2,short,Geometry probability,607,293,607,0,0,0
+2025-05-30,2,short,Direct Price,607,300,607,0,0,0
+2025-05-30,5,long,Hold,626,626,626,0,0,0
+2025-05-30,5,long,Liquidate,626,0,626,0,0,0
+2025-05-30,5,long,Price probability,626,277,626,0,0,0
+2025-05-30,5,long,Geometry probability,626,286,626,0,0,0
+2025-05-30,5,long,Direct Price,626,222,626,0,0,0
+2025-05-30,5,short,Hold,635,635,635,0,0,0
+2025-05-30,5,short,Liquidate,635,0,635,0,0,0
+2025-05-30,5,short,Price probability,635,312,635,0,0,0
+2025-05-30,5,short,Geometry probability,635,314,635,0,0,0
+2025-05-30,5,short,Direct Price,635,301,635,0,0,0
+2025-06-02,2,long,Hold,637,637,637,0,0,0
+2025-06-02,2,long,Liquidate,637,0,637,0,0,0
+2025-06-02,2,long,Price probability,637,267,637,0,0,0
+2025-06-02,2,long,Geometry probability,637,285,637,0,0,0
+2025-06-02,2,long,Direct Price,637,249,637,0,0,0
+2025-06-02,2,short,Hold,640,640,640,0,0,0
+2025-06-02,2,short,Liquidate,640,0,640,0,0,0
+2025-06-02,2,short,Price probability,640,288,640,0,0,0
+2025-06-02,2,short,Geometry probability,640,302,640,0,0,0
+2025-06-02,2,short,Direct Price,640,302,640,0,0,0
+2025-06-02,5,long,Hold,646,646,646,0,0,0
+2025-06-02,5,long,Liquidate,646,0,646,0,0,0
+2025-06-02,5,long,Price probability,646,274,646,0,0,0
+2025-06-02,5,long,Geometry probability,646,292,646,0,0,0
+2025-06-02,5,long,Direct Price,646,250,646,0,0,0
+2025-06-02,5,short,Hold,648,648,648,0,0,0
+2025-06-02,5,short,Liquidate,648,0,648,0,0,0
+2025-06-02,5,short,Price probability,648,290,648,0,0,0
+2025-06-02,5,short,Geometry probability,648,304,648,0,0,0
+2025-06-02,5,short,Direct Price,648,302,648,0,0,0
+2025-06-03,2,long,Hold,391,391,385,6,0,6
+2025-06-03,2,long,Liquidate,391,0,385,0,0,0
+2025-06-03,2,long,Price probability,391,153,385,1,0,1
+2025-06-03,2,long,Geometry probability,391,164,385,1,0,1
+2025-06-03,2,long,Direct Price,391,149,385,4,0,4
+2025-06-03,2,short,Hold,389,389,384,5,0,5
+2025-06-03,2,short,Liquidate,389,0,384,0,0,0
+2025-06-03,2,short,Price probability,389,157,384,1,0,1
+2025-06-03,2,short,Geometry probability,389,172,384,2,0,2
+2025-06-03,2,short,Direct Price,389,185,384,4,0,4
+2025-06-03,5,long,Hold,625,625,625,0,0,0
+2025-06-03,5,long,Liquidate,625,0,625,0,0,0
+2025-06-03,5,long,Price probability,625,223,625,0,0,0
+2025-06-03,5,long,Geometry probability,625,251,625,0,0,0
+2025-06-03,5,long,Direct Price,625,225,625,0,0,0
+2025-06-03,5,short,Hold,633,633,633,0,0,0
+2025-06-03,5,short,Liquidate,633,0,633,0,0,0
+2025-06-03,5,short,Price probability,633,250,633,0,0,0
+2025-06-03,5,short,Geometry probability,633,282,633,0,0,0
+2025-06-03,5,short,Direct Price,633,384,633,0,0,0
+2025-06-04,2,long,Hold,486,486,478,8,0,8
+2025-06-04,2,long,Liquidate,486,0,478,0,0,0
+2025-06-04,2,long,Price probability,486,194,478,1,0,1
+2025-06-04,2,long,Geometry probability,486,217,478,2,0,2
+2025-06-04,2,long,Direct Price,486,197,478,3,0,3
+2025-06-04,2,short,Hold,486,486,476,10,0,10
+2025-06-04,2,short,Liquidate,486,0,476,0,0,0
+2025-06-04,2,short,Price probability,486,195,476,3,0,3
+2025-06-04,2,short,Geometry probability,486,207,476,5,0,5
+2025-06-04,2,short,Direct Price,486,224,476,10,0,10
+2025-06-04,5,long,Hold,636,636,635,1,0,1
+2025-06-04,5,long,Liquidate,636,0,635,0,0,0
+2025-06-04,5,long,Price probability,636,231,635,0,0,0
+2025-06-04,5,long,Geometry probability,636,274,635,0,0,0
+2025-06-04,5,long,Direct Price,636,237,635,1,0,1
+2025-06-04,5,short,Hold,637,637,636,1,0,1
+2025-06-04,5,short,Liquidate,637,0,636,0,0,0
+2025-06-04,5,short,Price probability,637,239,636,1,0,1
+2025-06-04,5,short,Geometry probability,637,264,636,1,0,1
+2025-06-04,5,short,Direct Price,637,365,636,1,0,1
+2025-06-05,2,long,Hold,623,623,623,0,0,0
+2025-06-05,2,long,Liquidate,623,0,623,0,0,0
+2025-06-05,2,long,Price probability,623,276,623,0,0,0
+2025-06-05,2,long,Geometry probability,623,298,623,0,0,0
+2025-06-05,2,long,Direct Price,623,283,623,0,0,0
+2025-06-05,2,short,Hold,633,633,633,0,0,0
+2025-06-05,2,short,Liquidate,633,0,633,0,0,0
+2025-06-05,2,short,Price probability,633,305,633,0,0,0
+2025-06-05,2,short,Geometry probability,633,312,633,0,0,0
+2025-06-05,2,short,Direct Price,633,239,633,0,0,0
+2025-06-05,5,long,Hold,623,623,623,0,0,0
+2025-06-05,5,long,Liquidate,623,0,623,0,0,0
+2025-06-05,5,long,Price probability,623,276,623,0,0,0
+2025-06-05,5,long,Geometry probability,623,298,623,0,0,0
+2025-06-05,5,long,Direct Price,623,283,623,0,0,0
+2025-06-05,5,short,Hold,633,633,633,0,0,0
+2025-06-05,5,short,Liquidate,633,0,633,0,0,0
+2025-06-05,5,short,Price probability,633,305,633,0,0,0
+2025-06-05,5,short,Geometry probability,633,312,633,0,0,0
+2025-06-05,5,short,Direct Price,633,239,633,0,0,0
+2025-06-06,2,long,Hold,586,586,583,3,0,3
+2025-06-06,2,long,Liquidate,586,0,583,0,0,0
+2025-06-06,2,long,Price probability,586,275,583,2,0,2
+2025-06-06,2,long,Geometry probability,586,284,583,2,0,2
+2025-06-06,2,long,Direct Price,586,248,583,0,0,0
+2025-06-06,2,short,Hold,583,583,580,3,0,3
+2025-06-06,2,short,Liquidate,583,0,580,0,0,0
+2025-06-06,2,short,Price probability,583,246,580,1,0,1
+2025-06-06,2,short,Geometry probability,583,255,580,2,0,2
+2025-06-06,2,short,Direct Price,583,230,580,3,0,3
+2025-06-06,5,long,Hold,681,681,681,0,0,0
+2025-06-06,5,long,Liquidate,681,0,681,0,0,0
+2025-06-06,5,long,Price probability,681,311,681,0,0,0
+2025-06-06,5,long,Geometry probability,681,325,681,0,0,0
+2025-06-06,5,long,Direct Price,681,278,681,0,0,0
+2025-06-06,5,short,Hold,674,674,674,0,0,0
+2025-06-06,5,short,Liquidate,674,0,674,0,0,0
+2025-06-06,5,short,Price probability,674,276,674,0,0,0
+2025-06-06,5,short,Geometry probability,674,290,674,0,0,0
+2025-06-06,5,short,Direct Price,674,303,674,0,0,0
+2025-06-09,2,long,Hold,379,379,368,11,0,11
+2025-06-09,2,long,Liquidate,379,0,368,0,2,2
+2025-06-09,2,long,Price probability,379,147,368,5,1,6
+2025-06-09,2,long,Geometry probability,379,157,368,6,1,7
+2025-06-09,2,long,Direct Price,379,141,368,3,2,5
+2025-06-09,2,short,Hold,367,367,359,8,0,8
+2025-06-09,2,short,Liquidate,367,0,359,0,2,2
+2025-06-09,2,short,Price probability,367,133,359,2,1,3
+2025-06-09,2,short,Geometry probability,367,142,359,3,1,4
+2025-06-09,2,short,Direct Price,367,190,359,8,0,8
+2025-06-09,5,long,Hold,646,646,646,0,0,0
+2025-06-09,5,long,Liquidate,646,0,646,0,0,0
+2025-06-09,5,long,Price probability,646,238,646,0,0,0
+2025-06-09,5,long,Geometry probability,646,260,646,0,0,0
+2025-06-09,5,long,Direct Price,646,227,646,0,0,0
+2025-06-09,5,short,Hold,635,635,635,0,0,0
+2025-06-09,5,short,Liquidate,635,0,635,0,0,0
+2025-06-09,5,short,Price probability,635,237,635,0,0,0
+2025-06-09,5,short,Geometry probability,635,260,635,0,0,0
+2025-06-09,5,short,Direct Price,635,389,635,0,0,0
+2025-06-10,2,long,Hold,400,400,398,2,0,2
+2025-06-10,2,long,Liquidate,400,0,398,0,0,0
+2025-06-10,2,long,Price probability,400,141,398,0,0,0
+2025-06-10,2,long,Geometry probability,400,160,398,0,0,0
+2025-06-10,2,long,Direct Price,400,167,398,2,0,2
+2025-06-10,2,short,Hold,400,400,398,2,0,2
+2025-06-10,2,short,Liquidate,400,0,398,0,0,0
+2025-06-10,2,short,Price probability,400,162,398,1,0,1
+2025-06-10,2,short,Geometry probability,400,166,398,1,0,1
+2025-06-10,2,short,Direct Price,400,176,398,2,0,2
+2025-06-10,5,long,Hold,642,642,642,0,0,0
+2025-06-10,5,long,Liquidate,642,0,642,0,0,0
+2025-06-10,5,long,Price probability,642,197,642,0,0,0
+2025-06-10,5,long,Geometry probability,642,238,642,0,0,0
+2025-06-10,5,long,Direct Price,642,242,642,0,0,0
+2025-06-10,5,short,Hold,642,642,642,0,0,0
+2025-06-10,5,short,Liquidate,642,0,642,0,0,0
+2025-06-10,5,short,Price probability,642,239,642,0,0,0
+2025-06-10,5,short,Geometry probability,642,262,642,0,0,0
+2025-06-10,5,short,Direct Price,642,391,642,0,0,0
+2025-06-11,2,long,Hold,488,488,482,6,0,6
+2025-06-11,2,long,Liquidate,488,0,482,0,0,0
+2025-06-11,2,long,Price probability,488,202,482,1,0,1
+2025-06-11,2,long,Geometry probability,488,217,482,2,0,2
+2025-06-11,2,long,Direct Price,488,188,482,4,0,4
+2025-06-11,2,short,Hold,492,492,490,2,0,2
+2025-06-11,2,short,Liquidate,492,0,490,0,0,0
+2025-06-11,2,short,Price probability,492,189,490,0,0,0
+2025-06-11,2,short,Geometry probability,492,194,490,0,0,0
+2025-06-11,2,short,Direct Price,492,262,490,2,0,2
+2025-06-11,5,long,Hold,636,636,636,0,0,0
+2025-06-11,5,long,Liquidate,636,0,636,0,0,0
+2025-06-11,5,long,Price probability,636,259,636,0,0,0
+2025-06-11,5,long,Geometry probability,636,281,636,0,0,0
+2025-06-11,5,long,Direct Price,636,234,636,0,0,0
+2025-06-11,5,short,Hold,645,645,645,0,0,0
+2025-06-11,5,short,Liquidate,645,0,645,0,0,0
+2025-06-11,5,short,Price probability,645,244,645,0,0,0
+2025-06-11,5,short,Geometry probability,645,259,645,0,0,0
+2025-06-11,5,short,Direct Price,645,359,645,0,0,0
+2025-06-12,2,long,Hold,497,497,493,4,0,4
+2025-06-12,2,long,Liquidate,497,0,493,0,1,1
+2025-06-12,2,long,Price probability,497,183,493,2,0,2
+2025-06-12,2,long,Geometry probability,497,201,493,2,0,2
+2025-06-12,2,long,Direct Price,497,181,493,1,1,2
+2025-06-12,2,short,Hold,499,499,496,3,0,3
+2025-06-12,2,short,Liquidate,499,0,496,0,1,1
+2025-06-12,2,short,Price probability,499,206,496,0,1,1
+2025-06-12,2,short,Geometry probability,499,214,496,0,1,1
+2025-06-12,2,short,Direct Price,499,253,496,3,0,3
+2025-06-12,5,long,Hold,631,631,631,0,0,0
+2025-06-12,5,long,Liquidate,631,0,631,0,0,0
+2025-06-12,5,long,Price probability,631,225,631,0,0,0
+2025-06-12,5,long,Geometry probability,631,253,631,0,0,0
+2025-06-12,5,long,Direct Price,631,241,631,0,0,0
+2025-06-12,5,short,Hold,632,632,632,0,0,0
+2025-06-12,5,short,Liquidate,632,0,632,0,0,0
+2025-06-12,5,short,Price probability,632,259,632,0,0,0
+2025-06-12,5,short,Geometry probability,632,278,632,0,0,0
+2025-06-12,5,short,Direct Price,632,355,632,0,0,0
+2025-06-13,2,long,Hold,461,461,454,7,0,7
+2025-06-13,2,long,Liquidate,461,0,454,0,1,1
+2025-06-13,2,long,Price probability,461,219,454,4,1,5
+2025-06-13,2,long,Geometry probability,461,222,454,4,1,5
+2025-06-13,2,long,Direct Price,461,168,454,3,1,4
+2025-06-13,2,short,Hold,447,447,442,5,0,5
+2025-06-13,2,short,Liquidate,447,0,442,0,1,1
+2025-06-13,2,short,Price probability,447,188,442,1,0,1
+2025-06-13,2,short,Geometry probability,447,188,442,0,1,1
+2025-06-13,2,short,Direct Price,447,242,442,2,0,2
+2025-06-13,5,long,Hold,592,592,592,0,0,0
+2025-06-13,5,long,Liquidate,592,0,592,0,0,0
+2025-06-13,5,long,Price probability,592,268,592,0,0,0
+2025-06-13,5,long,Geometry probability,592,279,592,0,0,0
+2025-06-13,5,long,Direct Price,592,245,592,0,0,0
+2025-06-13,5,short,Hold,580,580,580,0,0,0
+2025-06-13,5,short,Liquidate,580,0,580,0,0,0
+2025-06-13,5,short,Price probability,580,248,580,0,0,0
+2025-06-13,5,short,Geometry probability,580,251,580,0,0,0
+2025-06-13,5,short,Direct Price,580,304,580,0,0,0
+2025-06-16,2,long,Hold,468,468,457,11,0,11
+2025-06-16,2,long,Liquidate,468,0,457,0,1,1
+2025-06-16,2,long,Price probability,468,198,457,3,1,4
+2025-06-16,2,long,Geometry probability,468,213,457,4,1,5
+2025-06-16,2,long,Direct Price,468,169,457,6,1,7
+2025-06-16,2,short,Hold,440,440,433,7,0,7
+2025-06-16,2,short,Liquidate,440,0,433,0,1,1
+2025-06-16,2,short,Price probability,440,161,433,1,1,2
+2025-06-16,2,short,Geometry probability,440,175,433,2,1,3
+2025-06-16,2,short,Direct Price,440,250,433,5,0,5
+2025-06-16,5,long,Hold,636,636,636,0,0,0
+2025-06-16,5,long,Liquidate,636,0,636,0,0,0
+2025-06-16,5,long,Price probability,636,257,636,0,0,0
+2025-06-16,5,long,Geometry probability,636,279,636,0,0,0
+2025-06-16,5,long,Direct Price,636,233,636,0,0,0
+2025-06-16,5,short,Hold,626,626,626,0,0,0
+2025-06-16,5,short,Liquidate,626,0,626,0,0,0
+2025-06-16,5,short,Price probability,626,248,626,0,0,0
+2025-06-16,5,short,Geometry probability,626,265,626,0,0,0
+2025-06-16,5,short,Direct Price,626,362,626,0,0,0
+2025-06-17,2,long,Hold,395,395,389,6,0,6
+2025-06-17,2,long,Liquidate,395,0,389,0,0,0
+2025-06-17,2,long,Price probability,395,161,389,2,0,2
+2025-06-17,2,long,Geometry probability,395,164,389,1,0,1
+2025-06-17,2,long,Direct Price,395,152,389,2,0,2
+2025-06-17,2,short,Hold,414,414,405,9,0,9
+2025-06-17,2,short,Liquidate,414,0,405,0,0,0
+2025-06-17,2,short,Price probability,414,180,405,6,0,6
+2025-06-17,2,short,Geometry probability,414,192,405,5,0,5
+2025-06-17,2,short,Direct Price,414,202,405,5,0,5
+2025-06-17,5,long,Hold,542,542,542,0,0,0
+2025-06-17,5,long,Liquidate,542,0,542,0,0,0
+2025-06-17,5,long,Price probability,542,222,542,0,0,0
+2025-06-17,5,long,Geometry probability,542,225,542,0,0,0
+2025-06-17,5,long,Direct Price,542,212,542,0,0,0
+2025-06-17,5,short,Hold,568,568,568,0,0,0
+2025-06-17,5,short,Liquidate,568,0,568,0,0,0
+2025-06-17,5,short,Price probability,568,238,568,0,0,0
+2025-06-17,5,short,Geometry probability,568,256,568,0,0,0
+2025-06-17,5,short,Direct Price,568,301,568,0,0,0
+2025-06-18,2,long,Hold,484,484,479,5,0,5
+2025-06-18,2,long,Liquidate,484,0,479,0,1,1
+2025-06-18,2,long,Price probability,484,201,479,2,1,3
+2025-06-18,2,long,Geometry probability,484,211,479,2,1,3
+2025-06-18,2,long,Direct Price,484,159,479,5,0,5
+2025-06-18,2,short,Hold,477,477,471,6,0,6
+2025-06-18,2,short,Liquidate,477,0,471,0,1,1
+2025-06-18,2,short,Price probability,477,176,471,2,0,2
+2025-06-18,2,short,Geometry probability,477,194,471,3,0,3
+2025-06-18,2,short,Direct Price,477,285,471,6,0,6
+2025-06-18,5,long,Hold,619,619,619,0,0,0
+2025-06-18,5,long,Liquidate,619,0,619,0,0,0
+2025-06-18,5,long,Price probability,619,244,619,0,0,0
+2025-06-18,5,long,Geometry probability,619,261,619,0,0,0
+2025-06-18,5,long,Direct Price,619,214,619,0,0,0
+2025-06-18,5,short,Hold,619,619,619,0,0,0
+2025-06-18,5,short,Liquidate,619,0,619,0,0,0
+2025-06-18,5,short,Price probability,619,228,619,0,0,0
+2025-06-18,5,short,Geometry probability,619,245,619,0,0,0
+2025-06-18,5,short,Direct Price,619,382,619,0,0,0
+2025-06-20,2,long,Hold,580,580,580,0,0,0
+2025-06-20,2,long,Liquidate,580,0,580,0,0,0
+2025-06-20,2,long,Price probability,580,280,580,0,0,0
+2025-06-20,2,long,Geometry probability,580,291,580,0,0,0
+2025-06-20,2,long,Direct Price,580,196,580,0,0,0
+2025-06-20,2,short,Hold,592,592,592,0,0,0
+2025-06-20,2,short,Liquidate,592,0,592,0,0,0
+2025-06-20,2,short,Price probability,592,253,592,0,0,0
+2025-06-20,2,short,Geometry probability,592,254,592,0,0,0
+2025-06-20,2,short,Direct Price,592,311,592,0,0,0
+2025-06-20,5,long,Hold,587,587,587,0,0,0
+2025-06-20,5,long,Liquidate,587,0,587,0,0,0
+2025-06-20,5,long,Price probability,587,283,587,0,0,0
+2025-06-20,5,long,Geometry probability,587,294,587,0,0,0
+2025-06-20,5,long,Direct Price,587,197,587,0,0,0
+2025-06-20,5,short,Hold,598,598,598,0,0,0
+2025-06-20,5,short,Liquidate,598,0,598,0,0,0
+2025-06-20,5,short,Price probability,598,257,598,0,0,0
+2025-06-20,5,short,Geometry probability,598,257,598,0,0,0
+2025-06-20,5,short,Direct Price,598,311,598,0,0,0
+2025-06-23,2,long,Hold,626,626,626,0,0,0
+2025-06-23,2,long,Liquidate,626,0,626,0,0,0
+2025-06-23,2,long,Price probability,626,282,626,0,0,0
+2025-06-23,2,long,Geometry probability,626,289,626,0,0,0
+2025-06-23,2,long,Direct Price,626,255,626,0,0,0
+2025-06-23,2,short,Hold,620,620,620,0,0,0
+2025-06-23,2,short,Liquidate,620,0,620,0,0,0
+2025-06-23,2,short,Price probability,620,293,620,0,0,0
+2025-06-23,2,short,Geometry probability,620,298,620,0,0,0
+2025-06-23,2,short,Direct Price,620,264,620,0,0,0
+2025-06-23,5,long,Hold,633,633,633,0,0,0
+2025-06-23,5,long,Liquidate,633,0,633,0,0,0
+2025-06-23,5,long,Price probability,633,286,633,0,0,0
+2025-06-23,5,long,Geometry probability,633,293,633,0,0,0
+2025-06-23,5,long,Direct Price,633,262,633,0,0,0
+2025-06-23,5,short,Hold,628,628,628,0,0,0
+2025-06-23,5,short,Liquidate,628,0,628,0,0,0
+2025-06-23,5,short,Price probability,628,297,628,0,0,0
+2025-06-23,5,short,Geometry probability,628,302,628,0,0,0
+2025-06-23,5,short,Direct Price,628,265,628,0,0,0
+2025-06-24,2,long,Hold,215,215,212,3,0,3
+2025-06-24,2,long,Liquidate,215,0,212,0,0,0
+2025-06-24,2,long,Price probability,215,106,212,0,0,0
+2025-06-24,2,long,Geometry probability,215,112,212,1,0,1
+2025-06-24,2,long,Direct Price,215,75,212,0,0,0
+2025-06-24,2,short,Hold,213,213,208,5,0,5
+2025-06-24,2,short,Liquidate,213,0,208,0,0,0
+2025-06-24,2,short,Price probability,213,83,208,2,0,2
+2025-06-24,2,short,Geometry probability,213,81,208,2,0,2
+2025-06-24,2,short,Direct Price,213,66,208,4,0,4
+2025-06-24,5,long,Hold,644,644,644,0,0,0
+2025-06-24,5,long,Liquidate,644,0,644,0,0,0
+2025-06-24,5,long,Price probability,644,223,644,0,0,0
+2025-06-24,5,long,Geometry probability,644,264,644,0,0,0
+2025-06-24,5,long,Direct Price,644,145,644,0,0,0
+2025-06-24,5,short,Hold,621,621,621,0,0,0
+2025-06-24,5,short,Liquidate,621,0,621,0,0,0
+2025-06-24,5,short,Price probability,621,193,621,0,0,0
+2025-06-24,5,short,Geometry probability,621,222,621,0,0,0
+2025-06-24,5,short,Direct Price,621,431,621,0,0,0
+2025-06-25,2,long,Hold,330,330,324,6,0,6
+2025-06-25,2,long,Liquidate,330,0,324,0,0,0
+2025-06-25,2,long,Price probability,330,138,324,3,0,3
+2025-06-25,2,long,Geometry probability,330,149,324,3,0,3
+2025-06-25,2,long,Direct Price,330,129,324,0,0,0
+2025-06-25,2,short,Hold,328,328,325,3,0,3
+2025-06-25,2,short,Liquidate,328,0,325,0,0,0
+2025-06-25,2,short,Price probability,328,122,325,0,0,0
+2025-06-25,2,short,Geometry probability,328,122,325,0,0,0
+2025-06-25,2,short,Direct Price,328,120,325,3,0,3
+2025-06-25,5,long,Hold,611,611,611,0,0,0
+2025-06-25,5,long,Liquidate,611,0,611,0,0,0
+2025-06-25,5,long,Price probability,611,234,611,0,0,0
+2025-06-25,5,long,Geometry probability,611,255,611,0,0,0
+2025-06-25,5,long,Direct Price,611,237,611,0,0,0
+2025-06-25,5,short,Hold,615,615,615,0,0,0
+2025-06-25,5,short,Liquidate,615,0,615,0,0,0
+2025-06-25,5,short,Price probability,615,233,615,0,0,0
+2025-06-25,5,short,Geometry probability,615,251,615,0,0,0
+2025-06-25,5,short,Direct Price,615,338,615,0,0,0
+2025-06-26,2,long,Hold,194,194,187,7,0,7
+2025-06-26,2,long,Liquidate,194,0,187,0,0,0
+2025-06-26,2,long,Price probability,194,78,187,4,0,4
+2025-06-26,2,long,Geometry probability,194,91,187,4,0,4
+2025-06-26,2,long,Direct Price,194,63,187,1,0,1
+2025-06-26,2,short,Hold,199,199,193,6,0,6
+2025-06-26,2,short,Liquidate,199,0,193,0,0,0
+2025-06-26,2,short,Price probability,199,75,193,3,0,3
+2025-06-26,2,short,Geometry probability,199,77,193,3,0,3
+2025-06-26,2,short,Direct Price,199,87,193,5,0,5
+2025-06-26,5,long,Hold,636,636,636,0,0,0
+2025-06-26,5,long,Liquidate,636,0,636,0,0,0
+2025-06-26,5,long,Price probability,636,193,636,0,0,0
+2025-06-26,5,long,Geometry probability,636,238,636,0,0,0
+2025-06-26,5,long,Direct Price,636,154,636,0,0,0
+2025-06-26,5,short,Hold,621,621,621,0,0,0
+2025-06-26,5,short,Liquidate,621,0,621,0,0,0
+2025-06-26,5,short,Price probability,621,207,621,0,0,0
+2025-06-26,5,short,Geometry probability,621,253,621,0,0,0
+2025-06-26,5,short,Direct Price,621,442,621,0,0,0
+2025-06-27,2,long,Hold,319,319,312,6,0,6
+2025-06-27,2,long,Liquidate,319,0,312,0,1,1
+2025-06-27,2,long,Price probability,319,103,312,3,1,4
+2025-06-27,2,long,Geometry probability,319,124,312,4,1,5
+2025-06-27,2,long,Direct Price,319,119,312,0,1,1
+2025-06-27,2,short,Hold,324,324,318,5,0,5
+2025-06-27,2,short,Liquidate,324,0,318,0,1,1
+2025-06-27,2,short,Price probability,324,113,318,1,1,2
+2025-06-27,2,short,Geometry probability,324,127,318,1,1,2
+2025-06-27,2,short,Direct Price,324,160,318,5,0,5
+2025-06-27,5,long,Hold,591,591,591,0,0,0
+2025-06-27,5,long,Liquidate,591,0,591,0,0,0
+2025-06-27,5,long,Price probability,591,185,591,0,0,0
+2025-06-27,5,long,Geometry probability,591,218,591,0,0,0
+2025-06-27,5,long,Direct Price,591,167,591,0,0,0
+2025-06-27,5,short,Hold,613,613,613,0,0,0
+2025-06-27,5,short,Liquidate,613,0,613,0,0,0
+2025-06-27,5,short,Price probability,613,201,613,0,0,0
+2025-06-27,5,short,Geometry probability,613,229,613,0,0,0
+2025-06-27,5,short,Direct Price,613,429,613,0,0,0
+2025-06-30,2,long,Hold,207,207,205,2,0,2
+2025-06-30,2,long,Liquidate,207,0,205,0,0,0
+2025-06-30,2,long,Price probability,207,98,205,0,0,0
+2025-06-30,2,long,Geometry probability,207,100,205,0,0,0
+2025-06-30,2,long,Direct Price,207,84,205,2,0,2
+2025-06-30,2,short,Hold,199,199,197,2,0,2
+2025-06-30,2,short,Liquidate,199,0,197,0,0,0
+2025-06-30,2,short,Price probability,199,73,197,1,0,1
+2025-06-30,2,short,Geometry probability,199,77,197,1,0,1
+2025-06-30,2,short,Direct Price,199,64,197,1,0,1
+2025-06-30,5,long,Hold,603,603,603,0,0,0
+2025-06-30,5,long,Liquidate,603,0,603,0,0,0
+2025-06-30,5,long,Price probability,603,202,603,0,0,0
+2025-06-30,5,long,Geometry probability,603,226,603,0,0,0
+2025-06-30,5,long,Direct Price,603,153,603,0,0,0
+2025-06-30,5,short,Hold,604,604,604,0,0,0
+2025-06-30,5,short,Liquidate,604,0,604,0,0,0
+2025-06-30,5,short,Price probability,604,210,604,0,0,0
+2025-06-30,5,short,Geometry probability,604,235,604,0,0,0
+2025-06-30,5,short,Direct Price,604,419,604,0,0,0
+2025-07-01,2,long,Hold,476,476,471,5,0,5
+2025-07-01,2,long,Liquidate,476,0,471,0,0,0
+2025-07-01,2,long,Price probability,476,223,471,3,0,3
+2025-07-01,2,long,Geometry probability,476,230,471,3,0,3
+2025-07-01,2,long,Direct Price,476,205,471,1,0,1
+2025-07-01,2,short,Hold,475,475,471,4,0,4
+2025-07-01,2,short,Liquidate,475,0,471,0,0,0
+2025-07-01,2,short,Price probability,475,206,471,2,0,2
+2025-07-01,2,short,Geometry probability,475,218,471,2,0,2
+2025-07-01,2,short,Direct Price,475,196,471,3,0,3
+2025-07-01,5,long,Hold,618,618,618,0,0,0
+2025-07-01,5,long,Liquidate,618,0,618,0,0,0
+2025-07-01,5,long,Price probability,618,286,618,0,0,0
+2025-07-01,5,long,Geometry probability,618,297,618,0,0,0
+2025-07-01,5,long,Direct Price,618,246,618,0,0,0
+2025-07-01,5,short,Hold,616,616,616,0,0,0
+2025-07-01,5,short,Liquidate,616,0,616,0,0,0
+2025-07-01,5,short,Price probability,616,278,616,0,0,0
+2025-07-01,5,short,Geometry probability,616,288,616,0,0,0
+2025-07-01,5,short,Direct Price,616,281,616,0,0,0
+2025-07-02,2,long,Hold,295,295,289,6,0,6
+2025-07-02,2,long,Liquidate,295,0,289,0,0,0
+2025-07-02,2,long,Price probability,295,124,289,3,0,3
+2025-07-02,2,long,Geometry probability,295,132,289,4,0,4
+2025-07-02,2,long,Direct Price,295,102,289,4,0,4
+2025-07-02,2,short,Hold,285,285,279,6,0,6
+2025-07-02,2,short,Liquidate,285,0,279,0,0,0
+2025-07-02,2,short,Price probability,285,108,279,2,0,2
+2025-07-02,2,short,Geometry probability,285,116,279,2,0,2
+2025-07-02,2,short,Direct Price,285,145,279,5,0,5
+2025-07-02,5,long,Hold,640,640,640,0,0,0
+2025-07-02,5,long,Liquidate,640,0,640,0,0,0
+2025-07-02,5,long,Price probability,640,229,640,0,0,0
+2025-07-02,5,long,Geometry probability,640,256,640,0,0,0
+2025-07-02,5,long,Direct Price,640,190,640,0,0,0
+2025-07-02,5,short,Hold,631,631,631,0,0,0
+2025-07-02,5,short,Liquidate,631,0,631,0,0,0
+2025-07-02,5,short,Price probability,631,227,631,0,0,0
+2025-07-02,5,short,Geometry probability,631,256,631,0,0,0
+2025-07-02,5,short,Direct Price,631,437,631,0,0,0
+2025-07-07,2,long,Hold,548,548,541,5,0,5
+2025-07-07,2,long,Liquidate,548,0,541,0,2,2
+2025-07-07,2,long,Price probability,548,220,541,3,2,5
+2025-07-07,2,long,Geometry probability,548,233,541,3,2,5
+2025-07-07,2,long,Direct Price,548,197,541,3,2,5
+2025-07-07,2,short,Hold,539,539,534,3,0,3
+2025-07-07,2,short,Liquidate,539,0,534,0,2,2
+2025-07-07,2,short,Price probability,539,242,534,2,2,4
+2025-07-07,2,short,Geometry probability,539,248,534,2,2,4
+2025-07-07,2,short,Direct Price,539,315,534,2,0,2
+2025-07-07,5,long,Hold,633,633,633,0,0,0
+2025-07-07,5,long,Liquidate,633,0,633,0,0,0
+2025-07-07,5,long,Price probability,633,251,633,0,0,0
+2025-07-07,5,long,Geometry probability,633,273,633,0,0,0
+2025-07-07,5,long,Direct Price,633,219,633,0,0,0
+2025-07-07,5,short,Hold,621,621,621,0,0,0
+2025-07-07,5,short,Liquidate,621,0,621,0,0,0
+2025-07-07,5,short,Price probability,621,278,621,0,0,0
+2025-07-07,5,short,Geometry probability,621,287,621,0,0,0
+2025-07-07,5,short,Direct Price,621,367,621,0,0,0
+2025-07-08,2,long,Hold,386,386,378,8,0,8
+2025-07-08,2,long,Liquidate,386,0,378,0,0,0
+2025-07-08,2,long,Price probability,386,182,378,4,0,4
+2025-07-08,2,long,Geometry probability,386,184,378,5,0,5
+2025-07-08,2,long,Direct Price,386,142,378,1,0,1
+2025-07-08,2,short,Hold,390,390,382,8,0,8
+2025-07-08,2,short,Liquidate,390,0,382,0,1,1
+2025-07-08,2,short,Price probability,390,166,382,2,0,2
+2025-07-08,2,short,Geometry probability,390,168,382,1,0,1
+2025-07-08,2,short,Direct Price,390,186,382,8,0,8
+2025-07-08,5,long,Hold,640,640,640,0,0,0
+2025-07-08,5,long,Liquidate,640,0,640,0,0,0
+2025-07-08,5,long,Price probability,640,270,640,0,0,0
+2025-07-08,5,long,Geometry probability,640,280,640,0,0,0
+2025-07-08,5,long,Direct Price,640,223,640,0,0,0
+2025-07-08,5,short,Hold,646,646,646,0,0,0
+2025-07-08,5,short,Liquidate,646,0,646,0,0,0
+2025-07-08,5,short,Price probability,646,286,646,0,0,0
+2025-07-08,5,short,Geometry probability,646,289,646,0,0,0
+2025-07-08,5,short,Direct Price,646,382,646,0,0,0
+2025-07-09,2,long,Hold,224,224,222,2,0,2
+2025-07-09,2,long,Liquidate,224,0,222,0,0,0
+2025-07-09,2,long,Price probability,224,90,222,1,0,1
+2025-07-09,2,long,Geometry probability,224,94,222,1,0,1
+2025-07-09,2,long,Direct Price,224,104,222,0,0,0
+2025-07-09,2,short,Hold,229,229,228,1,0,1
+2025-07-09,2,short,Liquidate,229,0,228,0,0,0
+2025-07-09,2,short,Price probability,229,103,228,0,0,0
+2025-07-09,2,short,Geometry probability,229,105,228,1,0,1
+2025-07-09,2,short,Direct Price,229,71,228,1,0,1
+2025-07-09,5,long,Hold,598,598,598,0,0,0
+2025-07-09,5,long,Liquidate,598,0,598,0,0,0
+2025-07-09,5,long,Price probability,598,229,598,0,0,0
+2025-07-09,5,long,Geometry probability,598,237,598,0,0,0
+2025-07-09,5,long,Direct Price,598,200,598,0,0,0
+2025-07-09,5,short,Hold,614,614,614,0,0,0
+2025-07-09,5,short,Liquidate,614,0,614,0,0,0
+2025-07-09,5,short,Price probability,614,253,614,0,0,0
+2025-07-09,5,short,Geometry probability,614,264,614,0,0,0
+2025-07-09,5,short,Direct Price,614,410,614,0,0,0
+2025-07-10,2,long,Hold,278,278,274,4,0,4
+2025-07-10,2,long,Liquidate,278,0,274,0,0,0
+2025-07-10,2,long,Price probability,278,136,274,2,0,2
+2025-07-10,2,long,Geometry probability,278,135,274,2,0,2
+2025-07-10,2,long,Direct Price,278,98,274,0,0,0
+2025-07-10,2,short,Hold,279,279,275,4,0,4
+2025-07-10,2,short,Liquidate,279,0,275,0,0,0
+2025-07-10,2,short,Price probability,279,113,275,0,0,0
+2025-07-10,2,short,Geometry probability,279,114,275,0,0,0
+2025-07-10,2,short,Direct Price,279,127,275,4,0,4
+2025-07-10,5,long,Hold,568,568,566,2,0,2
+2025-07-10,5,long,Liquidate,568,0,566,0,0,0
+2025-07-10,5,long,Price probability,568,224,566,0,0,0
+2025-07-10,5,long,Geometry probability,568,228,566,0,0,0
+2025-07-10,5,long,Direct Price,568,179,566,1,0,1
+2025-07-10,5,short,Hold,565,565,563,2,0,2
+2025-07-10,5,short,Liquidate,565,0,563,0,0,0
+2025-07-10,5,short,Price probability,565,219,563,0,0,0
+2025-07-10,5,short,Geometry probability,565,235,563,0,0,0
+2025-07-10,5,short,Direct Price,565,386,563,2,0,2
+2025-07-11,2,long,Hold,351,351,348,3,0,3
+2025-07-11,2,long,Liquidate,351,0,348,0,1,1
+2025-07-11,2,long,Price probability,351,140,348,3,0,3
+2025-07-11,2,long,Geometry probability,351,149,348,3,0,3
+2025-07-11,2,long,Direct Price,351,137,348,0,1,1
+2025-07-11,2,short,Hold,358,358,355,3,0,3
+2025-07-11,2,short,Liquidate,358,0,355,0,1,1
+2025-07-11,2,short,Price probability,358,162,355,0,1,1
+2025-07-11,2,short,Geometry probability,358,174,355,0,1,1
+2025-07-11,2,short,Direct Price,358,171,355,3,0,3
+2025-07-11,5,long,Hold,594,594,594,0,0,0
+2025-07-11,5,long,Liquidate,594,0,594,0,0,0
+2025-07-11,5,long,Price probability,594,223,594,0,0,0
+2025-07-11,5,long,Geometry probability,594,236,594,0,0,0
+2025-07-11,5,long,Direct Price,594,189,594,0,0,0
+2025-07-11,5,short,Hold,593,593,593,0,0,0
+2025-07-11,5,short,Liquidate,593,0,593,0,0,0
+2025-07-11,5,short,Price probability,593,245,593,0,0,0
+2025-07-11,5,short,Geometry probability,593,259,593,0,0,0
+2025-07-11,5,short,Direct Price,593,389,593,0,0,0
+2025-07-14,2,long,Hold,322,322,320,2,0,2
+2025-07-14,2,long,Liquidate,322,0,320,0,0,0
+2025-07-14,2,long,Price probability,322,142,320,0,0,0
+2025-07-14,2,long,Geometry probability,322,142,320,0,0,0
+2025-07-14,2,long,Direct Price,322,129,320,0,0,0
+2025-07-14,2,short,Hold,320,320,318,2,0,2
+2025-07-14,2,short,Liquidate,320,0,318,0,0,0
+2025-07-14,2,short,Price probability,320,139,318,0,0,0
+2025-07-14,2,short,Geometry probability,320,149,318,0,0,0
+2025-07-14,2,short,Direct Price,320,136,318,2,0,2
+2025-07-14,5,long,Hold,600,600,598,2,0,2
+2025-07-14,5,long,Liquidate,600,0,598,0,1,1
+2025-07-14,5,long,Price probability,600,208,598,1,0,1
+2025-07-14,5,long,Geometry probability,600,237,598,1,0,1
+2025-07-14,5,long,Direct Price,600,179,598,0,1,1
+2025-07-14,5,short,Hold,592,592,590,2,0,2
+2025-07-14,5,short,Liquidate,592,0,590,0,0,0
+2025-07-14,5,short,Price probability,592,222,590,1,0,1
+2025-07-14,5,short,Geometry probability,592,260,590,1,0,1
+2025-07-14,5,short,Direct Price,592,375,590,2,0,2
+2025-07-15,2,long,Hold,431,431,423,8,0,8
+2025-07-15,2,long,Liquidate,431,0,423,0,0,0
+2025-07-15,2,long,Price probability,431,187,423,3,0,3
+2025-07-15,2,long,Geometry probability,431,185,423,1,0,1
+2025-07-15,2,long,Direct Price,431,159,423,1,0,1
+2025-07-15,2,short,Hold,431,431,426,5,0,5
+2025-07-15,2,short,Liquidate,431,0,426,0,0,0
+2025-07-15,2,short,Price probability,431,209,426,1,0,1
+2025-07-15,2,short,Geometry probability,431,205,426,1,0,1
+2025-07-15,2,short,Direct Price,431,198,426,5,0,5
+2025-07-15,5,long,Hold,652,652,652,0,0,0
+2025-07-15,5,long,Liquidate,652,0,652,0,0,0
+2025-07-15,5,long,Price probability,652,272,652,0,0,0
+2025-07-15,5,long,Geometry probability,652,283,652,0,0,0
+2025-07-15,5,long,Direct Price,652,232,652,0,0,0
+2025-07-15,5,short,Hold,661,661,661,0,0,0
+2025-07-15,5,short,Liquidate,661,0,661,0,0,0
+2025-07-15,5,short,Price probability,661,288,661,0,0,0
+2025-07-15,5,short,Geometry probability,661,288,661,0,0,0
+2025-07-15,5,short,Direct Price,661,391,661,0,0,0
+2025-07-16,2,long,Hold,513,513,506,7,0,7
+2025-07-16,2,long,Liquidate,513,0,506,0,0,0
+2025-07-16,2,long,Price probability,513,256,506,2,0,2
+2025-07-16,2,long,Geometry probability,513,261,506,3,0,3
+2025-07-16,2,long,Direct Price,513,189,506,3,0,3
+2025-07-16,2,short,Hold,494,494,488,6,0,6
+2025-07-16,2,short,Liquidate,494,0,488,0,0,0
+2025-07-16,2,short,Price probability,494,236,488,4,0,4
+2025-07-16,2,short,Geometry probability,494,238,488,5,0,5
+2025-07-16,2,short,Direct Price,494,190,488,4,0,4
+2025-07-16,5,long,Hold,657,657,657,0,0,0
+2025-07-16,5,long,Liquidate,657,0,657,0,0,0
+2025-07-16,5,long,Price probability,657,308,657,0,0,0
+2025-07-16,5,long,Geometry probability,657,319,657,0,0,0
+2025-07-16,5,long,Direct Price,657,231,657,0,0,0
+2025-07-16,5,short,Hold,638,638,638,0,0,0
+2025-07-16,5,short,Liquidate,638,0,638,0,0,0
+2025-07-16,5,short,Price probability,638,291,638,0,0,0
+2025-07-16,5,short,Geometry probability,638,300,638,0,0,0
+2025-07-16,5,short,Direct Price,638,309,638,0,0,0
+2025-07-17,2,long,Hold,237,237,230,6,0,6
+2025-07-17,2,long,Liquidate,237,0,230,0,1,1
+2025-07-17,2,long,Price probability,237,94,230,1,1,2
+2025-07-17,2,long,Geometry probability,237,98,230,1,1,2
+2025-07-17,2,long,Direct Price,237,86,230,0,0,0
+2025-07-17,2,short,Hold,236,236,232,3,0,3
+2025-07-17,2,short,Liquidate,236,0,232,0,1,1
+2025-07-17,2,short,Price probability,236,86,232,1,0,1
+2025-07-17,2,short,Geometry probability,236,88,232,1,0,1
+2025-07-17,2,short,Direct Price,236,123,232,3,0,3
+2025-07-17,5,long,Hold,629,629,629,0,0,0
+2025-07-17,5,long,Liquidate,629,0,629,0,0,0
+2025-07-17,5,long,Price probability,629,188,629,0,0,0
+2025-07-17,5,long,Geometry probability,629,222,629,0,0,0
+2025-07-17,5,long,Direct Price,629,166,629,0,0,0
+2025-07-17,5,short,Hold,625,625,625,0,0,0
+2025-07-17,5,short,Liquidate,625,0,625,0,0,0
+2025-07-17,5,short,Price probability,625,187,625,0,0,0
+2025-07-17,5,short,Geometry probability,625,214,625,0,0,0
+2025-07-17,5,short,Direct Price,625,479,625,0,0,0
+2025-07-18,2,long,Hold,285,285,278,7,0,7
+2025-07-18,2,long,Liquidate,285,0,278,0,0,0
+2025-07-18,2,long,Price probability,285,117,278,2,0,2
+2025-07-18,2,long,Geometry probability,285,125,278,2,0,2
+2025-07-18,2,long,Direct Price,285,96,278,3,0,3
+2025-07-18,2,short,Hold,275,275,267,8,0,8
+2025-07-18,2,short,Liquidate,275,0,267,0,0,0
+2025-07-18,2,short,Price probability,275,116,267,5,0,5
+2025-07-18,2,short,Geometry probability,275,130,267,6,0,6
+2025-07-18,2,short,Direct Price,275,143,267,5,0,5
+2025-07-18,5,long,Hold,607,607,607,0,0,0
+2025-07-18,5,long,Liquidate,607,0,607,0,0,0
+2025-07-18,5,long,Price probability,607,211,607,0,0,0
+2025-07-18,5,long,Geometry probability,607,237,607,0,0,0
+2025-07-18,5,long,Direct Price,607,189,607,0,0,0
+2025-07-18,5,short,Hold,607,607,607,0,0,0
+2025-07-18,5,short,Liquidate,607,0,607,0,0,0
+2025-07-18,5,short,Price probability,607,255,607,0,0,0
+2025-07-18,5,short,Geometry probability,607,274,607,0,0,0
+2025-07-18,5,short,Direct Price,607,440,607,0,0,0
+2025-07-21,2,long,Hold,101,101,93,8,0,8
+2025-07-21,2,long,Liquidate,101,0,93,0,1,1
+2025-07-21,2,long,Price probability,101,47,93,2,1,3
+2025-07-21,2,long,Geometry probability,101,55,93,4,1,5
+2025-07-21,2,long,Direct Price,101,36,93,2,1,3
+2025-07-21,2,short,Hold,96,96,90,6,0,6
+2025-07-21,2,short,Liquidate,96,0,90,0,1,1
+2025-07-21,2,short,Price probability,96,33,90,2,1,3
+2025-07-21,2,short,Geometry probability,96,39,90,3,0,3
+2025-07-21,2,short,Direct Price,96,44,90,5,0,5
+2025-07-21,5,long,Hold,514,514,514,0,0,0
+2025-07-21,5,long,Liquidate,514,0,514,0,0,0
+2025-07-21,5,long,Price probability,514,141,514,0,0,0
+2025-07-21,5,long,Geometry probability,514,190,514,0,0,0
+2025-07-21,5,long,Direct Price,514,134,514,0,0,0
+2025-07-21,5,short,Hold,502,502,501,1,0,1
+2025-07-21,5,short,Liquidate,502,0,501,0,0,0
+2025-07-21,5,short,Price probability,502,143,501,0,0,0
+2025-07-21,5,short,Geometry probability,502,193,501,0,0,0
+2025-07-21,5,short,Direct Price,502,410,501,1,0,1
+2025-07-22,2,long,Hold,361,361,355,6,0,6
+2025-07-22,2,long,Liquidate,361,0,355,0,1,1
+2025-07-22,2,long,Price probability,361,157,355,2,1,3
+2025-07-22,2,long,Geometry probability,361,171,355,3,1,4
+2025-07-22,2,long,Direct Price,361,143,355,2,0,2
+2025-07-22,2,short,Hold,358,358,352,6,0,6
+2025-07-22,2,short,Liquidate,358,0,352,0,1,1
+2025-07-22,2,short,Price probability,358,148,352,1,1,2
+2025-07-22,2,short,Geometry probability,358,152,352,0,1,1
+2025-07-22,2,short,Direct Price,358,182,352,5,0,5
+2025-07-22,5,long,Hold,617,617,617,0,0,0
+2025-07-22,5,long,Liquidate,617,0,617,0,0,0
+2025-07-22,5,long,Price probability,617,240,617,0,0,0
+2025-07-22,5,long,Geometry probability,617,268,617,0,0,0
+2025-07-22,5,long,Direct Price,617,218,617,0,0,0
+2025-07-22,5,short,Hold,609,609,609,0,0,0
+2025-07-22,5,short,Liquidate,609,0,609,0,0,0
+2025-07-22,5,short,Price probability,609,229,609,0,0,0
+2025-07-22,5,short,Geometry probability,609,243,609,0,0,0
+2025-07-22,5,short,Direct Price,609,400,609,0,0,0
+2025-07-23,2,long,Hold,324,324,319,5,0,5
+2025-07-23,2,long,Liquidate,324,0,319,0,0,0
+2025-07-23,2,long,Price probability,324,144,319,3,0,3
+2025-07-23,2,long,Geometry probability,324,151,319,2,0,2
+2025-07-23,2,long,Direct Price,324,125,319,1,0,1
+2025-07-23,2,short,Hold,311,311,306,5,0,5
+2025-07-23,2,short,Liquidate,311,0,306,0,0,0
+2025-07-23,2,short,Price probability,311,131,306,3,0,3
+2025-07-23,2,short,Geometry probability,311,137,306,5,0,5
+2025-07-23,2,short,Direct Price,311,161,306,3,0,3
+2025-07-23,5,long,Hold,640,640,640,0,0,0
+2025-07-23,5,long,Liquidate,640,0,640,0,0,0
+2025-07-23,5,long,Price probability,640,254,640,0,0,0
+2025-07-23,5,long,Geometry probability,640,283,640,0,0,0
+2025-07-23,5,long,Direct Price,640,203,640,0,0,0
+2025-07-23,5,short,Hold,622,622,622,0,0,0
+2025-07-23,5,short,Liquidate,622,0,622,0,0,0
+2025-07-23,5,short,Price probability,622,233,622,0,0,0
+2025-07-23,5,short,Geometry probability,622,255,622,0,0,0
+2025-07-23,5,short,Direct Price,622,434,622,0,0,0
+2025-07-24,2,long,Hold,255,255,250,5,0,5
+2025-07-24,2,long,Liquidate,255,0,250,0,0,0
+2025-07-24,2,long,Price probability,255,89,250,3,0,3
+2025-07-24,2,long,Geometry probability,255,97,250,4,0,4
+2025-07-24,2,long,Direct Price,255,88,250,1,0,1
+2025-07-24,2,short,Hold,264,264,256,8,0,8
+2025-07-24,2,short,Liquidate,264,0,256,0,0,0
+2025-07-24,2,short,Price probability,264,114,256,3,0,3
+2025-07-24,2,short,Geometry probability,264,117,256,4,0,4
+2025-07-24,2,short,Direct Price,264,158,256,8,0,8
+2025-07-24,5,long,Hold,608,608,608,0,0,0
+2025-07-24,5,long,Liquidate,608,0,608,0,0,0
+2025-07-24,5,long,Price probability,608,181,608,0,0,0
+2025-07-24,5,long,Geometry probability,608,218,608,0,0,0
+2025-07-24,5,long,Direct Price,608,184,608,0,0,0
+2025-07-24,5,short,Hold,622,622,622,0,0,0
+2025-07-24,5,short,Liquidate,622,0,622,0,0,0
+2025-07-24,5,short,Price probability,622,250,622,0,0,0
+2025-07-24,5,short,Geometry probability,622,279,622,0,0,0
+2025-07-24,5,short,Direct Price,622,474,622,0,0,0
+2025-07-25,2,long,Hold,191,191,189,2,0,2
+2025-07-25,2,long,Liquidate,191,0,189,0,0,0
+2025-07-25,2,long,Price probability,191,83,189,0,0,0
+2025-07-25,2,long,Geometry probability,191,87,189,0,0,0
+2025-07-25,2,long,Direct Price,191,69,189,2,0,2
+2025-07-25,2,short,Hold,199,199,196,3,0,3
+2025-07-25,2,short,Liquidate,199,0,196,0,0,0
+2025-07-25,2,short,Price probability,199,78,196,2,0,2
+2025-07-25,2,short,Geometry probability,199,87,196,3,0,3
+2025-07-25,2,short,Direct Price,199,108,196,3,0,3
+2025-07-25,5,long,Hold,560,560,559,1,0,1
+2025-07-25,5,long,Liquidate,560,0,559,0,0,0
+2025-07-25,5,long,Price probability,560,162,559,0,0,0
+2025-07-25,5,long,Geometry probability,560,198,559,0,0,0
+2025-07-25,5,long,Direct Price,560,157,559,0,0,0
+2025-07-25,5,short,Hold,574,574,572,2,0,2
+2025-07-25,5,short,Liquidate,574,0,572,0,0,0
+2025-07-25,5,short,Price probability,574,193,572,1,0,1
+2025-07-25,5,short,Geometry probability,574,236,572,1,0,1
+2025-07-25,5,short,Direct Price,574,445,572,2,0,2
+2025-07-28,2,long,Hold,166,166,160,6,0,6
+2025-07-28,2,long,Liquidate,166,0,160,0,1,1
+2025-07-28,2,long,Price probability,166,67,160,3,0,3
+2025-07-28,2,long,Geometry probability,166,70,160,4,0,4
+2025-07-28,2,long,Direct Price,166,56,160,1,1,2
+2025-07-28,2,short,Hold,166,166,160,6,0,6
+2025-07-28,2,short,Liquidate,166,0,160,0,1,1
+2025-07-28,2,short,Price probability,166,63,160,1,1,2
+2025-07-28,2,short,Geometry probability,166,69,160,1,1,2
+2025-07-28,2,short,Direct Price,166,94,160,6,0,6
+2025-07-28,5,long,Hold,624,624,622,2,0,2
+2025-07-28,5,long,Liquidate,624,0,622,0,0,0
+2025-07-28,5,long,Price probability,624,179,622,0,0,0
+2025-07-28,5,long,Geometry probability,624,211,622,0,0,0
+2025-07-28,5,long,Direct Price,624,159,622,0,0,0
+2025-07-28,5,short,Hold,646,646,644,2,0,2
+2025-07-28,5,short,Liquidate,646,0,644,0,0,0
+2025-07-28,5,short,Price probability,646,213,644,2,0,2
+2025-07-28,5,short,Geometry probability,646,258,644,2,0,2
+2025-07-28,5,short,Direct Price,646,502,644,2,0,2
+2025-07-29,2,long,Hold,413,413,409,4,0,4
+2025-07-29,2,long,Liquidate,413,0,409,0,0,0
+2025-07-29,2,long,Price probability,413,171,409,1,0,1
+2025-07-29,2,long,Geometry probability,413,177,409,1,0,1
+2025-07-29,2,long,Direct Price,413,160,409,3,0,3
+2025-07-29,2,short,Hold,414,414,411,3,0,3
+2025-07-29,2,short,Liquidate,414,0,411,0,0,0
+2025-07-29,2,short,Price probability,414,178,411,3,0,3
+2025-07-29,2,short,Geometry probability,414,186,411,3,0,3
+2025-07-29,2,short,Direct Price,414,217,411,3,0,3
+2025-07-29,5,long,Hold,649,649,649,0,0,0
+2025-07-29,5,long,Liquidate,649,0,649,0,0,0
+2025-07-29,5,long,Price probability,649,243,649,0,0,0
+2025-07-29,5,long,Geometry probability,649,267,649,0,0,0
+2025-07-29,5,long,Direct Price,649,229,649,0,0,0
+2025-07-29,5,short,Hold,643,643,643,0,0,0
+2025-07-29,5,short,Liquidate,643,0,643,0,0,0
+2025-07-29,5,short,Price probability,643,251,643,0,0,0
+2025-07-29,5,short,Geometry probability,643,265,643,0,0,0
+2025-07-29,5,short,Direct Price,643,418,643,0,0,0
+2025-07-30,2,long,Hold,257,257,255,2,0,2
+2025-07-30,2,long,Liquidate,257,0,255,0,0,0
+2025-07-30,2,long,Price probability,257,89,255,1,0,1
+2025-07-30,2,long,Geometry probability,257,92,255,1,0,1
+2025-07-30,2,long,Direct Price,257,96,255,2,0,2
+2025-07-30,2,short,Hold,253,253,250,3,0,3
+2025-07-30,2,short,Liquidate,253,0,250,0,0,0
+2025-07-30,2,short,Price probability,253,96,250,1,0,1
+2025-07-30,2,short,Geometry probability,253,105,250,1,0,1
+2025-07-30,2,short,Direct Price,253,142,250,3,0,3
+2025-07-30,5,long,Hold,586,586,586,0,0,0
+2025-07-30,5,long,Liquidate,586,0,586,0,0,0
+2025-07-30,5,long,Price probability,586,163,586,0,0,0
+2025-07-30,5,long,Geometry probability,586,195,586,0,0,0
+2025-07-30,5,long,Direct Price,586,164,586,0,0,0
+2025-07-30,5,short,Hold,582,582,582,0,0,0
+2025-07-30,5,short,Liquidate,582,0,582,0,0,0
+2025-07-30,5,short,Price probability,582,185,582,0,0,0
+2025-07-30,5,short,Geometry probability,582,224,582,0,0,0
+2025-07-30,5,short,Direct Price,582,452,582,0,0,0
+2025-07-31,2,long,Hold,472,472,470,2,0,2
+2025-07-31,2,long,Liquidate,472,0,470,0,0,0
+2025-07-31,2,long,Price probability,472,211,470,1,0,1
+2025-07-31,2,long,Geometry probability,472,213,470,1,0,1
+2025-07-31,2,long,Direct Price,472,189,470,1,0,1
+2025-07-31,2,short,Hold,485,485,482,3,0,3
+2025-07-31,2,short,Liquidate,485,0,482,0,0,0
+2025-07-31,2,short,Price probability,485,228,482,1,0,1
+2025-07-31,2,short,Geometry probability,485,241,482,1,0,1
+2025-07-31,2,short,Direct Price,485,224,482,3,0,3
+2025-07-31,5,long,Hold,606,606,606,0,0,0
+2025-07-31,5,long,Liquidate,606,0,606,0,0,0
+2025-07-31,5,long,Price probability,606,256,606,0,0,0
+2025-07-31,5,long,Geometry probability,606,261,606,0,0,0
+2025-07-31,5,long,Direct Price,606,231,606,0,0,0
+2025-07-31,5,short,Hold,622,622,622,0,0,0
+2025-07-31,5,short,Liquidate,622,0,622,0,0,0
+2025-07-31,5,short,Price probability,622,286,622,0,0,0
+2025-07-31,5,short,Geometry probability,622,305,622,0,0,0
+2025-07-31,5,short,Direct Price,622,346,622,0,0,0
+2025-08-01,2,long,Hold,627,627,627,0,0,0
+2025-08-01,2,long,Liquidate,627,0,627,0,0,0
+2025-08-01,2,long,Price probability,627,292,627,0,0,0
+2025-08-01,2,long,Geometry probability,627,297,627,0,0,0
+2025-08-01,2,long,Direct Price,627,270,627,0,0,0
+2025-08-01,2,short,Hold,624,624,624,0,0,0
+2025-08-01,2,short,Liquidate,624,0,624,0,0,0
+2025-08-01,2,short,Price probability,624,307,624,0,0,0
+2025-08-01,2,short,Geometry probability,624,318,624,0,0,0
+2025-08-01,2,short,Direct Price,624,219,624,0,0,0
+2025-08-01,5,long,Hold,630,630,630,0,0,0
+2025-08-01,5,long,Liquidate,630,0,630,0,0,0
+2025-08-01,5,long,Price probability,630,294,630,0,0,0
+2025-08-01,5,long,Geometry probability,630,300,630,0,0,0
+2025-08-01,5,long,Direct Price,630,270,630,0,0,0
+2025-08-01,5,short,Hold,626,626,626,0,0,0
+2025-08-01,5,short,Liquidate,626,0,626,0,0,0
+2025-08-01,5,short,Price probability,626,307,626,0,0,0
+2025-08-01,5,short,Geometry probability,626,318,626,0,0,0
+2025-08-01,5,short,Direct Price,626,219,626,0,0,0
+2025-08-04,2,long,Hold,313,313,309,4,0,4
+2025-08-04,2,long,Liquidate,313,0,309,0,0,0
+2025-08-04,2,long,Price probability,313,140,309,3,0,3
+2025-08-04,2,long,Geometry probability,313,144,309,4,0,4
+2025-08-04,2,long,Direct Price,313,146,309,3,0,3
+2025-08-04,2,short,Hold,327,327,323,4,0,4
+2025-08-04,2,short,Liquidate,327,0,323,0,0,0
+2025-08-04,2,short,Price probability,327,139,323,1,0,1
+2025-08-04,2,short,Geometry probability,327,137,323,1,0,1
+2025-08-04,2,short,Direct Price,327,166,323,3,0,3
+2025-08-04,5,long,Hold,601,601,599,2,0,2
+2025-08-04,5,long,Liquidate,601,0,599,0,0,0
+2025-08-04,5,long,Price probability,601,224,599,0,0,0
+2025-08-04,5,long,Geometry probability,601,261,599,0,0,0
+2025-08-04,5,long,Direct Price,601,296,599,2,0,2
+2025-08-04,5,short,Hold,592,592,589,3,0,3
+2025-08-04,5,short,Liquidate,592,0,589,0,0,0
+2025-08-04,5,short,Price probability,592,218,589,2,0,2
+2025-08-04,5,short,Geometry probability,592,228,589,2,0,2
+2025-08-04,5,short,Direct Price,592,407,589,3,0,3
+2025-08-05,2,long,Hold,406,406,400,6,0,6
+2025-08-05,2,long,Liquidate,406,0,400,0,0,0
+2025-08-05,2,long,Price probability,406,183,400,2,0,2
+2025-08-05,2,long,Geometry probability,406,187,400,3,0,3
+2025-08-05,2,long,Direct Price,406,186,400,5,0,5
+2025-08-05,2,short,Hold,409,409,404,5,0,5
+2025-08-05,2,short,Liquidate,409,0,404,0,0,0
+2025-08-05,2,short,Price probability,409,188,404,2,0,2
+2025-08-05,2,short,Geometry probability,409,192,404,2,0,2
+2025-08-05,2,short,Direct Price,409,189,404,3,0,3
+2025-08-05,5,long,Hold,545,545,543,2,0,2
+2025-08-05,5,long,Liquidate,545,0,543,0,0,0
+2025-08-05,5,long,Price probability,545,234,543,1,0,1
+2025-08-05,5,long,Geometry probability,545,242,543,1,0,1
+2025-08-05,5,long,Direct Price,545,252,543,1,0,1
+2025-08-05,5,short,Hold,545,545,544,1,0,1
+2025-08-05,5,short,Liquidate,545,0,544,0,0,0
+2025-08-05,5,short,Price probability,545,240,544,0,0,0
+2025-08-05,5,short,Geometry probability,545,248,544,0,0,0
+2025-08-05,5,short,Direct Price,545,302,544,1,0,1
+2025-08-06,2,long,Hold,304,304,300,4,0,4
+2025-08-06,2,long,Liquidate,304,0,300,0,0,0
+2025-08-06,2,long,Price probability,304,138,300,2,0,2
+2025-08-06,2,long,Geometry probability,304,146,300,2,0,2
+2025-08-06,2,long,Direct Price,304,113,300,3,0,3
+2025-08-06,2,short,Hold,308,308,305,3,0,3
+2025-08-06,2,short,Liquidate,308,0,305,0,0,0
+2025-08-06,2,short,Price probability,308,147,305,2,0,2
+2025-08-06,2,short,Geometry probability,308,144,305,2,0,2
+2025-08-06,2,short,Direct Price,308,120,305,3,0,3
+2025-08-06,5,long,Hold,626,626,626,0,0,0
+2025-08-06,5,long,Liquidate,626,0,626,0,0,0
+2025-08-06,5,long,Price probability,626,259,626,0,0,0
+2025-08-06,5,long,Geometry probability,626,279,626,0,0,0
+2025-08-06,5,long,Direct Price,626,284,626,0,0,0
+2025-08-06,5,short,Hold,622,622,622,0,0,0
+2025-08-06,5,short,Liquidate,622,0,622,0,0,0
+2025-08-06,5,short,Price probability,622,263,622,0,0,0
+2025-08-06,5,short,Geometry probability,622,269,622,0,0,0
+2025-08-06,5,short,Direct Price,622,387,622,0,0,0
+2025-08-07,2,long,Hold,580,580,579,1,0,1
+2025-08-07,2,long,Liquidate,580,0,579,0,0,0
+2025-08-07,2,long,Price probability,580,274,579,1,0,1
+2025-08-07,2,long,Geometry probability,580,275,579,1,0,1
+2025-08-07,2,long,Direct Price,580,255,579,1,0,1
+2025-08-07,2,short,Hold,597,597,597,0,0,0
+2025-08-07,2,short,Liquidate,597,0,597,0,0,0
+2025-08-07,2,short,Price probability,597,299,597,0,0,0
+2025-08-07,2,short,Geometry probability,597,303,597,0,0,0
+2025-08-07,2,short,Direct Price,597,240,597,0,0,0
+2025-08-07,5,long,Hold,636,636,636,0,0,0
+2025-08-07,5,long,Liquidate,636,0,636,0,0,0
+2025-08-07,5,long,Price probability,636,303,636,0,0,0
+2025-08-07,5,long,Geometry probability,636,305,636,0,0,0
+2025-08-07,5,long,Direct Price,636,275,636,0,0,0
+2025-08-07,5,short,Hold,653,653,653,0,0,0
+2025-08-07,5,short,Liquidate,653,0,653,0,0,0
+2025-08-07,5,short,Price probability,653,326,653,0,0,0
+2025-08-07,5,short,Geometry probability,653,331,653,0,0,0
+2025-08-07,5,short,Direct Price,653,261,653,0,0,0
+2025-08-08,2,long,Hold,307,307,305,2,0,2
+2025-08-08,2,long,Liquidate,307,0,305,0,0,0
+2025-08-08,2,long,Price probability,307,136,305,1,0,1
+2025-08-08,2,long,Geometry probability,307,150,305,1,0,1
+2025-08-08,2,long,Direct Price,307,132,305,2,0,2
+2025-08-08,2,short,Hold,309,309,307,2,0,2
+2025-08-08,2,short,Liquidate,309,0,307,0,0,0
+2025-08-08,2,short,Price probability,309,120,307,0,0,0
+2025-08-08,2,short,Geometry probability,309,118,307,0,0,0
+2025-08-08,2,short,Direct Price,309,155,307,1,0,1
+2025-08-08,5,long,Hold,630,630,630,0,0,0
+2025-08-08,5,long,Liquidate,630,0,630,0,0,0
+2025-08-08,5,long,Price probability,630,248,630,0,0,0
+2025-08-08,5,long,Geometry probability,630,277,630,0,0,0
+2025-08-08,5,long,Direct Price,630,322,630,0,0,0
+2025-08-08,5,short,Hold,626,626,626,0,0,0
+2025-08-08,5,short,Liquidate,626,0,626,0,0,0
+2025-08-08,5,short,Price probability,626,222,626,0,0,0
+2025-08-08,5,short,Geometry probability,626,228,626,0,0,0
+2025-08-08,5,short,Direct Price,626,432,626,0,0,0
+2025-08-11,2,long,Hold,255,255,246,9,0,9
+2025-08-11,2,long,Liquidate,255,0,246,0,0,0
+2025-08-11,2,long,Price probability,255,110,246,3,0,3
+2025-08-11,2,long,Geometry probability,255,113,246,3,0,3
+2025-08-11,2,long,Direct Price,255,118,246,9,0,9
+2025-08-11,2,short,Hold,241,241,232,9,0,9
+2025-08-11,2,short,Liquidate,241,0,232,0,1,1
+2025-08-11,2,short,Price probability,241,99,232,2,1,3
+2025-08-11,2,short,Geometry probability,241,99,232,3,0,3
+2025-08-11,2,short,Direct Price,241,130,232,5,0,5
+2025-08-11,5,long,Hold,693,693,693,0,0,0
+2025-08-11,5,long,Liquidate,693,0,693,0,0,0
+2025-08-11,5,long,Price probability,693,259,693,0,0,0
+2025-08-11,5,long,Geometry probability,693,277,693,0,0,0
+2025-08-11,5,long,Direct Price,693,378,693,0,0,0
+2025-08-11,5,short,Hold,680,680,680,0,0,0
+2025-08-11,5,short,Liquidate,680,0,680,0,0,0
+2025-08-11,5,short,Price probability,680,265,680,0,0,0
+2025-08-11,5,short,Geometry probability,680,278,680,0,0,0
+2025-08-11,5,short,Direct Price,680,523,680,0,0,0
+2025-08-12,2,long,Hold,338,338,336,2,0,2
+2025-08-12,2,long,Liquidate,338,0,336,0,0,0
+2025-08-12,2,long,Price probability,338,174,336,1,0,1
+2025-08-12,2,long,Geometry probability,338,181,336,1,0,1
+2025-08-12,2,long,Direct Price,338,131,336,1,0,1
+2025-08-12,2,short,Hold,339,339,339,0,0,0
+2025-08-12,2,short,Liquidate,339,0,339,0,0,0
+2025-08-12,2,short,Price probability,339,165,339,0,0,0
+2025-08-12,2,short,Geometry probability,339,182,339,0,0,0
+2025-08-12,2,short,Direct Price,339,46,339,0,0,0
+2025-08-12,5,long,Hold,629,629,629,0,0,0
+2025-08-12,5,long,Liquidate,629,0,629,0,0,0
+2025-08-12,5,long,Price probability,629,244,629,0,0,0
+2025-08-12,5,long,Geometry probability,629,271,629,0,0,0
+2025-08-12,5,long,Direct Price,629,300,629,0,0,0
+2025-08-12,5,short,Hold,622,622,622,0,0,0
+2025-08-12,5,short,Liquidate,622,0,622,0,0,0
+2025-08-12,5,short,Price probability,622,255,622,0,0,0
+2025-08-12,5,short,Geometry probability,622,286,622,0,0,0
+2025-08-12,5,short,Direct Price,622,317,622,0,0,0
+2025-08-13,2,long,Hold,544,544,538,6,0,6
+2025-08-13,2,long,Liquidate,544,0,538,0,1,1
+2025-08-13,2,long,Price probability,544,225,538,1,1,2
+2025-08-13,2,long,Geometry probability,544,239,538,1,1,2
+2025-08-13,2,long,Direct Price,544,320,538,4,0,4
+2025-08-13,2,short,Hold,553,553,548,5,0,5
+2025-08-13,2,short,Liquidate,553,0,548,0,1,1
+2025-08-13,2,short,Price probability,553,267,548,3,1,4
+2025-08-13,2,short,Geometry probability,553,283,548,5,0,5
+2025-08-13,2,short,Direct Price,553,202,548,5,0,5
+2025-08-13,5,long,Hold,677,677,677,0,0,0
+2025-08-13,5,long,Liquidate,677,0,677,0,0,0
+2025-08-13,5,long,Price probability,677,277,677,0,0,0
+2025-08-13,5,long,Geometry probability,677,297,677,0,0,0
+2025-08-13,5,long,Direct Price,677,396,677,0,0,0
+2025-08-13,5,short,Hold,673,673,673,0,0,0
+2025-08-13,5,short,Liquidate,673,0,673,0,0,0
+2025-08-13,5,short,Price probability,673,318,673,0,0,0
+2025-08-13,5,short,Geometry probability,673,341,673,0,0,0
+2025-08-13,5,short,Direct Price,673,295,673,0,0,0
+2025-08-14,2,long,Hold,551,551,546,5,0,5
+2025-08-14,2,long,Liquidate,551,0,546,0,0,0
+2025-08-14,2,long,Price probability,551,263,546,2,0,2
+2025-08-14,2,long,Geometry probability,551,276,546,2,0,2
+2025-08-14,2,long,Direct Price,551,264,546,1,0,1
+2025-08-14,2,short,Hold,554,554,549,5,0,5
+2025-08-14,2,short,Liquidate,554,0,549,0,0,0
+2025-08-14,2,short,Price probability,554,272,549,2,0,2
+2025-08-14,2,short,Geometry probability,554,286,549,2,0,2
+2025-08-14,2,short,Direct Price,554,126,549,5,0,5
+2025-08-14,5,long,Hold,646,646,646,0,0,0
+2025-08-14,5,long,Liquidate,646,0,646,0,0,0
+2025-08-14,5,long,Price probability,646,299,646,0,0,0
+2025-08-14,5,long,Geometry probability,646,314,646,0,0,0
+2025-08-14,5,long,Direct Price,646,325,646,0,0,0
+2025-08-14,5,short,Hold,650,650,650,0,0,0
+2025-08-14,5,short,Liquidate,650,0,650,0,0,0
+2025-08-14,5,short,Price probability,650,307,650,0,0,0
+2025-08-14,5,short,Geometry probability,650,326,650,0,0,0
+2025-08-14,5,short,Direct Price,650,222,650,0,0,0
+2025-08-15,2,long,Hold,450,450,448,2,0,2
+2025-08-15,2,long,Liquidate,450,0,448,0,0,0
+2025-08-15,2,long,Price probability,450,225,448,1,0,1
+2025-08-15,2,long,Geometry probability,450,236,448,0,0,0
+2025-08-15,2,long,Direct Price,450,248,448,1,0,1
+2025-08-15,2,short,Hold,446,446,445,1,0,1
+2025-08-15,2,short,Liquidate,446,0,445,0,0,0
+2025-08-15,2,short,Price probability,446,227,445,0,0,0
+2025-08-15,2,short,Geometry probability,446,245,445,0,0,0
+2025-08-15,2,short,Direct Price,446,82,445,1,0,1
+2025-08-15,5,long,Hold,647,647,647,0,0,0
+2025-08-15,5,long,Liquidate,647,0,647,0,0,0
+2025-08-15,5,long,Price probability,647,297,647,0,0,0
+2025-08-15,5,long,Geometry probability,647,317,647,0,0,0
+2025-08-15,5,long,Direct Price,647,373,647,0,0,0
+2025-08-15,5,short,Hold,636,636,636,0,0,0
+2025-08-15,5,short,Liquidate,636,0,636,0,0,0
+2025-08-15,5,short,Price probability,636,305,636,0,0,0
+2025-08-15,5,short,Geometry probability,636,324,636,0,0,0
+2025-08-15,5,short,Direct Price,636,234,636,0,0,0
+2025-08-18,2,long,Hold,245,245,243,2,0,2
+2025-08-18,2,long,Liquidate,245,0,243,0,0,0
+2025-08-18,2,long,Price probability,245,121,243,0,0,0
+2025-08-18,2,long,Geometry probability,245,129,243,1,0,1
+2025-08-18,2,long,Direct Price,245,130,243,2,0,2
+2025-08-18,2,short,Hold,250,250,248,2,0,2
+2025-08-18,2,short,Liquidate,250,0,248,0,0,0
+2025-08-18,2,short,Price probability,250,127,248,1,0,1
+2025-08-18,2,short,Geometry probability,250,131,248,1,0,1
+2025-08-18,2,short,Direct Price,250,38,248,1,0,1
+2025-08-18,5,long,Hold,602,602,602,0,0,0
+2025-08-18,5,long,Liquidate,602,0,602,0,0,0
+2025-08-18,5,long,Price probability,602,232,602,0,0,0
+2025-08-18,5,long,Geometry probability,602,260,602,0,0,0
+2025-08-18,5,long,Direct Price,602,345,602,0,0,0
+2025-08-18,5,short,Hold,609,609,609,0,0,0
+2025-08-18,5,short,Liquidate,609,0,609,0,0,0
+2025-08-18,5,short,Price probability,609,261,609,0,0,0
+2025-08-18,5,short,Geometry probability,609,273,609,0,0,0
+2025-08-18,5,short,Direct Price,609,335,609,0,0,0
+2025-08-19,2,long,Hold,522,522,515,7,0,7
+2025-08-19,2,long,Liquidate,522,0,515,0,0,0
+2025-08-19,2,long,Price probability,522,257,515,2,0,2
+2025-08-19,2,long,Geometry probability,522,262,515,2,0,2
+2025-08-19,2,long,Direct Price,522,250,515,7,0,7
+2025-08-19,2,short,Hold,535,535,529,6,0,6
+2025-08-19,2,short,Liquidate,535,0,529,0,0,0
+2025-08-19,2,short,Price probability,535,276,529,5,0,5
+2025-08-19,2,short,Geometry probability,535,288,529,5,0,5
+2025-08-19,2,short,Direct Price,535,155,529,3,0,3
+2025-08-19,5,long,Hold,651,651,651,0,0,0
+2025-08-19,5,long,Liquidate,651,0,651,0,0,0
+2025-08-19,5,long,Price probability,651,317,651,0,0,0
+2025-08-19,5,long,Geometry probability,651,324,651,0,0,0
+2025-08-19,5,long,Direct Price,651,328,651,0,0,0
+2025-08-19,5,short,Hold,673,673,673,0,0,0
+2025-08-19,5,short,Liquidate,673,0,673,0,0,0
+2025-08-19,5,short,Price probability,673,346,673,0,0,0
+2025-08-19,5,short,Geometry probability,673,359,673,0,0,0
+2025-08-19,5,short,Direct Price,673,211,673,0,0,0
+2025-08-20,2,long,Hold,599,599,599,0,0,0
+2025-08-20,2,long,Liquidate,599,0,599,0,0,0
+2025-08-20,2,long,Price probability,599,287,599,0,0,0
+2025-08-20,2,long,Geometry probability,599,303,599,0,0,0
+2025-08-20,2,long,Direct Price,599,282,599,0,0,0
+2025-08-20,2,short,Hold,596,596,596,0,0,0
+2025-08-20,2,short,Liquidate,596,0,596,0,0,0
+2025-08-20,2,short,Price probability,596,332,596,0,0,0
+2025-08-20,2,short,Geometry probability,596,350,596,0,0,0
+2025-08-20,2,short,Direct Price,596,113,596,0,0,0
+2025-08-20,5,long,Hold,617,617,617,0,0,0
+2025-08-20,5,long,Liquidate,617,0,617,0,0,0
+2025-08-20,5,long,Price probability,617,297,617,0,0,0
+2025-08-20,5,long,Geometry probability,617,313,617,0,0,0
+2025-08-20,5,long,Direct Price,617,292,617,0,0,0
+2025-08-20,5,short,Hold,615,615,615,0,0,0
+2025-08-20,5,short,Liquidate,615,0,615,0,0,0
+2025-08-20,5,short,Price probability,615,346,615,0,0,0
+2025-08-20,5,short,Geometry probability,615,364,615,0,0,0
+2025-08-20,5,short,Direct Price,615,113,615,0,0,0
+2025-08-21,2,long,Hold,571,571,567,4,0,4
+2025-08-21,2,long,Liquidate,571,0,567,0,0,0
+2025-08-21,2,long,Price probability,571,290,567,4,0,4
+2025-08-21,2,long,Geometry probability,571,300,567,4,0,4
+2025-08-21,2,long,Direct Price,571,290,567,1,0,1
+2025-08-21,2,short,Hold,560,560,556,4,0,4
+2025-08-21,2,short,Liquidate,560,0,556,0,0,0
+2025-08-21,2,short,Price probability,560,292,556,1,0,1
+2025-08-21,2,short,Geometry probability,560,314,556,1,0,1
+2025-08-21,2,short,Direct Price,560,106,556,3,0,3
+2025-08-21,5,long,Hold,606,606,606,0,0,0
+2025-08-21,5,long,Liquidate,606,0,606,0,0,0
+2025-08-21,5,long,Price probability,606,308,606,0,0,0
+2025-08-21,5,long,Geometry probability,606,318,606,0,0,0
+2025-08-21,5,long,Direct Price,606,307,606,0,0,0
+2025-08-21,5,short,Hold,598,598,598,0,0,0
+2025-08-21,5,short,Liquidate,598,0,598,0,0,0
+2025-08-21,5,short,Price probability,598,312,598,0,0,0
+2025-08-21,5,short,Geometry probability,598,336,598,0,0,0
+2025-08-21,5,short,Direct Price,598,121,598,0,0,0
+2025-08-22,2,long,Hold,461,461,459,2,0,2
+2025-08-22,2,long,Liquidate,461,0,459,0,0,0
+2025-08-22,2,long,Price probability,461,260,459,1,0,1
+2025-08-22,2,long,Geometry probability,461,266,459,1,0,1
+2025-08-22,2,long,Direct Price,461,228,459,1,0,1
+2025-08-22,2,short,Hold,470,470,467,3,0,3
+2025-08-22,2,short,Liquidate,470,0,467,0,0,0
+2025-08-22,2,short,Price probability,470,220,467,2,0,2
+2025-08-22,2,short,Geometry probability,470,231,467,2,0,2
+2025-08-22,2,short,Direct Price,470,68,467,1,0,1
+2025-08-22,5,long,Hold,600,600,599,1,0,1
+2025-08-22,5,long,Liquidate,600,0,599,0,0,0
+2025-08-22,5,long,Price probability,600,318,599,1,0,1
+2025-08-22,5,long,Geometry probability,600,332,599,1,0,1
+2025-08-22,5,long,Direct Price,600,300,599,0,0,0
+2025-08-22,5,short,Hold,612,612,611,1,0,1
+2025-08-22,5,short,Liquidate,612,0,611,0,0,0
+2025-08-22,5,short,Price probability,612,272,611,0,0,0
+2025-08-22,5,short,Geometry probability,612,290,611,0,0,0
+2025-08-22,5,short,Direct Price,612,172,611,0,0,0
+2025-08-25,2,long,Hold,400,400,395,5,0,5
+2025-08-25,2,long,Liquidate,400,0,395,0,1,1
+2025-08-25,2,long,Price probability,400,189,395,4,0,4
+2025-08-25,2,long,Geometry probability,400,202,395,5,0,5
+2025-08-25,2,long,Direct Price,400,166,395,2,1,3
+2025-08-25,2,short,Hold,402,402,400,2,0,2
+2025-08-25,2,short,Liquidate,402,0,400,0,1,1
+2025-08-25,2,short,Price probability,402,174,400,0,1,1
+2025-08-25,2,short,Geometry probability,402,185,400,0,1,1
+2025-08-25,2,short,Direct Price,402,119,400,2,0,2
+2025-08-25,5,long,Hold,680,680,680,0,0,0
+2025-08-25,5,long,Liquidate,680,0,680,0,0,0
+2025-08-25,5,long,Price probability,680,266,680,0,0,0
+2025-08-25,5,long,Geometry probability,680,307,680,0,0,0
+2025-08-25,5,long,Direct Price,680,342,680,0,0,0
+2025-08-25,5,short,Hold,693,693,693,0,0,0
+2025-08-25,5,short,Liquidate,693,0,693,0,0,0
+2025-08-25,5,short,Price probability,693,263,693,0,0,0
+2025-08-25,5,short,Geometry probability,693,291,693,0,0,0
+2025-08-25,5,short,Direct Price,693,394,693,0,0,0
+2025-08-26,2,long,Hold,270,270,265,5,0,5
+2025-08-26,2,long,Liquidate,270,0,265,0,1,1
+2025-08-26,2,long,Price probability,270,117,265,1,1,2
+2025-08-26,2,long,Geometry probability,270,125,265,3,1,4
+2025-08-26,2,long,Direct Price,270,115,265,4,0,4
+2025-08-26,2,short,Hold,264,264,258,6,0,6
+2025-08-26,2,short,Liquidate,264,0,258,0,1,1
+2025-08-26,2,short,Price probability,264,143,258,4,0,4
+2025-08-26,2,short,Geometry probability,264,146,258,3,0,3
+2025-08-26,2,short,Direct Price,264,56,258,0,1,1
+2025-08-26,5,long,Hold,662,662,662,0,0,0
+2025-08-26,5,long,Liquidate,662,0,662,0,0,0
+2025-08-26,5,long,Price probability,662,242,662,0,0,0
+2025-08-26,5,long,Geometry probability,662,273,662,0,0,0
+2025-08-26,5,long,Direct Price,662,335,662,0,0,0
+2025-08-26,5,short,Hold,675,675,675,0,0,0
+2025-08-26,5,short,Liquidate,675,0,675,0,0,0
+2025-08-26,5,short,Price probability,675,295,675,0,0,0
+2025-08-26,5,short,Geometry probability,675,318,675,0,0,0
+2025-08-26,5,short,Direct Price,675,393,675,0,0,0
+2025-08-27,2,long,Hold,250,250,245,5,0,5
+2025-08-27,2,long,Liquidate,250,0,245,0,0,0
+2025-08-27,2,long,Price probability,250,116,245,4,0,4
+2025-08-27,2,long,Geometry probability,250,123,245,4,0,4
+2025-08-27,2,long,Direct Price,250,118,245,1,0,1
+2025-08-27,2,short,Hold,242,242,238,4,0,4
+2025-08-27,2,short,Liquidate,242,0,238,0,0,0
+2025-08-27,2,short,Price probability,242,110,238,2,0,2
+2025-08-27,2,short,Geometry probability,242,111,238,2,0,2
+2025-08-27,2,short,Direct Price,242,51,238,3,0,3
+2025-08-27,5,long,Hold,630,630,630,0,0,0
+2025-08-27,5,long,Liquidate,630,0,630,0,0,0
+2025-08-27,5,long,Price probability,630,237,630,0,0,0
+2025-08-27,5,long,Geometry probability,630,271,630,0,0,0
+2025-08-27,5,long,Direct Price,630,330,630,0,0,0
+2025-08-27,5,short,Hold,613,613,613,0,0,0
+2025-08-27,5,short,Liquidate,613,0,613,0,0,0
+2025-08-27,5,short,Price probability,613,218,613,0,0,0
+2025-08-27,5,short,Geometry probability,613,245,613,0,0,0
+2025-08-27,5,short,Direct Price,613,361,613,0,0,0
+2025-08-28,2,long,Hold,385,385,382,3,0,3
+2025-08-28,2,long,Liquidate,385,0,382,0,0,0
+2025-08-28,2,long,Price probability,385,199,382,1,0,1
+2025-08-28,2,long,Geometry probability,385,208,382,1,0,1
+2025-08-28,2,long,Direct Price,385,195,382,0,0,0
+2025-08-28,2,short,Hold,386,386,383,3,0,3
+2025-08-28,2,short,Liquidate,386,0,383,0,0,0
+2025-08-28,2,short,Price probability,386,182,383,2,0,2
+2025-08-28,2,short,Geometry probability,386,189,383,2,0,2
+2025-08-28,2,short,Direct Price,386,60,383,3,0,3
+2025-08-28,5,long,Hold,633,633,630,3,0,3
+2025-08-28,5,long,Liquidate,633,0,630,0,0,0
+2025-08-28,5,long,Price probability,633,291,630,0,0,0
+2025-08-28,5,long,Geometry probability,633,319,630,0,0,0
+2025-08-28,5,long,Direct Price,633,325,630,1,0,1
+2025-08-28,5,short,Hold,619,619,616,3,0,3
+2025-08-28,5,short,Liquidate,619,0,616,0,0,0
+2025-08-28,5,short,Price probability,619,260,616,2,0,2
+2025-08-28,5,short,Geometry probability,619,275,616,1,0,1
+2025-08-28,5,short,Direct Price,619,266,616,3,0,3
+2025-08-29,2,long,Hold,423,423,416,7,0,7
+2025-08-29,2,long,Liquidate,423,0,416,0,1,1
+2025-08-29,2,long,Price probability,423,209,416,4,0,4
+2025-08-29,2,long,Geometry probability,423,220,416,2,1,3
+2025-08-29,2,long,Direct Price,423,224,416,6,0,6
+2025-08-29,2,short,Hold,426,426,420,6,0,6
+2025-08-29,2,short,Liquidate,426,0,420,0,1,1
+2025-08-29,2,short,Price probability,426,230,420,1,1,2
+2025-08-29,2,short,Geometry probability,426,237,420,2,1,3
+2025-08-29,2,short,Direct Price,426,46,420,4,1,5
+2025-08-29,5,long,Hold,652,652,652,0,0,0
+2025-08-29,5,long,Liquidate,652,0,652,0,0,0
+2025-08-29,5,long,Price probability,652,298,652,0,0,0
+2025-08-29,5,long,Geometry probability,652,316,652,0,0,0
+2025-08-29,5,long,Direct Price,652,360,652,0,0,0
+2025-08-29,5,short,Hold,656,656,656,0,0,0
+2025-08-29,5,short,Liquidate,656,0,656,0,0,0
+2025-08-29,5,short,Price probability,656,333,656,0,0,0
+2025-08-29,5,short,Geometry probability,656,341,656,0,0,0
+2025-08-29,5,short,Direct Price,656,209,656,0,0,0
+2025-09-02,2,long,Hold,506,506,503,3,0,3
+2025-09-02,2,long,Liquidate,506,0,503,0,1,1
+2025-09-02,2,long,Price probability,506,220,503,2,0,2
+2025-09-02,2,long,Geometry probability,506,220,503,2,0,2
+2025-09-02,2,long,Direct Price,506,239,503,3,0,3
+2025-09-02,2,short,Hold,521,521,517,4,0,4
+2025-09-02,2,short,Liquidate,521,0,517,0,1,1
+2025-09-02,2,short,Price probability,521,264,517,1,1,2
+2025-09-02,2,short,Geometry probability,521,276,517,1,1,2
+2025-09-02,2,short,Direct Price,521,226,517,3,0,3
+2025-09-02,5,long,Hold,629,629,629,0,0,0
+2025-09-02,5,long,Liquidate,629,0,629,0,0,0
+2025-09-02,5,long,Price probability,629,278,629,0,0,0
+2025-09-02,5,long,Geometry probability,629,275,629,0,0,0
+2025-09-02,5,long,Direct Price,629,287,629,0,0,0
+2025-09-02,5,short,Hold,635,635,635,0,0,0
+2025-09-02,5,short,Liquidate,635,0,635,0,0,0
+2025-09-02,5,short,Price probability,635,314,635,0,0,0
+2025-09-02,5,short,Geometry probability,635,327,635,0,0,0
+2025-09-02,5,short,Direct Price,635,306,635,0,0,0
+2025-09-03,2,long,Hold,499,499,496,3,0,3
+2025-09-03,2,long,Liquidate,499,0,496,0,0,0
+2025-09-03,2,long,Price probability,499,229,496,1,0,1
+2025-09-03,2,long,Geometry probability,499,241,496,1,0,1
+2025-09-03,2,long,Direct Price,499,247,496,2,0,2
+2025-09-03,2,short,Hold,528,528,524,4,0,4
+2025-09-03,2,short,Liquidate,528,0,524,0,0,0
+2025-09-03,2,short,Price probability,528,245,524,1,0,1
+2025-09-03,2,short,Geometry probability,528,246,524,1,0,1
+2025-09-03,2,short,Direct Price,528,239,524,3,0,3
+2025-09-03,5,long,Hold,593,593,593,0,0,0
+2025-09-03,5,long,Liquidate,593,0,593,0,0,0
+2025-09-03,5,long,Price probability,593,268,593,0,0,0
+2025-09-03,5,long,Geometry probability,593,282,593,0,0,0
+2025-09-03,5,long,Direct Price,593,293,593,0,0,0
+2025-09-03,5,short,Hold,615,615,615,0,0,0
+2025-09-03,5,short,Liquidate,615,0,615,0,0,0
+2025-09-03,5,short,Price probability,615,289,615,0,0,0
+2025-09-03,5,short,Geometry probability,615,294,615,0,0,0
+2025-09-03,5,short,Direct Price,615,298,615,0,0,0
+2025-09-04,2,long,Hold,311,311,303,8,0,8
+2025-09-04,2,long,Liquidate,311,0,303,0,1,1
+2025-09-04,2,long,Price probability,311,134,303,1,1,2
+2025-09-04,2,long,Geometry probability,311,140,303,2,1,3
+2025-09-04,2,long,Direct Price,311,136,303,4,0,4
+2025-09-04,2,short,Hold,313,313,305,8,0,8
+2025-09-04,2,short,Liquidate,313,0,305,0,1,1
+2025-09-04,2,short,Price probability,313,135,305,4,1,5
+2025-09-04,2,short,Geometry probability,313,133,305,4,1,5
+2025-09-04,2,short,Direct Price,313,131,305,8,0,8
+2025-09-04,5,long,Hold,575,575,574,1,0,1
+2025-09-04,5,long,Liquidate,575,0,574,0,0,0
+2025-09-04,5,long,Price probability,575,241,574,1,0,1
+2025-09-04,5,long,Geometry probability,575,253,574,1,0,1
+2025-09-04,5,long,Direct Price,575,249,574,1,0,1
+2025-09-04,5,short,Hold,579,579,579,0,0,0
+2025-09-04,5,short,Liquidate,579,0,579,0,0,0
+2025-09-04,5,short,Price probability,579,239,579,0,0,0
+2025-09-04,5,short,Geometry probability,579,235,579,0,0,0
+2025-09-04,5,short,Direct Price,579,345,579,0,0,0
+2025-09-05,2,long,Hold,678,678,678,0,0,0
+2025-09-05,2,long,Liquidate,678,0,678,0,0,0
+2025-09-05,2,long,Price probability,678,332,678,0,0,0
+2025-09-05,2,long,Geometry probability,678,335,678,0,0,0
+2025-09-05,2,long,Direct Price,678,327,678,0,0,0
+2025-09-05,2,short,Hold,688,688,688,0,0,0
+2025-09-05,2,short,Liquidate,688,0,688,0,0,0
+2025-09-05,2,short,Price probability,688,367,688,0,0,0
+2025-09-05,2,short,Geometry probability,688,377,688,0,0,0
+2025-09-05,2,short,Direct Price,688,178,688,0,0,0
+2025-09-05,5,long,Hold,678,678,678,0,0,0
+2025-09-05,5,long,Liquidate,678,0,678,0,0,0
+2025-09-05,5,long,Price probability,678,332,678,0,0,0
+2025-09-05,5,long,Geometry probability,678,335,678,0,0,0
+2025-09-05,5,long,Direct Price,678,327,678,0,0,0
+2025-09-05,5,short,Hold,688,688,688,0,0,0
+2025-09-05,5,short,Liquidate,688,0,688,0,0,0
+2025-09-05,5,short,Price probability,688,367,688,0,0,0
+2025-09-05,5,short,Geometry probability,688,377,688,0,0,0
+2025-09-05,5,short,Direct Price,688,178,688,0,0,0
+2025-09-08,2,long,Hold,283,283,278,5,0,5
+2025-09-08,2,long,Liquidate,283,0,278,0,1,1
+2025-09-08,2,long,Price probability,283,137,278,2,1,3
+2025-09-08,2,long,Geometry probability,283,137,278,1,1,2
+2025-09-08,2,long,Direct Price,283,122,278,5,0,5
+2025-09-08,2,short,Hold,275,275,271,4,0,4
+2025-09-08,2,short,Liquidate,275,0,271,0,1,1
+2025-09-08,2,short,Price probability,275,113,271,2,0,2
+2025-09-08,2,short,Geometry probability,275,117,271,2,0,2
+2025-09-08,2,short,Direct Price,275,141,271,4,0,4
+2025-09-08,5,long,Hold,648,648,648,0,0,0
+2025-09-08,5,long,Liquidate,648,0,648,0,0,0
+2025-09-08,5,long,Price probability,648,276,648,0,0,0
+2025-09-08,5,long,Geometry probability,648,280,648,0,0,0
+2025-09-08,5,long,Direct Price,648,336,648,0,0,0
+2025-09-08,5,short,Hold,643,643,643,0,0,0
+2025-09-08,5,short,Liquidate,643,0,643,0,0,0
+2025-09-08,5,short,Price probability,643,282,643,0,0,0
+2025-09-08,5,short,Geometry probability,643,286,643,0,0,0
+2025-09-08,5,short,Direct Price,643,456,643,0,0,0
+2025-09-09,2,long,Hold,398,398,396,2,0,2
+2025-09-09,2,long,Liquidate,398,0,396,0,0,0
+2025-09-09,2,long,Price probability,398,184,396,1,0,1
+2025-09-09,2,long,Geometry probability,398,187,396,1,0,1
+2025-09-09,2,long,Direct Price,398,187,396,2,0,2
+2025-09-09,2,short,Hold,383,383,379,4,0,4
+2025-09-09,2,short,Liquidate,383,0,379,0,0,0
+2025-09-09,2,short,Price probability,383,168,379,1,0,1
+2025-09-09,2,short,Geometry probability,383,175,379,1,0,1
+2025-09-09,2,short,Direct Price,383,176,379,2,0,2
+2025-09-09,5,long,Hold,689,689,689,0,0,0
+2025-09-09,5,long,Liquidate,689,0,689,0,0,0
+2025-09-09,5,long,Price probability,689,290,689,0,0,0
+2025-09-09,5,long,Geometry probability,689,308,689,0,0,0
+2025-09-09,5,long,Direct Price,689,332,689,0,0,0
+2025-09-09,5,short,Hold,676,676,676,0,0,0
+2025-09-09,5,short,Liquidate,676,0,676,0,0,0
+2025-09-09,5,short,Price probability,676,275,676,0,0,0
+2025-09-09,5,short,Geometry probability,676,299,676,0,0,0
+2025-09-09,5,short,Direct Price,676,439,676,0,0,0
+2025-09-10,2,long,Hold,391,391,383,8,0,8
+2025-09-10,2,long,Liquidate,391,0,383,0,0,0
+2025-09-10,2,long,Price probability,391,163,383,1,0,1
+2025-09-10,2,long,Geometry probability,391,173,383,2,0,2
+2025-09-10,2,long,Direct Price,391,157,383,0,0,0
+2025-09-10,2,short,Hold,395,395,387,8,0,8
+2025-09-10,2,short,Liquidate,395,0,387,0,0,0
+2025-09-10,2,short,Price probability,395,172,387,2,0,2
+2025-09-10,2,short,Geometry probability,395,177,387,3,0,3
+2025-09-10,2,short,Direct Price,395,218,387,8,0,8
+2025-09-10,5,long,Hold,652,652,652,0,0,0
+2025-09-10,5,long,Liquidate,652,0,652,0,0,0
+2025-09-10,5,long,Price probability,652,252,652,0,0,0
+2025-09-10,5,long,Geometry probability,652,269,652,0,0,0
+2025-09-10,5,long,Direct Price,652,324,652,0,0,0
+2025-09-10,5,short,Hold,677,677,677,0,0,0
+2025-09-10,5,short,Liquidate,677,0,677,0,0,0
+2025-09-10,5,short,Price probability,677,312,677,0,0,0
+2025-09-10,5,short,Geometry probability,677,315,677,0,0,0
+2025-09-10,5,short,Direct Price,677,461,677,0,0,0
+2025-09-11,2,long,Hold,343,343,340,3,0,3
+2025-09-11,2,long,Liquidate,343,0,340,0,0,0
+2025-09-11,2,long,Price probability,343,142,340,1,0,1
+2025-09-11,2,long,Geometry probability,343,147,340,2,0,2
+2025-09-11,2,long,Direct Price,343,140,340,1,0,1
+2025-09-11,2,short,Hold,338,338,333,5,0,5
+2025-09-11,2,short,Liquidate,338,0,333,0,0,0
+2025-09-11,2,short,Price probability,338,158,333,2,0,2
+2025-09-11,2,short,Geometry probability,338,157,333,2,0,2
+2025-09-11,2,short,Direct Price,338,176,333,5,0,5
+2025-09-11,5,long,Hold,649,649,649,0,0,0
+2025-09-11,5,long,Liquidate,649,0,649,0,0,0
+2025-09-11,5,long,Price probability,649,235,649,0,0,0
+2025-09-11,5,long,Geometry probability,649,253,649,0,0,0
+2025-09-11,5,long,Direct Price,649,294,649,0,0,0
+2025-09-11,5,short,Hold,654,654,654,0,0,0
+2025-09-11,5,short,Liquidate,654,0,654,0,0,0
+2025-09-11,5,short,Price probability,654,276,654,0,0,0
+2025-09-11,5,short,Geometry probability,654,288,654,0,0,0
+2025-09-11,5,short,Direct Price,654,470,654,0,0,0
+2025-09-12,2,long,Hold,280,280,278,2,0,2
+2025-09-12,2,long,Liquidate,280,0,278,0,0,0
+2025-09-12,2,long,Price probability,280,108,278,1,0,1
+2025-09-12,2,long,Geometry probability,280,117,278,1,0,1
+2025-09-12,2,long,Direct Price,280,113,278,2,0,2
+2025-09-12,2,short,Hold,269,269,267,2,0,2
+2025-09-12,2,short,Liquidate,269,0,267,0,0,0
+2025-09-12,2,short,Price probability,269,113,267,1,0,1
+2025-09-12,2,short,Geometry probability,269,125,267,1,0,1
+2025-09-12,2,short,Direct Price,269,167,267,1,0,1
+2025-09-12,5,long,Hold,646,646,646,0,0,0
+2025-09-12,5,long,Liquidate,646,0,646,0,0,0
+2025-09-12,5,long,Price probability,646,210,646,0,0,0
+2025-09-12,5,long,Geometry probability,646,252,646,0,0,0
+2025-09-12,5,long,Direct Price,646,309,646,0,0,0
+2025-09-12,5,short,Hold,616,616,616,0,0,0
+2025-09-12,5,short,Liquidate,616,0,616,0,0,0
+2025-09-12,5,short,Price probability,616,211,616,0,0,0
+2025-09-12,5,short,Geometry probability,616,248,616,0,0,0
+2025-09-12,5,short,Direct Price,616,490,616,0,0,0
+2025-09-15,2,long,Hold,202,202,200,2,0,2
+2025-09-15,2,long,Liquidate,202,0,200,0,0,0
+2025-09-15,2,long,Price probability,202,80,200,0,0,0
+2025-09-15,2,long,Geometry probability,202,88,200,0,0,0
+2025-09-15,2,long,Direct Price,202,99,200,2,0,2
+2025-09-15,2,short,Hold,199,199,194,5,0,5
+2025-09-15,2,short,Liquidate,199,0,194,0,0,0
+2025-09-15,2,short,Price probability,199,80,194,3,0,3
+2025-09-15,2,short,Geometry probability,199,85,194,3,0,3
+2025-09-15,2,short,Direct Price,199,110,194,4,0,4
+2025-09-15,5,long,Hold,654,654,654,0,0,0
+2025-09-15,5,long,Liquidate,654,0,654,0,0,0
+2025-09-15,5,long,Price probability,654,240,654,0,0,0
+2025-09-15,5,long,Geometry probability,654,275,654,0,0,0
+2025-09-15,5,long,Direct Price,654,332,654,0,0,0
+2025-09-15,5,short,Hold,639,639,639,0,0,0
+2025-09-15,5,short,Liquidate,639,0,639,0,0,0
+2025-09-15,5,short,Price probability,639,215,639,0,0,0
+2025-09-15,5,short,Geometry probability,639,247,639,0,0,0
+2025-09-15,5,short,Direct Price,639,519,639,0,0,0
+2025-09-16,2,long,Hold,286,286,279,7,0,7
+2025-09-16,2,long,Liquidate,286,0,279,0,1,1
+2025-09-16,2,long,Price probability,286,110,279,2,1,3
+2025-09-16,2,long,Geometry probability,286,120,279,1,1,2
+2025-09-16,2,long,Direct Price,286,132,279,3,1,4
+2025-09-16,2,short,Hold,290,290,284,6,0,6
+2025-09-16,2,short,Liquidate,290,0,284,0,1,1
+2025-09-16,2,short,Price probability,290,124,284,2,0,2
+2025-09-16,2,short,Geometry probability,290,126,284,2,1,3
+2025-09-16,2,short,Direct Price,290,148,284,6,0,6
+2025-09-16,5,long,Hold,642,642,642,0,0,0
+2025-09-16,5,long,Liquidate,642,0,642,0,0,0
+2025-09-16,5,long,Price probability,642,210,642,0,0,0
+2025-09-16,5,long,Geometry probability,642,260,642,0,0,0
+2025-09-16,5,long,Direct Price,642,330,642,0,0,0
+2025-09-16,5,short,Hold,647,647,647,0,0,0
+2025-09-16,5,short,Liquidate,647,0,647,0,0,0
+2025-09-16,5,short,Price probability,647,238,647,0,0,0
+2025-09-16,5,short,Geometry probability,647,274,647,0,0,0
+2025-09-16,5,short,Direct Price,647,466,647,0,0,0
+2025-09-17,2,long,Hold,180,180,176,4,0,4
+2025-09-17,2,long,Liquidate,180,0,176,0,0,0
+2025-09-17,2,long,Price probability,180,72,176,2,0,2
+2025-09-17,2,long,Geometry probability,180,77,176,2,0,2
+2025-09-17,2,long,Direct Price,180,90,176,1,0,1
+2025-09-17,2,short,Hold,188,188,181,7,0,7
+2025-09-17,2,short,Liquidate,188,0,181,0,0,0
+2025-09-17,2,short,Price probability,188,83,181,1,0,1
+2025-09-17,2,short,Geometry probability,188,84,181,1,0,1
+2025-09-17,2,short,Direct Price,188,100,181,7,0,7
+2025-09-17,5,long,Hold,611,611,610,1,0,1
+2025-09-17,5,long,Liquidate,611,0,610,0,1,1
+2025-09-17,5,long,Price probability,611,211,610,1,0,1
+2025-09-17,5,long,Geometry probability,611,232,610,1,0,1
+2025-09-17,5,long,Direct Price,611,316,610,1,0,1
+2025-09-17,5,short,Hold,618,618,618,0,0,0
+2025-09-17,5,short,Liquidate,618,0,618,0,0,0
+2025-09-17,5,short,Price probability,618,235,618,0,0,0
+2025-09-17,5,short,Geometry probability,618,243,618,0,0,0
+2025-09-17,5,short,Direct Price,618,474,618,0,0,0
+2025-09-18,2,long,Hold,332,332,329,3,0,3
+2025-09-18,2,long,Liquidate,332,0,329,0,0,0
+2025-09-18,2,long,Price probability,332,141,329,1,0,1
+2025-09-18,2,long,Geometry probability,332,145,329,1,0,1
+2025-09-18,2,long,Direct Price,332,162,329,2,0,2
+2025-09-18,2,short,Hold,336,336,334,2,0,2
+2025-09-18,2,short,Liquidate,336,0,334,0,0,0
+2025-09-18,2,short,Price probability,336,165,334,0,0,0
+2025-09-18,2,short,Geometry probability,336,161,334,0,0,0
+2025-09-18,2,short,Direct Price,336,173,334,2,0,2
+2025-09-18,5,long,Hold,590,590,590,0,0,0
+2025-09-18,5,long,Liquidate,590,0,590,0,0,0
+2025-09-18,5,long,Price probability,590,229,590,0,0,0
+2025-09-18,5,long,Geometry probability,590,245,590,0,0,0
+2025-09-18,5,long,Direct Price,590,309,590,0,0,0
+2025-09-18,5,short,Hold,595,595,595,0,0,0
+2025-09-18,5,short,Liquidate,595,0,595,0,0,0
+2025-09-18,5,short,Price probability,595,263,595,0,0,0
+2025-09-18,5,short,Geometry probability,595,274,595,0,0,0
+2025-09-18,5,short,Direct Price,595,398,595,0,0,0
+2025-09-19,2,long,Hold,385,385,380,5,0,5
+2025-09-19,2,long,Liquidate,385,0,380,0,1,1
+2025-09-19,2,long,Price probability,385,154,380,1,1,2
+2025-09-19,2,long,Geometry probability,385,164,380,1,1,2
+2025-09-19,2,long,Direct Price,385,178,380,2,1,3
+2025-09-19,2,short,Hold,371,371,367,4,0,4
+2025-09-19,2,short,Liquidate,371,0,367,0,1,1
+2025-09-19,2,short,Price probability,371,166,367,1,1,2
+2025-09-19,2,short,Geometry probability,371,168,367,1,1,2
+2025-09-19,2,short,Direct Price,371,210,367,4,0,4
+2025-09-19,5,long,Hold,590,590,587,3,0,3
+2025-09-19,5,long,Liquidate,590,0,587,0,0,0
+2025-09-19,5,long,Price probability,590,217,587,1,0,1
+2025-09-19,5,long,Geometry probability,590,242,587,2,0,2
+2025-09-19,5,long,Direct Price,590,296,587,0,0,0
+2025-09-19,5,short,Hold,565,565,563,2,0,2
+2025-09-19,5,short,Liquidate,565,0,563,0,0,0
+2025-09-19,5,short,Price probability,565,238,563,0,0,0
+2025-09-19,5,short,Geometry probability,565,247,563,1,0,1
+2025-09-19,5,short,Direct Price,565,383,563,2,0,2
+2025-09-22,2,long,Hold,345,345,331,14,0,14
+2025-09-22,2,long,Liquidate,345,0,331,0,2,2
+2025-09-22,2,long,Price probability,345,120,331,4,1,5
+2025-09-22,2,long,Geometry probability,345,138,331,6,1,7
+2025-09-22,2,long,Direct Price,345,145,331,8,0,8
+2025-09-22,2,short,Hold,336,336,315,21,0,21
+2025-09-22,2,short,Liquidate,336,0,315,0,3,3
+2025-09-22,2,short,Price probability,336,131,315,6,2,8
+2025-09-22,2,short,Geometry probability,336,134,315,8,2,10
+2025-09-22,2,short,Direct Price,336,271,315,18,0,18
+2025-09-22,5,long,Hold,614,614,614,0,0,0
+2025-09-22,5,long,Liquidate,614,0,614,0,0,0
+2025-09-22,5,long,Price probability,614,209,614,0,0,0
+2025-09-22,5,long,Geometry probability,614,243,614,0,0,0
+2025-09-22,5,long,Direct Price,614,271,614,0,0,0
+2025-09-22,5,short,Hold,590,590,590,0,0,0
+2025-09-22,5,short,Liquidate,590,0,590,0,0,0
+2025-09-22,5,short,Price probability,590,216,590,0,0,0
+2025-09-22,5,short,Geometry probability,590,224,590,0,0,0
+2025-09-22,5,short,Direct Price,590,491,590,0,0,0
+2025-09-23,2,long,Hold,409,409,402,7,0,7
+2025-09-23,2,long,Liquidate,409,0,402,0,0,0
+2025-09-23,2,long,Price probability,409,175,402,3,0,3
+2025-09-23,2,long,Geometry probability,409,188,402,5,0,5
+2025-09-23,2,long,Direct Price,409,199,402,1,0,1
+2025-09-23,2,short,Hold,418,418,410,8,0,8
+2025-09-23,2,short,Liquidate,418,0,410,0,0,0
+2025-09-23,2,short,Price probability,418,182,410,2,0,2
+2025-09-23,2,short,Geometry probability,418,180,410,2,0,2
+2025-09-23,2,short,Direct Price,418,269,410,7,0,7
+2025-09-23,5,long,Hold,587,587,587,0,0,0
+2025-09-23,5,long,Liquidate,587,0,587,0,0,0
+2025-09-23,5,long,Price probability,587,230,587,0,0,0
+2025-09-23,5,long,Geometry probability,587,249,587,0,0,0
+2025-09-23,5,long,Direct Price,587,305,587,0,0,0
+2025-09-23,5,short,Hold,606,606,606,0,0,0
+2025-09-23,5,short,Liquidate,606,0,606,0,0,0
+2025-09-23,5,short,Price probability,606,262,606,0,0,0
+2025-09-23,5,short,Geometry probability,606,257,606,0,0,0
+2025-09-23,5,short,Direct Price,606,437,606,0,0,0
+2025-09-24,2,long,Hold,398,398,397,1,0,1
+2025-09-24,2,long,Liquidate,398,0,397,0,1,1
+2025-09-24,2,long,Price probability,398,158,397,1,0,1
+2025-09-24,2,long,Geometry probability,398,163,397,1,0,1
+2025-09-24,2,long,Direct Price,398,181,397,0,1,1
+2025-09-24,2,short,Hold,402,402,400,2,0,2
+2025-09-24,2,short,Liquidate,402,0,400,0,1,1
+2025-09-24,2,short,Price probability,402,190,400,0,1,1
+2025-09-24,2,short,Geometry probability,402,201,400,1,1,2
+2025-09-24,2,short,Direct Price,402,229,400,2,0,2
+2025-09-24,5,long,Hold,613,613,613,0,0,0
+2025-09-24,5,long,Liquidate,613,0,613,0,0,0
+2025-09-24,5,long,Price probability,613,249,613,0,0,0
+2025-09-24,5,long,Geometry probability,613,257,613,0,0,0
+2025-09-24,5,long,Direct Price,613,299,613,0,0,0
+2025-09-24,5,short,Hold,617,617,617,0,0,0
+2025-09-24,5,short,Liquidate,617,0,617,0,0,0
+2025-09-24,5,short,Price probability,617,279,617,0,0,0
+2025-09-24,5,short,Geometry probability,617,293,617,0,0,0
+2025-09-24,5,short,Direct Price,617,406,617,0,0,0
+2025-09-25,2,long,Hold,531,531,528,3,0,3
+2025-09-25,2,long,Liquidate,531,0,528,0,0,0
+2025-09-25,2,long,Price probability,531,237,528,0,0,0
+2025-09-25,2,long,Geometry probability,531,234,528,0,0,0
+2025-09-25,2,long,Direct Price,531,252,528,3,0,3
+2025-09-25,2,short,Hold,527,527,523,4,0,4
+2025-09-25,2,short,Liquidate,527,0,523,0,0,0
+2025-09-25,2,short,Price probability,527,258,523,2,0,2
+2025-09-25,2,short,Geometry probability,527,264,523,2,0,2
+2025-09-25,2,short,Direct Price,527,292,523,2,0,2
+2025-09-25,5,long,Hold,588,588,588,0,0,0
+2025-09-25,5,long,Liquidate,588,0,588,0,0,0
+2025-09-25,5,long,Price probability,588,257,588,0,0,0
+2025-09-25,5,long,Geometry probability,588,254,588,0,0,0
+2025-09-25,5,long,Direct Price,588,286,588,0,0,0
+2025-09-25,5,short,Hold,586,586,586,0,0,0
+2025-09-25,5,short,Liquidate,586,0,586,0,0,0
+2025-09-25,5,short,Price probability,586,295,586,0,0,0
+2025-09-25,5,short,Geometry probability,586,303,586,0,0,0
+2025-09-25,5,short,Direct Price,586,326,586,0,0,0
+2025-09-26,2,long,Hold,498,498,494,4,0,4
+2025-09-26,2,long,Liquidate,498,0,494,0,0,0
+2025-09-26,2,long,Price probability,498,252,494,2,0,2
+2025-09-26,2,long,Geometry probability,498,266,494,2,0,2
+2025-09-26,2,long,Direct Price,498,203,494,0,0,0
+2025-09-26,2,short,Hold,507,507,503,4,0,4
+2025-09-26,2,short,Liquidate,507,0,503,0,0,0
+2025-09-26,2,short,Price probability,507,225,503,1,0,1
+2025-09-26,2,short,Geometry probability,507,229,503,1,0,1
+2025-09-26,2,short,Direct Price,507,233,503,4,0,4
+2025-09-26,5,long,Hold,623,623,623,0,0,0
+2025-09-26,5,long,Liquidate,623,0,623,0,0,0
+2025-09-26,5,long,Price probability,623,294,623,0,0,0
+2025-09-26,5,long,Geometry probability,623,309,623,0,0,0
+2025-09-26,5,long,Direct Price,623,275,623,0,0,0
+2025-09-26,5,short,Hold,633,633,633,0,0,0
+2025-09-26,5,short,Liquidate,633,0,633,0,0,0
+2025-09-26,5,short,Price probability,633,278,633,0,0,0
+2025-09-26,5,short,Geometry probability,633,288,633,0,0,0
+2025-09-26,5,short,Direct Price,633,349,633,0,0,0
+2025-09-29,2,long,Hold,544,544,541,3,0,3
+2025-09-29,2,long,Liquidate,544,0,541,0,1,1
+2025-09-29,2,long,Price probability,544,242,541,1,1,2
+2025-09-29,2,long,Geometry probability,544,250,541,0,1,1
+2025-09-29,2,long,Direct Price,544,273,541,2,0,2
+2025-09-29,2,short,Hold,556,556,552,4,0,4
+2025-09-29,2,short,Liquidate,556,0,552,0,1,1
+2025-09-29,2,short,Price probability,556,256,552,3,0,3
+2025-09-29,2,short,Geometry probability,556,264,552,3,0,3
+2025-09-29,2,short,Direct Price,556,317,552,4,0,4
+2025-09-29,5,long,Hold,637,637,637,0,0,0
+2025-09-29,5,long,Liquidate,637,0,637,0,0,0
+2025-09-29,5,long,Price probability,637,282,637,0,0,0
+2025-09-29,5,long,Geometry probability,637,287,637,0,0,0
+2025-09-29,5,long,Direct Price,637,323,637,0,0,0
+2025-09-29,5,short,Hold,651,651,651,0,0,0
+2025-09-29,5,short,Liquidate,651,0,651,0,0,0
+2025-09-29,5,short,Price probability,651,302,651,0,0,0
+2025-09-29,5,short,Geometry probability,651,308,651,0,0,0
+2025-09-29,5,short,Direct Price,651,406,651,0,0,0
+2025-09-30,2,long,Hold,400,400,396,4,0,4
+2025-09-30,2,long,Liquidate,400,0,396,0,0,0
+2025-09-30,2,long,Price probability,400,204,396,3,0,3
+2025-09-30,2,long,Geometry probability,400,207,396,3,0,3
+2025-09-30,2,long,Direct Price,400,191,396,3,0,3
+2025-09-30,2,short,Hold,400,400,395,5,0,5
+2025-09-30,2,short,Liquidate,400,0,395,0,0,0
+2025-09-30,2,short,Price probability,400,182,395,1,0,1
+2025-09-30,2,short,Geometry probability,400,181,395,1,0,1
+2025-09-30,2,short,Direct Price,400,196,395,3,0,3
+2025-09-30,5,long,Hold,601,601,601,0,0,0
+2025-09-30,5,long,Liquidate,601,0,601,0,0,0
+2025-09-30,5,long,Price probability,601,288,601,0,0,0
+2025-09-30,5,long,Geometry probability,601,293,601,0,0,0
+2025-09-30,5,long,Direct Price,601,317,601,0,0,0
+2025-09-30,5,short,Hold,601,601,601,0,0,0
+2025-09-30,5,short,Liquidate,601,0,601,0,0,0
+2025-09-30,5,short,Price probability,601,279,601,0,0,0
+2025-09-30,5,short,Geometry probability,601,279,601,0,0,0
+2025-09-30,5,short,Direct Price,601,343,601,0,0,0
+2025-10-01,2,long,Hold,355,355,348,7,0,7
+2025-10-01,2,long,Liquidate,355,0,348,0,0,0
+2025-10-01,2,long,Price probability,355,172,348,3,0,3
+2025-10-01,2,long,Geometry probability,355,175,348,3,0,3
+2025-10-01,2,long,Direct Price,355,123,348,3,0,3
+2025-10-01,2,short,Hold,346,346,341,5,0,5
+2025-10-01,2,short,Liquidate,346,0,341,0,0,0
+2025-10-01,2,short,Price probability,346,157,341,1,0,1
+2025-10-01,2,short,Geometry probability,346,156,341,1,0,1
+2025-10-01,2,short,Direct Price,346,208,341,5,0,5
+2025-10-01,5,long,Hold,648,648,648,0,0,0
+2025-10-01,5,long,Liquidate,648,0,648,0,0,0
+2025-10-01,5,long,Price probability,648,277,648,0,0,0
+2025-10-01,5,long,Geometry probability,648,290,648,0,0,0
+2025-10-01,5,long,Direct Price,648,273,648,0,0,0
+2025-10-01,5,short,Hold,643,643,643,0,0,0
+2025-10-01,5,short,Liquidate,643,0,643,0,0,0
+2025-10-01,5,short,Price probability,643,265,643,0,0,0
+2025-10-01,5,short,Geometry probability,643,267,643,0,0,0
+2025-10-01,5,short,Direct Price,643,490,643,0,0,0
+2025-10-02,2,long,Hold,445,445,441,4,0,4
+2025-10-02,2,long,Liquidate,445,0,441,0,1,1
+2025-10-02,2,long,Price probability,445,240,441,1,1,2
+2025-10-02,2,long,Geometry probability,445,246,441,0,1,1
+2025-10-02,2,long,Direct Price,445,193,441,2,0,2
+2025-10-02,2,short,Hold,443,443,441,1,0,1
+2025-10-02,2,short,Liquidate,443,0,441,0,1,1
+2025-10-02,2,short,Price probability,443,185,441,0,1,1
+2025-10-02,2,short,Geometry probability,443,185,441,0,1,1
+2025-10-02,2,short,Direct Price,443,228,441,1,0,1
+2025-10-02,5,long,Hold,633,633,633,0,0,0
+2025-10-02,5,long,Liquidate,633,0,633,0,0,0
+2025-10-02,5,long,Price probability,633,314,633,0,0,0
+2025-10-02,5,long,Geometry probability,633,324,633,0,0,0
+2025-10-02,5,long,Direct Price,633,303,633,0,0,0
+2025-10-02,5,short,Hold,637,637,637,0,0,0
+2025-10-02,5,short,Liquidate,637,0,637,0,0,0
+2025-10-02,5,short,Price probability,637,258,637,0,0,0
+2025-10-02,5,short,Geometry probability,637,258,637,0,0,0
+2025-10-02,5,short,Direct Price,637,420,637,0,0,0
+2025-10-03,2,long,Hold,379,379,375,4,0,4
+2025-10-03,2,long,Liquidate,379,0,375,0,0,0
+2025-10-03,2,long,Price probability,379,187,375,0,0,0
+2025-10-03,2,long,Geometry probability,379,195,375,0,0,0
+2025-10-03,2,long,Direct Price,379,189,375,2,0,2
+2025-10-03,2,short,Hold,379,379,375,4,0,4
+2025-10-03,2,short,Liquidate,379,0,375,0,0,0
+2025-10-03,2,short,Price probability,379,192,375,2,0,2
+2025-10-03,2,short,Geometry probability,379,182,375,2,0,2
+2025-10-03,2,short,Direct Price,379,200,375,2,0,2
+2025-10-03,5,long,Hold,603,603,603,0,0,0
+2025-10-03,5,long,Liquidate,603,0,603,0,0,0
+2025-10-03,5,long,Price probability,603,273,603,0,0,0
+2025-10-03,5,long,Geometry probability,603,283,603,0,0,0
+2025-10-03,5,long,Direct Price,603,300,603,0,0,0
+2025-10-03,5,short,Hold,613,613,613,0,0,0
+2025-10-03,5,short,Liquidate,613,0,613,0,0,0
+2025-10-03,5,short,Price probability,613,288,613,0,0,0
+2025-10-03,5,short,Geometry probability,613,286,613,0,0,0
+2025-10-03,5,short,Direct Price,613,386,613,0,0,0
+2025-10-06,2,long,Hold,323,323,312,11,0,11
+2025-10-06,2,long,Liquidate,323,0,312,0,2,2
+2025-10-06,2,long,Price probability,323,173,312,4,1,5
+2025-10-06,2,long,Geometry probability,323,176,312,4,1,5
+2025-10-06,2,long,Direct Price,323,130,312,2,1,3
+2025-10-06,2,short,Hold,330,330,320,10,0,10
+2025-10-06,2,short,Liquidate,330,0,320,0,2,2
+2025-10-06,2,short,Price probability,330,139,320,3,2,5
+2025-10-06,2,short,Geometry probability,330,147,320,4,2,6
+2025-10-06,2,short,Direct Price,330,158,320,10,0,10
+2025-10-06,5,long,Hold,698,698,698,0,0,0
+2025-10-06,5,long,Liquidate,698,0,698,0,0,0
+2025-10-06,5,long,Price probability,698,310,698,0,0,0
+2025-10-06,5,long,Geometry probability,698,333,698,0,0,0
+2025-10-06,5,long,Direct Price,698,331,698,0,0,0
+2025-10-06,5,short,Hold,698,698,698,0,0,0
+2025-10-06,5,short,Liquidate,698,0,698,0,0,0
+2025-10-06,5,short,Price probability,698,275,698,0,0,0
+2025-10-06,5,short,Geometry probability,698,306,698,0,0,0
+2025-10-06,5,short,Direct Price,698,503,698,0,0,0
+2025-10-07,2,long,Hold,594,594,593,1,0,1
+2025-10-07,2,long,Liquidate,594,0,593,0,0,0
+2025-10-07,2,long,Price probability,594,285,593,1,0,1
+2025-10-07,2,long,Geometry probability,594,292,593,1,0,1
+2025-10-07,2,long,Direct Price,594,285,593,0,0,0
+2025-10-07,2,short,Hold,598,598,597,1,0,1
+2025-10-07,2,short,Liquidate,598,0,597,0,0,0
+2025-10-07,2,short,Price probability,598,308,597,0,0,0
+2025-10-07,2,short,Geometry probability,598,303,597,0,0,0
+2025-10-07,2,short,Direct Price,598,294,597,1,0,1
+2025-10-07,5,long,Hold,655,655,655,0,0,0
+2025-10-07,5,long,Liquidate,655,0,655,0,0,0
+2025-10-07,5,long,Price probability,655,314,655,0,0,0
+2025-10-07,5,long,Geometry probability,655,320,655,0,0,0
+2025-10-07,5,long,Direct Price,655,300,655,0,0,0
+2025-10-07,5,short,Hold,662,662,662,0,0,0
+2025-10-07,5,short,Liquidate,662,0,662,0,0,0
+2025-10-07,5,short,Price probability,662,344,662,0,0,0
+2025-10-07,5,short,Geometry probability,662,338,662,0,0,0
+2025-10-07,5,short,Direct Price,662,319,662,0,0,0
+2025-10-08,2,long,Hold,278,278,270,8,0,8
+2025-10-08,2,long,Liquidate,278,0,270,0,0,0
+2025-10-08,2,long,Price probability,278,119,270,2,0,2
+2025-10-08,2,long,Geometry probability,278,114,270,2,0,2
+2025-10-08,2,long,Direct Price,278,94,270,3,0,3
+2025-10-08,2,short,Hold,273,273,267,6,0,6
+2025-10-08,2,short,Liquidate,273,0,267,0,0,0
+2025-10-08,2,short,Price probability,273,126,267,2,0,2
+2025-10-08,2,short,Geometry probability,273,133,267,4,0,4
+2025-10-08,2,short,Direct Price,273,171,267,6,0,6
+2025-10-08,5,long,Hold,660,660,660,0,0,0
+2025-10-08,5,long,Liquidate,660,0,660,0,0,0
+2025-10-08,5,long,Price probability,660,246,660,0,0,0
+2025-10-08,5,long,Geometry probability,660,261,660,0,0,0
+2025-10-08,5,long,Direct Price,660,308,660,0,0,0
+2025-10-08,5,short,Hold,635,635,635,0,0,0
+2025-10-08,5,short,Liquidate,635,0,635,0,0,0
+2025-10-08,5,short,Price probability,635,247,635,0,0,0
+2025-10-08,5,short,Geometry probability,635,274,635,0,0,0
+2025-10-08,5,short,Direct Price,635,511,635,0,0,0
+2025-10-09,2,long,Hold,517,517,508,9,0,9
+2025-10-09,2,long,Liquidate,517,0,508,0,0,0
+2025-10-09,2,long,Price probability,517,253,508,6,0,6
+2025-10-09,2,long,Geometry probability,517,257,508,6,0,6
+2025-10-09,2,long,Direct Price,517,254,508,0,0,0
+2025-10-09,2,short,Hold,519,519,514,5,0,5
+2025-10-09,2,short,Liquidate,519,0,514,0,0,0
+2025-10-09,2,short,Price probability,519,248,514,1,0,1
+2025-10-09,2,short,Geometry probability,519,243,514,1,0,1
+2025-10-09,2,short,Direct Price,519,302,514,5,0,5
+2025-10-09,5,long,Hold,647,647,647,0,0,0
+2025-10-09,5,long,Liquidate,647,0,647,0,0,0
+2025-10-09,5,long,Price probability,647,322,647,0,0,0
+2025-10-09,5,long,Geometry probability,647,326,647,0,0,0
+2025-10-09,5,long,Direct Price,647,304,647,0,0,0
+2025-10-09,5,short,Hold,649,649,649,0,0,0
+2025-10-09,5,short,Liquidate,649,0,649,0,0,0
+2025-10-09,5,short,Price probability,649,306,649,0,0,0
+2025-10-09,5,short,Geometry probability,649,303,649,0,0,0
+2025-10-09,5,short,Direct Price,649,406,649,0,0,0
+2025-10-10,2,long,Hold,597,597,596,1,0,1
+2025-10-10,2,long,Liquidate,597,0,596,0,0,0
+2025-10-10,2,long,Price probability,597,334,596,1,0,1
+2025-10-10,2,long,Geometry probability,597,343,596,1,0,1
+2025-10-10,2,long,Direct Price,597,312,596,1,0,1
+2025-10-10,2,short,Hold,589,589,588,1,0,1
+2025-10-10,2,short,Liquidate,589,0,588,0,0,0
+2025-10-10,2,short,Price probability,589,309,588,0,0,0
+2025-10-10,2,short,Geometry probability,589,320,588,0,0,0
+2025-10-10,2,short,Direct Price,589,134,588,0,0,0
+2025-10-10,5,long,Hold,643,643,643,0,0,0
+2025-10-10,5,long,Liquidate,643,0,643,0,0,0
+2025-10-10,5,long,Price probability,643,364,643,0,0,0
+2025-10-10,5,long,Geometry probability,643,375,643,0,0,0
+2025-10-10,5,long,Direct Price,643,322,643,0,0,0
+2025-10-10,5,short,Hold,630,630,630,0,0,0
+2025-10-10,5,short,Liquidate,630,0,630,0,0,0
+2025-10-10,5,short,Price probability,630,324,630,0,0,0
+2025-10-10,5,short,Geometry probability,630,334,630,0,0,0
+2025-10-10,5,short,Direct Price,630,153,630,0,0,0
+2025-10-13,2,long,Hold,578,578,575,3,0,3
+2025-10-13,2,long,Liquidate,578,0,575,0,0,0
+2025-10-13,2,long,Price probability,578,298,575,1,0,1
+2025-10-13,2,long,Geometry probability,578,302,575,1,0,1
+2025-10-13,2,long,Direct Price,578,281,575,3,0,3
+2025-10-13,2,short,Hold,574,574,570,4,0,4
+2025-10-13,2,short,Liquidate,574,0,570,0,0,0
+2025-10-13,2,short,Price probability,574,296,570,2,0,2
+2025-10-13,2,short,Geometry probability,574,288,570,2,0,2
+2025-10-13,2,short,Direct Price,574,256,570,3,0,3
+2025-10-13,5,long,Hold,660,660,660,0,0,0
+2025-10-13,5,long,Liquidate,660,0,660,0,0,0
+2025-10-13,5,long,Price probability,660,327,660,0,0,0
+2025-10-13,5,long,Geometry probability,660,333,660,0,0,0
+2025-10-13,5,long,Direct Price,660,315,660,0,0,0
+2025-10-13,5,short,Hold,656,656,656,0,0,0
+2025-10-13,5,short,Liquidate,656,0,656,0,0,0
+2025-10-13,5,short,Price probability,656,345,656,0,0,0
+2025-10-13,5,short,Geometry probability,656,341,656,0,0,0
+2025-10-13,5,short,Direct Price,656,325,656,0,0,0
+2025-10-14,2,long,Hold,595,595,595,0,0,0
+2025-10-14,2,long,Liquidate,595,0,595,0,0,0
+2025-10-14,2,long,Price probability,595,329,595,0,0,0
+2025-10-14,2,long,Geometry probability,595,337,595,0,0,0
+2025-10-14,2,long,Direct Price,595,250,595,0,0,0
+2025-10-14,2,short,Hold,580,580,580,0,0,0
+2025-10-14,2,short,Liquidate,580,0,580,0,0,0
+2025-10-14,2,short,Price probability,580,284,580,0,0,0
+2025-10-14,2,short,Geometry probability,580,281,580,0,0,0
+2025-10-14,2,short,Direct Price,580,230,580,0,0,0
+2025-10-14,5,long,Hold,595,595,595,0,0,0
+2025-10-14,5,long,Liquidate,595,0,595,0,0,0
+2025-10-14,5,long,Price probability,595,329,595,0,0,0
+2025-10-14,5,long,Geometry probability,595,337,595,0,0,0
+2025-10-14,5,long,Direct Price,595,250,595,0,0,0
+2025-10-14,5,short,Hold,580,580,580,0,0,0
+2025-10-14,5,short,Liquidate,580,0,580,0,0,0
+2025-10-14,5,short,Price probability,580,284,580,0,0,0
+2025-10-14,5,short,Geometry probability,580,281,580,0,0,0
+2025-10-14,5,short,Direct Price,580,230,580,0,0,0
+2025-10-15,2,long,Hold,607,607,607,0,0,0
+2025-10-15,2,long,Liquidate,607,0,607,0,0,0
+2025-10-15,2,long,Price probability,607,314,607,0,0,0
+2025-10-15,2,long,Geometry probability,607,321,607,0,0,0
+2025-10-15,2,long,Direct Price,607,281,607,0,0,0
+2025-10-15,2,short,Hold,611,611,611,0,0,0
+2025-10-15,2,short,Liquidate,611,0,611,0,0,0
+2025-10-15,2,short,Price probability,611,312,611,0,0,0
+2025-10-15,2,short,Geometry probability,611,321,611,0,0,0
+2025-10-15,2,short,Direct Price,611,219,611,0,0,0
+2025-10-15,5,long,Hold,622,622,622,0,0,0
+2025-10-15,5,long,Liquidate,622,0,622,0,0,0
+2025-10-15,5,long,Price probability,622,318,622,0,0,0
+2025-10-15,5,long,Geometry probability,622,326,622,0,0,0
+2025-10-15,5,long,Direct Price,622,286,622,0,0,0
+2025-10-15,5,short,Hold,627,627,627,0,0,0
+2025-10-15,5,short,Liquidate,627,0,627,0,0,0
+2025-10-15,5,short,Price probability,627,325,627,0,0,0
+2025-10-15,5,short,Geometry probability,627,334,627,0,0,0
+2025-10-15,5,short,Direct Price,627,220,627,0,0,0
+2025-10-16,2,long,Hold,618,618,618,0,0,0
+2025-10-16,2,long,Liquidate,618,0,618,0,0,0
+2025-10-16,2,long,Price probability,618,356,618,0,0,0
+2025-10-16,2,long,Geometry probability,618,352,618,0,0,0
+2025-10-16,2,long,Direct Price,618,301,618,0,0,0
+2025-10-16,2,short,Hold,619,619,619,0,0,0
+2025-10-16,2,short,Liquidate,619,0,619,0,0,0
+2025-10-16,2,short,Price probability,619,332,619,0,0,0
+2025-10-16,2,short,Geometry probability,619,340,619,0,0,0
+2025-10-16,2,short,Direct Price,619,136,619,0,0,0
+2025-10-16,5,long,Hold,631,631,631,0,0,0
+2025-10-16,5,long,Liquidate,631,0,631,0,0,0
+2025-10-16,5,long,Price probability,631,363,631,0,0,0
+2025-10-16,5,long,Geometry probability,631,359,631,0,0,0
+2025-10-16,5,long,Direct Price,631,303,631,0,0,0
+2025-10-16,5,short,Hold,634,634,634,0,0,0
+2025-10-16,5,short,Liquidate,634,0,634,0,0,0
+2025-10-16,5,short,Price probability,634,341,634,0,0,0
+2025-10-16,5,short,Geometry probability,634,349,634,0,0,0
+2025-10-16,5,short,Direct Price,634,143,634,0,0,0
+2025-10-17,2,long,Hold,598,598,598,0,0,0
+2025-10-17,2,long,Liquidate,598,0,598,0,0,0
+2025-10-17,2,long,Price probability,598,325,598,0,0,0
+2025-10-17,2,long,Geometry probability,598,329,598,0,0,0
+2025-10-17,2,long,Direct Price,598,291,598,0,0,0
+2025-10-17,2,short,Hold,586,586,586,0,0,0
+2025-10-17,2,short,Liquidate,586,0,586,0,0,0
+2025-10-17,2,short,Price probability,586,308,586,0,0,0
+2025-10-17,2,short,Geometry probability,586,320,586,0,0,0
+2025-10-17,2,short,Direct Price,586,144,586,0,0,0
+2025-10-17,5,long,Hold,598,598,598,0,0,0
+2025-10-17,5,long,Liquidate,598,0,598,0,0,0
+2025-10-17,5,long,Price probability,598,325,598,0,0,0
+2025-10-17,5,long,Geometry probability,598,329,598,0,0,0
+2025-10-17,5,long,Direct Price,598,291,598,0,0,0
+2025-10-17,5,short,Hold,586,586,586,0,0,0
+2025-10-17,5,short,Liquidate,586,0,586,0,0,0
+2025-10-17,5,short,Price probability,586,308,586,0,0,0
+2025-10-17,5,short,Geometry probability,586,320,586,0,0,0
+2025-10-17,5,short,Direct Price,586,144,586,0,0,0
+2025-10-20,2,long,Hold,379,379,376,3,0,3
+2025-10-20,2,long,Liquidate,379,0,376,0,1,1
+2025-10-20,2,long,Price probability,379,182,376,1,1,2
+2025-10-20,2,long,Geometry probability,379,181,376,1,1,2
+2025-10-20,2,long,Direct Price,379,150,376,1,1,2
+2025-10-20,2,short,Hold,379,379,377,2,0,2
+2025-10-20,2,short,Liquidate,379,0,377,0,1,1
+2025-10-20,2,short,Price probability,379,174,377,2,0,2
+2025-10-20,2,short,Geometry probability,379,172,377,2,0,2
+2025-10-20,2,short,Direct Price,379,197,377,2,0,2
+2025-10-20,5,long,Hold,679,679,679,0,0,0
+2025-10-20,5,long,Liquidate,679,0,679,0,0,0
+2025-10-20,5,long,Price probability,679,301,679,0,0,0
+2025-10-20,5,long,Geometry probability,679,307,679,0,0,0
+2025-10-20,5,long,Direct Price,679,298,679,0,0,0
+2025-10-20,5,short,Hold,655,655,655,0,0,0
+2025-10-20,5,short,Liquidate,655,0,655,0,0,0
+2025-10-20,5,short,Price probability,655,263,655,0,0,0
+2025-10-20,5,short,Geometry probability,655,267,655,0,0,0
+2025-10-20,5,short,Direct Price,655,463,655,0,0,0
+2025-10-21,2,long,Hold,462,462,457,5,0,5
+2025-10-21,2,long,Liquidate,462,0,457,0,0,0
+2025-10-21,2,long,Price probability,462,247,457,1,0,1
+2025-10-21,2,long,Geometry probability,462,248,457,2,0,2
+2025-10-21,2,long,Direct Price,462,204,457,4,0,4
+2025-10-21,2,short,Hold,452,452,447,5,0,5
+2025-10-21,2,short,Liquidate,452,0,447,0,0,0
+2025-10-21,2,short,Price probability,452,199,447,2,0,2
+2025-10-21,2,short,Geometry probability,452,207,447,3,0,3
+2025-10-21,2,short,Direct Price,452,213,447,4,0,4
+2025-10-21,5,long,Hold,638,638,638,0,0,0
+2025-10-21,5,long,Liquidate,638,0,638,0,0,0
+2025-10-21,5,long,Price probability,638,320,638,0,0,0
+2025-10-21,5,long,Geometry probability,638,327,638,0,0,0
+2025-10-21,5,long,Direct Price,638,295,638,0,0,0
+2025-10-21,5,short,Hold,628,628,628,0,0,0
+2025-10-21,5,short,Liquidate,628,0,628,0,0,0
+2025-10-21,5,short,Price probability,628,270,628,0,0,0
+2025-10-21,5,short,Geometry probability,628,282,628,0,0,0
+2025-10-21,5,short,Direct Price,628,363,628,0,0,0
+2025-10-22,2,long,Hold,575,575,575,0,0,0
+2025-10-22,2,long,Liquidate,575,0,575,0,0,0
+2025-10-22,2,long,Price probability,575,281,575,0,0,0
+2025-10-22,2,long,Geometry probability,575,283,575,0,0,0
+2025-10-22,2,long,Direct Price,575,290,575,0,0,0
+2025-10-22,2,short,Hold,578,578,578,0,0,0
+2025-10-22,2,short,Liquidate,578,0,578,0,0,0
+2025-10-22,2,short,Price probability,578,329,578,0,0,0
+2025-10-22,2,short,Geometry probability,578,340,578,0,0,0
+2025-10-22,2,short,Direct Price,578,161,578,0,0,0
+2025-10-22,5,long,Hold,583,583,583,0,0,0
+2025-10-22,5,long,Liquidate,583,0,583,0,0,0
+2025-10-22,5,long,Price probability,583,283,583,0,0,0
+2025-10-22,5,long,Geometry probability,583,285,583,0,0,0
+2025-10-22,5,long,Direct Price,583,293,583,0,0,0
+2025-10-22,5,short,Hold,587,587,587,0,0,0
+2025-10-22,5,short,Liquidate,587,0,587,0,0,0
+2025-10-22,5,short,Price probability,587,338,587,0,0,0
+2025-10-22,5,short,Geometry probability,587,348,587,0,0,0
+2025-10-22,5,short,Direct Price,587,162,587,0,0,0
+2025-10-23,2,long,Hold,458,458,458,0,0,0
+2025-10-23,2,long,Liquidate,458,0,458,0,0,0
+2025-10-23,2,long,Price probability,458,216,458,0,0,0
+2025-10-23,2,long,Geometry probability,458,218,458,0,0,0
+2025-10-23,2,long,Direct Price,458,193,458,0,0,0
+2025-10-23,2,short,Hold,447,447,444,3,0,3
+2025-10-23,2,short,Liquidate,447,0,444,0,0,0
+2025-10-23,2,short,Price probability,447,217,444,1,0,1
+2025-10-23,2,short,Geometry probability,447,211,444,1,0,1
+2025-10-23,2,short,Direct Price,447,274,444,2,0,2
+2025-10-23,5,long,Hold,598,598,598,0,0,0
+2025-10-23,5,long,Liquidate,598,0,598,0,0,0
+2025-10-23,5,long,Price probability,598,292,598,0,0,0
+2025-10-23,5,long,Geometry probability,598,292,598,0,0,0
+2025-10-23,5,long,Direct Price,598,259,598,0,0,0
+2025-10-23,5,short,Hold,583,583,582,1,0,1
+2025-10-23,5,short,Liquidate,583,0,582,0,0,0
+2025-10-23,5,short,Price probability,583,275,582,1,0,1
+2025-10-23,5,short,Geometry probability,583,272,582,1,0,1
+2025-10-23,5,short,Direct Price,583,381,582,0,0,0
+2025-10-24,2,long,Hold,341,341,338,3,0,3
+2025-10-24,2,long,Liquidate,341,0,338,0,0,0
+2025-10-24,2,long,Price probability,341,182,338,1,0,1
+2025-10-24,2,long,Geometry probability,341,183,338,1,0,1
+2025-10-24,2,long,Direct Price,341,128,338,1,0,1
+2025-10-24,2,short,Hold,333,333,330,3,0,3
+2025-10-24,2,short,Liquidate,333,0,330,0,0,0
+2025-10-24,2,short,Price probability,333,147,330,1,0,1
+2025-10-24,2,short,Geometry probability,333,146,330,1,0,1
+2025-10-24,2,short,Direct Price,333,154,330,2,0,2
+2025-10-24,5,long,Hold,630,630,628,2,0,2
+2025-10-24,5,long,Liquidate,630,0,628,0,0,0
+2025-10-24,5,long,Price probability,630,293,628,2,0,2
+2025-10-24,5,long,Geometry probability,630,309,628,1,0,1
+2025-10-24,5,long,Direct Price,630,281,628,2,0,2
+2025-10-24,5,short,Hold,619,619,617,2,0,2
+2025-10-24,5,short,Liquidate,619,0,617,0,0,0
+2025-10-24,5,short,Price probability,619,258,617,0,0,0
+2025-10-24,5,short,Geometry probability,619,262,617,0,0,0
+2025-10-24,5,short,Direct Price,619,413,617,2,0,2
+2025-10-27,2,long,Hold,275,275,273,2,0,2
+2025-10-27,2,long,Liquidate,275,0,273,0,0,0
+2025-10-27,2,long,Price probability,275,128,273,0,0,0
+2025-10-27,2,long,Geometry probability,275,134,273,1,0,1
+2025-10-27,2,long,Direct Price,275,93,273,0,0,0
+2025-10-27,2,short,Hold,270,270,268,2,0,2
+2025-10-27,2,short,Liquidate,270,0,268,0,0,0
+2025-10-27,2,short,Price probability,270,116,268,1,0,1
+2025-10-27,2,short,Geometry probability,270,120,268,1,0,1
+2025-10-27,2,short,Direct Price,270,157,268,2,0,2
+2025-10-27,5,long,Hold,676,676,676,0,0,0
+2025-10-27,5,long,Liquidate,676,0,676,0,0,0
+2025-10-27,5,long,Price probability,676,250,676,0,0,0
+2025-10-27,5,long,Geometry probability,676,283,676,0,0,0
+2025-10-27,5,long,Direct Price,676,305,676,0,0,0
+2025-10-27,5,short,Hold,656,656,656,0,0,0
+2025-10-27,5,short,Liquidate,656,0,656,0,0,0
+2025-10-27,5,short,Price probability,656,236,656,0,0,0
+2025-10-27,5,short,Geometry probability,656,270,656,0,0,0
+2025-10-27,5,short,Direct Price,656,525,656,0,0,0
+2025-10-28,2,long,Hold,286,286,272,14,0,14
+2025-10-28,2,long,Liquidate,286,0,272,0,0,0
+2025-10-28,2,long,Price probability,286,114,272,9,0,9
+2025-10-28,2,long,Geometry probability,286,119,272,7,0,7
+2025-10-28,2,long,Direct Price,286,128,272,8,0,8
+2025-10-28,2,short,Hold,290,290,279,11,0,11
+2025-10-28,2,short,Liquidate,290,0,279,0,0,0
+2025-10-28,2,short,Price probability,290,137,279,3,0,3
+2025-10-28,2,short,Geometry probability,290,136,279,2,0,2
+2025-10-28,2,short,Direct Price,290,184,279,11,0,11
+2025-10-28,5,long,Hold,608,608,607,1,0,1
+2025-10-28,5,long,Liquidate,608,0,607,0,0,0
+2025-10-28,5,long,Price probability,608,253,607,0,0,0
+2025-10-28,5,long,Geometry probability,608,264,607,0,0,0
+2025-10-28,5,long,Direct Price,608,269,607,0,0,0
+2025-10-28,5,short,Hold,610,610,609,1,0,1
+2025-10-28,5,short,Liquidate,610,0,609,0,0,0
+2025-10-28,5,short,Price probability,610,265,609,0,0,0
+2025-10-28,5,short,Geometry probability,610,265,609,0,0,0
+2025-10-28,5,short,Direct Price,610,461,609,1,0,1
+2025-10-29,2,long,Hold,435,435,431,4,0,4
+2025-10-29,2,long,Liquidate,435,0,431,0,0,0
+2025-10-29,2,long,Price probability,435,185,431,1,0,1
+2025-10-29,2,long,Geometry probability,435,193,431,1,0,1
+2025-10-29,2,long,Direct Price,435,195,431,3,0,3
+2025-10-29,2,short,Hold,436,436,430,6,0,6
+2025-10-29,2,short,Liquidate,436,0,430,0,0,0
+2025-10-29,2,short,Price probability,436,192,430,2,0,2
+2025-10-29,2,short,Geometry probability,436,200,430,2,0,2
+2025-10-29,2,short,Direct Price,436,269,430,5,0,5
+2025-10-29,5,long,Hold,677,677,677,0,0,0
+2025-10-29,5,long,Liquidate,677,0,677,0,0,0
+2025-10-29,5,long,Price probability,677,294,677,0,0,0
+2025-10-29,5,long,Geometry probability,677,302,677,0,0,0
+2025-10-29,5,long,Direct Price,677,307,677,0,0,0
+2025-10-29,5,short,Hold,677,677,677,0,0,0
+2025-10-29,5,short,Liquidate,677,0,677,0,0,0
+2025-10-29,5,short,Price probability,677,290,677,0,0,0
+2025-10-29,5,short,Geometry probability,677,300,677,0,0,0
+2025-10-29,5,short,Direct Price,677,469,677,0,0,0
+2025-10-30,2,long,Hold,649,649,649,0,0,0
+2025-10-30,2,long,Liquidate,649,0,649,0,0,0
+2025-10-30,2,long,Price probability,649,323,649,0,0,0
+2025-10-30,2,long,Geometry probability,649,326,649,0,0,0
+2025-10-30,2,long,Direct Price,649,288,649,0,0,0
+2025-10-30,2,short,Hold,645,645,645,0,0,0
+2025-10-30,2,short,Liquidate,645,0,645,0,0,0
+2025-10-30,2,short,Price probability,645,328,645,0,0,0
+2025-10-30,2,short,Geometry probability,645,331,645,0,0,0
+2025-10-30,2,short,Direct Price,645,265,645,0,0,0
+2025-10-30,5,long,Hold,651,651,651,0,0,0
+2025-10-30,5,long,Liquidate,651,0,651,0,0,0
+2025-10-30,5,long,Price probability,651,323,651,0,0,0
+2025-10-30,5,long,Geometry probability,651,326,651,0,0,0
+2025-10-30,5,long,Direct Price,651,288,651,0,0,0
+2025-10-30,5,short,Hold,648,648,648,0,0,0
+2025-10-30,5,short,Liquidate,648,0,648,0,0,0
+2025-10-30,5,short,Price probability,648,331,648,0,0,0
+2025-10-30,5,short,Geometry probability,648,334,648,0,0,0
+2025-10-30,5,short,Direct Price,648,265,648,0,0,0
+2025-10-31,2,long,Hold,653,653,653,0,0,0
+2025-10-31,2,long,Liquidate,653,0,653,0,0,0
+2025-10-31,2,long,Price probability,653,336,653,0,0,0
+2025-10-31,2,long,Geometry probability,653,333,653,0,0,0
+2025-10-31,2,long,Direct Price,653,295,653,0,0,0
+2025-10-31,2,short,Hold,659,659,659,0,0,0
+2025-10-31,2,short,Liquidate,659,0,659,0,0,0
+2025-10-31,2,short,Price probability,659,337,659,0,0,0
+2025-10-31,2,short,Geometry probability,659,338,659,0,0,0
+2025-10-31,2,short,Direct Price,659,293,659,0,0,0
+2025-10-31,5,long,Hold,664,664,664,0,0,0
+2025-10-31,5,long,Liquidate,664,0,664,0,0,0
+2025-10-31,5,long,Price probability,664,342,664,0,0,0
+2025-10-31,5,long,Geometry probability,664,339,664,0,0,0
+2025-10-31,5,long,Direct Price,664,301,664,0,0,0
+2025-10-31,5,short,Hold,674,674,674,0,0,0
+2025-10-31,5,short,Liquidate,674,0,674,0,0,0
+2025-10-31,5,short,Price probability,674,343,674,0,0,0
+2025-10-31,5,short,Geometry probability,674,344,674,0,0,0
+2025-10-31,5,short,Direct Price,674,296,674,0,0,0
+2025-11-03,2,long,Hold,503,503,497,6,0,6
+2025-11-03,2,long,Liquidate,503,0,497,0,0,0
+2025-11-03,2,long,Price probability,503,246,497,1,0,1
+2025-11-03,2,long,Geometry probability,503,253,497,3,0,3
+2025-11-03,2,long,Direct Price,503,203,497,4,0,4
+2025-11-03,2,short,Hold,513,513,507,6,0,6
+2025-11-03,2,short,Liquidate,513,0,507,0,0,0
+2025-11-03,2,short,Price probability,513,263,507,5,0,5
+2025-11-03,2,short,Geometry probability,513,260,507,5,0,5
+2025-11-03,2,short,Direct Price,513,210,507,4,0,4
+2025-11-03,5,long,Hold,632,632,632,0,0,0
+2025-11-03,5,long,Liquidate,632,0,632,0,0,0
+2025-11-03,5,long,Price probability,632,295,632,0,0,0
+2025-11-03,5,long,Geometry probability,632,299,632,0,0,0
+2025-11-03,5,long,Direct Price,632,290,632,0,0,0
+2025-11-03,5,short,Hold,645,645,645,0,0,0
+2025-11-03,5,short,Liquidate,645,0,645,0,0,0
+2025-11-03,5,short,Price probability,645,322,645,0,0,0
+2025-11-03,5,short,Geometry probability,645,322,645,0,0,0
+2025-11-03,5,short,Direct Price,645,332,645,0,0,0
+2025-11-04,2,long,Hold,629,629,629,0,0,0
+2025-11-04,2,long,Liquidate,629,0,629,0,0,0
+2025-11-04,2,long,Price probability,629,297,629,0,0,0
+2025-11-04,2,long,Geometry probability,629,306,629,0,0,0
+2025-11-04,2,long,Direct Price,629,296,629,0,0,0
+2025-11-04,2,short,Hold,635,635,635,0,0,0
+2025-11-04,2,short,Liquidate,635,0,635,0,0,0
+2025-11-04,2,short,Price probability,635,340,635,0,0,0
+2025-11-04,2,short,Geometry probability,635,333,635,0,0,0
+2025-11-04,2,short,Direct Price,635,234,635,0,0,0
+2025-11-04,5,long,Hold,637,637,637,0,0,0
+2025-11-04,5,long,Liquidate,637,0,637,0,0,0
+2025-11-04,5,long,Price probability,637,299,637,0,0,0
+2025-11-04,5,long,Geometry probability,637,308,637,0,0,0
+2025-11-04,5,long,Direct Price,637,301,637,0,0,0
+2025-11-04,5,short,Hold,644,644,644,0,0,0
+2025-11-04,5,short,Liquidate,644,0,644,0,0,0
+2025-11-04,5,short,Price probability,644,349,644,0,0,0
+2025-11-04,5,short,Geometry probability,644,340,644,0,0,0
+2025-11-04,5,short,Direct Price,644,234,644,0,0,0
+2025-11-05,2,long,Hold,513,513,511,2,0,2
+2025-11-05,2,long,Liquidate,513,0,511,0,0,0
+2025-11-05,2,long,Price probability,513,258,511,0,0,0
+2025-11-05,2,long,Geometry probability,513,255,511,0,0,0
+2025-11-05,2,long,Direct Price,513,179,511,2,0,2
+2025-11-05,2,short,Hold,507,507,504,3,0,3
+2025-11-05,2,short,Liquidate,507,0,504,0,0,0
+2025-11-05,2,short,Price probability,507,246,504,1,0,1
+2025-11-05,2,short,Geometry probability,507,244,504,1,0,1
+2025-11-05,2,short,Direct Price,507,183,504,3,0,3
+2025-11-05,5,long,Hold,694,694,694,0,0,0
+2025-11-05,5,long,Liquidate,694,0,694,0,0,0
+2025-11-05,5,long,Price probability,694,340,694,0,0,0
+2025-11-05,5,long,Geometry probability,694,340,694,0,0,0
+2025-11-05,5,long,Direct Price,694,299,694,0,0,0
+2025-11-05,5,short,Hold,686,686,686,0,0,0
+2025-11-05,5,short,Liquidate,686,0,686,0,0,0
+2025-11-05,5,short,Price probability,686,308,686,0,0,0
+2025-11-05,5,short,Geometry probability,686,307,686,0,0,0
+2025-11-05,5,short,Direct Price,686,348,686,0,0,0
+2025-11-06,2,long,Hold,656,656,656,0,0,0
+2025-11-06,2,long,Liquidate,656,0,656,0,0,0
+2025-11-06,2,long,Price probability,656,348,656,0,0,0
+2025-11-06,2,long,Geometry probability,656,353,656,0,0,0
+2025-11-06,2,long,Direct Price,656,287,656,0,0,0
+2025-11-06,2,short,Hold,666,666,666,0,0,0
+2025-11-06,2,short,Liquidate,666,0,666,0,0,0
+2025-11-06,2,short,Price probability,666,370,666,0,0,0
+2025-11-06,2,short,Geometry probability,666,372,666,0,0,0
+2025-11-06,2,short,Direct Price,666,138,666,0,0,0
+2025-11-06,5,long,Hold,656,656,656,0,0,0
+2025-11-06,5,long,Liquidate,656,0,656,0,0,0
+2025-11-06,5,long,Price probability,656,348,656,0,0,0
+2025-11-06,5,long,Geometry probability,656,353,656,0,0,0
+2025-11-06,5,long,Direct Price,656,287,656,0,0,0
+2025-11-06,5,short,Hold,666,666,666,0,0,0
+2025-11-06,5,short,Liquidate,666,0,666,0,0,0
+2025-11-06,5,short,Price probability,666,370,666,0,0,0
+2025-11-06,5,short,Geometry probability,666,372,666,0,0,0
+2025-11-06,5,short,Direct Price,666,138,666,0,0,0
+2025-11-07,2,long,Hold,633,633,633,0,0,0
+2025-11-07,2,long,Liquidate,633,0,633,0,0,0
+2025-11-07,2,long,Price probability,633,332,633,0,0,0
+2025-11-07,2,long,Geometry probability,633,333,633,0,0,0
+2025-11-07,2,long,Direct Price,633,305,633,0,0,0
+2025-11-07,2,short,Hold,624,624,624,0,0,0
+2025-11-07,2,short,Liquidate,624,0,624,0,0,0
+2025-11-07,2,short,Price probability,624,346,624,0,0,0
+2025-11-07,2,short,Geometry probability,624,347,624,0,0,0
+2025-11-07,2,short,Direct Price,624,133,624,0,0,0
+2025-11-07,5,long,Hold,633,633,633,0,0,0
+2025-11-07,5,long,Liquidate,633,0,633,0,0,0
+2025-11-07,5,long,Price probability,633,332,633,0,0,0
+2025-11-07,5,long,Geometry probability,633,333,633,0,0,0
+2025-11-07,5,long,Direct Price,633,305,633,0,0,0
+2025-11-07,5,short,Hold,624,624,624,0,0,0
+2025-11-07,5,short,Liquidate,624,0,624,0,0,0
+2025-11-07,5,short,Price probability,624,346,624,0,0,0
+2025-11-07,5,short,Geometry probability,624,347,624,0,0,0
+2025-11-07,5,short,Direct Price,624,133,624,0,0,0
+2025-11-10,2,long,Hold,538,538,532,6,0,6
+2025-11-10,2,long,Liquidate,538,0,532,0,0,0
+2025-11-10,2,long,Price probability,538,292,532,3,0,3
+2025-11-10,2,long,Geometry probability,538,291,532,3,0,3
+2025-11-10,2,long,Direct Price,538,241,532,4,0,4
+2025-11-10,2,short,Hold,554,554,546,8,0,8
+2025-11-10,2,short,Liquidate,554,0,546,0,0,0
+2025-11-10,2,short,Price probability,554,273,546,4,0,4
+2025-11-10,2,short,Geometry probability,554,276,546,4,0,4
+2025-11-10,2,short,Direct Price,554,126,546,5,0,5
+2025-11-10,5,long,Hold,681,681,681,0,0,0
+2025-11-10,5,long,Liquidate,681,0,681,0,0,0
+2025-11-10,5,long,Price probability,681,376,681,0,0,0
+2025-11-10,5,long,Geometry probability,681,373,681,0,0,0
+2025-11-10,5,long,Direct Price,681,321,681,0,0,0
+2025-11-10,5,short,Hold,690,690,690,0,0,0
+2025-11-10,5,short,Liquidate,690,0,690,0,0,0
+2025-11-10,5,short,Price probability,690,334,690,0,0,0
+2025-11-10,5,short,Geometry probability,690,332,690,0,0,0
+2025-11-10,5,short,Direct Price,690,223,690,0,0,0
+2025-11-11,2,long,Hold,641,641,640,1,0,1
+2025-11-11,2,long,Liquidate,641,0,640,0,0,0
+2025-11-11,2,long,Price probability,641,329,640,1,0,1
+2025-11-11,2,long,Geometry probability,641,338,640,1,0,1
+2025-11-11,2,long,Direct Price,641,313,640,0,0,0
+2025-11-11,2,short,Hold,638,638,637,1,0,1
+2025-11-11,2,short,Liquidate,638,0,637,0,0,0
+2025-11-11,2,short,Price probability,638,323,637,0,0,0
+2025-11-11,2,short,Geometry probability,638,338,637,0,0,0
+2025-11-11,2,short,Direct Price,638,167,637,1,0,1
+2025-11-11,5,long,Hold,681,681,681,0,0,0
+2025-11-11,5,long,Liquidate,681,0,681,0,0,0
+2025-11-11,5,long,Price probability,681,348,681,0,0,0
+2025-11-11,5,long,Geometry probability,681,356,681,0,0,0
+2025-11-11,5,long,Direct Price,681,323,681,0,0,0
+2025-11-11,5,short,Hold,675,675,675,0,0,0
+2025-11-11,5,short,Liquidate,675,0,675,0,0,0
+2025-11-11,5,short,Price probability,675,343,675,0,0,0
+2025-11-11,5,short,Geometry probability,675,357,675,0,0,0
+2025-11-11,5,short,Direct Price,675,182,675,0,0,0
+2025-11-12,2,long,Hold,618,618,617,1,0,1
+2025-11-12,2,long,Liquidate,618,0,617,0,0,0
+2025-11-12,2,long,Price probability,618,339,617,1,0,1
+2025-11-12,2,long,Geometry probability,618,353,617,1,0,1
+2025-11-12,2,long,Direct Price,618,294,617,1,0,1
+2025-11-12,2,short,Hold,619,619,618,1,0,1
+2025-11-12,2,short,Liquidate,619,0,618,0,0,0
+2025-11-12,2,short,Price probability,619,300,618,0,0,0
+2025-11-12,2,short,Geometry probability,619,311,618,1,0,1
+2025-11-12,2,short,Direct Price,619,112,618,0,0,0
+2025-11-12,5,long,Hold,669,669,669,0,0,0
+2025-11-12,5,long,Liquidate,669,0,669,0,0,0
+2025-11-12,5,long,Price probability,669,361,669,0,0,0
+2025-11-12,5,long,Geometry probability,669,378,669,0,0,0
+2025-11-12,5,long,Direct Price,669,334,669,0,0,0
+2025-11-12,5,short,Hold,671,671,671,0,0,0
+2025-11-12,5,short,Liquidate,671,0,671,0,0,0
+2025-11-12,5,short,Price probability,671,327,671,0,0,0
+2025-11-12,5,short,Geometry probability,671,339,671,0,0,0
+2025-11-12,5,short,Direct Price,671,122,671,0,0,0
+2025-11-13,2,long,Hold,710,710,710,0,0,0
+2025-11-13,2,long,Liquidate,710,0,710,0,0,0
+2025-11-13,2,long,Price probability,710,368,710,0,0,0
+2025-11-13,2,long,Geometry probability,710,375,710,0,0,0
+2025-11-13,2,long,Direct Price,710,377,710,0,0,0
+2025-11-13,2,short,Hold,728,728,728,0,0,0
+2025-11-13,2,short,Liquidate,728,0,728,0,0,0
+2025-11-13,2,short,Price probability,728,419,728,0,0,0
+2025-11-13,2,short,Geometry probability,728,430,728,0,0,0
+2025-11-13,2,short,Direct Price,728,53,728,0,0,0
+2025-11-13,5,long,Hold,714,714,714,0,0,0
+2025-11-13,5,long,Liquidate,714,0,714,0,0,0
+2025-11-13,5,long,Price probability,714,369,714,0,0,0
+2025-11-13,5,long,Geometry probability,714,376,714,0,0,0
+2025-11-13,5,long,Direct Price,714,379,714,0,0,0
+2025-11-13,5,short,Hold,732,732,732,0,0,0
+2025-11-13,5,short,Liquidate,732,0,732,0,0,0
+2025-11-13,5,short,Price probability,732,422,732,0,0,0
+2025-11-13,5,short,Geometry probability,732,433,732,0,0,0
+2025-11-13,5,short,Direct Price,732,53,732,0,0,0
+2025-11-14,2,long,Hold,664,664,664,0,0,0
+2025-11-14,2,long,Liquidate,664,0,664,0,0,0
+2025-11-14,2,long,Price probability,664,358,664,0,0,0
+2025-11-14,2,long,Geometry probability,664,359,664,0,0,0
+2025-11-14,2,long,Direct Price,664,323,664,0,0,0
+2025-11-14,2,short,Hold,659,659,659,0,0,0
+2025-11-14,2,short,Liquidate,659,0,659,0,0,0
+2025-11-14,2,short,Price probability,659,370,659,0,0,0
+2025-11-14,2,short,Geometry probability,659,385,659,0,0,0
+2025-11-14,2,short,Direct Price,659,32,659,0,0,0
+2025-11-14,5,long,Hold,664,664,664,0,0,0
+2025-11-14,5,long,Liquidate,664,0,664,0,0,0
+2025-11-14,5,long,Price probability,664,358,664,0,0,0
+2025-11-14,5,long,Geometry probability,664,359,664,0,0,0
+2025-11-14,5,long,Direct Price,664,323,664,0,0,0
+2025-11-14,5,short,Hold,659,659,659,0,0,0
+2025-11-14,5,short,Liquidate,659,0,659,0,0,0
+2025-11-14,5,short,Price probability,659,370,659,0,0,0
+2025-11-14,5,short,Geometry probability,659,385,659,0,0,0
+2025-11-14,5,short,Direct Price,659,32,659,0,0,0
+2025-11-17,2,long,Hold,647,647,647,0,0,0
+2025-11-17,2,long,Liquidate,647,0,647,0,0,0
+2025-11-17,2,long,Price probability,647,341,647,0,0,0
+2025-11-17,2,long,Geometry probability,647,351,647,0,0,0
+2025-11-17,2,long,Direct Price,647,327,647,0,0,0
+2025-11-17,2,short,Hold,654,654,654,0,0,0
+2025-11-17,2,short,Liquidate,654,0,654,0,0,0
+2025-11-17,2,short,Price probability,654,361,654,0,0,0
+2025-11-17,2,short,Geometry probability,654,366,654,0,0,0
+2025-11-17,2,short,Direct Price,654,66,654,0,0,0
+2025-11-17,5,long,Hold,647,647,647,0,0,0
+2025-11-17,5,long,Liquidate,647,0,647,0,0,0
+2025-11-17,5,long,Price probability,647,341,647,0,0,0
+2025-11-17,5,long,Geometry probability,647,351,647,0,0,0
+2025-11-17,5,long,Direct Price,647,327,647,0,0,0
+2025-11-17,5,short,Hold,654,654,654,0,0,0
+2025-11-17,5,short,Liquidate,654,0,654,0,0,0
+2025-11-17,5,short,Price probability,654,361,654,0,0,0
+2025-11-17,5,short,Geometry probability,654,366,654,0,0,0
+2025-11-17,5,short,Direct Price,654,66,654,0,0,0
+2025-11-18,2,long,Hold,661,661,661,0,0,0
+2025-11-18,2,long,Liquidate,661,0,661,0,0,0
+2025-11-18,2,long,Price probability,661,359,661,0,0,0
+2025-11-18,2,long,Geometry probability,661,379,661,0,0,0
+2025-11-18,2,long,Direct Price,661,331,661,0,0,0
+2025-11-18,2,short,Hold,663,663,663,0,0,0
+2025-11-18,2,short,Liquidate,663,0,663,0,0,0
+2025-11-18,2,short,Price probability,663,395,663,0,0,0
+2025-11-18,2,short,Geometry probability,663,412,663,0,0,0
+2025-11-18,2,short,Direct Price,663,32,663,0,0,0
+2025-11-18,5,long,Hold,661,661,661,0,0,0
+2025-11-18,5,long,Liquidate,661,0,661,0,0,0
+2025-11-18,5,long,Price probability,661,359,661,0,0,0
+2025-11-18,5,long,Geometry probability,661,379,661,0,0,0
+2025-11-18,5,long,Direct Price,661,331,661,0,0,0
+2025-11-18,5,short,Hold,663,663,663,0,0,0
+2025-11-18,5,short,Liquidate,663,0,663,0,0,0
+2025-11-18,5,short,Price probability,663,395,663,0,0,0
+2025-11-18,5,short,Geometry probability,663,412,663,0,0,0
+2025-11-18,5,short,Direct Price,663,32,663,0,0,0
+2025-11-19,2,long,Hold,708,708,708,0,0,0
+2025-11-19,2,long,Liquidate,708,0,708,0,0,0
+2025-11-19,2,long,Price probability,708,414,708,0,0,0
+2025-11-19,2,long,Geometry probability,708,420,708,0,0,0
+2025-11-19,2,long,Direct Price,708,334,708,0,0,0
+2025-11-19,2,short,Hold,709,709,709,0,0,0
+2025-11-19,2,short,Liquidate,709,0,709,0,0,0
+2025-11-19,2,short,Price probability,709,358,709,0,0,0
+2025-11-19,2,short,Geometry probability,709,372,709,0,0,0
+2025-11-19,2,short,Direct Price,709,30,709,0,0,0
+2025-11-19,5,long,Hold,708,708,708,0,0,0
+2025-11-19,5,long,Liquidate,708,0,708,0,0,0
+2025-11-19,5,long,Price probability,708,414,708,0,0,0
+2025-11-19,5,long,Geometry probability,708,420,708,0,0,0
+2025-11-19,5,long,Direct Price,708,334,708,0,0,0
+2025-11-19,5,short,Hold,709,709,709,0,0,0
+2025-11-19,5,short,Liquidate,709,0,709,0,0,0
+2025-11-19,5,short,Price probability,709,358,709,0,0,0
+2025-11-19,5,short,Geometry probability,709,372,709,0,0,0
+2025-11-19,5,short,Direct Price,709,30,709,0,0,0
+2025-11-20,2,long,Hold,665,665,665,0,0,0
+2025-11-20,2,long,Liquidate,665,0,665,0,0,0
+2025-11-20,2,long,Price probability,665,378,665,0,0,0
+2025-11-20,2,long,Geometry probability,665,400,665,0,0,0
+2025-11-20,2,long,Direct Price,665,346,665,0,0,0
+2025-11-20,2,short,Hold,679,679,679,0,0,0
+2025-11-20,2,short,Liquidate,679,0,679,0,0,0
+2025-11-20,2,short,Price probability,679,386,679,0,0,0
+2025-11-20,2,short,Geometry probability,679,404,679,0,0,0
+2025-11-20,2,short,Direct Price,679,20,679,0,0,0
+2025-11-20,5,long,Hold,665,665,665,0,0,0
+2025-11-20,5,long,Liquidate,665,0,665,0,0,0
+2025-11-20,5,long,Price probability,665,378,665,0,0,0
+2025-11-20,5,long,Geometry probability,665,400,665,0,0,0
+2025-11-20,5,long,Direct Price,665,346,665,0,0,0
+2025-11-20,5,short,Hold,679,679,679,0,0,0
+2025-11-20,5,short,Liquidate,679,0,679,0,0,0
+2025-11-20,5,short,Price probability,679,386,679,0,0,0
+2025-11-20,5,short,Geometry probability,679,404,679,0,0,0
+2025-11-20,5,short,Direct Price,679,20,679,0,0,0
+2025-11-21,2,long,Hold,625,625,622,3,0,3
+2025-11-21,2,long,Liquidate,625,0,622,0,1,1
+2025-11-21,2,long,Price probability,625,351,622,1,1,2
+2025-11-21,2,long,Geometry probability,625,374,622,2,1,3
+2025-11-21,2,long,Direct Price,625,299,622,2,0,2
+2025-11-21,2,short,Hold,628,628,625,3,0,3
+2025-11-21,2,short,Liquidate,628,0,625,0,1,1
+2025-11-21,2,short,Price probability,628,361,625,2,0,2
+2025-11-21,2,short,Geometry probability,628,374,625,2,0,2
+2025-11-21,2,short,Direct Price,628,25,625,0,1,1
+2025-11-21,5,long,Hold,680,680,680,0,0,0
+2025-11-21,5,long,Liquidate,680,0,680,0,0,0
+2025-11-21,5,long,Price probability,680,387,680,0,0,0
+2025-11-21,5,long,Geometry probability,680,410,680,0,0,0
+2025-11-21,5,long,Direct Price,680,318,680,0,0,0
+2025-11-21,5,short,Hold,682,682,682,0,0,0
+2025-11-21,5,short,Liquidate,682,0,682,0,0,0
+2025-11-21,5,short,Price probability,682,386,682,0,0,0
+2025-11-21,5,short,Geometry probability,682,403,682,0,0,0
+2025-11-21,5,short,Direct Price,682,25,682,0,0,0
+2025-11-24,2,long,Hold,712,712,712,0,0,0
+2025-11-24,2,long,Liquidate,712,0,712,0,0,0
+2025-11-24,2,long,Price probability,712,385,712,0,0,0
+2025-11-24,2,long,Geometry probability,712,395,712,0,0,0
+2025-11-24,2,long,Direct Price,712,350,712,0,0,0
+2025-11-24,2,short,Hold,711,711,711,0,0,0
+2025-11-24,2,short,Liquidate,711,0,711,0,0,0
+2025-11-24,2,short,Price probability,711,347,711,0,0,0
+2025-11-24,2,short,Geometry probability,711,358,711,0,0,0
+2025-11-24,2,short,Direct Price,711,214,711,0,0,0
+2025-11-24,5,long,Hold,728,728,728,0,0,0
+2025-11-24,5,long,Liquidate,728,0,728,0,0,0
+2025-11-24,5,long,Price probability,728,397,728,0,0,0
+2025-11-24,5,long,Geometry probability,728,408,728,0,0,0
+2025-11-24,5,long,Direct Price,728,351,728,0,0,0
+2025-11-24,5,short,Hold,727,727,727,0,0,0
+2025-11-24,5,short,Liquidate,727,0,727,0,0,0
+2025-11-24,5,short,Price probability,727,355,727,0,0,0
+2025-11-24,5,short,Geometry probability,727,367,727,0,0,0
+2025-11-24,5,short,Direct Price,727,216,727,0,0,0
+2025-11-25,2,long,Hold,659,659,659,0,0,0
+2025-11-25,2,long,Liquidate,659,0,659,0,0,0
+2025-11-25,2,long,Price probability,659,351,659,0,0,0
+2025-11-25,2,long,Geometry probability,659,361,659,0,0,0
+2025-11-25,2,long,Direct Price,659,316,659,0,0,0
+2025-11-25,2,short,Hold,646,646,646,0,0,0
+2025-11-25,2,short,Liquidate,646,0,646,0,0,0
+2025-11-25,2,short,Price probability,646,327,646,0,0,0
+2025-11-25,2,short,Geometry probability,646,329,646,0,0,0
+2025-11-25,2,short,Direct Price,646,149,646,0,0,0
+2025-11-25,5,long,Hold,659,659,659,0,0,0
+2025-11-25,5,long,Liquidate,659,0,659,0,0,0
+2025-11-25,5,long,Price probability,659,351,659,0,0,0
+2025-11-25,5,long,Geometry probability,659,361,659,0,0,0
+2025-11-25,5,long,Direct Price,659,316,659,0,0,0
+2025-11-25,5,short,Hold,646,646,646,0,0,0
+2025-11-25,5,short,Liquidate,646,0,646,0,0,0
+2025-11-25,5,short,Price probability,646,327,646,0,0,0
+2025-11-25,5,short,Geometry probability,646,329,646,0,0,0
+2025-11-25,5,short,Direct Price,646,149,646,0,0,0
+2025-11-26,2,long,Hold,487,487,482,5,0,5
+2025-11-26,2,long,Liquidate,487,0,482,0,1,1
+2025-11-26,2,long,Price probability,487,266,482,3,0,3
+2025-11-26,2,long,Geometry probability,487,277,482,3,0,3
+2025-11-26,2,long,Direct Price,487,228,482,3,0,3
+2025-11-26,2,short,Hold,501,501,496,5,0,5
+2025-11-26,2,short,Liquidate,501,0,496,0,0,0
+2025-11-26,2,short,Price probability,501,247,496,3,0,3
+2025-11-26,2,short,Geometry probability,501,251,496,3,0,3
+2025-11-26,2,short,Direct Price,501,165,496,2,0,2
+2025-11-26,5,long,Hold,627,627,627,0,0,0
+2025-11-26,5,long,Liquidate,627,0,627,0,0,0
+2025-11-26,5,long,Price probability,627,336,627,0,0,0
+2025-11-26,5,long,Geometry probability,627,344,627,0,0,0
+2025-11-26,5,long,Direct Price,627,297,627,0,0,0
+2025-11-26,5,short,Hold,641,641,641,0,0,0
+2025-11-26,5,short,Liquidate,641,0,641,0,0,0
+2025-11-26,5,short,Price probability,641,316,641,0,0,0
+2025-11-26,5,short,Geometry probability,641,323,641,0,0,0
+2025-11-26,5,short,Direct Price,641,228,641,0,0,0
+2025-12-01,2,long,Hold,597,597,591,6,0,6
+2025-12-01,2,long,Liquidate,597,0,591,0,0,0
+2025-12-01,2,long,Price probability,597,315,591,1,0,1
+2025-12-01,2,long,Geometry probability,597,314,591,2,0,2
+2025-12-01,2,long,Direct Price,597,355,591,6,0,6
+2025-12-01,2,short,Hold,587,587,581,6,0,6
+2025-12-01,2,short,Liquidate,587,0,581,0,0,0
+2025-12-01,2,short,Price probability,587,293,581,2,0,2
+2025-12-01,2,short,Geometry probability,587,296,581,3,0,3
+2025-12-01,2,short,Direct Price,587,146,581,6,0,6
+2025-12-01,5,long,Hold,707,707,707,0,0,0
+2025-12-01,5,long,Liquidate,707,0,707,0,0,0
+2025-12-01,5,long,Price probability,707,356,707,0,0,0
+2025-12-01,5,long,Geometry probability,707,360,707,0,0,0
+2025-12-01,5,long,Direct Price,707,461,707,0,0,0
+2025-12-01,5,short,Hold,702,702,702,0,0,0
+2025-12-01,5,short,Liquidate,702,0,702,0,0,0
+2025-12-01,5,short,Price probability,702,342,702,0,0,0
+2025-12-01,5,short,Geometry probability,702,345,702,0,0,0
+2025-12-01,5,short,Direct Price,702,251,702,0,0,0
+2025-12-02,2,long,Hold,610,610,610,0,0,0
+2025-12-02,2,long,Liquidate,610,0,610,0,0,0
+2025-12-02,2,long,Price probability,610,325,610,0,0,0
+2025-12-02,2,long,Geometry probability,610,333,610,0,0,0
+2025-12-02,2,long,Direct Price,610,378,610,0,0,0
+2025-12-02,2,short,Hold,606,606,606,0,0,0
+2025-12-02,2,short,Liquidate,606,0,606,0,0,0
+2025-12-02,2,short,Price probability,606,294,606,0,0,0
+2025-12-02,2,short,Geometry probability,606,305,606,0,0,0
+2025-12-02,2,short,Direct Price,606,124,606,0,0,0
+2025-12-02,5,long,Hold,627,627,627,0,0,0
+2025-12-02,5,long,Liquidate,627,0,627,0,0,0
+2025-12-02,5,long,Price probability,627,338,627,0,0,0
+2025-12-02,5,long,Geometry probability,627,346,627,0,0,0
+2025-12-02,5,long,Direct Price,627,381,627,0,0,0
+2025-12-02,5,short,Hold,622,622,622,0,0,0
+2025-12-02,5,short,Liquidate,622,0,622,0,0,0
+2025-12-02,5,short,Price probability,622,301,622,0,0,0
+2025-12-02,5,short,Geometry probability,622,311,622,0,0,0
+2025-12-02,5,short,Direct Price,622,124,622,0,0,0
+2025-12-03,2,long,Hold,550,550,544,6,0,6
+2025-12-03,2,long,Liquidate,550,0,544,0,2,2
+2025-12-03,2,long,Price probability,550,284,544,1,2,3
+2025-12-03,2,long,Geometry probability,550,283,544,1,2,3
+2025-12-03,2,long,Direct Price,550,326,544,6,0,6
+2025-12-03,2,short,Hold,557,557,552,5,0,5
+2025-12-03,2,short,Liquidate,557,0,552,0,2,2
+2025-12-03,2,short,Price probability,557,269,552,0,2,2
+2025-12-03,2,short,Geometry probability,557,281,552,1,2,3
+2025-12-03,2,short,Direct Price,557,128,552,5,0,5
+2025-12-03,5,long,Hold,697,697,697,0,0,0
+2025-12-03,5,long,Liquidate,697,0,697,0,0,0
+2025-12-03,5,long,Price probability,697,342,697,0,0,0
+2025-12-03,5,long,Geometry probability,697,342,697,0,0,0
+2025-12-03,5,long,Direct Price,697,464,697,0,0,0
+2025-12-03,5,short,Hold,701,701,701,0,0,0
+2025-12-03,5,short,Liquidate,701,0,701,0,0,0
+2025-12-03,5,short,Price probability,701,326,701,0,0,0
+2025-12-03,5,short,Geometry probability,701,340,701,0,0,0
+2025-12-03,5,short,Direct Price,701,261,701,0,0,0
+2025-12-04,2,long,Hold,516,516,513,3,0,3
+2025-12-04,2,long,Liquidate,516,0,513,0,0,0
+2025-12-04,2,long,Price probability,516,269,513,1,0,1
+2025-12-04,2,long,Geometry probability,516,280,513,2,0,2
+2025-12-04,2,long,Direct Price,516,306,513,3,0,3
+2025-12-04,2,short,Hold,517,517,515,2,0,2
+2025-12-04,2,short,Liquidate,517,0,515,0,0,0
+2025-12-04,2,short,Price probability,517,239,515,0,0,0
+2025-12-04,2,short,Geometry probability,517,249,515,0,0,0
+2025-12-04,2,short,Direct Price,517,135,515,2,0,2
+2025-12-04,5,long,Hold,645,645,645,0,0,0
+2025-12-04,5,long,Liquidate,645,0,645,0,0,0
+2025-12-04,5,long,Price probability,645,325,645,0,0,0
+2025-12-04,5,long,Geometry probability,645,333,645,0,0,0
+2025-12-04,5,long,Direct Price,645,426,645,0,0,0
+2025-12-04,5,short,Hold,656,656,656,0,0,0
+2025-12-04,5,short,Liquidate,656,0,656,0,0,0
+2025-12-04,5,short,Price probability,656,317,656,0,0,0
+2025-12-04,5,short,Geometry probability,656,322,656,0,0,0
+2025-12-04,5,short,Direct Price,656,224,656,0,0,0
+2025-12-05,2,long,Hold,564,564,560,4,0,4
+2025-12-05,2,long,Liquidate,564,0,560,0,1,1
+2025-12-05,2,long,Price probability,564,294,560,2,0,2
+2025-12-05,2,long,Geometry probability,564,297,560,2,0,2
+2025-12-05,2,long,Direct Price,564,384,560,4,0,4
+2025-12-05,2,short,Hold,590,590,586,4,0,4
+2025-12-05,2,short,Liquidate,590,0,586,0,1,1
+2025-12-05,2,short,Price probability,590,287,586,0,1,1
+2025-12-05,2,short,Geometry probability,590,293,586,0,1,1
+2025-12-05,2,short,Direct Price,590,112,586,4,0,4
+2025-12-05,5,long,Hold,637,637,637,0,0,0
+2025-12-05,5,long,Liquidate,637,0,637,0,0,0
+2025-12-05,5,long,Price probability,637,328,637,0,0,0
+2025-12-05,5,long,Geometry probability,637,331,637,0,0,0
+2025-12-05,5,long,Direct Price,637,456,637,0,0,0
+2025-12-05,5,short,Hold,662,662,662,0,0,0
+2025-12-05,5,short,Liquidate,662,0,662,0,0,0
+2025-12-05,5,short,Price probability,662,326,662,0,0,0
+2025-12-05,5,short,Geometry probability,662,332,662,0,0,0
+2025-12-05,5,short,Direct Price,662,161,662,0,0,0
+2025-12-08,2,long,Hold,680,680,679,1,0,1
+2025-12-08,2,long,Liquidate,680,0,679,0,0,0
+2025-12-08,2,long,Price probability,680,316,679,1,0,1
+2025-12-08,2,long,Geometry probability,680,326,679,1,0,1
+2025-12-08,2,long,Direct Price,680,520,679,1,0,1
+2025-12-08,2,short,Hold,699,699,699,0,0,0
+2025-12-08,2,short,Liquidate,699,0,699,0,0,0
+2025-12-08,2,short,Price probability,699,379,699,0,0,0
+2025-12-08,2,short,Geometry probability,699,388,699,0,0,0
+2025-12-08,2,short,Direct Price,699,141,699,0,0,0
+2025-12-08,5,long,Hold,703,703,703,0,0,0
+2025-12-08,5,long,Liquidate,703,0,703,0,0,0
+2025-12-08,5,long,Price probability,703,329,703,0,0,0
+2025-12-08,5,long,Geometry probability,703,339,703,0,0,0
+2025-12-08,5,long,Direct Price,703,539,703,0,0,0
+2025-12-08,5,short,Hold,721,721,721,0,0,0
+2025-12-08,5,short,Liquidate,721,0,721,0,0,0
+2025-12-08,5,short,Price probability,721,387,721,0,0,0
+2025-12-08,5,short,Geometry probability,721,396,721,0,0,0
+2025-12-08,5,short,Direct Price,721,151,721,0,0,0
+2025-12-09,2,long,Hold,410,410,403,6,0,6
+2025-12-09,2,long,Liquidate,410,0,403,0,1,1
+2025-12-09,2,long,Price probability,410,176,403,3,1,4
+2025-12-09,2,long,Geometry probability,410,188,403,3,0,3
+2025-12-09,2,long,Direct Price,410,136,403,3,0,3
+2025-12-09,2,short,Hold,403,403,392,10,0,10
+2025-12-09,2,short,Liquidate,403,0,392,0,1,1
+2025-12-09,2,short,Price probability,403,160,392,4,1,5
+2025-12-09,2,short,Geometry probability,403,172,392,4,1,5
+2025-12-09,2,short,Direct Price,403,187,392,10,0,10
+2025-12-09,5,long,Hold,632,632,632,0,0,0
+2025-12-09,5,long,Liquidate,632,0,632,0,0,0
+2025-12-09,5,long,Price probability,632,260,632,0,0,0
+2025-12-09,5,long,Geometry probability,632,281,632,0,0,0
+2025-12-09,5,long,Direct Price,632,255,632,0,0,0
+2025-12-09,5,short,Hold,615,615,615,0,0,0
+2025-12-09,5,short,Liquidate,615,0,615,0,0,0
+2025-12-09,5,short,Price probability,615,240,615,0,0,0
+2025-12-09,5,short,Geometry probability,615,263,615,0,0,0
+2025-12-09,5,short,Direct Price,615,379,615,0,0,0
+2025-12-10,2,long,Hold,379,379,370,9,0,9
+2025-12-10,2,long,Liquidate,379,0,370,0,2,2
+2025-12-10,2,long,Price probability,379,168,370,3,1,4
+2025-12-10,2,long,Geometry probability,379,174,370,3,1,4
+2025-12-10,2,long,Direct Price,379,163,370,3,2,5
+2025-12-10,2,short,Hold,383,383,375,8,0,8
+2025-12-10,2,short,Liquidate,383,0,375,0,2,2
+2025-12-10,2,short,Price probability,383,181,375,2,2,4
+2025-12-10,2,short,Geometry probability,383,183,375,2,2,4
+2025-12-10,2,short,Direct Price,383,126,375,8,0,8
+2025-12-10,5,long,Hold,614,614,614,0,0,0
+2025-12-10,5,long,Liquidate,614,0,614,0,0,0
+2025-12-10,5,long,Price probability,614,246,614,0,0,0
+2025-12-10,5,long,Geometry probability,614,263,614,0,0,0
+2025-12-10,5,long,Direct Price,614,276,614,0,0,0
+2025-12-10,5,short,Hold,633,633,633,0,0,0
+2025-12-10,5,short,Liquidate,633,0,633,0,0,0
+2025-12-10,5,short,Price probability,633,291,633,0,0,0
+2025-12-10,5,short,Geometry probability,633,295,633,0,0,0
+2025-12-10,5,short,Direct Price,633,342,633,0,0,0
+2025-12-11,2,long,Hold,564,564,564,0,0,0
+2025-12-11,2,long,Liquidate,564,0,564,0,0,0
+2025-12-11,2,long,Price probability,564,292,564,0,0,0
+2025-12-11,2,long,Geometry probability,564,303,564,0,0,0
+2025-12-11,2,long,Direct Price,564,313,564,0,0,0
+2025-12-11,2,short,Hold,564,564,564,0,0,0
+2025-12-11,2,short,Liquidate,564,0,564,0,0,0
+2025-12-11,2,short,Price probability,564,275,564,0,0,0
+2025-12-11,2,short,Geometry probability,564,286,564,0,0,0
+2025-12-11,2,short,Direct Price,564,158,564,0,0,0
+2025-12-11,5,long,Hold,576,576,576,0,0,0
+2025-12-11,5,long,Liquidate,576,0,576,0,0,0
+2025-12-11,5,long,Price probability,576,297,576,0,0,0
+2025-12-11,5,long,Geometry probability,576,307,576,0,0,0
+2025-12-11,5,long,Direct Price,576,318,576,0,0,0
+2025-12-11,5,short,Hold,573,573,573,0,0,0
+2025-12-11,5,short,Liquidate,573,0,573,0,0,0
+2025-12-11,5,short,Price probability,573,280,573,0,0,0
+2025-12-11,5,short,Geometry probability,573,291,573,0,0,0
+2025-12-11,5,short,Direct Price,573,158,573,0,0,0
+2025-12-12,2,long,Hold,591,591,591,0,0,0
+2025-12-12,2,long,Liquidate,591,0,591,0,0,0
+2025-12-12,2,long,Price probability,591,312,591,0,0,0
+2025-12-12,2,long,Geometry probability,591,325,591,0,0,0
+2025-12-12,2,long,Direct Price,591,355,591,0,0,0
+2025-12-12,2,short,Hold,594,594,594,0,0,0
+2025-12-12,2,short,Liquidate,594,0,594,0,0,0
+2025-12-12,2,short,Price probability,594,307,594,0,0,0
+2025-12-12,2,short,Geometry probability,594,316,594,0,0,0
+2025-12-12,2,short,Direct Price,594,75,594,0,0,0
+2025-12-12,5,long,Hold,608,608,608,0,0,0
+2025-12-12,5,long,Liquidate,608,0,608,0,0,0
+2025-12-12,5,long,Price probability,608,321,608,0,0,0
+2025-12-12,5,long,Geometry probability,608,334,608,0,0,0
+2025-12-12,5,long,Direct Price,608,357,608,0,0,0
+2025-12-12,5,short,Hold,609,609,609,0,0,0
+2025-12-12,5,short,Liquidate,609,0,609,0,0,0
+2025-12-12,5,short,Price probability,609,315,609,0,0,0
+2025-12-12,5,short,Geometry probability,609,324,609,0,0,0
+2025-12-12,5,short,Direct Price,609,75,609,0,0,0
+2025-12-15,2,long,Hold,578,578,577,1,0,1
+2025-12-15,2,long,Liquidate,578,0,577,0,0,0
+2025-12-15,2,long,Price probability,578,287,577,1,0,1
+2025-12-15,2,long,Geometry probability,578,286,577,1,0,1
+2025-12-15,2,long,Direct Price,578,307,577,1,0,1
+2025-12-15,2,short,Hold,578,578,577,1,0,1
+2025-12-15,2,short,Liquidate,578,0,577,0,0,0
+2025-12-15,2,short,Price probability,578,321,577,0,0,0
+2025-12-15,2,short,Geometry probability,578,324,577,0,0,0
+2025-12-15,2,short,Direct Price,578,100,577,0,0,0
+2025-12-15,5,long,Hold,605,605,605,0,0,0
+2025-12-15,5,long,Liquidate,605,0,605,0,0,0
+2025-12-15,5,long,Price probability,605,300,605,0,0,0
+2025-12-15,5,long,Geometry probability,605,300,605,0,0,0
+2025-12-15,5,long,Direct Price,605,333,605,0,0,0
+2025-12-15,5,short,Hold,602,602,602,0,0,0
+2025-12-15,5,short,Liquidate,602,0,602,0,0,0
+2025-12-15,5,short,Price probability,602,334,602,0,0,0
+2025-12-15,5,short,Geometry probability,602,338,602,0,0,0
+2025-12-15,5,short,Direct Price,602,113,602,0,0,0
+2025-12-16,2,long,Hold,581,581,581,0,0,0
+2025-12-16,2,long,Liquidate,581,0,581,0,0,0
+2025-12-16,2,long,Price probability,581,324,581,0,0,0
+2025-12-16,2,long,Geometry probability,581,335,581,0,0,0
+2025-12-16,2,long,Direct Price,581,336,581,0,0,0
+2025-12-16,2,short,Hold,564,564,564,0,0,0
+2025-12-16,2,short,Liquidate,564,0,564,0,0,0
+2025-12-16,2,short,Price probability,564,281,564,0,0,0
+2025-12-16,2,short,Geometry probability,564,279,564,0,0,0
+2025-12-16,2,short,Direct Price,564,61,564,0,0,0
+2025-12-16,5,long,Hold,599,599,599,0,0,0
+2025-12-16,5,long,Liquidate,599,0,599,0,0,0
+2025-12-16,5,long,Price probability,599,335,599,0,0,0
+2025-12-16,5,long,Geometry probability,599,346,599,0,0,0
+2025-12-16,5,long,Direct Price,599,341,599,0,0,0
+2025-12-16,5,short,Hold,581,581,581,0,0,0
+2025-12-16,5,short,Liquidate,581,0,581,0,0,0
+2025-12-16,5,short,Price probability,581,288,581,0,0,0
+2025-12-16,5,short,Geometry probability,581,286,581,0,0,0
+2025-12-16,5,short,Direct Price,581,64,581,0,0,0
+2025-12-18,2,long,Hold,654,654,654,0,0,0
+2025-12-18,2,long,Liquidate,654,0,654,0,0,0
+2025-12-18,2,long,Price probability,654,339,654,0,0,0
+2025-12-18,2,long,Geometry probability,654,344,654,0,0,0
+2025-12-18,2,long,Direct Price,654,324,654,0,0,0
+2025-12-18,2,short,Hold,640,640,640,0,0,0
+2025-12-18,2,short,Liquidate,640,0,640,0,0,0
+2025-12-18,2,short,Price probability,640,317,640,0,0,0
+2025-12-18,2,short,Geometry probability,640,327,640,0,0,0
+2025-12-18,2,short,Direct Price,640,120,640,0,0,0
+2025-12-18,5,long,Hold,658,658,658,0,0,0
+2025-12-18,5,long,Liquidate,658,0,658,0,0,0
+2025-12-18,5,long,Price probability,658,343,658,0,0,0
+2025-12-18,5,long,Geometry probability,658,348,658,0,0,0
+2025-12-18,5,long,Direct Price,658,323,658,0,0,0
+2025-12-18,5,short,Hold,643,643,643,0,0,0
+2025-12-18,5,short,Liquidate,643,0,643,0,0,0
+2025-12-18,5,short,Price probability,643,317,643,0,0,0
+2025-12-18,5,short,Geometry probability,643,328,643,0,0,0
+2025-12-18,5,short,Direct Price,643,120,643,0,0,0
+2025-12-19,2,long,Hold,528,528,527,1,0,1
+2025-12-19,2,long,Liquidate,528,0,527,0,0,0
+2025-12-19,2,long,Price probability,528,233,527,0,0,0
+2025-12-19,2,long,Geometry probability,528,238,527,0,0,0
+2025-12-19,2,long,Direct Price,528,209,527,1,0,1
+2025-12-19,2,short,Hold,533,533,531,2,0,2
+2025-12-19,2,short,Liquidate,533,0,531,0,0,0
+2025-12-19,2,short,Price probability,533,252,531,2,0,2
+2025-12-19,2,short,Geometry probability,533,262,531,1,0,1
+2025-12-19,2,short,Direct Price,533,193,531,2,0,2
+2025-12-19,5,long,Hold,659,659,659,0,0,0
+2025-12-19,5,long,Liquidate,659,0,659,0,0,0
+2025-12-19,5,long,Price probability,659,274,659,0,0,0
+2025-12-19,5,long,Geometry probability,659,289,659,0,0,0
+2025-12-19,5,long,Direct Price,659,302,659,0,0,0
+2025-12-19,5,short,Hold,665,665,665,0,0,0
+2025-12-19,5,short,Liquidate,665,0,665,0,0,0
+2025-12-19,5,short,Price probability,665,299,665,0,0,0
+2025-12-19,5,short,Geometry probability,665,311,665,0,0,0
+2025-12-19,5,short,Direct Price,665,319,665,0,0,0
+2025-12-22,2,long,Hold,350,350,347,3,0,3
+2025-12-22,2,long,Liquidate,350,0,347,0,0,0
+2025-12-22,2,long,Price probability,350,157,347,1,0,1
+2025-12-22,2,long,Geometry probability,350,166,347,2,0,2
+2025-12-22,2,long,Direct Price,350,105,347,1,0,1
+2025-12-22,2,short,Hold,341,341,339,2,0,2
+2025-12-22,2,short,Liquidate,341,0,339,0,0,0
+2025-12-22,2,short,Price probability,341,149,339,0,0,0
+2025-12-22,2,short,Geometry probability,341,164,339,0,0,0
+2025-12-22,2,short,Direct Price,341,115,339,2,0,2
+2025-12-22,5,long,Hold,636,636,636,0,0,0
+2025-12-22,5,long,Liquidate,636,0,636,0,0,0
+2025-12-22,5,long,Price probability,636,225,636,0,0,0
+2025-12-22,5,long,Geometry probability,636,258,636,0,0,0
+2025-12-22,5,long,Direct Price,636,206,636,0,0,0
+2025-12-22,5,short,Hold,644,644,644,0,0,0
+2025-12-22,5,short,Liquidate,644,0,644,0,0,0
+2025-12-22,5,short,Price probability,644,243,644,0,0,0
+2025-12-22,5,short,Geometry probability,644,277,644,0,0,0
+2025-12-22,5,short,Direct Price,644,406,644,0,0,0
+2025-12-23,2,long,Hold,178,178,175,3,0,3
+2025-12-23,2,long,Liquidate,178,0,175,0,0,0
+2025-12-23,2,long,Price probability,178,86,175,0,0,0
+2025-12-23,2,long,Geometry probability,178,91,175,2,0,2
+2025-12-23,2,long,Direct Price,178,52,175,0,0,0
+2025-12-23,2,short,Hold,181,181,176,5,0,5
+2025-12-23,2,short,Liquidate,181,0,176,0,0,0
+2025-12-23,2,short,Price probability,181,84,176,1,0,1
+2025-12-23,2,short,Geometry probability,181,88,176,2,0,2
+2025-12-23,2,short,Direct Price,181,34,176,4,0,4
+2025-12-23,5,long,Hold,547,547,547,0,0,0
+2025-12-23,5,long,Liquidate,547,0,547,0,0,0
+2025-12-23,5,long,Price probability,547,182,547,0,0,0
+2025-12-23,5,long,Geometry probability,547,232,547,0,0,0
+2025-12-23,5,long,Direct Price,547,157,547,0,0,0
+2025-12-23,5,short,Hold,520,520,520,0,0,0
+2025-12-23,5,short,Liquidate,520,0,520,0,0,0
+2025-12-23,5,short,Price probability,520,171,520,0,0,0
+2025-12-23,5,short,Geometry probability,520,213,520,0,0,0
+2025-12-23,5,short,Direct Price,520,358,520,0,0,0
+2025-12-26,2,long,Hold,212,212,206,6,0,6
+2025-12-26,2,long,Liquidate,212,0,206,0,0,0
+2025-12-26,2,long,Price probability,212,92,206,1,0,1
+2025-12-26,2,long,Geometry probability,212,97,206,2,0,2
+2025-12-26,2,long,Direct Price,212,63,206,1,0,1
+2025-12-26,2,short,Hold,211,211,206,5,0,5
+2025-12-26,2,short,Liquidate,211,0,206,0,0,0
+2025-12-26,2,short,Price probability,211,89,206,2,0,2
+2025-12-26,2,short,Geometry probability,211,95,206,4,0,4
+2025-12-26,2,short,Direct Price,211,93,206,5,0,5
+2025-12-26,5,long,Hold,532,532,532,0,0,0
+2025-12-26,5,long,Liquidate,532,0,532,0,0,0
+2025-12-26,5,long,Price probability,532,179,532,0,0,0
+2025-12-26,5,long,Geometry probability,532,216,532,0,0,0
+2025-12-26,5,long,Direct Price,532,126,532,0,0,0
+2025-12-26,5,short,Hold,518,518,518,0,0,0
+2025-12-26,5,short,Liquidate,518,0,518,0,0,0
+2025-12-26,5,short,Price probability,518,175,518,0,0,0
+2025-12-26,5,short,Geometry probability,518,210,518,0,0,0
+2025-12-26,5,short,Direct Price,518,378,518,0,0,0
+2025-12-29,2,long,Hold,284,284,281,3,0,3
+2025-12-29,2,long,Liquidate,284,0,281,0,0,0
+2025-12-29,2,long,Price probability,284,114,281,2,0,2
+2025-12-29,2,long,Geometry probability,284,122,281,2,0,2
+2025-12-29,2,long,Direct Price,284,84,281,1,0,1
+2025-12-29,2,short,Hold,283,283,283,0,0,0
+2025-12-29,2,short,Liquidate,283,0,283,0,0,0
+2025-12-29,2,short,Price probability,283,143,283,0,0,0
+2025-12-29,2,short,Geometry probability,283,145,283,0,0,0
+2025-12-29,2,short,Direct Price,283,126,283,0,0,0
+2025-12-29,5,long,Hold,495,495,495,0,0,0
+2025-12-29,5,long,Liquidate,495,0,495,0,0,0
+2025-12-29,5,long,Price probability,495,181,495,0,0,0
+2025-12-29,5,long,Geometry probability,495,198,495,0,0,0
+2025-12-29,5,long,Direct Price,495,153,495,0,0,0
+2025-12-29,5,short,Hold,502,502,501,1,0,1
+2025-12-29,5,short,Liquidate,502,0,501,0,0,0
+2025-12-29,5,short,Price probability,502,222,501,1,0,1
+2025-12-29,5,short,Geometry probability,502,233,501,0,0,0
+2025-12-29,5,short,Direct Price,502,323,501,1,0,1
+2025-12-30,2,long,Hold,145,145,141,4,0,4
+2025-12-30,2,long,Liquidate,145,0,141,0,0,0
+2025-12-30,2,long,Price probability,145,59,141,0,0,0
+2025-12-30,2,long,Geometry probability,145,63,141,0,0,0
+2025-12-30,2,long,Direct Price,145,35,141,0,0,0
+2025-12-30,2,short,Hold,142,142,138,4,0,4
+2025-12-30,2,short,Liquidate,142,0,138,0,1,1
+2025-12-30,2,short,Price probability,142,63,138,2,0,2
+2025-12-30,2,short,Geometry probability,142,65,138,2,0,2
+2025-12-30,2,short,Direct Price,142,49,138,4,0,4
+2025-12-30,5,long,Hold,513,513,512,1,0,1
+2025-12-30,5,long,Liquidate,513,0,512,0,0,0
+2025-12-30,5,long,Price probability,513,169,512,1,0,1
+2025-12-30,5,long,Geometry probability,513,203,512,0,0,0
+2025-12-30,5,long,Direct Price,513,95,512,1,0,1
+2025-12-30,5,short,Hold,512,512,512,0,0,0
+2025-12-30,5,short,Liquidate,512,0,512,0,0,0
+2025-12-30,5,short,Price probability,512,191,512,0,0,0
+2025-12-30,5,short,Geometry probability,512,222,512,0,0,0
+2025-12-30,5,short,Direct Price,512,373,512,0,0,0
+2025-12-31,2,long,Hold,235,235,234,1,0,1
+2025-12-31,2,long,Liquidate,235,0,234,0,0,0
+2025-12-31,2,long,Price probability,235,94,234,1,0,1
+2025-12-31,2,long,Geometry probability,235,103,234,1,0,1
+2025-12-31,2,long,Direct Price,235,47,234,0,0,0
+2025-12-31,2,short,Hold,239,239,236,3,0,3
+2025-12-31,2,short,Liquidate,239,0,236,0,0,0
+2025-12-31,2,short,Price probability,239,113,236,2,0,2
+2025-12-31,2,short,Geometry probability,239,116,236,2,0,2
+2025-12-31,2,short,Direct Price,239,90,236,3,0,3
+2025-12-31,5,long,Hold,537,537,534,3,0,3
+2025-12-31,5,long,Liquidate,537,0,534,0,1,1
+2025-12-31,5,long,Price probability,537,187,534,0,1,1
+2025-12-31,5,long,Geometry probability,537,217,534,0,1,1
+2025-12-31,5,long,Direct Price,537,120,534,2,0,2
+2025-12-31,5,short,Hold,520,520,517,3,0,3
+2025-12-31,5,short,Liquidate,520,0,517,0,1,1
+2025-12-31,5,short,Price probability,520,208,517,1,1,2
+2025-12-31,5,short,Geometry probability,520,221,517,1,1,2
+2025-12-31,5,short,Direct Price,520,336,517,3,0,3
