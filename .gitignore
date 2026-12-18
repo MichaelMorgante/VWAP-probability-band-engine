@@ -188,3 +188,5 @@ artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
 !artifacts/model_releases/seasonal_profiles_2025.csv
 
 !artifacts/validation/adaptive_feature_variation_parity.csv
+
+!artifacts/model_releases/common_path_atoms_2025.parquet
