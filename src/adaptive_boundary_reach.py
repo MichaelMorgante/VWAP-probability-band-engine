@@ -81,6 +81,7 @@ class ReachRelease:
     fixed_base: tuple
     moving_base: tuple
     moving_bins: tuple
+    zone_base: tuple | None = None
 
 
 def load_reach_releases(path):
@@ -93,11 +94,13 @@ def load_reach_releases(path):
         d,l=date.fromisoformat(r.refit_date),date.fromisoformat(r.latest_path_session)
         moving=tuple(tuple(getattr(r,f"moving_{side}_bin{i}") for i in range(5)) for side in ("lower","upper"))
         fixed=(r.fixed_lower,r.fixed_upper); base=(r.moving_lower,r.moving_upper)
+        zones=tuple(float(getattr(r,f"zone{i}")) for i in range(7))
         if (l>=d or r.path_sessions<1 or r.path_n<1 or r.horizon not in HORIZONS[r.system]
-                or not all(0<=p<=1 for p in (*fixed,*base,*moving[0],*moving[1]))):
+                or not all(0<=p<=1 for p in (*fixed,*base,*moving[0],*moving[1],*zones))
+                or abs(sum(zones)-1)>1e-12):
             raise ValueError("Invalid released reach parameters")
         result.append(ReachRelease(r.system,d,l,int(r.horizon),int(r.path_sessions),int(r.path_n),
-                        r.path_marginals_sha256,PARAM_SHA,fixed,base,moving))
+                        r.path_marginals_sha256,PARAM_SHA,fixed,base,moving,zones))
     for r in result:
         pair=[x for x in result if x.system==r.system and x.effective==r.effective]
         if len(pair)!=2 or set(x.horizon_s for x in pair)!=set(HORIZONS[r.system]) or any(
@@ -131,6 +134,9 @@ class ReachForecast:
     moving_empirical_bins: tuple | None
     fixed_empirical: tuple | None
     empirical_status: str
+    terminal_brownian_zones: tuple | None = None
+    terminal_empirical_zones: tuple | None = None
+    terminal_base_zones: tuple | None = None
 
     @property
     def expiry_ms(self):
@@ -147,16 +153,21 @@ def issue_reach(origin,horizon_s,releases,marginals=()):
     if not origin.ready:
         return ReachForecast(origin,horizon_s,r,"state_unavailable",None,None,None,None,None,"state_unavailable")
     d=np.array(origin.distances)
-    brown=tuple(2*ndtr(-d/sqrt(horizon_s/h0)))
+    width=sqrt(horizon_s/h0)
+    brown=tuple(2*ndtr(-d/width))
+    z=(np.asarray(origin.geometry.levels)-origin.price)/origin.scale
+    brown_zones=tuple(np.diff(np.r_[0.,ndtr(z/width),1.]))
     if r is None:
-        return ReachForecast(origin,horizon_s,None,"control_only",brown,None,None,None,None,"release_unavailable")
+        return ReachForecast(origin,horizon_s,None,"control_only",brown,None,None,None,None,"release_unavailable",brown_zones)
     bins=np.searchsorted([.5,1.,2.,4.],d,side="right")
     moving=tuple(r.moving_bins[i][b] for i,b in enumerate(bins))
     atom=next((x for x in marginals if x.release==r),None)
-    emp=None
+    emp=emp_zones=None
     if atom is not None:
         a,n=atom.values,r.training_paths
         emp=(np.searchsorted(a[:,0],-d[0],side="right")/n,
              1-np.searchsorted(a[:,1],d[1],side="left")/n)
+        emp_zones=tuple(np.diff(np.r_[0.,np.searchsorted(a[:,2],z,side="right")/n,1.]))
     return ReachForecast(origin,horizon_s,r,"ready",brown,r.fixed_base,r.moving_base,moving,
-                         emp,"ready" if emp is not None else "marginals_unavailable")
+                         emp,"ready" if emp is not None else "marginals_unavailable",
+                         brown_zones,emp_zones,r.zone_base)

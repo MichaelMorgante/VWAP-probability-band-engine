@@ -17,6 +17,9 @@ class BoundaryReach(unittest.TestCase):
         q=issue_reach(o,300,[r],[ReachMarginals(r,a)])
         np.testing.assert_allclose(q.fixed_empirical,(2/3,2/3))
         self.assertEqual(q.moving_empirical_bins,(.1,.2))
+        np.testing.assert_allclose(q.terminal_empirical_zones,(0.,0.,1/3,2/3,0.,0.,0.))
+        self.assertAlmostEqual(sum(q.terminal_brownian_zones),1.)
+        self.assertIsNone(issue_reach(o,300,[r]).terminal_empirical_zones)
         self.assertEqual(issue_reach(o,900,[r]).status,"control_only")
         with self.assertRaises(ValueError):
             ReachMarginals(r,a+1)
