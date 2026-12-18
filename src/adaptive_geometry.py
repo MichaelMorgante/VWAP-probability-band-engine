@@ -11,6 +11,11 @@ LOCAL_MODELS = {
     "m30_H60_5s": (30, 60, 5),
     "m60_H60_3s": (60, 60, 3),
     "m60_H300_5s": (60, 300, 5),
+    # Original scheduled comparison support only; not promoted overlay variants.
+    "m10_H60_5s": (10, 60, 5),
+    "m20_H60_5s": (20, 60, 5),
+    "m120_H60_5s": (120, 60, 5),
+    "m60_H60_1s": (60, 60, 1),
 }
 
 
@@ -40,7 +45,7 @@ class StructuralPublication:
 class StructuralState:
     """Exact inherited EngineState VWAP/RMS recurrence, without legacy signals."""
     def __init__(self, clock, *, half_life=15):
-        if half_life not in (15, 30):
+        if half_life not in (5, 15, 30):
             raise ValueError("Unsupported structural memory")
         self.clock = clock
         self.model = f"RMS{half_life}"

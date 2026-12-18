@@ -131,7 +131,7 @@ class GeometryContext:
         if model in LOCAL_MODELS:
             self.local = True
             self.step = LOCAL_MODELS[model][2]
-        elif model in ("RMS15", "RMS30"):
+        elif model in ("RMS5", "RMS15", "RMS30"):
             self.local, self.step = False, 60
         else:
             raise ValueError("Unknown geometry")
