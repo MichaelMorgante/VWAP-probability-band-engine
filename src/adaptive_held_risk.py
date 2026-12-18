@@ -4,7 +4,7 @@ from math import isfinite,log,log1p,sqrt
 from bisect import bisect_right
 import numpy as np
 from .adaptive_clock import SessionClock
-from .adaptive_contacts import BoundaryGeometry,END_MS
+from .adaptive_contacts import BoundaryGeometry,RawBoundaryContact,END_MS
 from .adaptive_execution_labels import TimestampGroup
 from .adaptive_executable_risk import SCENARIOS
 from .adaptive_held_release import GPRICE,SPRICE,GGEOM,SGEOM,CATEGORIES,GHOST_TIMING_SHA
@@ -186,6 +186,25 @@ class HeldOrigin:
     def b0(self):
         return (*self.geometry.levels,self.geometry.reference)[self.level_index]
 
+
+def held_origin_from_contact(contact,context):
+    """Only a timing-history enabled raw detector can arm this cohort."""
+    if not isinstance(contact,RawBoundaryContact) or (
+            contact.session!=context.session or contact.origin_ms!=context.origin_ms
+            or contact.native_price!=context.native_price
+            or contact.age_limit_s!=context.age_limit_s or context.quote is None
+            or context.quote.sequence!=contact.sequence
+            or (context.quote.bid if context.native_price=="bid" else context.quote.midpoint)!=contact.price):
+        raise ValueError("Contact and complete native context disagree")
+    if not context.ready:
+        return None
+    if contact.segment!=context.segment:
+        raise ValueError("Contact and native context segments disagree")
+    track="ghost" if contact.native_price=="midpoint" else "structural"
+    occ=contact.prior_occupation
+    return HeldOrigin(track,context,contact.geometry,contact.level_index,contact.approach,
+                      float("nan") if occ is None else occ,
+                      bool(contact.timing_geometry_ready and occ is not None))
 
 @dataclass(frozen=True)
 class HeldRiskSnapshot:

@@ -1,5 +1,6 @@
 """Sequential native raw contacts; publications never constitute price contacts."""
 from dataclasses import dataclass
+from collections import deque
 from math import isfinite
 from .adaptive_geometry import StructuralPublication, LocalPublication
 from .adaptive_occupancy import occupancy_at, GAUSSIAN
@@ -65,10 +66,12 @@ class RawBoundaryContact:
     spread: float
     age_limit_s: int
     segment: int
+    prior_occupation: float | None=None
+    timing_geometry_ready: bool=False
 
     @property
     def level(self):
-        return self.geometry.levels[self.level_index]
+        return (*self.geometry.levels,self.geometry.reference)[self.level_index]
 
     @property
     def native_price(self):
@@ -77,7 +80,7 @@ class RawBoundaryContact:
 
 class RawContactState:
     """Call complete timestamp groups, then any coincident geometry publication."""
-    def __init__(self, clock, system, age_limit_s=5):
+    def __init__(self, clock, system, age_limit_s=5, *, timing_history=False):
         if system not in SYSTEMS or age_limit_s not in (2,5):
             raise ValueError("Unsupported contact population")
         self.clock,self.system,self.age_limit_s=clock,system,age_limit_s
@@ -86,7 +89,13 @@ class RawContactState:
         self.segment=self.run=0
         self.ambiguous=False
         self.previous=None
-        self.accepted=[None]*6
+        self.timing_history=bool(timing_history)
+        self.accepted=[None]*(7 if self.timing_history else 6)
+        self.window_ms=300000 if system==SYSTEMS[0] else 60000
+        self._intervals=deque()
+        self._covered=0
+        self._above=[0]*7
+        self._publications=deque(maxlen=2 if system==SYSTEMS[0] else 13)
 
     @property
     def native_price(self):
@@ -101,11 +110,66 @@ class RawContactState:
     def _price(self):
         return self.quote.bid if self.native_price=="bid" else self.quote.midpoint
 
+    def _roll_history(self,t):
+        """Integrate held states on [t-1-window,t-1]; exclude current arrival.
+
+        State at a tied timestamp has zero duration until the final row.
+        Counts and log-run in the original readiness-only gate are always
+        finite on this supported interval; only occupation is a model input.
+        """
+        if not self.timing_history:
+            return None
+        prev=self.previous
+        if prev is not None and prev[0] is not None:
+            start=self.time
+            if self.system==SYSTEMS[0]:
+                start=max(start,self.clock.anchor_ms+60000)
+            end=min(t,prev[4]+1000*self.age_limit_s)
+            if end>start:
+                flags=tuple(int(x>0) for x in prev[0])
+                self._intervals.append((start,end,flags))
+                dt=end-start
+                self._covered+=dt
+                for j,x in enumerate(flags):
+                    self._above[j]+=dt*x
+        lo=t-1-self.window_ms
+        while self._intervals and self._intervals[0][0]<lo:
+            a,b,flags=self._intervals.popleft()
+            clipped=min(b,lo)
+            self._covered-=clipped-a
+            for j,x in enumerate(flags):
+                self._above[j]-=(clipped-a)*x
+            if b>lo:
+                self._intervals.appendleft((lo,b,flags))
+        covered=self._covered
+        above=self._above.copy()
+        if self._intervals and self._intervals[-1][1]==t:
+            covered-=1
+            for j,x in enumerate(self._intervals[-1][2]):
+                above[j]-=x
+        if covered!=self.window_ms:
+            return None
+        return tuple(x/self.window_ms for x in above)
+
+    def _timing_geometry_ready(self):
+        if not self.timing_history or not self.geometry or not self.geometry.ready:
+            return False
+        g=self.geometry
+        if self.system==SYSTEMS[0]:
+            return bool(len(self._publications)==2 and g.publication_ms>=self.clock.anchor_ms+60000
+                        and self._publications[0].ready)
+        if len(self._publications)!=13:
+            return False
+        older=(self._publications[-4],self._publications[0])
+        return all(p.ready and p.segment==g.segment for p in older)
+
     def _step(self,t,raw):
         g,q=self.geometry,self.quote
         ready=self.ready_at(t)
         price=self._price() if q else None
-        signs=tuple(int(price>b)-int(price<b) for b in g.levels) if ready else None
+        occ=self._roll_history(t)
+        levels=((*g.levels,g.reference) if self.timing_history else g.levels) if ready else ()
+        signs=tuple(int(price>b)-int(price<b) for b in levels) if ready else None
         prev=self.previous
         continuous=bool(ready and prev and prev[0] is not None and prev[1]==self.segment)
         if not continuous:
@@ -119,9 +183,11 @@ class RawContactState:
                 if previous is not None and previous[0]==self.run and t-previous[1]<REARM_MS:
                     continue
                 self.accepted[j]=(self.run,t)
+                prior_occ=None if occ is None else (1-occ[j] if old<0 else occ[j])
                 out.append(RawBoundaryContact(self.clock.session,t,q.sequence,g,j,-old,
-                           price,prev[3],q.ask-q.bid,self.age_limit_s,self.segment))
-        self.previous=(signs,self.segment,self.ambiguous,price)
+                           price,prev[3],q.ask-q.bid,self.age_limit_s,self.segment,
+                           prior_occ,self._timing_geometry_ready()))
+        self.previous=(signs,self.segment,self.ambiguous,price,None if q is None else q.timestamp_ms)
         self.time=t
         return tuple(out)
 
@@ -157,4 +223,6 @@ class RawContactState:
                 or (self.system!=SYSTEMS[0] and g.age_limit_s!=self.age_limit_s)):
             raise ValueError("Invalid geometry publication")
         self.geometry=g
+        if self.timing_history:
+            self._publications.append(g)
         self._step(t,False)
