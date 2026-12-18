@@ -1,5 +1,5 @@
 """Single verified calibration catalogue for the adaptive operational engine."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from hashlib import sha256
 from pathlib import Path
@@ -20,6 +20,7 @@ from . import adaptive_scheduled_release as scheduled
 from . import adaptive_seasonality as seasonal
 from . import adaptive_terminal_state as terminal
 from . import adaptive_variation as variation
+from . import adaptive_structural_transition as transition
 
 OCCUPANCY_SHA="5b593e758de2a3db5173a84c909d34774487a4f3aa2cd9b81fa224c8cdfaa5fa"
 
@@ -47,6 +48,7 @@ class SessionCalibration:
     held_ghost: tuple
     held_structural: tuple
     empirical_archive_sha256: str
+    structural_transition: transition.TransitionRelease | None = None
 
 
 @dataclass(frozen=True)
@@ -68,10 +70,12 @@ class CalibrationCatalogue:
     scheduled_bid: tuple
     held_ghost: tuple
     held_structural: tuple
+    transition_releases: Mapping = field(default_factory=dict)
 
     def __post_init__(self):
         object.__setattr__(self,"profiles",MappingProxyType(dict(self.profiles)))
         object.__setattr__(self,"contact_scales",MappingProxyType(dict(self.contact_scales)))
+        object.__setattr__(self,"transition_releases",MappingProxyType(dict(self.transition_releases)))
 
     def for_session(self, d):
         """Pass only eligible earlier-effective objects to component issuers.
@@ -99,7 +103,8 @@ class CalibrationCatalogue:
             eligible(self.completed_laws),eligible(self.raw_competing),
             eligible(self.scheduled_midpoint),eligible(self.scheduled_bid),
             eligible(self.held_ghost),eligible(self.held_structural),
-            self.empirical.archive_sha256)
+            self.empirical.archive_sha256,
+            self.transition_releases.get(d) if d.year==2025 else None)
 
 
 def load_calibrations(root):
@@ -134,4 +139,5 @@ def load_calibrations(root):
         scheduled.load_scheduled_releases(root/scheduled.GHOST_ARCHIVE,"midpoint"),
         scheduled.load_scheduled_releases(root/scheduled.SOLID_ARCHIVE,"bid"),
         held.load_held_releases(root/held.GHOST_HELD_ARCHIVE,"ghost"),
-        held.load_held_releases(root/held.SOLID_HELD_ARCHIVE,"structural"))
+        held.load_held_releases(root/held.SOLID_HELD_ARCHIVE,"structural"),
+        transition.load_transition_releases(root/transition.ARCHIVE))
