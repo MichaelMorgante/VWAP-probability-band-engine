@@ -92,6 +92,16 @@ class _StandardisedDistribution:
     support_bounds = (-np.inf, np.inf)
     self_distance_error = 0.0
 
+    def __setattr__(self, name, value):
+        if getattr(self, "_issued_frozen", False):
+            raise AttributeError("Issued distribution is immutable")
+        object.__setattr__(self, name, value)
+
+    def freeze(self):
+        """Freeze a newly constructed law before publishing it."""
+        object.__setattr__(self, "_issued_frozen", True)
+        return self
+    
     def cdf_left(self, values):
         return self.cdf(values)
 
@@ -432,7 +442,7 @@ class TwoPieceStudentT(_StandardisedDistribution):
 
 
 class Empirical(_StandardisedDistribution):
-    """Centred, variance-standardised empirical innovations."""
+    """Standardised innovations, or exact raw atoms via from_atoms."""
 
     continuous = False
 
@@ -450,29 +460,33 @@ class Empirical(_StandardisedDistribution):
                 "Nonconstant one-dimensional empirical sample required."
             )
 
-        self.sample = np.sort(
-            (sample - sample.mean())
-            / sample.std(ddof=0)
-        )
+        self._install_sample(np.sort(
+            (sample - sample.mean()) / sample.std(ddof=0)
+        ))
 
-        self.sample.setflags(write=False)
+    def _install_sample(self, sorted_sample):
+        # Bytes-backed arrays cannot be made writeable again by a consumer.
+        def immutable(x):
+            return np.frombuffer(np.asarray(x, dtype=float).tobytes(), dtype=float)
 
+        self.sample = immutable(sorted_sample)
         self.n = len(self.sample)
+        self.support_bounds = (float(self.sample[0]), float(self.sample[-1]))
+        self.cumulative = immutable(np.r_[0.0, np.cumsum(self.sample)])
+        self.probability_grid = immutable(np.arange(1, self.n + 1) / self.n)
 
-        self.support_bounds = (
-            float(self.sample[0]),
-            float(self.sample[-1]),
-        )
-
-        self.cumulative = np.r_[
-            0.0,
-            np.cumsum(self.sample),
-        ]
-
-        self.probability_grid = (
-            np.arange(1, self.n + 1)
-            / self.n
-        )
+    @classmethod
+    def from_atoms(cls, observations):
+        """Equal-mass atoms on their original scale, never recentered or rescaled."""
+        sample = _finite(observations)
+        if sample.ndim != 1 or len(sample) == 0:
+            raise ValueError("Nonempty one-dimensional empirical atoms required")
+        obj = cls.__new__(cls)
+        obj.mean = float(sample.mean())
+        obj.variance = float(sample.var(ddof=0))
+        obj.standardised = False
+        obj._install_sample(np.sort(sample))
+        return obj.freeze()
 
     def cdf(self, values):
 
@@ -733,6 +747,7 @@ class Mixture(_StandardisedDistribution):
                 (Gaussian, TwoPieceStudentT, Empirical),
             )
 
+            or not getattr(c, "standardised", True)
             for c in self.components
         ):
 
