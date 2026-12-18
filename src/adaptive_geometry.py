@@ -126,6 +126,8 @@ class LocalState:
         self.seed = []
 
     def update(self, sample):
+        if sample.strict_before:
+            raise ValueError("Local geometry requires inclusive midpoint sampling")
         if sample.session != self.clock.session or sample.cutoff_ms != self.next_ms:
             raise ValueError("Wrong session or skipped/repeated local publication")
         if sample.age_limit_s not in (5, 2) or (self.age_limit_s is not None

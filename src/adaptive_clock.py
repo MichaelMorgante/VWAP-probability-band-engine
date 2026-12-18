@@ -93,6 +93,7 @@ class GridSample:
     quote: Quote | None
     valid: bool
     age_limit_s: int = 5
+    strict_before: bool = False
 
     @property
     def midpoint(self):
@@ -100,15 +101,18 @@ class GridSample:
 
 
 class PreviousQuoteGrid:
-    """Publish only after all admitted quotes through a cutoff are consumed.
+    """Publish after the admitted timestamp group is closed.
+
+    Inclusive grids use quotes <= cutoff; strict grids use quotes < cutoff.
 
     Tied timestamps retain original sequence for estimator sampling only;
     this does not identify competing-event order within a timestamp group.
     """
-    def __init__(self, clock, *, age_limit_s=5, step_s=5):
-        if age_limit_s not in (5, 2) or step_s not in (5, 3):
+    def __init__(self, clock, *, age_limit_s=5, step_s=5, strict_before=False):
+        if age_limit_s not in (5, 2) or step_s not in (1, 3, 5):
             raise ValueError("Unsupported research clock or support convention")
         self.clock = clock
+        self.strict_before = bool(strict_before)
         self.limit_ms = age_limit_s * 1000
         self.step_ms = step_s * 1000
         self.next_ms = clock.context_ms
@@ -118,10 +122,12 @@ class PreviousQuoteGrid:
     def observe(self, quote):
         if not (self.clock.context_ms <= quote.timestamp_ms < self.clock.end_ms):
             raise ValueError("Quote outside current session context")
-        if quote.timestamp_ms > self.next_ms:
+        t = quote.timestamp_ms
+        if t > self.next_ms or (self.strict_before and t == self.next_ms):
             raise ValueError("Publish earlier grid cutoffs before this quote")
-        if quote.timestamp_ms <= self.next_ms - self.step_ms:
-            raise ValueError("Late quote at or before an already published cutoff")
+        previous = self.next_ms - self.step_ms
+        if t < previous or (not self.strict_before and t == previous):
+            raise ValueError("Late quote for an already published cutoff")
         if self.last is not None:
             if (quote.timestamp_ms < self.last.timestamp_ms
                     or quote.sequence <= self.last.sequence):
@@ -135,6 +141,7 @@ class PreviousQuoteGrid:
             raise ValueError("Grid cutoff skipped, repeated or outside session")
         valid = (self.last is not None
                  and 0 <= cutoff_ms - self.last.timestamp_ms <= self.limit_ms)
-        sample = GridSample(self.clock.session, cutoff_ms, self.segment, self.last, valid, self.limit_ms//1000)
+        sample = GridSample(self.clock.session, cutoff_ms, self.segment, self.last,
+                            valid, self.limit_ms//1000, self.strict_before)
         self.next_ms += self.step_ms
         return sample
