@@ -7,7 +7,6 @@ from math import isfinite,sqrt
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from .adaptive_distribution import build_session_state
 from .adaptive_geometry import StructuralState
 from .adaptive_terminal_state import MinutePredictiveState
 
@@ -111,10 +110,8 @@ class CompletedContactState:
         if bar.open_ms<self.clock.at(9,30) or self.correction is None:
             return ()
         solid=self.structural.last
-        prior=self.minute.state(bar.open_ms).iloc[-1]
-        idx=self.minute.seasonal.index[:len(self.minute.post)]
-        prices=pd.Series(self.minute.post,index=idx,dtype=float)
-        occ=build_session_state(prices,None,horizons=(1,),lookback=20)
+        occ=self.minute.state(bar.open_ms)
+        prior=occ.iloc[-1]
         residual=occ.residual.rolling(20,min_periods=20)
         ghost=tuple(float(occ.reference.iloc[-1]+residual.quantile(q,interpolation="linear").iloc[-1])
                     for q in QUANTILES)

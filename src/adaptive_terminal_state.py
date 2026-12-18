@@ -58,6 +58,7 @@ class MinutePredictiveState:
         self.next_open=clock.context_ms
         self.closes={}
         self.post=[]
+        self._cached_state=None
 
     def update(self, bar, *, as_of_ms):
         if (bar.open_ms!=self.next_open or bar.completion_ms!=as_of_ms
@@ -67,12 +68,15 @@ class MinutePredictiveState:
         if bar.open_ms>=self.clock.anchor_ms:
             self.post.append(bar.close)
         self.next_open+=60000
+        self._cached_state=None
 
     def state(self, origin_ms):
         if self.next_open!=origin_ms or not self.post:
             raise ValueError("Only current completed minute is available")
-        prices=pd.Series(self.post,index=self.seasonal.index[:len(self.post)],dtype=float)
-        return build_session_state(prices,self.seasonal,horizons=(1,15),lookback=20)
+        if self._cached_state is None:
+            prices=pd.Series(self.post,index=self.seasonal.index[:len(self.post)],dtype=float)
+            self._cached_state=build_session_state(prices,self.seasonal,horizons=(1,15),lookback=20)
+        return self._cached_state.copy(deep=True)
 
     def variation(self, origin_ms):
         """Original M15 native bid-close RV candidates and persistence."""

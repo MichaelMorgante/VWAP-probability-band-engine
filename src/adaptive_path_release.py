@@ -101,9 +101,13 @@ class PathRelease:
     def marginal(self,horizon_s):
         return self._marginals[HORIZONS.index(horizon_s)]
 
+    @cached_property
+    def _normal_sds(self):
+        # Same zero-location second moment, once per release/horizon.
+        return tuple(float(np.sqrt(np.mean(self.atoms_at(h)**2))) for h in HORIZONS)
+
     def normal_sd(self,horizon_s):
-        # Zero-location second moment, NOT centred standard deviation.
-        return float(np.sqrt(np.mean(self.atoms_at(horizon_s)**2)))
+        return self._normal_sds[HORIZONS.index(horizon_s)]
 
 
 def read_parameters(path):
