@@ -10,10 +10,40 @@ from .adaptive_terminal_state import MinutePredictiveState
 from .adaptive_structural_transition import StructuralTransitionState
 from .adaptive_contacts import SYSTEMS,RawContactState,structural_geometry,local_geometry
 from .adaptive_completed_contacts import CompletedContactState
-from .adaptive_economic_context import CommonOriginGeometry
+from .adaptive_economic_context import CommonOriginGeometry,CE_START_MS,CE_LAST_MS
+from .adaptive_features import scheduled_origin
+from .adaptive_boundary_reach import reach_origin,issue_reach,HORIZONS
+from .adaptive_scheduled_events import scheduled_event_origin,issue_scheduled_events
+from .adaptive_midpoint_terminal import issue_midpoint_terminal
+from .adaptive_terminal_state import bid_origin_features
+from .adaptive_terminal import issue_terminal
+from .adaptive_executable_risk import issue_executable_risk,SCENARIOS
+from .adaptive_raw_competing import issue_raw_competing
+from .adaptive_contact_law import issue_contact,CAUSES
+from .adaptive_contact_terminal import issue_contact_terminal
 
 PRIMARY_LOCAL="m60_H60_5s"
 
+
+@dataclass(frozen=True)
+class OriginIssues:
+    session: object
+    origin_ms: int
+    age_limit_s: int
+    calibration_status: str
+    bid_terminal: object | None
+    midpoint_terminal: tuple
+    midpoint_variation: tuple
+    minute_variation: tuple
+    structural_transition: tuple
+    reach: tuple
+    scheduled: tuple
+    raw_competing: tuple
+    completed: tuple
+    contact_terminal: tuple
+    economic_context: object | None
+    executable: tuple
+    executable_status: str
 
 @dataclass(frozen=True)
 class NativeUpdate:
@@ -138,5 +168,58 @@ class AdaptiveCoordinator:
                             tuple(contacts),completed,self._issue(e,tuple(contacts),completed))
 
     def _issue(self,e,contacts,completed):
-        # Forecast wiring is the following commit; no deferred as-of reads.
-        return None
+        t=e.timestamp_ms
+        c=self.calibration
+        terminal=None
+        mid,midvar,minutevar,transition,reach,scheduled,raw,e0,ct,risk=[],[],[],[],[],[],[],[],[],[]
+        economic=None
+        risk_status="not_scheduled"
+        if e.bar is not None and self.clock.at(9,30)<=t<=self.clock.at(13,45):
+            transition.extend(self.transition.issue(t))
+        if 1 in e.inclusive_steps:
+            for system,state in self.raw.items():
+                history=self.bid if system==SYSTEMS[0] else self.mid
+                cadence=60 if system==SYSTEMS[0] else 15
+                if scheduled_origin(self.clock,t,cadence,HORIZONS[system][-1]):
+                    origin=reach_origin(state,history,t)
+                    reach.extend(issue_reach(origin,h,c.reach,c.reach_marginals)
+                                 for h in HORIZONS[system])
+            for history, cadence,h, releases in (
+                    (self.mid,15,60,c.scheduled_midpoint),(self.bid,60,300,c.scheduled_bid)):
+                if scheduled_origin(self.clock,t,cadence,h):
+                    origin=scheduled_event_origin(history,self.context,t)
+                    scheduled.extend(issue_scheduled_events(origin,releases))
+            if self.variation is not None:
+                for h in (30,60,300):
+                    if scheduled_origin(self.clock,t,15,h):
+                        forecasts=issue_midpoint_terminal(self.variation,self.latest_local[PRIMARY_LOCAL],
+                                                           t,h,c.midpoint,c.midpoint_atoms)
+                        mid.extend(forecasts)
+                        if forecasts:
+                            midvar.extend(forecasts[0].variation_inputs)
+            if self.minute is not None and scheduled_origin(self.clock,t,60,900):
+                bid_origin=bid_origin_features(self.minute,self.strict_bid,t,closed_origin_group=e.quotes)
+                terminal=issue_terminal(bid_origin,c.common_path,c.fine)
+            if self.minute is not None and scheduled_origin(self.clock,t,900,900):
+                minutevar.extend(self.minute.variation(t))
+            elapsed=t-self.clock.context_ms
+            if CE_START_MS<=elapsed<=CE_LAST_MS and elapsed%60000==0:
+                economic=self.common.issue(self.bid,self.mid,t)
+                if terminal is None:
+                    risk_status=("calibration_unavailable" if self.minute is None
+                                 else "outside_common_path_origin_domain")
+                else:
+                    risk.extend(issue_executable_risk(terminal.path,economic,scenario) for scenario in SCENARIOS)
+                    risk_status="issued"
+        for contact in contacts:
+            raw.extend(issue_raw_competing(contact,h,c.raw_competing) for h in HORIZONS[contact.geometry.system])
+        for contact in completed:
+            e0.extend(issue_contact(contact,f,h,c.completed_laws,operator=op)
+                      for f in CAUSES for h in (60,900) for op in ("ordered","coarse"))
+            if terminal is not None:
+                ct.append(issue_contact_terminal(contact,terminal.path.origin,c.completed_laws,c.fine))
+        if not (terminal or mid or minutevar or transition or reach or scheduled or raw or e0 or economic):
+            return None
+        return OriginIssues(self.clock.session,t,self.age_limit_s,c.status,terminal,tuple(mid),tuple(midvar),
+                            tuple(minutevar),tuple(transition),tuple(reach),tuple(scheduled),tuple(raw),
+                            tuple(e0),tuple(ct),economic,tuple(risk),risk_status)
