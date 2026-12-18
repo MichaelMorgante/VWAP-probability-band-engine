@@ -190,3 +190,4 @@ artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
 !artifacts/validation/adaptive_feature_variation_parity.csv
 
 !artifacts/model_releases/common_path_atoms_2025.parquet
+!artifacts/model_releases/native_empirical_atoms_2025.npz
