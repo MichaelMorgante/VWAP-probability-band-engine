@@ -186,3 +186,5 @@ artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
 !artifacts/validation/
 !artifacts/validation/adaptive_geometry_parity.csv!artifacts/model_releases/
 !artifacts/model_releases/seasonal_profiles_2025.csv
+
+!artifacts/validation/adaptive_feature_variation_parity.csv
