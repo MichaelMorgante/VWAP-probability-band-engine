@@ -184,4 +184,5 @@ artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
 
 # Curated implementation parity evidence
 !artifacts/validation/
-!artifacts/validation/adaptive_geometry_parity.csv
+!artifacts/validation/adaptive_geometry_parity.csv!artifacts/model_releases/
+!artifacts/model_releases/seasonal_profiles_2025.csv
