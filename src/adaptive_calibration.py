@@ -49,6 +49,7 @@ class SessionCalibration:
     held_structural: tuple
     empirical_archive_sha256: str
     structural_transition: transition.TransitionRelease | None = None
+    candidate_id: str | None = None
 
 
 @dataclass(frozen=True)
