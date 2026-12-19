@@ -100,7 +100,7 @@ class AdaptiveCoordinator:
         self.timing_ghost=RawContactState(self.clock,SYSTEMS[2],age_limit_s,timing_history=True)
         self.tape=QuoteTape()
         self.held=HeldSession(self.clock,self.tape,calibration.held_ghost,calibration.held_structural)
-        self.outcomes=OutcomeBook(self.tape)
+        self.outcomes=OutcomeBook(self.tape,self.mid)
         self.common=CommonOriginGeometry(self.clock,age_limit_s,calibration.economic_shapes)
         self.minute=None if calibration.profile is None else MinutePredictiveState(self.clock,calibration.profile)
         self.completed=None if self.minute is None else CompletedContactState(
@@ -202,11 +202,13 @@ class AdaptiveCoordinator:
                                       and c.prior_occupation is not None),self.bid,self.mid,t)
         held,final=self.held.due(t,self.bid,self.mid,{"ghost":self.timing_ghost.geometry,
                                                      "structural":self.raw[SYSTEMS[0]].geometry})
+        self.outcomes.observe_native(e.bar,tuple(s.geometry for s in self.raw.values()
+                                   if s.geometry is not None and s.geometry.publication_ms==t))
         resolved=self.outcomes.due(t)
         if not (solid or local or contacts or completed or timing or held or final or resolved):
             return None
         forecasts=self._issue(e,tuple(contacts),completed)
-        self.outcomes.register(forecasts)
+        resolved+=self.outcomes.register(forecasts)
         return NativeUpdate(self.clock.session,t,e.quotes,tuple(solid),tuple(local),occ,
                             tuple(contacts),completed,forecasts,
                             tuple(timing),origins,held,final,resolved)
