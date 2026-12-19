@@ -4,6 +4,7 @@ from .adaptive_clock import PreviousQuoteGrid,SessionClock
 from .adaptive_event_clock import SessionEventClock,NativeEvent
 from .adaptive_tape import QuoteTape
 from .adaptive_held_session import HeldSession
+from .adaptive_outcomes import OutcomeBook
 from .adaptive_geometry import StructuralState,LocalState,LOCAL_MODELS
 from .adaptive_occupancy import occupancy_at
 from .adaptive_features import NativeReturns,GeometryContext
@@ -63,6 +64,7 @@ class NativeUpdate:
     held_origins: tuple = ()
     held_forecasts: tuple = ()
     held_outcomes: tuple = ()
+    resolved: tuple = ()
 
 
 class AdaptiveCoordinator:
@@ -98,6 +100,7 @@ class AdaptiveCoordinator:
         self.timing_ghost=RawContactState(self.clock,SYSTEMS[2],age_limit_s,timing_history=True)
         self.tape=QuoteTape()
         self.held=HeldSession(self.clock,self.tape,calibration.held_ghost,calibration.held_structural)
+        self.outcomes=OutcomeBook(self.tape)
         self.common=CommonOriginGeometry(self.clock,age_limit_s,calibration.economic_shapes)
         self.minute=None if calibration.profile is None else MinutePredictiveState(self.clock,calibration.profile)
         self.completed=None if self.minute is None else CompletedContactState(
@@ -105,6 +108,9 @@ class AdaptiveCoordinator:
         self.transition=StructuralTransitionState(self.clock,calibration.structural_transition)
         self.latest_local={}
         self.latest_occupancy=None
+
+    def _next_due(self):
+        return min((t for t in (self.held.next_due,self.outcomes.next_due) if t is not None),default=None)
 
     def advance(self,through_ms,*,quotes=(),bars=()):
         if self.failed:
@@ -117,11 +123,11 @@ class AdaptiveCoordinator:
                 if p is not None:
                     out.append(p)
             for e in events:
-                while self.held.next_due is not None and self.held.next_due<e.timestamp_ms:
-                    emit(NativeEvent(self.held.next_due,(),None,(),False))
+                while self._next_due() is not None and self._next_due()<e.timestamp_ms:
+                    emit(NativeEvent(self._next_due(),(),None,(),False))
                 emit(e)
-            while self.held.next_due is not None and self.held.next_due<=through_ms:
-                emit(NativeEvent(self.held.next_due,(),None,(),False))
+            while self._next_due() is not None and self._next_due()<=through_ms:
+                emit(NativeEvent(self._next_due(),(),None,(),False))
             self.tape.advance(through_ms)
         except Exception:
             self.failed=True
@@ -196,11 +202,14 @@ class AdaptiveCoordinator:
                                       and c.prior_occupation is not None),self.bid,self.mid,t)
         held,final=self.held.due(t,self.bid,self.mid,{"ghost":self.timing_ghost.geometry,
                                                      "structural":self.raw[SYSTEMS[0]].geometry})
-        if not (solid or local or contacts or completed or timing or held or final):
+        resolved=self.outcomes.due(t)
+        if not (solid or local or contacts or completed or timing or held or final or resolved):
             return None
+        forecasts=self._issue(e,tuple(contacts),completed)
+        self.outcomes.register(forecasts)
         return NativeUpdate(self.clock.session,t,e.quotes,tuple(solid),tuple(local),occ,
-                            tuple(contacts),completed,self._issue(e,tuple(contacts),completed),
-                            tuple(timing),origins,held,final)
+                            tuple(contacts),completed,forecasts,
+                            tuple(timing),origins,held,final,resolved)
 
     def _issue(self,e,contacts,completed):
         t=e.timestamp_ms
