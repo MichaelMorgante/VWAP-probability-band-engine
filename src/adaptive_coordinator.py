@@ -1,7 +1,9 @@
 """Canonical native states, complete event ordering and origin-time publications."""
 from dataclasses import dataclass
 from .adaptive_clock import PreviousQuoteGrid,SessionClock
-from .adaptive_event_clock import SessionEventClock
+from .adaptive_event_clock import SessionEventClock,NativeEvent
+from .adaptive_tape import QuoteTape
+from .adaptive_held_session import HeldSession
 from .adaptive_geometry import StructuralState,LocalState,LOCAL_MODELS
 from .adaptive_occupancy import occupancy_at
 from .adaptive_features import NativeReturns,GeometryContext
@@ -45,6 +47,7 @@ class OriginIssues:
     executable: tuple
     executable_status: str
 
+
 @dataclass(frozen=True)
 class NativeUpdate:
     session: object
@@ -56,6 +59,10 @@ class NativeUpdate:
     raw_contacts: tuple
     completed_contacts: tuple
     forecasts: object | None = None
+    timing_contacts: tuple = ()
+    held_origins: tuple = ()
+    held_forecasts: tuple = ()
+    held_outcomes: tuple = ()
 
 
 class AdaptiveCoordinator:
@@ -86,7 +93,11 @@ class AdaptiveCoordinator:
         self.local_by_step={s:tuple(m for m,(_,_,step) in LOCAL_MODELS.items() if step==s)
                             for s in (1,3,5)}
         self.context={m:GeometryContext(m) for m in (*self.solid,*self.local)}
-        self.raw={s:RawContactState(self.clock,s,age_limit_s) for s in SYSTEMS}
+        self.raw={s:RawContactState(self.clock,s,age_limit_s,timing_history=(s==SYSTEMS[0]))
+                  for s in SYSTEMS}
+        self.timing_ghost=RawContactState(self.clock,SYSTEMS[2],age_limit_s,timing_history=True)
+        self.tape=QuoteTape()
+        self.held=HeldSession(self.clock,self.tape,calibration.held_ghost,calibration.held_structural)
         self.common=CommonOriginGeometry(self.clock,age_limit_s,calibration.economic_shapes)
         self.minute=None if calibration.profile is None else MinutePredictiveState(self.clock,calibration.profile)
         self.completed=None if self.minute is None else CompletedContactState(
@@ -101,10 +112,17 @@ class AdaptiveCoordinator:
         events=self.events.admit(through_ms,quotes=quotes,bars=bars)
         out=[]
         try:
-            for e in events:
+            def emit(e):
                 p=self._apply(e)
                 if p is not None:
                     out.append(p)
+            for e in events:
+                while self.held.next_due is not None and self.held.next_due<e.timestamp_ms:
+                    emit(NativeEvent(self.held.next_due,(),None,(),False))
+                emit(e)
+            while self.held.next_due is not None and self.held.next_due<=through_ms:
+                emit(NativeEvent(self.held.next_due,(),None,(),False))
+            self.tape.advance(through_ms)
         except Exception:
             self.failed=True
             raise
@@ -113,6 +131,12 @@ class AdaptiveCoordinator:
     def _apply(self,e):
         t=e.timestamp_ms
         contacts=[]
+        timing=[]
+        if e.quotes:
+            self.tape.append(e.quotes)
+            self.held.observe_group(e.quotes)
+        else:
+            self.tape.advance(t)
         completed=()
         local=[]
         solid=[]
@@ -122,8 +146,14 @@ class AdaptiveCoordinator:
             self.strict_bid.update(self.strict.publish(t))
         if e.quotes and t<=self.events.native_end:
             # Native raw events see only previously visible geometry.
-            for s in self.raw.values():
-                contacts.extend(s.observe_group(e.quotes))
+            for system,state in self.raw.items():
+                raw=state.observe_group(e.quotes)
+                if system==SYSTEMS[0]:
+                    timing.extend(raw)
+                    contacts.extend(c for c in raw if c.level_index<6)
+                else:
+                    contacts.extend(raw)
+            timing.extend(self.timing_ghost.observe_group(e.quotes))
             for q in e.quotes:
                 for g in (*self.grids.values(),self.strict):
                     g.observe(q)
@@ -146,6 +176,7 @@ class AdaptiveCoordinator:
                     self.common.update_ghost(p)
                     for system in SYSTEMS[1:]:
                         self.raw[system].publish(local_geometry(p,system,self.calibration.occupancy))
+                    self.timing_ghost.publish(local_geometry(p,SYSTEMS[2],self.calibration.held_shapes))
         if e.bar is not None:
             # Contact uses prior structural and prior minute state, then update once.
             if self.completed is not None:
@@ -161,11 +192,15 @@ class AdaptiveCoordinator:
                         self.raw[SYSTEMS[0]].publish(structural_geometry(p))
             if self.minute is not None:
                 self.minute.update(e.bar,as_of_ms=t)
-        if not (solid or local or contacts or completed):
+        origins=self.held.start(tuple(c for c in timing if c.timing_geometry_ready
+                                      and c.prior_occupation is not None),self.bid,self.mid,t)
+        held,final=self.held.due(t,self.bid,self.mid,{"ghost":self.timing_ghost.geometry,
+                                                     "structural":self.raw[SYSTEMS[0]].geometry})
+        if not (solid or local or contacts or completed or timing or held or final):
             return None
-        # Future adapter/replay may consume only these immutable publications.
         return NativeUpdate(self.clock.session,t,e.quotes,tuple(solid),tuple(local),occ,
-                            tuple(contacts),completed,self._issue(e,tuple(contacts),completed))
+                            tuple(contacts),completed,self._issue(e,tuple(contacts),completed),
+                            tuple(timing),origins,held,final)
 
     def _issue(self,e,contacts,completed):
         t=e.timestamp_ms
