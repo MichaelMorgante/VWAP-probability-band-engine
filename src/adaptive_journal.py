@@ -1,0 +1,118 @@
+"""Durable complete-feed input journal; never stores revised forecasts."""
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+import json
+from pathlib import Path
+import sqlite3
+
+from .adaptive_clock import Quote, BidBar
+from .adaptive_coordinator import AdaptiveCoordinator
+
+
+def _json(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+@dataclass(frozen=True)
+class FeedBatch:
+    through_ms: int
+    quotes: tuple
+    bars: tuple
+
+    def encode(self):
+        return _json({"through_ms": self.through_ms,
+                      "quotes": [asdict(q) for q in self.quotes],
+                      "bars": [asdict(b) for b in self.bars]})
+
+    @classmethod
+    def decode(cls, encoded):
+        v = json.loads(encoded)
+        return cls(v["through_ms"], tuple(Quote(**q) for q in v["quotes"]),
+                   tuple(BidBar(**b) for b in v["bars"]))
+
+
+class JournalSession:
+    """Single canonical owner; atomic commit precedes external publication.
+
+    The feed must independently guarantee each complete prefix. On any write
+    or engine failure discard the instance and rebuild from committed inputs.
+    """
+    def __init__(self, path, calibration, *, symbol, source_id, model_id, age_limit_s=5):
+        self.engine = AdaptiveCoordinator(calibration, age_limit_s=age_limit_s)
+        self.identity = _json(dict(schema=1, session=calibration.session.isoformat(),
+            symbol=symbol, source=source_id, model=model_id, age_limit_s=age_limit_s))
+        self.failed = False
+        self.last_id = 0
+        self.last_digest = sha256(self.identity.encode()).hexdigest()
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(path, isolation_level=None, timeout=5)
+        try:
+            self.db.execute("PRAGMA journal_mode=WAL")
+            self.db.execute("PRAGMA synchronous=FULL")
+            self.db.execute("BEGIN IMMEDIATE")
+            self.db.execute("CREATE TABLE IF NOT EXISTS identity (id INTEGER PRIMARY KEY CHECK(id=1), value TEXT NOT NULL)")
+            self.db.execute("CREATE TABLE IF NOT EXISTS batches (id INTEGER PRIMARY KEY, payload TEXT NOT NULL, digest TEXT NOT NULL)")
+            self.db.execute("INSERT OR IGNORE INTO identity VALUES (1,?)", (self.identity,))
+            if self.db.execute("SELECT value FROM identity WHERE id=1").fetchone() != (self.identity,):
+                raise ValueError("Journal session/source/model identity differs")
+            self.db.commit()
+            # Consistent committed prefix, even if another writer is mistakenly open.
+            self.db.execute("BEGIN")
+            for i, encoded, digest in self.db.execute("SELECT id,payload,digest FROM batches ORDER BY id"):
+                if i != self.last_id + 1 or digest != self._digest(encoded):
+                    raise ValueError("Corrupt native journal chain")
+                b = FeedBatch.decode(encoded)
+                self.engine.advance(b.through_ms, quotes=b.quotes, bars=b.bars)
+                self.last_id, self.last_digest = i, digest
+            self.db.commit()
+        except Exception:
+            self.db.close()
+            raise
+
+    def _digest(self, encoded):
+        return sha256((self.last_digest + "\n" + encoded).encode()).hexdigest()
+
+    @property
+    def watermark(self):
+        return self.engine.events.watermark
+
+    def append(self, batch):
+        if self.failed:
+            raise RuntimeError("Discard failed journal session and recover committed inputs")
+        try:
+            encoded = batch.encode()
+            digest = self._digest(encoded)
+            self.db.execute("BEGIN IMMEDIATE")
+            tail = self.db.execute("SELECT id,digest FROM batches ORDER BY id DESC LIMIT 1").fetchone()
+            expected = (self.last_id,self.last_digest) if self.last_id else None
+            if tail != expected:
+                raise RuntimeError("Journal changed by another writer")
+            updates = self.engine.advance(batch.through_ms, quotes=batch.quotes, bars=batch.bars)
+            if batch.through_ms == self.engine.events.end and (
+                    self.engine.held.cases or self.engine.outcomes.pending):
+                raise RuntimeError("Unresolved registry at session end")
+            self.db.execute("INSERT INTO batches VALUES (?,?,?)",
+                            (self.last_id+1,encoded,digest))
+            self.db.commit()
+            self.last_id += 1
+            self.last_digest = digest
+            return updates
+        except BaseException:
+            self.failed = True
+            self.db.rollback()
+            raise
+
+    def iter_batches(self):
+        """Committed batches, for read-only source reconciliation."""
+        for encoded, in self.db.execute("SELECT payload FROM batches ORDER BY id"):
+            yield FeedBatch.decode(encoded)
+
+    def close(self):
+        self.db.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.close()
