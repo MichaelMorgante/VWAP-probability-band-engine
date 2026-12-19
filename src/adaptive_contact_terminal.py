@@ -1,4 +1,5 @@
 """Completed-contact coherent ordered joint and independent Fine terminal law."""
+from .adaptive_release_policy import release_allowed
 from dataclasses import dataclass
 from math import sqrt,isfinite
 from .adaptive_contact_law import issue_contact
@@ -45,7 +46,7 @@ def issue_contact_terminal(contact,origin,contact_releases,fine_releases):
         raise ValueError("Completed contact and scheduled bid origin must coincide")
     if contact.initial*contact.direction!=int(contact.price>contact.level)-int(contact.price<contact.level):
         raise ValueError("Inconsistent initial contact side")
-    values=fine_variances(origin,fine_releases if origin.session.year==2025 else ())
+    values=fine_variances(origin,fine_releases if release_allowed(origin.session,fine_releases) else ())
     c=next(v for v in values if v.model=="C-SC")
     f=next(v for v in values if v.model=="Fine direct")
     masses=law=None

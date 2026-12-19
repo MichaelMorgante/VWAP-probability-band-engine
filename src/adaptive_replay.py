@@ -23,6 +23,8 @@ class AdaptiveReplay:
     forecast. No alternate estimators, no automatic order placement.
     """
     def __init__(self,calibration,quotes,bars,*,age_limit_s=5):
+        if calibration.session.year!=2025 or getattr(calibration,"candidate_id",None) is not None:
+            raise ValueError("Strict historical replay is restricted to admitted 2025 sessions")
         self.engine=AdaptiveCoordinator(calibration,age_limit_s=age_limit_s)
         self.quotes=_OrderedSource(quotes,lambda q:q.timestamp_ms)
         self.bars=_OrderedSource(bars,lambda b:b.completion_ms)

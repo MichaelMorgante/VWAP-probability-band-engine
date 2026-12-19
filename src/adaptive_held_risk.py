@@ -1,4 +1,5 @@
 """As-of diagnostic entry and held landmark inference; never submit orders."""
+from .adaptive_release_policy import release_allowed
 from dataclasses import dataclass
 from math import isfinite,log,log1p,sqrt
 from bisect import bisect_right
@@ -143,6 +144,7 @@ class HeldOrigin:
     approach: int
     prior_occupation: float
     common_ready: bool
+    candidate_id: str | None = None
 
     def __post_init__(self):
         if (self.track not in ("ghost","structural") or self.approach not in (-1,1)
@@ -172,7 +174,8 @@ class HeldOrigin:
                      (shape is not None and shape.archive_sha256==GHOST_TIMING_SHA
                       and shape.effective==effective and shape.latest_training_session<shape.effective
                       and self.geometry.system=="Local empirical"))
-        return (self.session.year==2025 and self.common_ready and shape_ready and self.price.distance_ready and self.geometry.ready
+        return ((self.session.year==2025 or (self.session.year>=2027 and self.candidate_id is not None))
+                and self.common_ready and shape_ready and self.price.distance_ready and self.geometry.ready
                 and isfinite(self.prior_occupation) and 0<=self.prior_occupation<=1
                 and self.price.quote.timestamp_ms==self.origin_ms
                 and self.expiry_ms+5000<=clock.context_ms+END_MS)
@@ -187,7 +190,7 @@ class HeldOrigin:
         return (*self.geometry.levels,self.geometry.reference)[self.level_index]
 
 
-def held_origin_from_contact(contact,context):
+def held_origin_from_contact(contact,context,*,candidate_id=None):
     """Only a timing-history enabled raw detector can arm this cohort."""
     if not isinstance(contact,RawBoundaryContact) or (
             contact.session!=context.session or contact.origin_ms!=context.origin_ms
@@ -204,7 +207,8 @@ def held_origin_from_contact(contact,context):
     occ=contact.prior_occupation
     return HeldOrigin(track,context,contact.geometry,contact.level_index,contact.approach,
                       float("nan") if occ is None else occ,
-                      bool(contact.timing_geometry_ready and occ is not None))
+                      bool(contact.timing_geometry_ready and occ is not None),candidate_id)
+
 
 @dataclass(frozen=True)
 class HeldRiskSnapshot:
@@ -332,7 +336,9 @@ def issue_held(risk,current,geometry,releases):
                     and geometry.age_limit_s==current.age_limit_s))
     r=max((r for r in releases if r.track==o.track and r.side==risk.side
            and r.scenario==risk.scenario.name and r.delay_ms==(delay if o.track=="ghost" else None)
-           and o.session.year==2025 and r.effective<=o.session),
+           and release_allowed(o.session,releases)
+           and (o.session.year==2025 or getattr(releases,"candidate_id",None)==o.candidate_id)
+           and r.effective<=o.session),
           key=lambda r:r.effective,default=None)
     status="not_at_risk" if risk.status!="AT_RISK" else "state_unavailable" if not ready else "release_unavailable" if r is None else "ready"
     values={}

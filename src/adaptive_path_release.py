@@ -1,4 +1,5 @@
 """Immutable, earlier-effective common-path empirical atom releases."""
+from .adaptive_release_policy import release_allowed
 from dataclasses import dataclass, field
 from datetime import date
 from functools import cached_property
@@ -169,7 +170,7 @@ def load_path_releases(path, parameters_path):
 
 
 def path_at(session,releases):
-    if session.year!=2025:
+    if not release_allowed(session,releases):
         return None  # later-session release policy not approved
     return max((r for r in releases if r.effective<=session),
                key=lambda r:r.effective,default=None)

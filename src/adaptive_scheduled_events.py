@@ -1,4 +1,5 @@
 """Origin-only native scheduled 10pt/60s and 25pt/300s first-event queries."""
+from .adaptive_release_policy import release_allowed
 from dataclasses import dataclass
 from math import isfinite
 from .adaptive_features import scheduled_price_context,GeometryContext
@@ -73,7 +74,7 @@ class ScheduledEventForecast:
 def issue_scheduled_events(origin,releases):
     native=origin.price_context.native_price
     release=max((r for r in releases if native==r.native_price
-                 and origin.session.year==2025 and r.effective<=origin.session),
+                 and release_allowed(origin.session,releases) and r.effective<=origin.session),
                 key=lambda r:r.effective,default=None)
     status=("release_unavailable" if release is None else
             "state_unavailable" if not origin.common_ready else "ready")

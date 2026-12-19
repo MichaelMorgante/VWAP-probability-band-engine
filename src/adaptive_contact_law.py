@@ -1,4 +1,5 @@
 """Released pooled E0 completed-contact ordered event atoms and coarse control."""
+from .adaptive_release_policy import release_allowed
 from dataclasses import dataclass
 from datetime import date
 from hashlib import sha256
@@ -100,9 +101,7 @@ class ContactForecast:
 def issue_contact(contact,family,horizon_s,releases,*,operator="ordered"):
     if family not in CAUSES or horizon_s not in (60,900) or operator not in ("ordered","coarse"):
         raise ValueError("Unsupported E0 query")
-    r=max((r for r in releases if contact.session.year==2025 and r.effective<=contact.session
+    r=max((r for r in releases if release_allowed(contact.session,releases) and r.effective<=contact.session
            and r.system==contact.system and r.family==family and r.operator==operator),
           key=lambda r:r.effective,default=None)
     eligible=contact.initial!=0 if family=="recross" else contact.pair_eligible
-    status="ineligible" if not eligible else ("release_unavailable" if r is None else "ready")
-    return ContactForecast(contact,family,operator,horizon_s,r,status,r.projection(horizon_s) if status=="ready" else None)

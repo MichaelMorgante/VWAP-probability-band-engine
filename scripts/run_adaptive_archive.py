@@ -13,18 +13,13 @@ from src.adaptive_clock import SessionClock, Quote
 from src.adaptive_replay import native_bars
 from src.adaptive_journal import FeedBatch, JournalSession
 from src.adaptive_snapshot import snapshot, write_snapshot
+from src.adaptive_prospective import release_paths
 
 
 def model_id():
     # Bind the journal to the precise source and release bytes (not a Git
     # branch name or an assumed unchanged calibration directory).
-    releases=(cal.seasonal.PROFILE_ARCHIVE,cal.occupancy.ARCHIVE,cal.reach.PARAMETERS,
-        cal.midpoint.PARAMETERS,cal.empirical.ARCHIVE,cal.completed.SCALE_ARCHIVE,
-        cal.economic.CE_SHAPE_ARCHIVE,cal.held.GHOST_TIMING_SHAPES,cal.variation.HAR_ARCHIVE,
-        cal.terminal.FINE_ARCHIVE,cal.path.ATOM_ARCHIVE,cal.path.PARAMETERS,
-        cal.contact.ATOMS,cal.contact.RELEASES,cal.competing.GROUP_ARCHIVE,
-        cal.scheduled.GHOST_ARCHIVE,cal.scheduled.SOLID_ARCHIVE,
-        cal.held.GHOST_HELD_ARCHIVE,cal.held.SOLID_HELD_ARCHIVE,cal.transition.ARCHIVE)
+    releases=release_paths()
     paths=sorted(set(releases)|{p.relative_to(ROOT).as_posix() for p in (ROOT/"src").glob("*.py")})
     return sha256("\n".join(f"{p}:{digest(ROOT/p)}" for p in paths).encode()).hexdigest()
 

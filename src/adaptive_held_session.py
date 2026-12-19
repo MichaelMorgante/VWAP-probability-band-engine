@@ -1,5 +1,6 @@
 """Held-risk episodes with native millisecond landmarks and fixed expiry."""
 from dataclasses import dataclass
+from .adaptive_release_policy import ProspectiveReleases,preserve_selection
 from heapq import heappush,heappop
 from .adaptive_held_risk import held_price_context,held_origin_from_contact,HeldRiskState,issue_held
 from .adaptive_executable_risk import SCENARIOS
@@ -12,7 +13,7 @@ class HeldResolution:
 class HeldSession:
     def __init__(self,clock,tape,ghost_releases,structural_releases):
         self.clock,self.tape=clock,tape
-        self.releases={"ghost":tuple(ghost_releases),"structural":tuple(structural_releases)}
+        self.releases={"ghost":preserve_selection(ghost_releases),"structural":preserve_selection(structural_releases)}
         self.cases={}
         self.deadlines=[]
 
@@ -36,7 +37,10 @@ class HeldSession:
             native=contact.native_price
             if native not in contexts:
                 contexts[native]=self.context(bid if native=="bid" else mid,t)
-            o=held_origin_from_contact(contact,contexts[native])
+            track="ghost" if native=="midpoint" else "structural"
+            r=self.releases[track]
+            candidate=r.candidate_id if isinstance(r,ProspectiveReleases) and r.session==self.clock.session else None
+            o=held_origin_from_contact(contact,contexts[native],candidate_id=candidate)
             if o is None or not o.ready:
                 continue
             key=self.key(o)

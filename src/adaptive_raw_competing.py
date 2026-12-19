@@ -1,4 +1,5 @@
 """Geometry-specific raw-contact competing probabilities and observed event labels."""
+from .adaptive_release_policy import release_allowed
 from dataclasses import dataclass
 from datetime import date
 from math import isfinite
@@ -92,7 +93,7 @@ def issue_raw_competing(contact,horizon_s,releases):
     eligible=(contact.level_index in PRINCIPAL[system]
               and contact.origin_ms+1000*HORIZONS[system][-1]<=end)
     r=max((r for r in releases if r.system==system and r.horizon_s==horizon_s
-           and contact.session.year==2025 and r.effective<=contact.session),
+           and release_allowed(contact.session,releases) and r.effective<=contact.session),
           key=lambda r:r.effective,default=None)
     status="ineligible" if not eligible else "release_unavailable" if r is None else "ready"
     p=None

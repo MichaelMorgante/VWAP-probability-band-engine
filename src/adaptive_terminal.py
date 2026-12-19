@@ -1,4 +1,5 @@
 """Native bid terminal laws and the frozen causal standalone M15 router."""
+from .adaptive_release_policy import release_allowed
 from dataclasses import dataclass
 from math import sqrt
 
@@ -78,7 +79,7 @@ def issue_terminal(origin, path_releases, fine_releases):
 
     m1,m5,m15=(empirical(h) for h in (60,300,900))
     # No extension of the approved 2025 parameter policy into protected sessions.
-    values=fine_variances(origin,fine_releases if origin.session.year==2025 else ())
+    values=fine_variances(origin,fine_releases if release_allowed(origin.session,fine_releases) else ())
     alternatives=[]
     for v in values:
         if v.model not in ("Fine direct","C-SC","Minute direct","Fine RV transfer"):

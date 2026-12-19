@@ -65,6 +65,8 @@ class NativeUpdate:
     held_forecasts: tuple = ()
     held_outcomes: tuple = ()
     resolved: tuple = ()
+    issuance_mode: str = "validated_archive"
+    candidate_id: str | None = None
 
 
 class AdaptiveCoordinator:
@@ -76,6 +78,9 @@ class AdaptiveCoordinator:
     def __init__(self,calibration,*,age_limit_s=5):
         if age_limit_s not in (2,5):
             raise ValueError("Original age convention required")
+        candidate=getattr(calibration,"candidate_id",None)
+        if candidate is not None and (calibration.session.year<2027 or calibration.status!="prospective_shadow_unvalidated"):
+            raise ValueError("Invalid prospective session identity")
         self.calibration=calibration
         self.clock=SessionClock(calibration.session)
         self.age_limit_s=age_limit_s
@@ -211,7 +216,10 @@ class AdaptiveCoordinator:
         resolved+=self.outcomes.register(forecasts)
         return NativeUpdate(self.clock.session,t,e.quotes,tuple(solid),tuple(local),occ,
                             tuple(contacts),completed,forecasts,
-                            tuple(timing),origins,held,final,resolved)
+                            tuple(timing),origins,held,final,resolved,
+                            "provisional_shadow" if getattr(self.calibration,"candidate_id",None) else (
+                                "validated_archive" if self.clock.session.year==2025 else "unapproved_geometry"),
+                            getattr(self.calibration,"candidate_id",None))
 
     def _issue(self,e,contacts,completed):
         t=e.timestamp_ms

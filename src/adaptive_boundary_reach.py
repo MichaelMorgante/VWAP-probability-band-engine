@@ -1,4 +1,5 @@
 """Actual nearest-boundary reach, distinct from normalised path barriers."""
+from .adaptive_release_policy import release_allowed
 from dataclasses import dataclass
 from datetime import date
 from hashlib import sha256
@@ -147,7 +148,7 @@ def issue_reach(origin,horizon_s,releases,marginals=()):
     h0,hmax=HORIZONS[origin.system]
     if horizon_s not in (h0,hmax):
         raise ValueError("Unsupported native reach horizon")
-    r=max((r for r in releases if origin.session.year==2025 and r.system==origin.system
+    r=max((r for r in releases if release_allowed(origin.session,releases) and r.system==origin.system
            and r.horizon_s==horizon_s and r.effective<=origin.session),
           key=lambda r:r.effective,default=None)
     if not origin.ready:

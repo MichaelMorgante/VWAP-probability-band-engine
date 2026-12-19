@@ -1,4 +1,5 @@
 """Retained native midpoint terminal candidates on their original common support."""
+from .adaptive_release_policy import release_allowed
 from dataclasses import dataclass, field
 from datetime import date
 from functools import cached_property
@@ -137,7 +138,7 @@ def issue_midpoint_terminal(variation, local, origin_ms, horizon_s, releases, at
             or (s.quote is not None and (local.quote_timestamp_ms,local.quote_sequence)
                 !=(s.quote.timestamp_ms,s.quote.sequence))):
         raise ValueError("Current shared native midpoint publication required")
-    r=max((r for r in releases if clock.session.year==2025 and r.horizon_s==horizon_s
+    r=max((r for r in releases if release_allowed(clock.session,releases) and r.horizon_s==horizon_s
            and r.effective<=clock.session),key=lambda x:x.effective,default=None)
     rv={x.model:x.expected_rv for x in inputs if x.status=="ready"}
     scale={"Residual RMS":local.width}

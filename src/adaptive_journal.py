@@ -40,7 +40,8 @@ class JournalSession:
     def __init__(self, path, calibration, *, symbol, source_id, model_id, age_limit_s=5):
         self.engine = AdaptiveCoordinator(calibration, age_limit_s=age_limit_s)
         self.identity = _json(dict(schema=1, session=calibration.session.isoformat(),
-            symbol=symbol, source=source_id, model=model_id, age_limit_s=age_limit_s))
+            symbol=symbol, source=source_id, model=model_id, age_limit_s=age_limit_s,
+            candidate_id=getattr(calibration,"candidate_id",None)))
         self.failed = False
         self.last_id = 0
         self.last_digest = sha256(self.identity.encode()).hexdigest()
