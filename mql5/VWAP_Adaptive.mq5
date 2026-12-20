@@ -1,0 +1,299 @@
+// Adaptive VWAP presentation only. No indicator-side estimators or broker queries.
+#property indicator_chart_window
+#property indicator_plots 0
+
+input string FrameFile="adaptive_overlay.frame";
+input bool AllowArchivePreview=false;
+input bool AllowProvisionalShadow=false;
+input string PreviewChartSymbol="VWAP_P7_PREVIEW";
+input int ArchivePreviewTTLSeconds=900;
+input int ShadowPacketTTLSeconds=5;
+input int GhostPastMinutes=3;
+input int GhostFutureMinutes=2;
+input int TableXOffset=205;
+input int TableYOffset=22;
+input int TableRowGap=16;
+input int TableFontSize=10;
+input color TableTextColor=clrWhite;
+input color ColorVWAP=clrDodgerBlue;
+input color ColorBand1=clrLimeGreen;
+input color ColorBand2=clrOrange;
+input color ColorBand3=clrRed;
+input color ColorGhostGreen=C'157,236,213';
+input color ColorGhostOrange=C'255,208,163';
+input color ColorGhostRed=C'255,159,176';
+input color ColorSessionLabel=clrMediumPurple;
+input color ColorMoveUp=clrLimeGreen;
+input color ColorMoveDown=clrTomato;
+input color ColorMoveFlat=clrSilver;
+
+string prefix="P7_ADAPT_";
+string last_session="",last_mode="",last_candidate="";
+long last_sequence=-1,last_watermark=-1,last_generated=-1;
+
+bool Numeric(string s,bool integer=false)
+{
+   int n=StringLen(s),i=0,digits=0,dots=0;
+   if(n<1 || n>26) return false;
+   if(StringGetCharacter(s,0)==45) i++;
+   for(;i<n;i++)
+   {
+      ushort c=StringGetCharacter(s,i);
+      if(c==46 && !integer && dots==0) { dots++; continue; }
+      if(c<48 || c>57) return false;
+      digits++;
+   }
+   return digits>0;
+}
+
+bool Positive(string s)
+{
+   if(!Numeric(s)) return false;
+   double v=StringToDouble(s);
+   return MathIsValidNumber(v) && v>0;
+}
+
+bool HexId(string s)
+{
+   if(StringLen(s)!=64) return false;
+   for(int i=0;i<64;i++)
+   {
+      ushort c=StringGetCharacter(s,i);
+      if(!((c>=48 && c<=57)||(c>=97 && c<=102))) return false;
+   }
+   return true;
+}
+
+void Hide(string why)
+{
+   ObjectsDeleteAll(0,prefix);
+   Comment("Adaptive VWAP: "+why);
+   ChartRedraw();
+}
+
+string Pretty(string s)
+{
+   StringReplace(s,"UP ","▲ ");
+   StringReplace(s,"DN ","▼ ");
+   StringReplace(s,"FLAT ","• ");
+   StringReplace(s,"+3s","+3σ");
+   StringReplace(s,"+2s","+2σ");
+   StringReplace(s,"+1s","+1σ");
+   StringReplace(s,"-3s","-3σ");
+   StringReplace(s,"-2s","-2σ");
+   StringReplace(s,"-1s","-1σ");
+   StringReplace(s,"S5 VWAP","Σ5 VWAP");
+   if(StringLen(s)>=2 && StringSubstr(s,StringLen(s)-2)=="UP") s=StringSubstr(s,0,StringLen(s)-2)+"▲";
+   if(StringLen(s)>=2 && StringSubstr(s,StringLen(s)-2)=="DN") s=StringSubstr(s,0,StringLen(s)-2)+"▼";
+   if(StringLen(s)>=4 && StringSubstr(s,StringLen(s)-4)=="FLAT") s=StringSubstr(s,0,StringLen(s)-4)+"•";
+   return s;
+}
+
+color MoveColor(string text,color fallback)
+{
+   if(StringFind(text,"UP")>=0) return ColorMoveUp;
+   if(StringFind(text,"DN")>=0) return ColorMoveDown;
+   if(StringFind(text,"FLAT")>=0) return ColorMoveFlat;
+   return fallback;
+}
+
+color FadeGhost(color clr)
+{
+   uint a=(uint)clr,b=(uint)ChartGetInteger(0,CHART_COLOR_BACKGROUND,0);
+   uint r=(uint)MathRound(.82*(a&255)+.18*(b&255));
+   uint g=(uint)MathRound(.82*((a>>8)&255)+.18*((b>>8)&255));
+   uint bl=(uint)MathRound(.82*((a>>16)&255)+.18*((b>>16)&255));
+   return (color)(r|(g<<8)|(bl<<16));
+}
+
+void Label(string key,string s,int x,int y,color clr,int size)
+{
+   string name=prefix+key;
+   if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_LABEL,0,0,0)) return;
+   ObjectSetInteger(0,name,OBJPROP_CORNER,CORNER_RIGHT_UPPER);
+   ObjectSetInteger(0,name,OBJPROP_ANCHOR,ANCHOR_LEFT_UPPER);
+   ObjectSetInteger(0,name,OBJPROP_XDISTANCE,x);
+   ObjectSetInteger(0,name,OBJPROP_YDISTANCE,y);
+   ObjectSetInteger(0,name,OBJPROP_COLOR,clr);
+   ObjectSetInteger(0,name,OBJPROP_FONTSIZE,size);
+   ObjectSetString(0,name,OBJPROP_FONT,"Consolas");
+   ObjectSetString(0,name,OBJPROP_TEXT,Pretty(s));
+   ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
+   ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
+}
+
+void SolidLine(string key,double p,color clr,ENUM_LINE_STYLE style,int width=1)
+{
+   string name=prefix+"SOLID_"+key;
+   if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_HLINE,0,0,p)) return;
+   ObjectSetDouble(0,name,OBJPROP_PRICE,p);
+   ObjectSetInteger(0,name,OBJPROP_COLOR,clr);
+   ObjectSetInteger(0,name,OBJPROP_WIDTH,width);
+   ObjectSetInteger(0,name,OBJPROP_STYLE,style);
+   ObjectSetInteger(0,name,OBJPROP_BACK,true);
+   ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
+   ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
+}
+
+void GhostLine(string key,double p,datetime at,color clr,ENUM_LINE_STYLE style,string caption)
+{
+   string name=prefix+"GHOST_"+key;
+   datetime from=at-GhostPastMinutes*60,to=at+GhostFutureMinutes*60;
+   if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_TREND,0,from,p,to,p)) return;
+   ObjectMove(0,name,0,from,p);
+   ObjectMove(0,name,1,to,p);
+   ObjectSetInteger(0,name,OBJPROP_COLOR,clr);
+   ObjectSetInteger(0,name,OBJPROP_WIDTH,1);
+   ObjectSetInteger(0,name,OBJPROP_STYLE,style);
+   ObjectSetInteger(0,name,OBJPROP_COLOR,FadeGhost(clr));
+   ObjectSetInteger(0,name,OBJPROP_RAY_LEFT,false);
+   ObjectSetInteger(0,name,OBJPROP_RAY_RIGHT,false);
+   ObjectSetInteger(0,name,OBJPROP_BACK,true);
+   ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
+   ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
+   string text=name+"_LABEL";
+   if(ObjectFind(0,text)<0 && !ObjectCreate(0,text,OBJ_TEXT,0,to,p)) return;
+   ObjectMove(0,text,0,to,p);
+   ObjectSetString(0,text,OBJPROP_TEXT,caption);
+   ObjectSetString(0,text,OBJPROP_FONT,"Consolas");
+   ObjectSetInteger(0,text,OBJPROP_FONTSIZE,9);
+   ObjectSetInteger(0,text,OBJPROP_COLOR,clr);
+   ObjectSetInteger(0,text,OBJPROP_ANCHOR,ANCHOR_LEFT_LOWER);
+   ObjectSetInteger(0,text,OBJPROP_SELECTABLE,false);
+   ObjectSetInteger(0,text,OBJPROP_HIDDEN,true);
+}
+
+bool ReadFrame(string &f[])
+{
+   int h=FileOpen(FrameFile,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
+   if(h==INVALID_HANDLE) return false;
+   if(FileSize(h)>10000) { FileClose(h); return false; }
+   string text=FileReadString(h);
+   bool ended=FileIsEnding(h);
+   FileClose(h);
+   if(!ended || StringSplit(text,124,f)!=46 || f[0]!="P7OV1" || f[45]!="END") return false;
+   if(f[2]!="US100.cash" || StringLen(f[3])!=10) return false;
+   for(int i=4;i<=10;i++) if(!Numeric(f[i],true)) return false;
+   if(!Numeric(f[14],true)||!Numeric(f[15],true)) return false;
+   if((f[12]!="0"&&f[12]!="1")||(f[13]!="0"&&f[13]!="1")) return false;
+   long seq=StringToInteger(f[4]),w=StringToInteger(f[5]),g=StringToInteger(f[6]);
+   long offset=StringToInteger(f[7]),latency=StringToInteger(f[8]),delay=StringToInteger(f[9]);
+   long support=StringToInteger(f[10]);
+   long now=(long)TimeGMT()*1000;
+   if(seq<1 || w<=0 || g<=0 || MathAbs(offset)>840 || offset%15!=0 ||
+      (support!=2000 && support!=5000) || g>now+2000) return false;
+   if(f[1]=="A")
+   {
+      if(!AllowArchivePreview || _Symbol!=PreviewChartSymbol || f[11]!="archive" ||
+         StringSubstr(f[3],0,4)!="2025" || offset!=0 || delay!=0 || latency!=0 ||
+         now-g>ArchivePreviewTTLSeconds*1000) return false;
+   }
+   else if(f[1]=="S")
+   {
+      // The indicator is not an activation authority. It also enforces
+      // operator consent, exact symbol, freshness and explicit shadow mode.
+      if(!AllowProvisionalShadow || _Symbol!=f[2] || !HexId(f[11]) ||
+         StringToInteger(StringSubstr(f[3],0,4))<2027 ||
+         delay<1000 || delay>60000 || latency<0 || latency>delay+5000 ||
+         now-g>ShadowPacketTTLSeconds*1000 ||
+         w>g || now-w>delay+5000+ShadowPacketTTLSeconds*1000) return false;
+   }
+   else return false;
+   if(last_session!="")
+   {
+      if(StringCompare(f[3],last_session)<0) return false;
+      if(f[1]!=last_mode || f[11]!=last_candidate) return false;
+      if(f[3]==last_session && (seq<last_sequence || w<last_watermark || g<last_generated)) return false;
+      if(f[3]==last_session && seq==last_sequence && w!=last_watermark) return false;
+   }
+   if(f[12]=="1")
+   {
+      long t=StringToInteger(f[14]);
+      if(t<=0 || w-t<0 || w-t>=60000) return false;
+      for(int i=16;i<=22;i++) if(!Positive(f[i])) return false;
+      for(int i=18;i<=22;i++) if(StringToDouble(f[i])<=StringToDouble(f[i-1])) return false;
+      if(!(StringToDouble(f[19])<StringToDouble(f[16])&&StringToDouble(f[16])<StringToDouble(f[20]))) return false;
+   }
+   else for(int i=16;i<=22;i++) if(f[i]!="NA") return false;
+   if(f[13]=="1")
+   {
+      long t=StringToInteger(f[15]);
+      if(t<=0 || w-t<0 || w-t>=5000 || (f[44]!="EMP"&&f[44]!="GAUSS")) return false;
+      for(int i=23;i<=28;i++) if(!Positive(f[i])) return false;
+      for(int i=24;i<=28;i++) if(StringToDouble(f[i])<=StringToDouble(f[i-1])) return false;
+   }
+   else for(int i=23;i<=28;i++) if(f[i]!="NA") return false;
+   last_session=f[3]; last_mode=f[1]; last_candidate=f[11];
+   last_sequence=seq; last_watermark=w; last_generated=g;
+   return true;
+}
+
+void Render()
+{
+   string f[];
+   if(!ReadFrame(f)) { Hide("invalid, stale, missing or unauthorised frame"); return; }
+   color bands[6];
+   bands[0]=ColorBand3; bands[1]=ColorBand2; bands[2]=ColorBand1;
+   bands[3]=ColorBand1; bands[4]=ColorBand2; bands[5]=ColorBand3;
+   ENUM_LINE_STYLE styles[6]={STYLE_DASHDOT,STYLE_DASH,STYLE_DOT,STYLE_DOT,STYLE_DASH,STYLE_DASHDOT};
+   color ghosts[6];
+   ghosts[0]=ColorGhostRed; ghosts[1]=ColorGhostOrange; ghosts[2]=ColorGhostGreen;
+   ghosts[3]=ColorGhostGreen; ghosts[4]=ColorGhostOrange; ghosts[5]=ColorGhostRed;
+   string quantiles[6]={"0.5%","5%","15%","85%","95%","99.5%"};
+   if(f[12]=="1")
+   {
+      SolidLine("VW",StringToDouble(f[16]),ColorVWAP,STYLE_SOLID,2);
+      for(int i=0;i<6;i++) SolidLine(IntegerToString(i),StringToDouble(f[17+i]),bands[i],styles[i]);
+   }
+   else ObjectsDeleteAll(0,prefix+"SOLID_");
+   if(f[13]=="1")
+   {
+      datetime at=(datetime)(StringToInteger(f[15])/1000+StringToInteger(f[7])*60);
+      for(int i=0;i<6;i++)
+         GhostLine(IntegerToString(i),StringToDouble(f[23+i]),at,ghosts[i],styles[i],f[44]+" "+quantiles[i]);
+   }
+   else ObjectsDeleteAll(0,prefix+"GHOST_");
+   int x=TableXOffset,y=TableYOffset;
+   Label("COUNT",f[39],x,y,MoveColor(f[39],TableTextColor),TableFontSize);
+   y+=TableRowGap+6;
+   Label("TITLE","Bands",x,y,TableTextColor,TableFontSize+1);
+   y+=TableRowGap+4;
+   color rowcolors[7];
+   rowcolors[0]=ColorBand3;rowcolors[1]=ColorBand2;rowcolors[2]=ColorBand1;
+   rowcolors[3]=ColorVWAP;rowcolors[4]=ColorBand1;rowcolors[5]=ColorBand2;rowcolors[6]=ColorBand3;
+   for(int i=0;i<7;i++,y+=TableRowGap)
+      Label("ROW"+IntegerToString(i),f[29+i],x,y,rowcolors[i],TableFontSize);
+   y+=8;
+   Label("S5",f[36],x,y,MoveColor(f[36],TableTextColor),TableFontSize); y+=TableRowGap;
+   Label("LDN",f[37],x,y,ColorSessionLabel,TableFontSize); y+=TableRowGap;
+   Label("NY",f[38],x,y,ColorSessionLabel,TableFontSize);
+   string header=f[1]=="A"?"ARCHIVE REPLAY — NOT LIVE":"PROVISIONAL SHADOW — NOT VALIDATED";
+   Comment(header+"\n"+f[3]+" | as of UTC "+
+      TimeToString((datetime)(StringToInteger(f[5])/1000),TIME_DATE|TIME_SECONDS)+
+      (f[1]=="S"?" | publication lag "+f[8]+" ms | candidate "+StringSubstr(f[11],0,12):"")+
+      "\n"+f[40]+"\n"+f[41]+"\n"+f[42]+"\n"+f[43]);
+   ChartRedraw();
+}
+
+int OnInit()
+{
+   if(ArchivePreviewTTLSeconds<1 || ArchivePreviewTTLSeconds>3600 ||
+      ShadowPacketTTLSeconds<1 || ShadowPacketTTLSeconds>10 ||
+      GhostPastMinutes<1 || GhostFutureMinutes<1 ||
+      GhostPastMinutes>10 || GhostFutureMinutes>10) return INIT_PARAMETERS_INCORRECT;
+   EventSetTimer(1);
+   return INIT_SUCCEEDED;
+}
+void OnTimer(){ Render(); }
+void OnChartEvent(const int id,const long &lparam,const double &dparam,const string &sparam)
+{
+   if(id==CHARTEVENT_CHART_CHANGE) Render();
+}
+void OnDeinit(const int reason){ EventKillTimer(); ObjectsDeleteAll(0,prefix); Comment(""); }
+int OnCalculate(const int rates_total,const int prev_calculated,const datetime &time[],
+   const double &open[],const double &high[],const double &low[],const double &close[],
+   const long &tick_volume[],const long &volume[],const int &spread[])
+{
+   // No chart prices are read by the adaptive renderer.
+   return rates_total;
+}
