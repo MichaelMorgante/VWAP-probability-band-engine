@@ -9,11 +9,14 @@ import tempfile
 from .adaptive_coordinator import PRIMARY_LOCAL
 
 
-def snapshot(session):
+def snapshot(session, *, shadow_delay_ms=None):
     """Read only a committed JournalSession. Never issue/recompute a forecast."""
     if session.failed:
         raise ValueError("Invalid committed snapshot context")
     a=session.engine
+    candidate=getattr(a.calibration,"candidate_id",None)
+    if (candidate is None)!=(shadow_delay_ms is None):
+        raise ValueError("Snapshot mode and provisional transport disagree")
     t=session.watermark
     p=a.solid["RMS15"].last
     local=a.latest_local.get(PRIMARY_LOCAL)
@@ -45,7 +48,9 @@ def snapshot(session):
             midpoint=local.midpoint,signed_displacement=local.signed_displacement,
             status=occ.status,release_date=None if occ.release is None else occ.release.effective.isoformat(),
             target="descriptive_occupancy")
-    return dict(schema_version=1,mode="archive_replay",symbol=json.loads(session.identity)["symbol"],session=a.clock.session.isoformat(),
+    return dict(schema_version=1,mode="provisional_shadow" if candidate else "archive_replay",
+        candidate_id=candidate,publication_delay_ms=shadow_delay_ms,
+        feed_status="observational_agreement_only" if candidate else "admitted_archive_prefix",symbol=json.loads(session.identity)["symbol"],session=a.clock.session.isoformat(),
         watermark_ms=t,sequence=session.last_id,source_quote_sequence=None if q is None else q.sequence,
         generated_utc_ms=int(datetime.now(timezone.utc).timestamp()*1000),
         age_limit_s=a.age_limit_s,calibration_status=a.calibration.status,
