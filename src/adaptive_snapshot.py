@@ -28,6 +28,7 @@ def snapshot(session, *, shadow_delay_ms=None):
                       and all(isfinite(x) and x>0 for x in (p.reference,*p.levels)))
     ghost_ready=(local is not None and local.ready and occ is not None
                  and occ.levels is not None and occ.publication_ms==local.publication_ms
+                 and local.segment==a.grids[5].segment
                  and 0<=t-local.publication_ms<5000 and quote_ready
                  and all(isfinite(x) and x>0 for x in (local.centre,*occ.levels)))
     # At session expiry neither drawing is a current actionable snapshot.

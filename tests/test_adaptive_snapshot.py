@@ -38,5 +38,19 @@ class SnapshotTests(unittest.TestCase):
                 self.assertIsNone(stale["ghost"])
                 write_snapshot(path,stale)
                 self.assertIsNone(json.loads(path.read_text())["ghost"])
+                previous=s.engine.latest_local["m60_H60_5s"]
+                self.assertTrue(previous.ready)
+                s.append(FeedBatch(t+5527000,(Quote(t+5527000,5527,101.,101.1),),()))
+                self.assertGreater(s.engine.grids[5].segment,previous.segment)
+                self.assertIs(s.engine.latest_local["m60_H60_5s"],previous)
+                resumed=snapshot(s)
+                self.assertTrue(resumed["quote_ready"])
+                self.assertFalse(resumed["ghost_ready"])
+                self.assertIsNone(resumed["ghost"])
+                s.append(FeedBatch(t+5530000,(Quote(t+5530000,5530,102.,102.1),),()))
+                new=s.engine.latest_local["m60_H60_5s"]
+                self.assertEqual(new.segment,s.engine.grids[5].segment)
+                self.assertFalse(new.ready)
+                self.assertFalse(snapshot(s)["ghost_ready"])
 
 if __name__=="__main__": unittest.main()
