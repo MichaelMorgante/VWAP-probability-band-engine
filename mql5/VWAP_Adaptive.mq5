@@ -74,7 +74,7 @@ void Hide(string why)
 string Pretty(string s)
 {
    StringReplace(s,"UP ","▲ ");
-   StringReplace(s,"DN ","▼ ");
+   StringReplace(s," DN "," ▼ ");
    StringReplace(s,"FLAT ","• ");
    StringReplace(s,"+3s","+3σ");
    StringReplace(s,"+2s","+2σ");
