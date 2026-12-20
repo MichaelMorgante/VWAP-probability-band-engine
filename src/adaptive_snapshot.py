@@ -1,5 +1,6 @@
 """Versioned operational presentation of the single committed native state."""
 from datetime import datetime, timezone
+from dataclasses import asdict
 import json
 from math import isfinite
 import os
@@ -49,7 +50,10 @@ def snapshot(session, *, shadow_delay_ms=None):
             midpoint=local.midpoint,signed_displacement=local.signed_displacement,
             status=occ.status,release_date=None if occ.release is None else occ.release.effective.isoformat(),
             target="descriptive_occupancy")
-    return dict(schema_version=1,mode="provisional_shadow" if candidate else "archive_replay",
+    return dict(schema_version=1,m15_schema_version=1,
+        journal_model_id=json.loads(session.identity)["model"],journal_digest=session.last_digest,
+        m15_issuances=[asdict(r) for r in session.m15_issuances],
+        mode="provisional_shadow" if candidate else "archive_replay",
         candidate_id=candidate,publication_delay_ms=shadow_delay_ms,
         feed_status="observational_agreement_only" if candidate else "admitted_archive_prefix",symbol=json.loads(session.identity)["symbol"],session=a.clock.session.isoformat(),
         watermark_ms=t,sequence=session.last_id,source_quote_sequence=None if q is None else q.sequence,

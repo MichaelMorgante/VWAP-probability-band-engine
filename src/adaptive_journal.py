@@ -8,6 +8,7 @@ import sqlite3
 
 from .adaptive_clock import Quote, BidBar
 from .adaptive_coordinator import AdaptiveCoordinator
+from .adaptive_m15_view import record_issue
 
 
 def _json(value):
@@ -46,6 +47,7 @@ class JournalSession:
         self.failed = False
         self.solid_publications=deque(maxlen=6)
         self.latest_bid_terminal=None
+        self._m15_issuances=[]
         self.ny_open=None
         self.last_id = 0
         self.last_digest = sha256(self.identity.encode()).hexdigest()
@@ -83,10 +85,16 @@ class JournalSession:
         for u in updates:
             self.solid_publications.extend(p for p in u.structural if p.model=="RMS15")
             if u.forecasts is not None and u.forecasts.bid_terminal is not None:
-                self.latest_bid_terminal=u.forecasts.bid_terminal.standalone_m15
+                issue=u.forecasts.bid_terminal
+                self.latest_bid_terminal=issue.standalone_m15
+                self._m15_issuances.extend(record_issue(issue))
 
     def _digest(self, encoded):
         return sha256((self.last_digest + "\n" + encoded).encode()).hexdigest()
+
+    @property
+    def m15_issuances(self):
+        return tuple(self._m15_issuances)
 
     @property
     def watermark(self):
