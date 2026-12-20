@@ -105,3 +105,5 @@ def issue_contact(contact,family,horizon_s,releases,*,operator="ordered"):
            and r.system==contact.system and r.family==family and r.operator==operator),
           key=lambda r:r.effective,default=None)
     eligible=contact.initial!=0 if family=="recross" else contact.pair_eligible
+    status="ineligible" if not eligible else ("release_unavailable" if r is None else "ready")
+    return ContactForecast(contact,family,operator,horizon_s,r,status,r.projection(horizon_s) if status=="ready" else None)
