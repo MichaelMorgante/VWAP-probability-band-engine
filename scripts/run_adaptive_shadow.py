@@ -11,6 +11,7 @@ from src.adaptive_mt5_feed import MT5HistoryReader
 from src.adaptive_journal import JournalSession
 from src.adaptive_shadow import ShadowPolicy,ShadowAdmission
 from src.adaptive_snapshot import snapshot,write_snapshot
+from src.adaptive_overlay import london_open_ms,write_overlay,invalidate_overlay
 
 SYMBOL="US100.cash"
 SERVER="FTMO-Server"
@@ -31,9 +32,12 @@ def run(args):
         raise RuntimeError("Start within the approved native NY session")
     state=Path(args.state)
     journal=Path(args.journal)
-    if (len({state.resolve(),journal.resolve(),Path(args.activation).resolve()})!=3
-            or state.name.lower() in ("live_state.json","live_context.json")):
+    overlay=Path(args.overlay)
+    if (len({state.resolve(),journal.resolve(),overlay.resolve(),Path(args.activation).resolve()})!=4
+            or state.name.lower() in ("live_state.json","live_context.json")
+            or overlay.name.lower()!="adaptive_overlay.frame"):
         raise ValueError("Distinct adaptive-only journal and publication paths required")
+    invalidate_overlay(overlay)
     write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
                           "feed_status":"starting","structural_ready":False,"ghost_ready":False})
     # Only after date and Master Audit approval checks is MT5 imported/connected.
@@ -48,6 +52,15 @@ def run(args):
         offset=detect_mt5_timestamp_offset_minutes(SYMBOL)
         if offset!=args.offset_minutes:
             raise RuntimeError("Configured timestamp offset failed live verification")
+        # London open is presentation-only and outside the native engine context.
+        ldn=(london_open_ms(clock)+offset*60000)//1000
+        def london():
+            rates=mt5.copy_rates_range(SYMBOL,mt5.TIMEFRAME_M1,ldn,ldn)
+            if rates is None or len(rates)!=1 or int(rates[0]["time"])!=ldn:
+                return None
+            return float(rates[0]["open"])
+        l1,l2=london(),london()
+        london_open=l1 if l1==l2 and l1 is not None and l1>0 else None
         reader=MT5HistoryReader(mt5,c,SYMBOL,offset_minutes=offset,provisional=True)
         source=f"mt5-provisional:{SERVER}:{SYMBOL}:{offset}:all:{policy.delay_ms}:{policy.overlap_ms}:{policy.freshness_ms}"
         with JournalSession(journal,c,symbol=SYMBOL,source_id=source,model_id=model_id()) as j:
@@ -73,6 +86,8 @@ def run(args):
                     if v["operational_latency_ms"]>policy.delay_ms+policy.freshness_ms:
                         raise RuntimeError("Publication latency exceeds configured support")
                     write_snapshot(state,v)
+                    write_overlay(overlay,j,v,offset_minutes=offset,london_open=london_open,
+                                  latency_ms=v["operational_latency_ms"])
                     print("PROVISIONAL",j.watermark,"latency_ms",v["operational_latency_ms"],flush=True)
                 # Backfill at full speed; once caught up, use native polling.
                 if target-j.watermark<=1000:
@@ -84,7 +99,10 @@ def run(args):
                                  "feed_status":"stopped_or_failed","structural_ready":False,
                                  "ghost_ready":False})
         finally:
-            mt5.shutdown()
+            try:
+                invalidate_overlay(overlay)
+            finally:
+                mt5.shutdown()
 
 
 def main():
@@ -92,6 +110,7 @@ def main():
     p.add_argument("--activation",type=Path,required=True)
     p.add_argument("--journal",type=Path,required=True)
     p.add_argument("--state",type=Path,required=True)
+    p.add_argument("--overlay",type=Path,required=True)
     p.add_argument("--offset-minutes",type=int,required=True)
     p.add_argument("--delay-ms",type=int,default=3000)
     p.add_argument("--overlap-ms",type=int,default=120000)
