@@ -21,7 +21,7 @@ from src.dynamic_distribution import (
 
 @dataclass(frozen=True)
 class PriceDistribution:
-    """A standardised innovation distribution in market price space.
+    """A location-scale innovation law in market price space.
 
     The supplied distribution is treated as fixed after construction.
     Probability queries operate on scalar price boundaries.

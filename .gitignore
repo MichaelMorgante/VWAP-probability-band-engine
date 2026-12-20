@@ -181,3 +181,19 @@ artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
 !artifacts/research_tables/boundary_probability/terminal_zone_transfer_*.csv
 !artifacts/research_figures/boundary_probability/
 !artifacts/research_figures/boundary_probability/terminal_zone_transfer_*.png
+
+# Curated implementation parity evidence
+!artifacts/validation/
+!artifacts/validation/adaptive_geometry_parity.csv
+!artifacts/model_releases/
+!artifacts/model_releases/seasonal_profiles_2025.csv
+
+!artifacts/validation/adaptive_feature_variation_parity.csv
+
+!artifacts/model_releases/common_path_atoms_2025.parquet
+!artifacts/model_releases/native_empirical_atoms_2025.npz
+!artifacts/model_releases/structural_transition_2025.json
+!artifacts/model_releases/prospective_frozen_2025_v1.json
+
+!artifacts/research_tables/prospective_probability/
+!artifacts/research_tables/prospective_probability/common_path_release_parameters.csv
