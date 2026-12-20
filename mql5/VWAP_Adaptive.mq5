@@ -8,10 +8,12 @@ input bool AllowProvisionalShadow=false;
 input string PreviewChartSymbol="VWAP_P7_PREVIEW";
 input int ArchivePreviewTTLSeconds=900;
 input int ShadowPacketTTLSeconds=5;
-input int GhostPastMinutes=8;
-input int GhostFutureMinutes=5;
+input int GhostPastMinutes=10;
+input int GhostFutureMinutes=10;
 input int GhostLineWidth=2;
 input bool ShowGhostLegend=true;
+input bool ShowGhostLabels=true;
+input int GhostLegendYOffset=112;
 input int TableXOffset=205;
 input int TableYOffset=22;
 input int TableRowGap=16;
@@ -108,11 +110,11 @@ color FadeGhost(color clr)
    return (color)(r|(g<<8)|(bl<<16));
 }
 
-void Label(string key,string s,int x,int y,color clr,int size)
+void Label(string key,string s,int x,int y,color clr,int size,bool left=false)
 {
    string name=prefix+key;
    if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_LABEL,0,0,0)) return;
-   ObjectSetInteger(0,name,OBJPROP_CORNER,CORNER_RIGHT_UPPER);
+   ObjectSetInteger(0,name,OBJPROP_CORNER,left?CORNER_LEFT_UPPER:CORNER_RIGHT_UPPER);
    ObjectSetInteger(0,name,OBJPROP_ANCHOR,ANCHOR_LEFT_UPPER);
    ObjectSetInteger(0,name,OBJPROP_XDISTANCE,x);
    ObjectSetInteger(0,name,OBJPROP_YDISTANCE,y);
@@ -154,7 +156,44 @@ void GhostLine(string key,double p,datetime at,color clr,ENUM_LINE_STYLE style)
    ObjectSetInteger(0,name,OBJPROP_BACK,true);
    ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
    ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
-   ObjectDelete(0,name+"_LABEL");
+}
+
+// Labels are anchored to the exact boundary price at the finite segment end.
+// Prefer the inner pair when screen-space labels would collide; all six
+// quantiles remain available in the independent upper-left legend.
+void GhostLabels(string &f[],datetime at,color &ghosts[],string &quantiles[])
+{
+   datetime to=at+GhostFutureMinutes*60;
+   int order[6]={2,3,1,4,0,5};
+   int used_y[6],n=0;
+   int w=(int)ChartGetInteger(0,CHART_WIDTH_IN_PIXELS,0);
+   int h=(int)ChartGetInteger(0,CHART_HEIGHT_IN_PIXELS,0);
+   for(int k=0;k<6;k++)
+   {
+      int i=order[k];
+      string name=prefix+"GHOST_"+IntegerToString(i)+"_LABEL";
+      double p=StringToDouble(f[23+i]);
+      int px=0,py=0;
+      bool visible=ShowGhostLabels && ChartTimePriceToXY(0,0,to,p,px,py)
+                   && px>=0 && px+48<w && py>=8 && py<h-8;
+      if(visible)
+      {
+         for(int j=0;j<n;j++)
+            if(MathAbs(py-used_y[j])<14) { visible=false; break; }
+      }
+      if(!visible) { ObjectDelete(0,name); continue; }
+      if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_TEXT,0,to,p)) continue;
+      ObjectMove(0,name,0,to,p);
+      ObjectSetString(0,name,OBJPROP_TEXT,quantiles[i]);
+      ObjectSetString(0,name,OBJPROP_FONT,"Consolas");
+      ObjectSetInteger(0,name,OBJPROP_FONTSIZE,9);
+      ObjectSetInteger(0,name,OBJPROP_COLOR,ghosts[i]);
+      ObjectSetInteger(0,name,OBJPROP_ANCHOR,ANCHOR_LEFT);
+      ObjectSetInteger(0,name,OBJPROP_BACK,false);
+      ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
+      ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
+      used_y[n++]=py;
+   }
 }
 
 bool ReadFrame(string &f[])
@@ -245,6 +284,7 @@ void Render()
       datetime at=(datetime)(StringToInteger(f[15])/1000+StringToInteger(f[7])*60);
       for(int i=0;i<6;i++)
          GhostLine(IntegerToString(i),StringToDouble(f[23+i]),at,ghosts[i],styles[i]);
+      GhostLabels(f,at,ghosts,quantiles);
    }
    else ObjectsDeleteAll(0,prefix+"GHOST_");
    int x=TableXOffset,y=TableYOffset;
@@ -263,13 +303,13 @@ void Render()
    Label("NY",f[38],x,y,ColorSessionLabel,TableFontSize);
    if(f[13]=="1" && ShowGhostLegend)
    {
-      y+=TableRowGap+10;
-      Label("GLEG_TITLE","Ghost "+f[44]+" | occupancy",x,y,TableTextColor,TableFontSize);
-      y+=TableRowGap+4;
-      for(int i=5;i>=0;i--,y+=TableRowGap)
+      int gy=(int)MathMax(0,GhostLegendYOffset);
+      Label("GLEG_TITLE","Ghost "+f[44]+" | occupancy",12,gy,TableTextColor,TableFontSize,true);
+      gy+=TableRowGap+4;
+      for(int i=5;i>=0;i--,gy+=TableRowGap)
       {
          string row=quantiles[i]+"  "+DoubleToString(StringToDouble(f[23+i]),_Digits);
-         Label("GLEG_"+IntegerToString(i),row,x,y,ghosts[i],TableFontSize);
+         Label("GLEG_"+IntegerToString(i),row,12,gy,ghosts[i],TableFontSize,true);
       }
    }
    else ObjectsDeleteAll(0,prefix+"GLEG_");
