@@ -8,11 +8,15 @@ class MT5HistoryReader:
     """Existing broker-offset convention, exact millisecond filtering.
 
     No calls to symbol_info_tick, no wall-clock inferred completeness, no
-    trading calls. Only explicitly admitted historical 2025 sessions.
+    trading calls. Only admitted archive sessions or explicitly enabled prospective shadow sessions.
     """
-    def __init__(self, mt5, calibration, symbol, *, offset_minutes):
-        if (type(calibration.session) is not date or calibration.session.year != 2025
-                or calibration.status != "profile_available" or calibration.profile is None):
+    def __init__(self, mt5, calibration, symbol, *, offset_minutes, provisional=False):
+        archive=(type(calibration.session) is date and calibration.session.year==2025
+                 and calibration.status=="profile_available" and not provisional)
+        shadow=(type(calibration.session) is date and calibration.session.year>=2027
+                and calibration.status=="prospective_shadow_unvalidated" and provisional
+                and bool(getattr(calibration,"candidate_id",None)))
+        if not (archive or shadow) or calibration.profile is None:
             raise ValueError("No authorised archive calibration/session")
         if type(offset_minutes) is not int or abs(offset_minutes)>14*60 or offset_minutes%15:
             raise ValueError("Verified broker timestamp offset required")
