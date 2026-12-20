@@ -1,6 +1,5 @@
 # Exclude Jupyter notebooks from GitHub language statistics
 *.ipynb linguist-vendored
-
 # Preserve research artifact checksums
 artifacts/research_tables/*.csv -text
 artifacts/research_tables/*.json -text
@@ -8,3 +7,23 @@ artifacts/research_tables/*.json -text
 artifacts/research_tables/adaptive_distribution/*.csv -text
 artifacts/research_tables/adaptive_distribution/*.json -text
 artifacts/research_tables/adaptive_distribution/*.md -text
+# Preserve exact operational release bytes
+artifacts/model_releases/** -text
+artifacts/research_tables/adaptive_architecture/ghost_forecast_monthly_parameters.csv -text
+artifacts/research_tables/adaptive_architecture/structural_forecast_monthly_parameters.csv -text
+artifacts/research_tables/adaptive_boundary/occupancy_shape_monthly_parameters.csv -text
+artifacts/research_tables/adaptive_boundary/terminal_distribution_monthly_parameters.csv -text
+artifacts/research_tables/conditional_volatility/har_monthly_parameters.csv -text
+artifacts/research_tables/dynamic_distribution/terminal_bridge_releases.csv -text
+artifacts/research_tables/prospective_probability/common_path_release_parameters.csv -text
+artifacts/research_tables/sequential_boundary/competing_contact_monthly_parameters.csv -text
+artifacts/research_tables/sequential_boundary/event_law_monthly_parameters.csv -text
+artifacts/research_tables/sequential_entry/ghost_timing_forecast_releases.csv -text
+artifacts/research_tables/sequential_entry/ghost_timing_shape_releases.csv -text
+artifacts/research_tables/sequential_entry/structural_timing_forecast_releases.csv -text
+artifacts/research_tables/stochastic_boundary/completed_contact_scale_releases.csv -text
+artifacts/research_tables/stochastic_boundary/contact_law_atoms.csv -text
+artifacts/research_tables/stochastic_boundary/contact_law_releases.csv -text
+artifacts/research_tables/structural_strategy_benchmark/warmup_shape_releases.csv -text
+artifacts/model_releases/common_path_atoms_2025.parquet filter=lfs diff=lfs merge=lfs -text
+artifacts/model_releases/native_empirical_atoms_2025.npz filter=lfs diff=lfs merge=lfs -text
