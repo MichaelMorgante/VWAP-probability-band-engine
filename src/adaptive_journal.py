@@ -1,5 +1,6 @@
 """Durable complete-feed input journal; never stores revised forecasts."""
 from dataclasses import asdict, dataclass
+from collections import deque
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -43,6 +44,9 @@ class JournalSession:
             symbol=symbol, source=source_id, model=model_id, age_limit_s=age_limit_s,
             candidate_id=getattr(calibration,"candidate_id",None)))
         self.failed = False
+        self.solid_publications=deque(maxlen=6)
+        self.latest_bid_terminal=None
+        self.ny_open=None
         self.last_id = 0
         self.last_digest = sha256(self.identity.encode()).hexdigest()
         path = Path(path)
@@ -64,12 +68,22 @@ class JournalSession:
                 if i != self.last_id + 1 or digest != self._digest(encoded):
                     raise ValueError("Corrupt native journal chain")
                 b = FeedBatch.decode(encoded)
-                self.engine.advance(b.through_ms, quotes=b.quotes, bars=b.bars)
+                updates=self.engine.advance(b.through_ms, quotes=b.quotes, bars=b.bars)
+                self._remember(b,updates)
                 self.last_id, self.last_digest = i, digest
             self.db.commit()
         except Exception:
             self.db.close()
             raise
+
+    def _remember(self,batch,updates):
+        for b in batch.bars:
+            if b.open_ms==self.engine.clock.at(9,30):
+                self.ny_open=b.open
+        for u in updates:
+            self.solid_publications.extend(p for p in u.structural if p.model=="RMS15")
+            if u.forecasts is not None and u.forecasts.bid_terminal is not None:
+                self.latest_bid_terminal=u.forecasts.bid_terminal.standalone_m15
 
     def _digest(self, encoded):
         return sha256((self.last_digest + "\n" + encoded).encode()).hexdigest()
@@ -98,6 +112,7 @@ class JournalSession:
             self.db.commit()
             self.last_id += 1
             self.last_digest = digest
+            self._remember(batch,updates)
             return updates
         except BaseException:
             self.failed = True

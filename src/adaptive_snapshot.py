@@ -61,9 +61,13 @@ def snapshot(session, *, shadow_delay_ms=None):
 
 def write_snapshot(path, value):
     """Fsync a same-directory temporary file, then atomically replace."""
+    payload=json.dumps(value,allow_nan=False,separators=(",",": "))+ "\n"
+    write_atomic_text(path,payload)
+
+
+def write_atomic_text(path,payload):
     path=Path(path)
     path.parent.mkdir(parents=True,exist_ok=True)
-    payload=json.dumps(value,allow_nan=False,separators=(",",": "))+ "\n"
     fd,tmp=tempfile.mkstemp(prefix=path.name+".",suffix=".tmp",dir=path.parent)
     try:
         with os.fdopen(fd,"w",encoding="utf-8") as f:
