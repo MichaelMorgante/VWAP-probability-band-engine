@@ -8,8 +8,10 @@ input bool AllowProvisionalShadow=false;
 input string PreviewChartSymbol="VWAP_P7_PREVIEW";
 input int ArchivePreviewTTLSeconds=900;
 input int ShadowPacketTTLSeconds=5;
-input int GhostPastMinutes=3;
-input int GhostFutureMinutes=2;
+input int GhostPastMinutes=8;
+input int GhostFutureMinutes=5;
+input int GhostLineWidth=2;
+input bool ShowGhostLegend=true;
 input int TableXOffset=205;
 input int TableYOffset=22;
 input int TableRowGap=16;
@@ -100,9 +102,9 @@ color MoveColor(string text,color fallback)
 color FadeGhost(color clr)
 {
    uint a=(uint)clr,b=(uint)ChartGetInteger(0,CHART_COLOR_BACKGROUND,0);
-   uint r=(uint)MathRound(.82*(a&255)+.18*(b&255));
-   uint g=(uint)MathRound(.82*((a>>8)&255)+.18*((b>>8)&255));
-   uint bl=(uint)MathRound(.82*((a>>16)&255)+.18*((b>>16)&255));
+   uint r=(uint)MathRound(.95*(a&255)+.05*(b&255));
+   uint g=(uint)MathRound(.95*((a>>8)&255)+.05*((b>>8)&255));
+   uint bl=(uint)MathRound(.95*((a>>16)&255)+.05*((b>>16)&255));
    return (color)(r|(g<<8)|(bl<<16));
 }
 
@@ -135,32 +137,24 @@ void SolidLine(string key,double p,color clr,ENUM_LINE_STYLE style,int width=1)
    ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
 }
 
-void GhostLine(string key,double p,datetime at,color clr,ENUM_LINE_STYLE style,string caption)
+void GhostLine(string key,double p,datetime at,color clr,ENUM_LINE_STYLE style)
 {
    string name=prefix+"GHOST_"+key;
    datetime from=at-GhostPastMinutes*60,to=at+GhostFutureMinutes*60;
    if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_TREND,0,from,p,to,p)) return;
    ObjectMove(0,name,0,from,p);
    ObjectMove(0,name,1,to,p);
-   ObjectSetInteger(0,name,OBJPROP_COLOR,clr);
-   ObjectSetInteger(0,name,OBJPROP_WIDTH,1);
-   ObjectSetInteger(0,name,OBJPROP_STYLE,style);
+   ObjectSetInteger(0,name,OBJPROP_WIDTH,GhostLineWidth);
+   // Wider MT5 lines use solid style; pastel ghost colours and finite length
+   // distinguish them from the unchanged structural geometry.
+   ObjectSetInteger(0,name,OBJPROP_STYLE,GhostLineWidth==1?style:STYLE_SOLID);
    ObjectSetInteger(0,name,OBJPROP_COLOR,FadeGhost(clr));
    ObjectSetInteger(0,name,OBJPROP_RAY_LEFT,false);
    ObjectSetInteger(0,name,OBJPROP_RAY_RIGHT,false);
    ObjectSetInteger(0,name,OBJPROP_BACK,true);
    ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
    ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
-   string text=name+"_LABEL";
-   if(ObjectFind(0,text)<0 && !ObjectCreate(0,text,OBJ_TEXT,0,to,p)) return;
-   ObjectMove(0,text,0,to,p);
-   ObjectSetString(0,text,OBJPROP_TEXT,caption);
-   ObjectSetString(0,text,OBJPROP_FONT,"Consolas");
-   ObjectSetInteger(0,text,OBJPROP_FONTSIZE,9);
-   ObjectSetInteger(0,text,OBJPROP_COLOR,clr);
-   ObjectSetInteger(0,text,OBJPROP_ANCHOR,ANCHOR_LEFT_LOWER);
-   ObjectSetInteger(0,text,OBJPROP_SELECTABLE,false);
-   ObjectSetInteger(0,text,OBJPROP_HIDDEN,true);
+   ObjectDelete(0,name+"_LABEL");
 }
 
 bool ReadFrame(string &f[])
@@ -250,7 +244,7 @@ void Render()
    {
       datetime at=(datetime)(StringToInteger(f[15])/1000+StringToInteger(f[7])*60);
       for(int i=0;i<6;i++)
-         GhostLine(IntegerToString(i),StringToDouble(f[23+i]),at,ghosts[i],styles[i],f[44]+" "+quantiles[i]);
+         GhostLine(IntegerToString(i),StringToDouble(f[23+i]),at,ghosts[i],styles[i]);
    }
    else ObjectsDeleteAll(0,prefix+"GHOST_");
    int x=TableXOffset,y=TableYOffset;
@@ -267,6 +261,18 @@ void Render()
    Label("S5",f[36],x,y,MoveColor(f[36],TableTextColor),TableFontSize); y+=TableRowGap;
    Label("LDN",f[37],x,y,ColorSessionLabel,TableFontSize); y+=TableRowGap;
    Label("NY",f[38],x,y,ColorSessionLabel,TableFontSize);
+   if(f[13]=="1" && ShowGhostLegend)
+   {
+      y+=TableRowGap+10;
+      Label("GLEG_TITLE","Ghost "+f[44]+" | occupancy",x,y,TableTextColor,TableFontSize);
+      y+=TableRowGap+4;
+      for(int i=5;i>=0;i--,y+=TableRowGap)
+      {
+         string row=quantiles[i]+"  "+DoubleToString(StringToDouble(f[23+i]),_Digits);
+         Label("GLEG_"+IntegerToString(i),row,x,y,ghosts[i],TableFontSize);
+      }
+   }
+   else ObjectsDeleteAll(0,prefix+"GLEG_");
    string header=f[1]=="A"?"ARCHIVE REPLAY — NOT LIVE":"PROVISIONAL SHADOW — NOT VALIDATED";
    Comment(header+"\n"+f[3]+" | as of UTC "+
       TimeToString((datetime)(StringToInteger(f[5])/1000),TIME_DATE|TIME_SECONDS)+
@@ -280,7 +286,8 @@ int OnInit()
    if(ArchivePreviewTTLSeconds<1 || ArchivePreviewTTLSeconds>3600 ||
       ShadowPacketTTLSeconds<1 || ShadowPacketTTLSeconds>10 ||
       GhostPastMinutes<1 || GhostFutureMinutes<1 ||
-      GhostPastMinutes>10 || GhostFutureMinutes>10) return INIT_PARAMETERS_INCORRECT;
+      GhostPastMinutes>10 || GhostFutureMinutes>10 ||
+      GhostLineWidth<1 || GhostLineWidth>3) return INIT_PARAMETERS_INCORRECT;
    EventSetTimer(1);
    return INIT_SUCCEEDED;
 }
