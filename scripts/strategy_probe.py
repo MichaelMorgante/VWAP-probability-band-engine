@@ -91,7 +91,7 @@ def report(book):
 
 def probe(day, *, start=(9,30), close=(9,42), age=5, hold_s=300,
           cadence_s=60, stop=None, target=None, breakeven=None, trail=None,
-          names=("FLAT","LONG","SHORT"), costs=SCENARIOS, folder=None):
+          names=("FLAT","LONG","SHORT"), costs=SCENARIOS, folder=None, lab=None):
     if type(day) is not date or day.year != 2025 or not __debug__:
         raise ValueError("Admitted historical date required")
     clock = SessionClock(day)
@@ -114,7 +114,16 @@ def probe(day, *, start=(9,30), close=(9,42), age=5, hold_s=300,
     print("Admitted", day, "load seconds", round(perf_counter()-begun, 3))
     t0 = perf_counter()
     choices = controls()
-    if set(names).intersection({"CROSS", "MOVE"}):
+    if lab is not None:
+        if names != lab.names() or cadence_s != 60:
+            raise ValueError("Plan and policy schedule differ")
+        last = r.close-r.hold
+        choices = lab.bind(last)
+        meta["lab"] = dict(plan=asdict(lab), last=last,
+            adapter=file_sha(ROOT/"scripts/strategy_lab.py"),
+            sources={n:file_sha(ROOT/"src"/(n+".py")) for n in
+                     ("strategy_entries","strategy_replay","strategy_execution")})
+    elif set(names).intersection({"CROSS", "MOVE"}):
         from src.strategy_entries import pilot
         if (set(names) != {"FLAT", "MOVE", "CROSS"} or hold_s != 300
                 or cadence_s != 60 or r.close-r.start < r.hold
@@ -139,6 +148,18 @@ def probe(day, *, start=(9,30), close=(9,42), age=5, hold_s=300,
     tables = {k: pd.DataFrame(v) for k,v in dict(summary=summary, decisions=rows,
               equity=marks, geometry=geo, forecasts=laws, coverage=[counts]).items()}
     print("Replay seconds", round(seconds, 3), "through", r.close+r.cap)
+    if lab is not None:
+        candles = [dict(t=int(b.completion_ms), open=b.open, high=b.high,
+                        low=b.low, close=b.close) for b in bars
+                   if r.start <= b.completion_ms < r.close]
+        grid = [x["t"] for x in candles]
+        if grid != list(range(r.start,r.close,60000)):
+            raise ValueError("Incomplete M1 review grid")
+        for model, step in (("RMS15",60000),("m60_H60_5s",5000)):
+            times = [x["t"] for x in geo if x["model"] == model]
+            if times != list(range(r.start,r.close,step)):
+                raise ValueError("Publication grid mismatch")
+        tables["candles"] = pd.DataFrame(candles)
     return meta, tables
 
 
