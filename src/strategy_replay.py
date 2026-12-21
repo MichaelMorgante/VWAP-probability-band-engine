@@ -18,6 +18,7 @@ class View:
     raw: tuple
     completed: tuple
     held: tuple
+    prior_solid: object = None
 
 
 def events(cal, quotes, bars, end, age, batch=60000):
@@ -82,7 +83,7 @@ def simulate(cal, quotes, bars, rules, policies, *, batch=60000, cadence=60000, 
             for c in scenarios for k, fn in policies.items()}
     books = {k: pair[0] for k, pair in runs.items()}
     geometry, forecasts, counts = [], [], {}
-    latest = solid = local = occ = None
+    latest = solid = local = occ = prior_solid = None
     previous = -1
     due = start
     n = 0
@@ -106,7 +107,7 @@ def simulate(cal, quotes, bars, rules, policies, *, batch=60000, cadence=60000, 
             if p.publication_ms != t:
                 raise ValueError("Geometry clock mismatch")
             if p.model == "RMS15":
-                solid = p
+                prior_solid, solid = solid, p
             elif p.model == "m60_H60_5s":
                 local, occ = p, u.occupancy
                 if occ is None or occ.publication_ms != t:
@@ -133,7 +134,7 @@ def simulate(cal, quotes, bars, rules, policies, *, batch=60000, cadence=60000, 
                       "completed", "contact_terminal", "executable"):
                 counts[k] = counts.get(k, 0)+len(getattr(f, k))
         view = View(t, latest, solid, local, occ, f, u.raw_contacts,
-                    u.completed_contacts, u.held_forecasts)
+                    u.completed_contacts, u.held_forecasts, prior_solid)
         forecasts.extend(forecast_rows(view))
         if t == due:
             if any(p is None or p.publication_ms != t for p in (solid, local, occ)):
