@@ -87,7 +87,7 @@ def forward(data):
         today = ref.loc[ref.session.eq(d),FEATURES]
         decisions.append(decide(ref.loc[ref.session<d],today))
     a = pd.concat(decisions,ignore_index=True)
-    joined = x.merge(a,on=["session","origin"],validate="many_to_one")
+    joined = x.merge(a,on=["session","origin"],validate="many_to_one",suffixes=("_feature",""))
     if len(joined)!=2*len(a):
         raise ValueError("Missing scenario")
     daily = []
