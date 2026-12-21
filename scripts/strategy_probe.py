@@ -114,6 +114,16 @@ def probe(day, *, start=(9,30), close=(9,42), age=5, hold_s=300,
     print("Admitted", day, "load seconds", round(perf_counter()-begun, 3))
     t0 = perf_counter()
     choices = controls()
+    if set(names).intersection({"CROSS", "MOVE"}):
+        from src.strategy_entries import pilot
+        if (set(names) != {"FLAT", "MOVE", "CROSS"} or hold_s != 300
+                or cadence_s != 60 or r.close-r.start < r.hold
+                or any(x is not None for x in (stop, target, breakeven, trail))):
+            raise ValueError("Use the fixed five-minute pilot protocol")
+        choices.update(pilot(r.close-r.hold))
+        meta["pilot"] = dict(last=r.close-r.hold,
+            sources={n:file_sha(ROOT/"src"/(n+".py")) for n in
+                     ("strategy_entries", "strategy_replay", "strategy_execution")})
     books, geo, laws, counts = simulate(c, q, bars, r, {k: choices[k] for k in names},
                                       cadence=cadence_s*1000, costs=costs)
     seconds = perf_counter()-t0
