@@ -1,0 +1,5 @@
+id,parent,status,purpose,base,scope
+B03,B02,completed,negative complete-pair discovery increment,e3d39285303ce2ffc6a19a05fbf8dec4c7a99c40,"B1.3 discovery, 5s cap, minute decisions, no new policy"
+A01,B03,diagnostic,"signed movement, explicit and implicit costs",e3d39285303ce2ffc6a19a05fbf8dec4c7a99c40,"B1.3 discovery, 5s cap, minute decisions, no new policy"
+G01,B03,diagnostic,prior occupation and native geometry availability,e3d39285303ce2ffc6a19a05fbf8dec4c7a99c40,"B1.3 discovery, 5s cap, minute decisions, no new policy"
+G02,G01,diagnostic,matched design rank and redundant features,e3d39285303ce2ffc6a19a05fbf8dec4c7a99c40,"B1.3 discovery, 5s cap, minute decisions, no new policy"
