@@ -1,0 +1,6 @@
+id,parent,contrast,status,specification,version,base,scope,protocol
+P02,P01,support,complete,297 matched of 795,B1.1,7ae3c022757074942ec3174d9315a13dc6700cb5,three probes,paired
+P03,P02,quantile skew,retired,flat within usable probe groups,B1.1,7ae3c022757074942ec3174d9315a13dc6700cb5,three probes,within release
+E01,P01,paired five-minute actions,locked,"quote and stress, 2 and 5 s",B1.1,7ae3c022757074942ec3174d9315a13dc6700cb5,discovery,"all 265, H=300s, unit"
+E02,E01,unknown exit incidence,locked,"stress, 5 s, prior clock vs clock plus spread and age",B1.1,7ae3c022757074942ec3174d9315a13dc6700cb5,discovery,"20 days initial, expanding, 60min blocks, marginal quartiles, shrinkage 20, Brier"
+E03,E02,sensitivity,reserved,no tuning from discovery scores,B1.1,7ae3c022757074942ec3174d9315a13dc6700cb5,deferred,none
