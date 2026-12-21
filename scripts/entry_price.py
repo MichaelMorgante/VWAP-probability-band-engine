@@ -89,6 +89,7 @@ def assemble():
         if len(g)!=530 or (g.ready & g.status.eq("stale")).any():
             raise ValueError("Clock disagreement")
         g["session"],g["feature_id"] = d,name
+        g["record"] = key
         g["block"] = (g.origin-grid[0])//3600000
         out.append(g)
         if i%10==0 or i==len(dates):
