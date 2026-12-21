@@ -1,0 +1,8 @@
+id,parent,population,contrast,status,reason,version,economics
+P01,archive,2025 inventory,calendar,design,profile and time only,B1.0,no payoff study
+P02,P01,discovery probes,availability,planned,"paired age masks, no outcomes",B1.0,no payoff study
+P03,P02,discovery probes,shape,planned,within release variation only,B1.0,no payoff study
+X01,P03,none,direct Fine M15 skew,excluded,symmetric construction,B1.0,no payoff study
+X02,P03,none,rolling M15 revision,excluded,different expiries,B1.0,no payoff study
+X03,P02,none,occupation surprise,excluded,no prospective occupation law,B1.0,no payoff study
+D01,P01,none,V1 catalogue,deferred,"unranked, after independent search",B1.0,no payoff study
