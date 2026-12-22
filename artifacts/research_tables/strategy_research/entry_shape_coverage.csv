@@ -1,0 +1,9 @@
+membership,result,starts,dates,fresh,stale,close_mismatch,usable
+common,censored,72,72,0,0,0,0
+common,hold,702,83,702,0,0,702
+common,interrupted,4,4,0,0,0,0
+common,reclaim,606,81,606,0,0,606
+split_only,censored,45,45,0,0,0,0
+split_only,hold,367,61,367,0,0,367
+split_only,interrupted,2,2,0,0,0,0
+split_only,reclaim,357,62,357,0,0,357
