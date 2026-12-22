@@ -36,11 +36,15 @@ def proposals(events):
 
 
 def score(actions,price):
+    return score_family(actions,price,ARMS,PAIRS)
+
+
+def score_family(actions,price,arms,pairs):
     cols=KEY+["scenario","status","exit","long_net","short_net"]
     labels=price.loc[price.age.eq(5),cols]
     if labels.duplicated(KEY+["scenario"]).any():
         raise ValueError("Duplicate label")
-    z=actions[KEY+ARMS+["flat"]].merge(labels,on=KEY,validate="one_to_many")
+    z=actions[KEY+arms+["flat"]].merge(labels,on=KEY,validate="one_to_many")
     if len(z)!=2*len(actions) or set(z.scenario)!={"quote","stress"}:
         raise ValueError("Missing scenario")
     books=[]
@@ -51,7 +55,7 @@ def score(actions,price):
         rows=g.sort_values("origin").to_dict("records")
         drag={r["origin"]:-(r["long_net"]+r["short_net"])/2 for r in rows
               if r["status"] in ("resolved","no_fill")}
-        for k in ARMS+["flat"]:
+        for k in arms+["flat"]:
             a=account(g,k)
             if a["attempts"]+a["blocked"]!=int(g[k].ne(0).sum()):
                 raise ValueError("Missing intent")
@@ -67,7 +71,7 @@ def score(actions,price):
             values=np.array([a["points"],a["points"]+cost,cost])
             books.append(dict(**info,**a,directional=values[1],drag=cost))
             cash[k]=values
-        for k,p in PAIRS:
+        for k,p in pairs:
             delta,directional,cost=cash[k]-cash[p]
             daily.append(dict(**info,contrast=k+"-"+p,delta=delta,
                 directional=directional,drag=cost,
