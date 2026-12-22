@@ -1,0 +1,7 @@
+id,contrast,role,hurdle,base,protocol,scoring
+K01,PSG-P,primary,1.5,3d3248e8adcbf1e8874bb608759b32ce09cb6a66,"B1.4 discovery only, first 20 history, cap 5, H300, clip 4, exp(-2D)","full stress primary, matched and quote sensitivity, circular blocks 5 and 10, seed 817, B4000"
+K02,PS-P,secondary,1.5,3d3248e8adcbf1e8874bb608759b32ce09cb6a66,"B1.4 discovery only, first 20 history, cap 5, H300, clip 4, exp(-2D)","full stress primary, matched and quote sensitivity, circular blocks 5 and 10, seed 817, B4000"
+K03,PG-P,secondary,1.5,3d3248e8adcbf1e8874bb608759b32ce09cb6a66,"B1.4 discovery only, first 20 history, cap 5, H300, clip 4, exp(-2D)","full stress primary, matched and quote sensitivity, circular blocks 5 and 10, seed 817, B4000"
+K04,Gamma,secondary,0.0,3d3248e8adcbf1e8874bb608759b32ce09cb6a66,"B1.4 discovery only, first 20 history, cap 5, H300, clip 4, exp(-2D)","full stress primary, matched and quote sensitivity, circular blocks 5 and 10, seed 817, B4000"
+K05,P-flat,secondary,0.0,3d3248e8adcbf1e8874bb608759b32ce09cb6a66,"B1.4 discovery only, first 20 history, cap 5, H300, clip 4, exp(-2D)","full stress primary, matched and quote sensitivity, circular blocks 5 and 10, seed 817, B4000"
+K06,PSG-flat,secondary,0.0,3d3248e8adcbf1e8874bb608759b32ce09cb6a66,"B1.4 discovery only, first 20 history, cap 5, H300, clip 4, exp(-2D)","full stress primary, matched and quote sensitivity, circular blocks 5 and 10, seed 817, B4000"
