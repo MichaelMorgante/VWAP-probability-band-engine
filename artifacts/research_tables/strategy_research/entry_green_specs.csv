@@ -1,0 +1,12 @@
+policy,lock,kind,gate,status,version,clock,memory
+oldS,shared,hold,all,registered,B1.9,"fresh resolution, abstain until known",none beyond lock
+oldA,shared,reclaim,all,registered,B1.9,"fresh resolution, abstain until known",none beyond lock
+splitS,split,hold,all,registered,B1.9,"fresh resolution, abstain until known",none beyond lock
+splitA,split,reclaim,all,registered,B1.9,"fresh resolution, abstain until known",none beyond lock
+wick,split,hold,wick,registered,B1.9,"fresh resolution, abstain until known",none beyond lock
+aligned,split,hold,aligned,registered,B1.9,"fresh resolution, abstain until known",none beyond lock
+adverse,split,hold,adverse,registered,B1.9,"fresh resolution, abstain until known",none beyond lock
+lag,split,hold,previous,registered,B1.9,"fresh resolution, abstain until known","prior same-side wick, initial false"
+confirm,split,reclaim,aligned end,deferred | 3 vetoes,B1.9,"fresh resolution, abstain until known",none beyond lock
+gap_filter,split,hold,wick vs broad,"deferred | 29 vetoes, parent only",B1.9,"fresh resolution, abstain until known",none beyond lock
+doji,split,hold,doji only,deferred | 10 literal events,B1.9,"fresh resolution, abstain until known",none beyond lock
