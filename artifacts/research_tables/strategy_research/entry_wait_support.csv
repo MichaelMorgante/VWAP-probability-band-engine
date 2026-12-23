@@ -1,0 +1,6 @@
+contrast,active_dates,changed_dates,changed,only_candidate,only_control,retimed,same,both_sides,raw_common_dates,raw_exclusive_dates,peak_share,count_screen
+lag-now,91,91,1369,0,1,1368,0,True,91,1,0.029239766081871343,True
+confirm-lag,82,91,679,0,679,0,689,True,82,91,0.033381712626995644,True
+recover-hold,85,76,363,363,0,0,695,True,83,76,0.031190926275992438,True
+recover-now,85,91,674,0,311,363,695,True,85,91,0.031190926275992438,True
+retest-hold,58,83,695,0,580,115,0,True,58,81,0.043478260869565216,True
