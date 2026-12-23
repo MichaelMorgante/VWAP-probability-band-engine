@@ -7,8 +7,11 @@ from src.strategy_execution import Action, Book, Rules
 from src.adaptive_executable_risk import SCENARIOS
 
 
-def paired(t, last, future, cap, cost):
-    rules = Rules(t,t+300000,cap=cap,cost=cost)
+def paired(t, last, future, cap, cost, *, deadline=None):
+    end_ms = t+300000 if deadline is None else deadline
+    if type(end_ms) is not int or not cap < end_ms-t <= 300000:
+        raise ValueError("Invalid remaining decision horizon")
+    rules = Rules(t,end_ms,hold=end_ms-t,cap=cap,cost=cost)
     books = [Book(rules),Book(rules)]
     for b, side in zip(books,(Action.LONG,Action.SHORT)):
         if last:

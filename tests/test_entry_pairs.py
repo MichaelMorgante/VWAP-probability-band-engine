@@ -7,6 +7,31 @@ from test_strategy_replay import fixture
 
 
 class Pairs(unittest.TestCase):
+    def test_common_deadline(self):
+        from scripts.entry_pairs import paired
+        for c in (QUOTE, STRESS):
+            for j in range(5):
+                with self.subTest(cost=c.name, minute=j):
+                    t = 60000*j
+                    q = Quote(t,0,100.,101.)
+                    stamps = list(range(t+1000,300001,1000))+[300001,300250]
+                    groups = [(u,(Quote(u,i+1,105. if u>300000 else 100.,
+                                              106. if u>300000 else 101.),))
+                              for i,u in enumerate(stamps)]
+                    x = paired(t,(q,),groups,5000,c,deadline=300000)
+                    self.assertEqual(x["exit"],300000+c.first_delay_ms)
+                    self.assertEqual(x["entry"],t+1000)
+                    self.assertAlmostEqual(x["long_net"],4-2*c.slippage_per_leg-c.fee)
+                    if j==0:
+                        self.assertEqual(x,paired(t,(q,),groups,5000,c))
+                    self.assertEqual(paired(t,(q,),groups[:1],5000,c,
+                                           deadline=300000)["status"],"unresolved")
+                    self.assertEqual(paired(t,(q,),[],5000,c,
+                                           deadline=300000)["status"],"no_fill")
+        for bad in (0,5000,300001):
+            with self.assertRaises(ValueError):
+                paired(0,(),[],5000,QUOTE,deadline=bad)
+
     def test_extrema(self):
         ticks = [(0,100),(1,100),(1,102)]+[(i,100) for i in range(1000,300001,1000)]
         ticks += [(300001,104),(300001,105),(300250,106)]
