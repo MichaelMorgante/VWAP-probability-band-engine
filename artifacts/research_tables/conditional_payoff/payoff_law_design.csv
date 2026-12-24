@@ -1,0 +1,5 @@
+model,side,parent,law,scale,clock,cost,alpha,min_train,min_test,scores,role
+unit,1,none,paired empirical + zero mass,1,M5 decision,zero_fee,0.05,20,40,square brier pin joint,distribution only
+unit,-1,none,paired empirical + zero mass,1,M5 decision,zero_fee,0.05,20,40,square brier pin joint,distribution only
+recent,1,unit,paired empirical + zero mass,bid RV300 square root,M5 decision,zero_fee,0.05,20,40,square brier pin joint,distribution only
+recent,-1,unit,paired empirical + zero mass,bid RV300 square root,M5 decision,zero_fee,0.05,20,40,square brier pin joint,distribution only
