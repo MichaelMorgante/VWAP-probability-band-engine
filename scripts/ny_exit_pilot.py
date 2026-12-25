@@ -38,7 +38,7 @@ def git(*args):
 
 
 def freeze():
-    require(git("branch", "--show-current") == BRANCH and git("rev-parse", "HEAD") == BASE,
+    require(git("branch", "--show-current") == BRANCH and git("rev-parse", "HEAD") == "7784a855c8d2a39b0f49afb026e13d93f9120b19",
             "Unexpected branch or commit")
     def read(name):
         body = git("show", BASE + ":artifacts/research_tables/" + name + ".csv")
@@ -123,77 +123,146 @@ def references(days, cfg):
     return refs
 
 
-def run(api, days, refs, out):
-    def request(d, part):
-        lo, hi, shift = window(d, part, days)
-        last = hi - timedelta(seconds=1)
-        x = api.copy_ticks_range(SYMBOL, lo, last, api.COPY_TICKS_ALL)
-        check(x, lo, hi, shift, d, part)
-        return x
+def minute_plan(d, days):
+    _, _, shift = window(d, "extension", days)
+    start, stop = utc(d, "07:30"), utc(d, "14:59")
+    a = start + shift
+    b = stop + shift - timedelta(minutes=1)
+    require(a.date().isoformat() == b.date().isoformat() == d and
+            (a.hour, a.minute, b.hour, b.minute) == (14, 30, 21, 58),
+            "Unexpected historical request clock")
+    return a, b, start, stop, shift
 
-    # First pass admits no extension until both clock checks agree.
-    for d, (ref, m) in refs.items():
-        account = api.account_info()
-        require(account.server == m["source"]["broker_server"] and
-                account.company == m["source"]["broker_company"], "Source mismatch")
-        x = request(d, "overlap")
-        cut = int(window(d, "overlap", days)[1].timestamp())*1000 - 1000
-        a, b = [v[v["time_msc"] < cut] for v in (ref, x)]
-        require(len(a) > 0 and np.array_equal(a,b), "Overlap changed. Stop before extension")
-        print(d, "ordered overlap OK", len(a))
 
-    for d, (ref, m) in refs.items():
-        account = api.account_info()
-        require(account.server == m["source"]["broker_server"] and
-                account.company == m["source"]["broker_company"], "Source changed")
-        x = request(d, "extension")
-        lo, hi, shift = window(d, "extension", days)
-        ms = x["time_msc"]
-        start = int((utc(d,"14:00")+shift).timestamp())*1000
-        require(np.array_equal(x[ms < start-1000], ref), "Seam mismatch")
-        # Exclude the uncertain last second from all coverage claims.
-        finish = int(hi.timestamp())*1000-1000
-        z = ms[(ms >= start) & (ms < finish)]
-        require(len(z) > 0, "No verifiable afternoon support")
-        gaps = np.diff(np.r_[start,z,finish])
-        summary = dict(session=d, rows=len(x), extension_rows=len(z),
-                       represented_minutes=len(np.unique((z-start)//60000)),
-                       ties=int((np.diff(z)==0).sum()), gaps_gt5=int((gaps>5000).sum()),
-                       max_gap_ms=int(gaps.max()), last_tick_ge_145405=bool(
-                       (z >= start+3245000).any()))
-        p = out/(d+".npy")
-        with p.open("xb") as f:
-            np.save(f, x, allow_pickle=False)
-        meta = dict(summary, symbol=SYMBOL, source_archive_sha=m["raw_sha256"],
-                    source_server=m["source"]["broker_server"], api=api.__version__,
-                    offset_h=PILOT[d], api_from=lo.isoformat(),
-                    api_to=(hi-timedelta(seconds=1)).isoformat(), final_second_verified=False,
-                    base=BASE, calendar=CAL, raw_sha256=digest(p))
-        with (out/(d+".json")).open("x", encoding="utf-8") as f:
-            json.dump(meta, f, indent=2)
-        print(summary)
+def pilot_ticks(d, days, cfg, ref, m):
+    folder = cfg["research_data_root"] / "discovery_ny_exit_pilot_v1"
+    p = folder / (d + ".npy")
+    j = folder / (d + ".json")
+    old = cfg["raw_data_dir"] / "us100_cash_ticks_raw_2025" / (d + ".npy")
+    for f in (p, j, old):
+        require(f.resolve() == f.absolute() and not f.resolve().is_relative_to(ROOT),
+                "Unexpected input path")
+    meta = json.loads(j.read_text(encoding="utf-8"))
+    lo, hi, shift = window(d, "extension", days)
+    require(meta["session"] == d and meta["symbol"] == SYMBOL and
+            meta["base"] == BASE and meta["calendar"] == CAL and
+            meta["source_server"] == m["source"]["broker_server"] and
+            meta["offset_h"] == PILOT[d] and meta["api_from"] == lo.isoformat() and
+            meta["api_to"] == (hi-timedelta(seconds=1)).isoformat() and
+            digest(p) == meta["raw_sha256"] and
+            digest(old) == m["raw_sha256"] == meta["source_archive_sha"], "Pilot provenance")
+    new = np.load(p, allow_pickle=False)
+    check(new, lo, hi, shift, d, "extension")
+    archive = np.load(old, allow_pickle=False)
+    t = archive["time_msc"]
+    seam = int(lo.timestamp()) * 1000
+    boundary = int((utc(d, "14:00")+shift).timestamp()) * 1000
+    require(len(new) == meta["rows"] and archive.dtype == new.dtype and
+            (t[1:] >= t[:-1]).all() and (t < boundary).all() and
+            np.array_equal(new[new["time_msc"] < boundary-1000], ref), "Overlap failure")
+    # Use one stream on each side of the seam. Never append duplicate overlap.
+    x = np.concatenate([archive[t < seam], new])
+    ms = x["time_msc"]
+    a, _, _, stop, _ = minute_plan(d, days)
+    require(ms[0] >= int(a.timestamp())*1000 and (ms[1:] >= ms[:-1]).all() and
+            np.array_equal(ms//1000, x["time"]), "Joined clock")
+    x = x[ms < int((stop+shift).timestamp())*1000]
+    require((np.isfinite(x["bid"]) & np.isfinite(x["ask"]) &
+             (x["ask"] >= x["bid"]) & (x["bid"] > 0)).all(), "Invalid joined quote")
+    return x, meta["raw_sha256"]
+
+
+def reconcile(d, days, bars, x):
+    a, b, start, stop, shift = minute_plan(d, days)
+    require(bars is not None and len(bars) > 0 and bars.dtype.names and
+            "time" in bars.dtype.names, "M1 unavailable")
+    t = bars["time"]
+    require(t.dtype.kind in "iu" and (t >= int(a.timestamp())).all() and
+            (t <= int(b.timestamp())).all(), "STOP: out-of-scope bar")
+    corrected = t.astype(np.int64) - int(shift.total_seconds())
+    grid = np.arange(int(start.timestamp()), int(stop.timestamp()), 60)
+    require(len(grid) == 449 and np.array_equal(corrected, grid),
+            "STOP: missing, repeated or misaligned M1 openings")
+    names = ("open", "high", "low", "close")
+    native = np.column_stack([bars[k] for k in names])
+    vol = bars["tick_volume"]
+    require(np.isfinite(native).all() and (native > 0).all() and
+            np.isfinite(vol).all() and (vol >= 0).all() and
+            (native[:,1] == native.max(axis=1)).all() and
+            (native[:,2] == native.min(axis=1)).all(), "Invalid M1 fields")
+    edges = np.searchsorted(x["time_msc"], np.r_[t, t[-1]+60].astype(np.int64)*1000)
+    n = np.diff(edges)
+    require(edges[0] == 0 and edges[-1] == len(x) and (n > 0).all(), "Incomplete quotes")
+    bid = x["bid"]
+    i = edges[:-1]
+    calc = np.column_stack([bid[i], np.maximum.reduceat(bid, i),
+                            np.minimum.reduceat(bid, i), bid[edges[1:]-1]])
+    err = np.abs(calc-native).max(axis=1)
+    diff = n.astype(np.int64)-vol.astype(np.int64)
+    result = []
+    for label, l, r in (("context",0,90), ("anchor",90,120), ("core",120,380),
+                         ("seam",380,390), ("extension",390,449)):
+        z = slice(l,r)
+        result.append(dict(session=d, segment=label, minutes=r-l,
+                           ohlc_miss=int((err[z] > 1e-7).sum()),
+                           max_error=float(err[z].max()),
+                           count_miss=int((diff[z] != 0).sum()),
+                           count_abs=int(np.abs(diff[z]).sum()),
+                           zero_weight_input=int((vol[z] == 0).sum())))
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--acquire-pilot", action="store_true")
+    parser.add_argument("--acquire-m1", action="store_true")
     args = parser.parse_args()
     days = freeze()
     from src.research_config import RESEARCH_CONFIG as cfg
     refs = references(days, cfg)
-    root = cfg["research_data_root"]
-    out = root/"discovery_ny_exit_pilot_v1"
+    out = cfg["research_data_root"] / "discovery_ny_m1_pilot_v1"
     require(not out.exists() and out.resolve() == out.absolute()
             and not out.resolve().is_relative_to(ROOT), "Existing or unsafe destination")
-    require(shutil.disk_usage(root).free >= 1000000000, "Less than 1 GB free")
-    print("111 discovery | 20 history | 91 scored | offline checks passed")
-    if not args.acquire_pilot:
+    data = {}
+    for d in PILOT:
+        data[d] = pilot_ticks(d, days, cfg, *refs[d])
+        a,b,start,stop,_ = minute_plan(d, days)
+        print(d, "UTC", start, stop, "API inclusive", a, b, "quotes", len(data[d][0]))
+    print("Both tick histories verified offline")
+    if not args.acquire_m1:
         return
     import MetaTrader5 as api
     require(api.initialize(), "MT5 unavailable")
     try:
         out.mkdir(exist_ok=False)
-        run(api, days, refs, out)
+        rows = []
+        for d in PILOT:
+            src = refs[d][1]["source"]
+            account = api.account_info()
+            require(account is not None and account.server == src["broker_server"]
+                    and account.company == src["broker_company"], "Account mismatch")
+            a,b,start,stop,shift = minute_plan(d, days)
+            bars = api.copy_rates_range(SYMBOL, api.TIMEFRAME_M1, a, b)
+            report = reconcile(d, days, bars, data[d][0])
+            file = out/(d+".npy")
+            with file.open("xb") as f:
+                np.save(f, bars, allow_pickle=False)
+            meta = dict(session=d, symbol=SYMBOL, calendar=CAL, code=git("rev-parse","HEAD"),
+                        script_sha256=digest(Path(__file__)), api=api.__version__,
+                        server=src["broker_server"], offset_h=PILOT[d],
+                        api_from=a.isoformat(), api_to_inclusive=b.isoformat(),
+                        utc_start=start.isoformat(), utc_end_exclusive=stop.isoformat(),
+                        archive_sha256=refs[d][1]["raw_sha256"], pilot_sha256=data[d][1],
+                        bars_sha256=digest(file), rows=len(bars))
+            with (out/(d+".json")).open("x", encoding="utf-8") as f:
+                json.dump(meta, f, indent=2)
+            rows.extend(report)
+            for row in report:
+                print(row)
+            require(not any(r["ohlc_miss"] for r in report), "STOP: bid OHLC mismatch")
+        with (out/"agreement.csv").open("x", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
     finally:
         api.shutdown()
 
