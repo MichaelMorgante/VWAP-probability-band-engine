@@ -1,4 +1,4 @@
-"""Bounded historical quote check. Default mode is entirely offline."""
+"""Discovery-only New York quote and M1 preparation. Default mode is entirely offline."""
 import argparse
 import csv
 import hashlib
@@ -38,7 +38,7 @@ def git(*args):
 
 
 def freeze():
-    require(git("branch", "--show-current") == BRANCH and git("rev-parse", "HEAD") == "7784a855c8d2a39b0f49afb026e13d93f9120b19",
+    require(git("branch", "--show-current") == BRANCH and git("rev-parse", "HEAD") == "e0438e61fecf210cfa5a28017be56f863e2be929",
             "Unexpected branch or commit")
     def read(name):
         body = git("show", BASE + ":artifacts/research_tables/" + name + ".csv")
@@ -64,12 +64,16 @@ def utc(d, hm):
     return u
 
 
+def offset(d):
+    return 2 if d < "2025-03-09" else 3
+
+
 def window(d, part, days):
-    require(d in PILOT and d in days and part in ("overlap", "extension"), "Outside plan")
+    require(d in days and part in ("overlap", "extension"), "Outside plan")
     a, b = ("13:50", "13:59") if part == "overlap" else ("13:50", "15:00")
     start, end = utc(d, a), utc(d, b)
-    shift = timedelta(hours=PILOT[d])
-    require(2 + int(bool(start.astimezone(NY).dst())) == PILOT[d], "DST mismatch")
+    shift = timedelta(hours=offset(d))
+    require(2 + int(bool(start.astimezone(NY).dst())) == offset(d), "DST mismatch")
     lo, hi = start + shift, end + shift
     require(all(x.date().isoformat() == d for x in (lo, hi, start, end))
             and lo.hour == 20 and lo.minute == 50 and hi > lo, "Clock boundary")
@@ -94,7 +98,7 @@ def check(x, lo, hi, shift, d, part):
 
 def references(days, cfg):
     refs = {}
-    for d in PILOT:
+    for d in days:
         def private(folder, suffix):
             p = cfg[folder+"_data_dir"]/("us100_cash_ticks_" +
                  ("utc" if folder == "validated" else "raw")+"_2025")/(d+suffix)
@@ -106,7 +110,7 @@ def references(days, cfg):
         require(m["date"] == d and m["symbol"] == s["symbol"] == SYMBOL and
                 m["chart_mode"] == 0 and s["symbol_digits"] == 2 and s["symbol_point"] == .01
                 and s["broker_server"] == "FTMO-Server" and s["broker_company"]
-                and m["offset_h"] == PILOT[d] and
+                and m["offset_h"] == offset(d) and
                 datetime.fromisoformat(m["utc_start"]) == utc(d,"07:30") and
                 datetime.fromisoformat(m["utc_end_exclusive"]) == utc(d,"14:00"),
                 "Archive source or clock mismatch")
@@ -119,7 +123,7 @@ def references(days, cfg):
               + shift.total_seconds())*1000 - 1000)]
         require(len(ref) and len(old) == m["rows"], "Missing reference")
         refs[d] = (ref, m)
-        print(d, "offset", PILOT[d], "UTC", lo-shift, hi-shift, "reference rows", len(ref))
+
     return refs
 
 
@@ -135,7 +139,7 @@ def minute_plan(d, days):
 
 
 def pilot_ticks(d, days, cfg, ref, m):
-    folder = cfg["research_data_root"] / "discovery_ny_exit_pilot_v1"
+    folder = location(cfg, d, "ticks")
     p = folder / (d + ".npy")
     j = folder / (d + ".json")
     old = cfg["raw_data_dir"] / "us100_cash_ticks_raw_2025" / (d + ".npy")
@@ -147,7 +151,7 @@ def pilot_ticks(d, days, cfg, ref, m):
     require(meta["session"] == d and meta["symbol"] == SYMBOL and
             meta["base"] == BASE and meta["calendar"] == CAL and
             meta["source_server"] == m["source"]["broker_server"] and
-            meta["offset_h"] == PILOT[d] and meta["api_from"] == lo.isoformat() and
+            meta["offset_h"] == offset(d) and meta["api_from"] == lo.isoformat() and
             meta["api_to"] == (hi-timedelta(seconds=1)).isoformat() and
             digest(p) == meta["raw_sha256"] and
             digest(old) == m["raw_sha256"] == meta["source_archive_sha"], "Pilot provenance")
@@ -212,60 +216,163 @@ def reconcile(d, days, bars, x):
     return result
 
 
+def location(cfg, d, kind):
+    root = cfg["research_data_root"]
+    if d in PILOT:
+        path = root / ("discovery_ny_exit_pilot_v1" if kind=="ticks" else
+                       "discovery_ny_m1_pilot_v1")
+    else:
+        path = root / "ny_extension_v1" / kind
+    require(path.resolve()==path.absolute() and not path.resolve().is_relative_to(ROOT),
+            "Unsafe destination")
+    return path
+
+
+def paths(cfg,d,kind):
+    folder = location(cfg,d,kind)
+    pair = (folder/(d+".npy"), folder/(d+".json"))
+    require(all(not f.is_symlink() and f.resolve()==f.absolute() for f in pair),
+            "Unsafe checkpoint")
+    require(pair[0].exists()==pair[1].exists(), "Partial checkpoint: "+d+" "+kind)
+    return pair
+
+
+def save(cfg,d,kind,x,meta):
+    require(d not in PILOT, "Pilot is read only")
+    f,j = paths(cfg,d,kind)
+    f.parent.mkdir(parents=True,exist_ok=True)
+    with f.open("xb") as stream:
+        np.save(stream,x,allow_pickle=False)
+    meta.update(rows=len(x),script_sha256=digest(Path(__file__)),base=BASE,calendar=CAL,
+                session=d,symbol=SYMBOL,offset_h=offset(d))
+    meta["raw_sha256" if kind=="ticks" else "bars_sha256"] = digest(f)
+    with j.open("x",encoding="utf-8") as stream:
+        json.dump(meta,stream,indent=2)
+
+
+def source(api,m):
+    account = api.account_info()
+    require(account is not None and account.server==m["source"]["broker_server"]
+            and account.company==m["source"]["broker_company"], "Source changed")
+
+
+def process(d, days, cfg, pair, api=None):
+    require(d in days and len(days)==111, "Outside calendar")
+    ref,m = pair
+    lo,hi,shift = window(d,"extension",days)
+    a,b,start,stop,_ = minute_plan(d,days)
+    tf,tj = paths(cfg,d,"ticks")
+    bf,bj = paths(cfg,d,"m1")
+    require(not bf.exists() or tf.exists(), "Missing tick checkpoint")
+    require(d not in PILOT or (tf.exists() and bf.exists()), "Missing prior pilot")
+    if not tf.exists():
+        if api is None:
+            return None
+        source(api,m)
+        last = hi-timedelta(seconds=1)
+        ticks = api.copy_ticks_range(SYMBOL,lo,last,api.COPY_TICKS_ALL)
+        check(ticks,lo,hi,shift,d,"extension")
+        cutoff = int((utc(d,"14:00")+shift).timestamp())*1000-1000
+        require(np.array_equal(ticks[ticks["time_msc"]<cutoff],ref),"Ordered overlap changed")
+        save(cfg,d,"ticks",ticks,dict(api=api.__version__,api_from=lo.isoformat(),
+             api_to=last.isoformat(),source_server=m["source"]["broker_server"],
+             source_archive_sha=m["raw_sha256"],final_second_verified=False))
+    x,sha = pilot_ticks(d,days,cfg,ref,m)
+    if not bf.exists():
+        if api is None:
+            return None
+        source(api,m)
+        bars = api.copy_rates_range(SYMBOL,api.TIMEFRAME_M1,a,b)
+        reconcile(d,days,bars,x)
+        save(cfg,d,"m1",bars,dict(api=api.__version__,api_from=a.isoformat(),
+             api_to_inclusive=b.isoformat(),server=m["source"]["broker_server"],
+             archive_sha256=m["raw_sha256"],pilot_sha256=sha,
+             utc_start=start.isoformat(),utc_end_exclusive=stop.isoformat()))
+    info = json.loads(bj.read_text(encoding="utf-8"))
+    require(info["session"]==d and info["calendar"]==CAL and info["symbol"]==SYMBOL
+            and info["offset_h"]==offset(d) and info["api_from"]==a.isoformat()
+            and info["api_to_inclusive"]==b.isoformat() and info["rows"]==449
+            and info["server"]==m["source"]["broker_server"]
+            and info["archive_sha256"]==m["raw_sha256"] and info["pilot_sha256"]==sha
+            and digest(bf)==info["bars_sha256"], "M1 checkpoint mismatch")
+    bars = np.load(bf,allow_pickle=False)
+    rows = reconcile(d,days,bars,x)
+    ms = x["time_msc"].astype(np.int64)-int(shift.total_seconds())*1000
+    for row,(left,right) in zip(rows,[(0,90),(90,120),(120,380),(380,390),(390,449)]):
+        l = int(start.timestamp())*1000+left*60000
+        r = int(start.timestamp())*1000+right*60000
+        first,last = np.searchsorted(ms,[l,r])
+        z = ms[first:last]
+        # Include the actual preceding quote for each inter-segment gap.
+        diff = np.diff(np.r_[ms[first-1] if first else l,z])
+        if right==449:
+            diff = np.r_[diff,r-z[-1]]
+        row.update(quotes=len(z),ties=int((np.diff(z)==0).sum()),
+                   gaps_gt5=int((diff>5000).sum()),max_gap_ms=int(diff.max()),
+                   role="history" if d in days[:20] else "scored")
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--acquire-m1", action="store_true")
+    parser.add_argument("--acquire-ny",action="store_true")
     args = parser.parse_args()
     days = freeze()
     from src.research_config import RESEARCH_CONFIG as cfg
-    refs = references(days, cfg)
-    out = cfg["research_data_root"] / "discovery_ny_m1_pilot_v1"
-    require(not out.exists() and out.resolve() == out.absolute()
-            and not out.resolve().is_relative_to(ROOT), "Existing or unsafe destination")
-    data = {}
-    for d in PILOT:
-        data[d] = pilot_ticks(d, days, cfg, *refs[d])
-        a,b,start,stop,_ = minute_plan(d, days)
-        print(d, "UTC", start, stop, "API inclusive", a, b, "quotes", len(data[d][0]))
-    print("Both tick histories verified offline")
-    if not args.acquire_m1:
-        return
-    import MetaTrader5 as api
-    require(api.initialize(), "MT5 unavailable")
-    try:
-        out.mkdir(exist_ok=False)
-        rows = []
-        for d in PILOT:
-            src = refs[d][1]["source"]
-            account = api.account_info()
-            require(account is not None and account.server == src["broker_server"]
-                    and account.company == src["broker_company"], "Account mismatch")
-            a,b,start,stop,shift = minute_plan(d, days)
-            bars = api.copy_rates_range(SYMBOL, api.TIMEFRAME_M1, a, b)
-            report = reconcile(d, days, bars, data[d][0])
-            file = out/(d+".npy")
-            with file.open("xb") as f:
-                np.save(f, bars, allow_pickle=False)
-            meta = dict(session=d, symbol=SYMBOL, calendar=CAL, code=git("rev-parse","HEAD"),
-                        script_sha256=digest(Path(__file__)), api=api.__version__,
-                        server=src["broker_server"], offset_h=PILOT[d],
-                        api_from=a.isoformat(), api_to_inclusive=b.isoformat(),
-                        utc_start=start.isoformat(), utc_end_exclusive=stop.isoformat(),
-                        archive_sha256=refs[d][1]["raw_sha256"], pilot_sha256=data[d][1],
-                        bars_sha256=digest(file), rows=len(bars))
-            with (out/(d+".json")).open("x", encoding="utf-8") as f:
-                json.dump(meta, f, indent=2)
-            rows.extend(report)
-            for row in report:
-                print(row)
-            require(not any(r["ohlc_miss"] for r in report), "STOP: bid OHLC mismatch")
-        with (out/"agreement.csv").open("x", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
-    finally:
-        api.shutdown()
+    refs = references(days,cfg)
+    pending,ready = [],{}
+    for d in days:
+        print("check",d,flush=True)
+        rows = process(d,days,cfg,refs[d])
+        if rows is not None:
+            require(not any(y["ohlc_miss"] for y in rows),"OHLC mismatch: "+d)
+        if rows is None:
+            pending.append(d)
+        else:
+            ready[d]=rows
+    print("Verified dates",len(ready),"pending",len(pending),
+          "offset2",sum(offset(d)==2 for d in days),"offset3",sum(offset(d)==3 for d in days))
+    require(all(d in ready for d in PILOT) and len(pending)<=109
+            and sum(offset(d)==2 for d in days)==24,"Pilot or clock failure")
+    if pending:
+        require(shutil.disk_usage(cfg["research_data_root"]).free>=2_000_000_000,"Need 2 GB free")
+        if not args.acquire_ny:
+            print("Offline plan verified. No terminal connection.")
+            return
+        import MetaTrader5 as api
+        require(api.initialize(),"MT5 unavailable")
+        try:
+            for i,d in enumerate(pending,1):
+                print("acquire",i,len(pending),d,flush=True)
+                rows = process(d,days,cfg,refs[d],api)
+                require(not any(y["ohlc_miss"] for y in rows),"OHLC mismatch: "+d)
+                ready[d]=rows
+        finally:
+            api.shutdown()
+    rows = [r for d in days for r in ready[d]]
+    require(len(rows)==555 and sum(r["minutes"] for r in rows)==49839,"Coverage ledger")
+    out = location(cfg,days[0],"ticks").parent/"agreement.csv"
+    require(not out.is_symlink() and out.resolve()==out.absolute(),"Unsafe ledger")
+    import io
+    buf = io.StringIO()
+    w = csv.DictWriter(buf,fieldnames=list(rows[0]),lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    payload = buf.getvalue().encode()
+    if out.exists():
+        require(out.read_bytes()==payload,"Ledger drift")
+    else:
+        with out.open("xb") as f:
+            f.write(payload)
+    for role in ("history","scored"):
+        for seg in ("context","anchor","core","seam","extension"):
+            part = [r for r in rows if r["role"]==role and r["segment"]==seg]
+            print(role,seg,{k:sum(r[k] for r in part) for k in
+                  ("minutes","quotes","ties","gaps_gt5","count_miss","count_abs","zero_weight_input")},
+                  "gap_dates",sum(r["gaps_gt5"]>0 for r in part),
+                  "max_gap_ms",max(r["max_gap_ms"] for r in part))
+    print("Complete",len(rows),digest(out))
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
