@@ -1,5 +1,6 @@
 """Offline calendar first. Historical observations require explicit opt-in."""
 import argparse
+from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 import json
@@ -20,7 +21,7 @@ require = ny.require
 
 def calendar():
     require(ny.git("branch", "--show-current") == ny.BRANCH and
-            ny.git("rev-parse", "HEAD") == HEAD, "Revision mismatch")
+            ny.git("rev-parse", "HEAD") == "9c58029ff4bae62158940981bd7f808d4cb6732a", "Revision mismatch")
     def rows(name):
         s = ny.git("show", ny.BASE + ":artifacts/research_tables/" + name + ".csv")
         return list(ny.csv.DictReader(s.splitlines()))
@@ -32,7 +33,7 @@ def calendar():
             [r["session"] for r in folds] == days[20:] and
             key([r["session"]+" "+r["block"] for r in folds]) == ny.FOLD,
             "Discovery calendar mismatch")
-    return frozenset(days[20:51])
+    return tuple(days[20:])
 
 
 def plan(d, allowed):
@@ -69,6 +70,10 @@ def source(api,m):
 
 def validate(d,allowed,x,bars=None):
     a,b,ls,te,shift = plan(d,allowed)
+    return inspect_rows(d,x,bars,a,b,shift,[("Tokyo",a,te),("London",ls,b-timedelta(minutes=1))])
+
+
+def inspect_rows(d,x,bars,a,b,shift,windows):
     lo,hi = [int((u+shift).timestamp()) for u in (a,b)]
     require(x is not None and len(x)>0 and x.dtype.names == ny.FIELDS, "Ticks unavailable")
     ms = x["time_msc"]
@@ -103,7 +108,7 @@ def validate(d,allowed,x,bars=None):
                              np.minimum.reduceat(bid,i),bid[edges[1:]-1]])
     mismatch = np.abs(mat-recon).max(axis=1)>1e-7
     results = []
-    for label,u,v in (("Tokyo",a,te),("London",ls,b-timedelta(minutes=1))):
+    for label,u,v in windows:
         l,r = [(int(w.timestamp())-start)//60 for w in (u,v)]
         z = true[edges[l]:edges[r]]
         gaps = np.diff(np.r_[int(u.timestamp())*1000,z,int(v.timestamp())*1000])
@@ -114,56 +119,148 @@ def validate(d,allowed,x,bars=None):
     return results
 
 
+HOLIDAYS = {"2025-04-18", "2025-04-21", "2025-05-05", "2025-05-26"}
+
+
+def london_plan(d, allowed):
+    require(d in allowed and d not in HOLIDAYS and d not in CASES, "Outside new requests")
+    day = date.fromisoformat(d)
+    require(day.year == 2025 and day.weekday()<5, "Date guard")
+    def local(h,m):
+        t = datetime(day.year,day.month,day.day,h,m,tzinfo=LON)
+        u = t.astimezone(UTC)
+        require(t.utcoffset()==t.replace(fold=1).utcoffset() and
+                u.astimezone(LON)==t, "Ambiguous local clock")
+        return u
+    a,b = local(6,0),local(11,30)
+    shift = timedelta(hours=ny.offset(d))
+    require(b-a==timedelta(minutes=330) and b<=ny.utc(d,"07:30"),"Window")
+    expected = 9 if "2025-03-09"<=d<"2025-03-30" else 8
+    require((a+shift).hour==expected and (a+shift).minute==0,"Historical offset")
+    for u in (a,b-timedelta(seconds=1)):
+        require(u.date()==(u+shift).date()==u.astimezone(ny.NY).date()==day and
+                2+int(bool(u.astimezone(ny.NY).dst()))==ny.offset(d), "Clock spill")
+    return a,b,shift
+
+
+def london_day(d,allowed,refs,folder,api=None):
+    a,b,shift = london_plan(d,allowed)
+    m = refs[d][1]
+    last = b+shift-timedelta(seconds=1)
+    bar_end = b+shift-timedelta(minutes=2)
+    windows = [("London",a,b-timedelta(minutes=1))]
+    def read_or_request(kind,x=None):
+        file = folder/(d+"_"+kind+".npy")
+        info = file.with_suffix(".json")
+        require(all(not f.is_symlink() and f.resolve()==f.absolute() for f in (file,info)),
+                "Unsafe checkpoint")
+        require(file.exists()==info.exists(),"Partial checkpoint "+d+" "+kind)
+        end = last if kind=="ticks" else bar_end
+        spec = dict(session=d,kind=kind,calendar=ny.CAL,folds=ny.FOLD,
+                    server=m["source"]["broker_server"],symbol=ny.SYMBOL,
+                    utc_start=a.isoformat(),utc_end_exclusive=b.isoformat(),
+                    api_from=(a+shift).isoformat(),api_to=end.isoformat(),
+                    offset_h=ny.offset(d),source_ref=m["raw_sha256"],
+                    final_second_verified=False)
+        if file.exists():
+            meta=json.loads(info.read_text(encoding="utf-8"))
+            require(meta["spec"]==spec and meta["sha256"]==ny.digest(file),"Checkpoint drift")
+            data=np.load(file,allow_pickle=False)
+        else:
+            if api is None:
+                return None
+            source(api,m)
+            if kind=="ticks":
+                data=api.copy_ticks_range(ny.SYMBOL,a+shift,last,api.COPY_TICKS_ALL)
+            else:
+                data=api.copy_rates_range(ny.SYMBOL,api.TIMEFRAME_M1,a+shift,bar_end)
+            require(data is not None and len(data)>0,"No source response")
+            if kind=="ticks":
+                inspect_rows(d,data,None,a,b,shift,windows)
+            else:
+                inspect_rows(d,x,data,a,b,shift,windows)
+            with file.open("xb") as stream:
+                np.save(stream,data,allow_pickle=False)
+            with info.open("x",encoding="utf-8") as stream:
+                json.dump(dict(spec=spec,sha256=ny.digest(file),api=api.__version__,
+                               script=ny.digest(Path(__file__))),stream,indent=2)
+        return data
+    ticks=read_or_request("ticks")
+    if ticks is None:
+        require(not any((folder/(d+"_m1."+ext)).exists() for ext in ("npy","json")),
+                "Orphaned bars")
+        return None
+    inspect_rows(d,ticks,None,a,b,shift,windows)
+    bars=read_or_request("m1",ticks)
+    if bars is None:
+        return None
+    row=inspect_rows(d,ticks,bars,a,b,shift,windows)[0]
+    require(row["minutes"]==329 and row["ohlc_miss"]==0,"Bid disagreement "+d)
+    return row
+
+
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--acquire-pilot",action="store_true")
-    args = parser.parse_args()
-    allowed = calendar()
-    refs = ny.references(list(CASES),cfg)
-    out = cfg["research_data_root"]/"discovery_foreign_clock_pilot_v1"
-    require(not out.exists() and not out.is_symlink() and out.resolve()==out.absolute()
-            and not out.resolve().is_relative_to(ny.ROOT), "Existing or unsafe destination")
-    require(shutil.disk_usage(out.parent).free>=1_000_000_000,"Need 1 GB free")
-    for d in CASES:
-        a,b,ls,te,shift = plan(d,allowed)
-        print(d,"UTC",a,b,"API",a+shift,b+shift,"shared minutes",int((te-ls).total_seconds()/60))
-    print("Offline plan verified")
-    if not args.acquire_pilot:
-        return
-    import MetaTrader5 as api
-    require(api.initialize(),"MT5 unavailable")
-    try:
-        out.mkdir(exist_ok=False)
-        for d in CASES:
-            a,b,ls,te,shift = plan(d,allowed)
-            meta = refs[d][1]
-            print("Checking",d,flush=True)
-            source(api,meta)
-            x = api.copy_ticks_range(ny.SYMBOL,a+shift,b+shift-timedelta(seconds=1),api.COPY_TICKS_ALL)
-            validate(d,allowed,x)
-            source(api,meta)
-            bars = api.copy_rates_range(ny.SYMBOL,api.TIMEFRAME_M1,a+shift,b+shift-timedelta(minutes=2))
-            require(bars is not None,"M1 unavailable")
-            report = validate(d,allowed,x,bars)
-            record = dict(session=d,calendar=ny.CAL,base=HEAD,api=api.__version__,
-                source_ref=meta["raw_sha256"],server=meta["source"]["broker_server"],
-                symbol=ny.SYMBOL,offset_h=ny.offset(d),utc_start=a.isoformat(),
-                utc_end_exclusive=b.isoformat(),final_second_verified=False,
-                tick_to=(b+shift-timedelta(seconds=1)).isoformat(),
-                m1_to=(b+shift-timedelta(minutes=2)).isoformat(),
-                api_start=(a+shift).isoformat(),summary=report)
-            for name,arr in (("ticks",x),("m1",bars)):
-                file = out/(d+"_"+name+".npy")
-                with file.open("xb") as f:
-                    np.save(f,arr,allow_pickle=False)
-                record[name+"_sha256"] = ny.digest(file)
-            with (out/(d+".json")).open("x",encoding="utf-8") as f:
-                json.dump(record,f,indent=2)
-            for row in report:
-                print(row,flush=True)
-            require(not any(r["ohlc_miss"] for r in report),"Review OHLC before proceeding")
-    finally:
-        api.shutdown()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--acquire-london",action="store_true")
+    args=parser.parse_args()
+    scored=calendar()
+    require(len(scored)==91 and set(scored)&HOLIDAYS=={"2025-04-21","2025-05-05"}
+            and set(CASES)<=set(scored),"Calendar drift")
+    allowed=tuple(d for d in scored if d not in HOLIDAYS and d not in CASES)
+    require(len(allowed)==86,"Unexpected plan")
+    folder=cfg["research_data_root"]/"discovery_london_v1"
+    require(not folder.is_symlink() and folder.resolve()==folder.absolute()
+            and not folder.resolve().is_relative_to(ny.ROOT),"Unsafe folder")
+    refs=ny.references(allowed,cfg)
+    pending=[]
+    ready={}
+    clocks={}
+    for d in allowed:
+        a,b,shift=london_plan(d,allowed)
+        key=(a.hour,(a+shift).hour)
+        clocks[key]=clocks.get(key,0)+1
+        row=london_day(d,allowed,refs,folder)
+        if row is None:
+            pending.append(d)
+        else:
+            ready[d]=row
+    require(clocks=={(6,8):3,(6,9):12,(5,8):71},"Window count")
+    print("Scored 91 | holidays 2 | prior pilots 3 | new scope 86")
+    print("UTC and API starts",clocks,"verified",len(ready),"pending",len(pending))
+    if pending:
+        require(shutil.disk_usage(folder.parent).free>=2_000_000_000,"Need 2 GB free")
+        if not args.acquire_london:
+            print("Offline plan passed")
+            return
+        import MetaTrader5 as api
+        folder.mkdir(exist_ok=True)
+        require(api.initialize(),"MT5 unavailable")
+        try:
+            for i,d in enumerate(pending,1):
+                print("London",i,len(pending),d,flush=True)
+                ready[d]=london_day(d,allowed,refs,folder,api)
+        finally:
+            api.shutdown()
+    require(len(ready)==86 and all(ready.values()),"Incomplete")
+    rows=[ready[d] for d in allowed]
+    print({k:sum(r[k] for r in rows) for k in
+           ("minutes","quotes","ties","gaps_gt5","ohlc_miss","volume_miss","zero_volume")})
+    print("Gap dates",sum(r["gaps_gt5"]>0 for r in rows),
+          "max ms",max(r["max_gap_ms"] for r in rows))
+    path=folder/"agreement.csv"
+    require(not path.is_symlink() and path.resolve()==path.absolute(),"Unsafe report")
+    import io
+    f=io.StringIO()
+    w=ny.csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    payload=f.getvalue().encode()
+    if path.exists():
+        require(path.read_bytes()==payload,"Report changed")
+    else:
+        with path.open("xb") as stream:
+            stream.write(payload)
+    print("Verified new dates",len(rows),ny.digest(path))
 
 
 if __name__=="__main__":
