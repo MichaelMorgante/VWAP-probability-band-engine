@@ -41,6 +41,7 @@ def ledger120(raw,arm_order,days,rules=("B29","B36")):
     ac=pd.DataFrame(out,columns=keys+["attempts","blocked","filled","cancelled",
         "unknown","known_cash"]).set_index(keys).reindex(ix,fill_value=0)
     if not out:
+        r=r.astype({"net":"float64","entry":"float64","exit":"float64"})
         ac=ac.astype({k:("float64" if k=="known_cash" else "int64") for k in ac.columns})
     r["settled"]=r.taken.eq("resolved")
     r["win"]=r.settled&r.net.gt(0)
