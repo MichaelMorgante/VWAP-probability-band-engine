@@ -40,6 +40,8 @@ def ledger120(raw,arm_order,days,rules=("B29","B36")):
     ix=pd.MultiIndex.from_product([rules,arm_order,days],names=keys)
     ac=pd.DataFrame(out,columns=keys+["attempts","blocked","filled","cancelled",
         "unknown","known_cash"]).set_index(keys).reindex(ix,fill_value=0)
+    if not out:
+        ac=ac.astype({k:("float64" if k=="known_cash" else "int64") for k in ac.columns})
     r["settled"]=r.taken.eq("resolved")
     r["win"]=r.settled&r.net.gt(0)
     r["gain"]=r.net.where(r.win,0.)
