@@ -33,3 +33,24 @@ class ArchiveRoutes(unittest.TestCase):
                     (replace(self.fine, effective="2025-07-10"), p)):
             with self.assertRaises(ValueError):
                 check(*bad)
+
+
+
+
+
+    def test_independent_expiry_and_availability(self):
+        from scripts.adaptive_display import m15_summary
+
+        t = self.t
+        missing = replace(self.path, status="state_unavailable", location=None, scale=None)
+        later = tuple(replace(r, origin_ms=t+60000, expiry_ms=t+960000)
+                      for r in (self.fallback, self.path))
+        rows = (self.fine, missing, *later)
+        before = m15_summary(rows, t+59999)
+        self.assertIn("Standalone 1/1 ready, first expiry 10:15 NY", before)
+        self.assertIn("Common path 0/1 ready", before)
+        both = m15_summary(rows, t+899999)
+        self.assertIn("Standalone 2/2 ready, first expiry 10:15 NY", both)
+        self.assertIn("Common path 1/2 ready, first expiry 10:16 NY", both)
+        self.assertEqual(m15_summary(rows, t+900000).count("1/1 ready, first expiry 10:16 NY"), 2)
+        self.assertEqual(m15_summary(rows, t+960000).count("no active issues"), 2)

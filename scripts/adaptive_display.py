@@ -76,7 +76,9 @@ def replay_header(v):
             raise ValueError("Inconsistent ghost release")
         method += " | descriptive only"
     if "m15_issuances" in v:
-        archive_m15_rows(v, day)
+        summary = (m15_summary(archive_m15_rows(v, day), t),)
+    else:
+        summary = ()
     when = stamp(v["generated_utc_ms"]).isoformat(timespec="milliseconds")
     return (
         f"ARCHIVE REPLAY | {v['symbol']} | {day} NY | batch {v['sequence']}"
@@ -86,6 +88,7 @@ def replay_header(v):
         f"Last quote UTC {quote} | limit {limit*1000} ms",
         f"M1 bid {solid} | 5s midpoint {ghost} | publication times NY",
         f"Snapshot written UTC {when}",
+        *summary,
         method,
     )
 def archive_m15_rows(v, session):
@@ -124,3 +127,22 @@ def archive_m15_rows(v, session):
         elif path.status == "ready" or standalone.release_id is not None:
             raise ValueError("Inconsistent unavailable M15 route")
     return rows
+
+
+def m15_summary(rows, as_of):
+    """Show active ready counts and earliest ready expiry per route."""
+    from src.adaptive_m15_view import select_m15
+
+    def describe(channel, label):
+        active = select_m15(rows, as_of, channel=channel)
+        ready = [r for r in active if r.status == "ready"]
+        if not active:
+            return label + " no active issues"
+        if not ready:
+            return f"{label} 0/{len(active)} ready"
+        expiry = min(r.expiry_ms for r in ready)
+        clock = datetime.fromtimestamp(expiry//1000, NY).strftime("%H:%M")
+        return f"{label} {len(ready)}/{len(active)} ready, first expiry {clock} NY"
+
+    return "M15 terminal | " + " | ".join((
+        describe("standalone", "Standalone"), describe("common_path", "Common path")))
