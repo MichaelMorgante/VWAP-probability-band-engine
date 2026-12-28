@@ -14,6 +14,7 @@ from src.adaptive_journal import FeedBatch, JournalSession
 from src.adaptive_snapshot import snapshot, write_snapshot
 from src.adaptive_prospective import release_paths
 from src.adaptive_overlay import london_open_ms,write_overlay
+from scripts.adaptive_playback import advance_archive
 
 
 def model_id():
@@ -59,20 +60,7 @@ def run(day, until, journal, state, overlay=None):
             or (overlay is not None and Path(overlay).name.lower()!="adaptive_overlay.frame")):
         raise ValueError("State and journal must use different files")
     with JournalSession(journal,c,symbol="US100.cash",source_id=source_id,model_id=model_id()) as j:
-        if stop<j.watermark:
-            raise ValueError("Cannot rewind a durable session")
-        i=int(np.searchsorted(ms,j.watermark,side="right"))
-        k=sum(b.completion_ms<=j.watermark for b in bars)
-        while j.watermark<stop:
-            # Exact complete archive prefix; exclude the next timestamp group.
-            t=min(stop,j.watermark+60000)
-            n=int(np.searchsorted(ms,t,side="right"))
-            end=k
-            while end<len(bars) and bars[end].completion_ms<=t:
-                end+=1
-            q=tuple(Quote(int(ms[x]),x,float(bid[x]),float(ask[x])) for x in range(i,n))
-            j.append(FeedBatch(t,q,bars[k:end]))
-            i,k=n,end
+        i = advance_archive(j, ms, bid, ask, bars, stop)
         v=snapshot(j)
         write_snapshot(state,v)
         if overlay is not None:
