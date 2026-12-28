@@ -54,3 +54,48 @@ class ArchiveRoutes(unittest.TestCase):
         self.assertIn("Common path 1/2 ready, first expiry 10:16 NY", both)
         self.assertEqual(m15_summary(rows, t+900000).count("1/1 ready, first expiry 10:16 NY"), 2)
         self.assertEqual(m15_summary(rows, t+960000).count("no active issues"), 2)
+
+    def packet(self, seq, elapsed, rows):
+        t = self.t+elapsed
+        return dict(mode="archive_replay", candidate_id=None, session=str(self.day),
+                    feed_status="admitted_archive_prefix", symbol="US100.cash",
+                    watermark_ms=t, generated_utc_ms=t, session_complete=False,
+                    quote_timestamp_ms=None, age_limit_s=5, quote_ready=False,
+                    structural_ready=False, structural=None, ghost_ready=False, ghost=None,
+                    journal_model_id="fixture", sequence=seq, journal_digest=f"{seq:064x}",
+                    m15_issuances=[asdict(r) for r in rows])
+
+    def test_refresh_keeps_expired_history(self):
+        from scripts.adaptive_display import ArchiveRefresh
+
+        guard = ArchiveRefresh()
+        first = (self.fallback, self.path)
+        a = self.packet(1, 0, first)
+        guard.read(a)
+        guard.read(a | dict(generated_utc_ms=self.t+99))
+        more = tuple(replace(r, origin_ms=self.t+60000, expiry_ms=self.t+960000)
+                     for r in first)
+        b = self.packet(3, 900000, first+more)
+        guard.read(b)
+        for bad in (a, b | dict(journal_digest="a"*64), b | dict(journal_model_id="other"),
+                    self.packet(4, 960000, more),
+                    self.packet(4, 960000, (self.fine, self.path)+more),
+                    self.packet(4, 960000, first+more+tuple(
+                        replace(r, origin_ms=self.t+120000, expiry_ms=self.t+1020000)
+                        for r in first))):
+            with self.assertRaises(ValueError):
+                guard.read(bad)
+        guard.read(b)
+        guard.read(self.packet(4, 960000, first+more))
+        ArchiveRefresh().read(a)
+
+    def test_refresh_does_not_alias_input(self):
+        from scripts.adaptive_display import ArchiveRefresh
+
+        guard = ArchiveRefresh()
+        a = self.packet(1, 0, (self.fallback, self.path))
+        guard.read(a)
+        for r in a["m15_issuances"]:
+            r["scale"] = 4.
+        with self.assertRaises(ValueError):
+            guard.read(a | dict(sequence=2, journal_digest="b"*64))

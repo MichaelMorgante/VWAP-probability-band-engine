@@ -146,3 +146,36 @@ def m15_summary(rows, as_of):
 
     return "M15 terminal | " + " | ".join((
         describe("standalone", "Standalone"), describe("common_path", "Common path")))
+
+
+class ArchiveRefresh:
+    """One in-memory replay selection. Caller verifies assets and snapshot first."""
+
+    def __init__(self):
+        self._last = None
+
+    def read(self, v):
+        import json
+
+        header = replay_header(v)
+        identity = (v["session"], v["symbol"], v["journal_model_id"])
+        seq, t, digest = v["sequence"], v["watermark_ms"], v["journal_digest"]
+        if (type(seq) is not int or seq < 0 or not isinstance(digest, str)
+                or len(digest) != 64 or any(x not in "0123456789abcdef" for x in digest)):
+            raise ValueError("Invalid replay batch or journal digest")
+        rows = v["m15_issuances"]
+        frozen = tuple(json.dumps(r, sort_keys=True, allow_nan=False) for r in rows)
+        if self._last is not None:
+            key, batch, prior, previous_digest, issued = self._last
+            if identity != key or seq < batch or t < prior:
+                raise ValueError("Replay changed or rewound. Reset to start a new replay.")
+            if seq == batch and (digest != previous_digest or t != prior or frozen != issued):
+                raise ValueError("Conflicting publication for the same replay batch")
+            if seq > batch and digest == previous_digest:
+                raise ValueError("Journal digest did not advance")
+            if frozen[:len(issued)] != issued:
+                raise ValueError("An earlier M15 issuance changed or disappeared")
+            if any(r["origin_ms"] <= prior for r in rows[len(issued):]):
+                raise ValueError("A new M15 issuance predates the last committed cutoff")
+        self._last = identity, seq, t, digest, frozen
+        return header
