@@ -95,3 +95,41 @@ def statistics120(g):
         drawdown_segment=dd if len(known) else np.nan,held_seconds=known.seconds.mean(),
         **{c+"_n":known[c].sum() for c in ("target","stop","time")},
         **{c+"_day":known[c+"_points"].mean() for c in ("target","stop","time")})
+
+def opportunity_summary(rows):
+    """One arm and one rule. Use isolated status even when account entry was blocked."""
+    assert rows.arm.nunique()<=1 and rows.rule.nunique()<=1
+    assert not rows.duplicated(["session","origin"]).any()
+    states=["resolved","no_fill","unresolved"]
+    assert rows.taken.isin(states+["busy","blocked_unknown","declined"]).all()
+    x=rows.loc[rows.taken.ne("declined")]
+    assert x.status.isin(states).all()
+    assert x.net.isna().equals(x.status.eq("unresolved"))
+    assert x.loc[x.status.eq("no_fill"),"net"].eq(0).all()
+    sent=x.taken.isin(states)
+    assert x.loc[sent,"taken"].eq(x.loc[sent,"status"]).all()
+    masks={"eligible":x.taken.ne("declined"),"submitted":sent,
+           "busy":x.taken.eq("busy"),"after_unknown":x.taken.eq("blocked_unknown")}
+    out=[]
+    for name,mask in masks.items():
+        g=x.loc[mask]
+        y=g.loc[g.status.eq("resolved")]
+        p=y.net.to_numpy(float)
+        assert np.isfinite(p).all() and y.cause.isin(["stop","target","time"]).all()
+        loss=-p[p<0].sum()
+        out.append(dict(scope=name,signals=len(g),dates=g.session.nunique(),
+            resolved=len(p),no_fill=int(g.status.eq("no_fill").sum()),
+            unknown=int(g.status.eq("unresolved").sum()),wins=int((p>0).sum()),
+            win_rate=(p>0).mean() if len(p) else np.nan,
+            mean_net=p.mean() if len(p) else np.nan,
+            profit_factor=p[p>0].sum()/loss if loss>0 else np.nan,
+            known_sum=p.sum() if len(p) else np.nan,
+            **{k:int(y.cause.eq(k).sum()) for k in ["stop","target","time"]}))
+    a=pd.DataFrame(out)
+    assert a.signals.eq(a.resolved+a.no_fill+a.unknown).all()
+    assert a.resolved.eq(a.stop+a.target+a.time).all()
+    for k in ["signals","resolved","no_fill","unknown","wins","stop","target","time"]:
+        assert a.at[0,k]==a[k].iloc[1:].sum()
+    np.testing.assert_allclose(a.known_sum.fillna(0).iloc[0],a.known_sum.iloc[1:].sum(),
+                               rtol=1e-10,atol=1e-7)
+    return a
