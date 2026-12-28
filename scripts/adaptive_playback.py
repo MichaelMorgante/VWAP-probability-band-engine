@@ -35,3 +35,44 @@ def advance_archive(j, ms, bid, ask, bars, stop):
         j.append(FeedBatch(t, quotes, tuple(bars[k:end])))
         i, k = n, end
     return i
+
+def check_native_prefix(clock, ms, bid, ask, bars, end):
+    """Check a complete [context, end) quote slice against completed M1 bars.
+
+    The caller must separately verify provenance, sequence and permissions.
+    Return diagnostics only. Never rebuild or reweight the native bars.
+    """
+    import numpy as np
+    from src.adaptive_clock import BidBar
+
+    start = clock.context_ms
+    if (type(end) is not int or end % 60000 or not start < end <= clock.at(13, 59)
+            or clock.session.year != 2025):
+        raise ValueError("Expected a completed native minute within replay support")
+    times, b, a = map(np.asarray, (ms, bid, ask))
+    if (times.ndim != 1 or times.dtype.kind != "i" or not len(times)
+            or b.shape != times.shape or a.shape != times.shape
+            or times[0] < start or times[-1] >= end
+            or np.any(times[1:] < times[:-1])):
+        raise ValueError("Invalid native prefix or ordering")
+    if (not np.isfinite(b).all() or not np.isfinite(a).all()
+            or np.any(b <= 0) or np.any(a < b)):
+        raise ValueError("Invalid native prices")
+    grid = np.arange(start, end, 60000, dtype=np.int64)
+    if (len(bars) != len(grid) or any(not isinstance(x, BidBar) or x.open_ms != t
+                                     for x, t in zip(bars, grid))):
+        raise ValueError("Missing or misaligned native M1 bar")
+    edges = np.searchsorted(times, np.append(grid, end), side="left")
+    counts = np.diff(edges)
+    if np.any(counts == 0):
+        raise ValueError("Unoccupied minute")
+    i = edges[:-1]
+    observed = np.column_stack((b[i], np.maximum.reduceat(b, i),
+                                np.minimum.reduceat(b, i), b[edges[1:]-1]))
+    native = np.array([(x.open, x.high, x.low, x.close) for x in bars])
+    if not np.allclose(observed, native, rtol=0, atol=1e-7):
+        raise ValueError("Native bid OHLC mismatch")
+    return dict(minutes=len(grid), quotes=len(times),
+                repeated_ms=int(np.sum(times[1:] == times[:-1])),
+                gaps_over_5s=int(np.sum(np.diff(times) > 5000)),
+                count_differences=int(np.sum(counts != [x.tick_volume for x in bars])))
