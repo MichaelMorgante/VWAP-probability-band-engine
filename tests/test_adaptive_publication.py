@@ -44,3 +44,33 @@ class PublicationTests(unittest.TestCase):
             self.assertTrue(display.publish(history_minutes=0))
             self.assertEqual(display.read_pair()[1][0], "P7OV1")
             self.assertEqual(len(j.structural_history), 8)
+
+
+class GhostChecks(unittest.TestCase):
+    def test_method_time_and_wire(self):
+        from scripts.adaptive_publication import check_archive_ghost
+        from src.adaptive_occupancy import MODEL
+
+        g = dict(model=MODEL, publication_ms=10000, native_price="midpoint",
+                 target="descriptive_occupancy", levels=[94, 96, 98, 102, 104, 106],
+                 status="raw_gaussian_fallback", release_date=None)
+        v = dict(session="2025-07-09", ghost=g, ghost_ready=True, quote_ready=True,
+                 watermark_ms=10000, quote_timestamp_ms=5000, age_limit_s=5,
+                 session_complete=False)
+        f = [""]*46
+        f[13], f[15], f[44] = "1", "10000", "GAUSS"
+        f[23:29] = [format(x, ".10f") for x in g["levels"]]
+        check_archive_ghost(v, f)
+        for change in (dict(watermark_ms=10001), dict(quote_ready=False),
+                       dict(watermark_ms=15000, quote_timestamp_ms=15000)):
+            with self.assertRaises(ValueError):
+                check_archive_ghost({**v, **change}, f)
+        for i, value in ((23, "99"), (44, "EMP"), (15, "5000")):
+            with self.assertRaises(ValueError):
+                check_archive_ghost(v, f[:i]+[value]+f[i+1:])
+        g.update(status="empirical_descriptive", release_date="2025-07-01")
+        f[44] = "EMP"
+        check_archive_ghost(v, f)
+        g["release_date"] = "2025-08-01"
+        with self.assertRaises(ValueError):
+            check_archive_ghost(v, f)
