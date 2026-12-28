@@ -75,6 +75,8 @@ def replay_header(v):
         else:
             raise ValueError("Inconsistent ghost release")
         method += " | descriptive only"
+    if "m15_issuances" in v:
+        archive_m15_rows(v, day)
     when = stamp(v["generated_utc_ms"]).isoformat(timespec="milliseconds")
     return (
         f"ARCHIVE REPLAY | {v['symbol']} | {day} NY | batch {v['sequence']}"
@@ -86,3 +88,39 @@ def replay_header(v):
         f"Snapshot written UTC {when}",
         method,
     )
+def archive_m15_rows(v, session):
+    """Validate both channels before filtering by route or expiry."""
+    from dataclasses import replace
+    from datetime import date
+    from src.adaptive_m15_view import M15Record
+
+    clock = SessionClock(session)
+    rows = tuple(M15Record(**row) for row in v["m15_issuances"])
+    pairs = {}
+    prior = -1
+    for row in rows:
+        if (row.origin_ms < prior or row.origin_ms < clock.at(9, 30)
+                or row.origin_ms > v["watermark_ms"] or row.expiry_ms > clock.at(14, 0)
+                or (row.effective is not None and date.fromisoformat(row.effective) > session)):
+            raise ValueError("M15 origin or release outside the archive prefix")
+        prior = row.origin_ms
+        pair = pairs.setdefault(prior, {})
+        if row.channel in pair:
+            raise ValueError("Duplicate M15 channel")
+        pair[row.channel] = row
+    for pair in pairs.values():
+        if len(pair) != 2:
+            raise ValueError("Missing M15 channel")
+        standalone, path = pair["standalone"], pair["common_path"]
+        if standalone.origin_bid != path.origin_bid:
+            raise ValueError("Different bid prices at one M15 origin")
+        if standalone.route == "Empirical fallback":
+            if path.status != "ready" or standalone != replace(
+                    path, channel="standalone", route="Empirical fallback"):
+                raise ValueError("M15 fallback differs from the common-path law")
+        elif standalone.route == "Fine direct":
+            if standalone.status != "ready":
+                raise ValueError("Fine direct was not ready")
+        elif path.status == "ready" or standalone.release_id is not None:
+            raise ValueError("Inconsistent unavailable M15 route")
+    return rows
