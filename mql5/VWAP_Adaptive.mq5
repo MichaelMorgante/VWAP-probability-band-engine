@@ -7,6 +7,7 @@ input bool AllowArchivePreview=false;
 input bool AllowProvisionalShadow=false;
 input string PreviewChartSymbol="VWAP_P7_PREVIEW";
 input int ArchivePreviewTTLSeconds=900;
+input int ArchiveHistoryMinutes=15;
 input int ShadowPacketTTLSeconds=5;
 input int GhostPastMinutes=10;
 input int GhostFutureMinutes=10;
@@ -68,8 +69,11 @@ bool HexId(string s)
    return true;
 }
 
+string history_stamp="";
+
 void Hide(string why)
 {
+   history_stamp="";
    ObjectsDeleteAll(0,prefix);
    Comment("Adaptive VWAP: "+why);
    ChartRedraw();
@@ -217,6 +221,60 @@ void GhostLabels(string &f[],datetime at,color &ghosts[],string &quantiles[])
    }
 }
 
+bool ValidArchiveSteps(string &f[],int size)
+{
+   if(f[1]!="A" || f[12]!="1" || size>286 || (size-46)%8!=0)
+      return false;
+   if(StringLen(f[14])!=13 || !Numeric(f[14],true)) return false;
+   long active=StringToInteger(f[14]);
+   if(active<=0 || active%60000!=0) return false;
+   long prior=active-31*60000;
+   for(int k=45;k<size-1;k+=8)
+   {
+      if(StringLen(f[k])!=13 || !Numeric(f[k],true)) return false;
+      long at=StringToInteger(f[k]);
+      if(at<=prior || at>=active || at%60000!=0) return false;
+      prior=at;
+      for(int i=1;i<=7;i++) if(!Positive(f[k+i])) return false;
+      for(int i=3;i<=7;i++)
+         if(StringToDouble(f[k+i])<=StringToDouble(f[k+i-1])) return false;
+      double centre=StringToDouble(f[k+1]);
+      if(centre<=StringToDouble(f[k+4]) || centre>=StringToDouble(f[k+5]))
+         return false;
+   }
+   return true;
+}
+
+bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
+{
+   string stamp="";
+   long lower=StringToInteger(f[14])-ArchiveHistoryMinutes*60000;
+   int size=ArraySize(f);
+   if(f[0]=="P7OV2" && ArchiveHistoryMinutes>0)
+   {
+      stamp=f[3]+"|"+f[14];
+      for(int i=45;i<size-1;i++) stamp+="|"+f[i];
+   }
+   if(stamp==history_stamp) return true;
+   ObjectsDeleteAll(0,prefix+"SOLID_SLOT_H_");
+   history_stamp="";
+   if(stamp=="") return true;
+   for(int k=45;k<size-1;k+=8)
+   {
+      long at=StringToInteger(f[k]);
+      if(at<lower) continue;
+      datetime start=(datetime)(at/1000);
+      string key="H_"+f[k]+"_";
+      if(!ArchiveLevel(key+"VW",StringToDouble(f[k+1]),start,ColorVWAP,STYLE_SOLID))
+         return false;
+      for(int i=0;i<6;i++)
+         if(!ArchiveLevel(key+IntegerToString(i),StringToDouble(f[k+2+i]),
+                          start,bands[i],styles[i])) return false;
+   }
+   history_stamp=stamp;
+   return true;
+}
+
 bool ReadFrame(string &f[])
 {
    int h=FileOpen(FrameFile,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
@@ -225,7 +283,18 @@ bool ReadFrame(string &f[])
    string text=FileReadString(h);
    bool ended=FileIsEnding(h);
    FileClose(h);
-   if(!ended || StringSplit(text,124,f)!=46 || f[0]!="P7OV1" || f[45]!="END") return false;
+   if(!ended) return false;
+   int size=StringSplit(text,124,f);
+   if(size<46 || f[size-1]!="END") return false;
+   if(f[0]=="P7OV1")
+   {
+      if(size!=46) return false;
+   }
+   else if(f[0]=="P7OV2")
+   {
+      if(!ValidArchiveSteps(f,size)) return false;
+   }
+   else return false;
    if(f[2]!="US100.cash" || StringLen(f[3])!=10) return false;
    for(int i=4;i<=10;i++) if(!Numeric(f[i],true)) return false;
    if(!Numeric(f[14],true)||!Numeric(f[15],true)) return false;
@@ -307,7 +376,7 @@ void Render()
       bool drawn=ArchiveLevel("VW",StringToDouble(f[16]),start,ColorVWAP,STYLE_SOLID,2);
       for(int i=0;i<6 && drawn;i++)
          drawn=ArchiveLevel(IntegerToString(i),StringToDouble(f[17+i]),start,bands[i],styles[i]);
-      if(!drawn)
+      if(!drawn || !RenderHistory(f,bands,styles))
       {
          Hide("cannot draw archive M1 levels");
          return;
@@ -318,7 +387,11 @@ void Render()
       SolidLine("VW",StringToDouble(f[16]),ColorVWAP,STYLE_SOLID,2);
       for(int i=0;i<6;i++) SolidLine(IntegerToString(i),StringToDouble(f[17+i]),bands[i],styles[i]);
    }
-   else ObjectsDeleteAll(0,prefix+"SOLID_");
+   else
+   {
+      history_stamp="";
+      ObjectsDeleteAll(0,prefix+"SOLID_");
+   }
    if(f[13]=="1")
    {
       datetime at=(datetime)(StringToInteger(f[15])/1000+StringToInteger(f[7])*60);
@@ -370,7 +443,9 @@ void Render()
 
 int OnInit()
 {
-   if(ArchivePreviewTTLSeconds<1 || ArchivePreviewTTLSeconds>3600 ||
+   history_stamp="";
+   if(ArchiveHistoryMinutes<0 || ArchiveHistoryMinutes>30 ||
+      ArchivePreviewTTLSeconds<1 || ArchivePreviewTTLSeconds>3600 ||
       ShadowPacketTTLSeconds<1 || ShadowPacketTTLSeconds>10 ||
       GhostPastMinutes<1 || GhostFutureMinutes<1 ||
       GhostPastMinutes>10 || GhostFutureMinutes>10 ||
