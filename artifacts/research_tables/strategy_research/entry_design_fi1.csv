@@ -1,0 +1,7 @@
+id,contrast,hurdle,role,benchmark,expiry_s,definition,inference
+FI01,solid-price,1.5,direction,zero_fee,300,FI1 | bid 25 | paired nonzero sign | opposed only when product < 0,all 91 | blocks 5/10 | 4000 | seed 817 | release deletions
+FI02,oppSolid-oppPrice,1.5,direction,zero_fee,300,FI1 | bid 25 | paired nonzero sign | opposed only when product < 0,all 91 | blocks 5/10 | 4000 | seed 817 | release deletions
+FI03,price-flat,0.0,absolute,zero_fee,300,FI1 | bid 25 | paired nonzero sign | opposed only when product < 0,all 91 | blocks 5/10 | 4000 | seed 817 | release deletions
+FI04,solid-flat,0.0,absolute,zero_fee,300,FI1 | bid 25 | paired nonzero sign | opposed only when product < 0,all 91 | blocks 5/10 | 4000 | seed 817 | release deletions
+FI05,oppPrice-flat,0.0,absolute,zero_fee,300,FI1 | bid 25 | paired nonzero sign | opposed only when product < 0,all 91 | blocks 5/10 | 4000 | seed 817 | release deletions
+FI06,oppSolid-flat,0.0,absolute,zero_fee,300,FI1 | bid 25 | paired nonzero sign | opposed only when product < 0,all 91 | blocks 5/10 | 4000 | seed 817 | release deletions

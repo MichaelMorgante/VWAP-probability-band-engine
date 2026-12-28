@@ -1,0 +1,25 @@
+contrast,parent,candidate,side,score,scope,horizon_s,hurdle,min_dates,role
+residual,proxy,har,1,square,matched,300,0,40,distribution diagnostic
+residual,proxy,har,1,brier,matched,300,0,40,distribution diagnostic
+residual,proxy,har,1,pin,matched,300,0,40,distribution diagnostic
+residual,proxy,har,1,joint,matched,300,0,40,distribution diagnostic
+residual,proxy,har,-1,square,matched,300,0,40,distribution diagnostic
+residual,proxy,har,-1,brier,matched,300,0,40,distribution diagnostic
+residual,proxy,har,-1,pin,matched,300,0,40,distribution diagnostic
+residual,proxy,har,-1,joint,matched,300,0,40,distribution diagnostic
+replacement,bid,har,1,square,matched,300,0,40,distribution diagnostic
+replacement,bid,har,1,brier,matched,300,0,40,distribution diagnostic
+replacement,bid,har,1,pin,matched,300,0,40,distribution diagnostic
+replacement,bid,har,1,joint,matched,300,0,40,distribution diagnostic
+replacement,bid,har,-1,square,matched,300,0,40,distribution diagnostic
+replacement,bid,har,-1,brier,matched,300,0,40,distribution diagnostic
+replacement,bid,har,-1,pin,matched,300,0,40,distribution diagnostic
+replacement,bid,har,-1,joint,matched,300,0,40,distribution diagnostic
+fallback,recent,switch,1,square,full,300,0,40,distribution diagnostic
+fallback,recent,switch,1,brier,full,300,0,40,distribution diagnostic
+fallback,recent,switch,1,pin,full,300,0,40,distribution diagnostic
+fallback,recent,switch,1,joint,full,300,0,40,distribution diagnostic
+fallback,recent,switch,-1,square,full,300,0,40,distribution diagnostic
+fallback,recent,switch,-1,brier,full,300,0,40,distribution diagnostic
+fallback,recent,switch,-1,pin,full,300,0,40,distribution diagnostic
+fallback,recent,switch,-1,joint,full,300,0,40,distribution diagnostic

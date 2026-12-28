@@ -1,0 +1,9 @@
+state,majority,indirect,events,sessions
+hold,False,False,0,0
+hold,False,True,162,57
+hold,True,False,42,32
+hold,True,True,498,77
+reclaim,False,False,1,1
+reclaim,False,True,147,66
+reclaim,True,False,37,27
+reclaim,True,True,421,75

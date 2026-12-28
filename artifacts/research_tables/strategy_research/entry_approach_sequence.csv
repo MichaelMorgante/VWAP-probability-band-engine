@@ -1,0 +1,5 @@
+history,fresh,repeat,n,dates,long,short,max_share
+absent,1,False,256,67,136,120,0.046875
+failed,1,False,182,63,93,89,0.06043956043956044
+failed,1,True,113,41,64,49,0.061946902654867256
+left,1,False,11,8,3,8,0.2727272727272727

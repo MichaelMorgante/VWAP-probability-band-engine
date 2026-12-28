@@ -1,0 +1,12 @@
+id,contrast,hurdle,role,primary,blocks,seed,reps,protocol
+RT01,retest-lagRT,1.5,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT02,retest-flat,0.0,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT03,lagRT-flat,0.0,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT04,time5-retest,1.5,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT05,valid5-time5,1.5,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT06,time5-flat,0.0,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT07,valid5-flat,0.0,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT08,time15-retest,1.5,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT09,valid15-time15,1.5,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT10,time15-flat,0.0,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation
+RT11,valid15-flat,0.0,posthoc discovery,zero_fee,5/10,817,4000,RT1 | same-side previous hold slot | 5/15s time and endpoint validation

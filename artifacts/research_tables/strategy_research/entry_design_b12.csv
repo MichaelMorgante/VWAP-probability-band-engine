@@ -1,0 +1,6 @@
+id,parent,policy,role,definition,base,protocol
+E02,E01,unknown outcomes,completed,no new filter,1abb69af071143c8f4eea08eeb26efcd9a16522a,"B1.2 discovery only, expanding 20, shrink 10, H300, cap5, stress then quote"
+B01,flat,clock,secondary,"five 60-minute blocks, last partial",1abb69af071143c8f4eea08eeb26efcd9a16522a,"B1.2 discovery only, expanding 20, shrink 10, H300, cap5, stress then quote"
+B02,B01,motion,secondary,sign of native eff60,1abb69af071143c8f4eea08eeb26efcd9a16522a,"B1.2 discovery only, expanding 20, shrink 10, H300, cap5, stress then quote"
+B03,B02,volatility,primary,earlier median log_rv,1abb69af071143c8f4eea08eeb26efcd9a16522a,"B1.2 discovery only, expanding 20, shrink 10, H300, cap5, stress then quote"
+B04,flat,volatility,secondary,same actions as B03,1abb69af071143c8f4eea08eeb26efcd9a16522a,"B1.2 discovery only, expanding 20, shrink 10, H300, cap5, stress then quote"

@@ -1,0 +1,9 @@
+id,feature,definition,scope,version,base,population,status
+R01,shared,green shared lock,Pack 21 benchmark,B1.8,2d3690a6c8dd73bd08d8f5a734942210b683501d,last 91 discovery / age 5 / M1 / green / both signs,support only | no payoff selection
+R02,split,one lock per direction,R01 with identical raw contacts,B1.8,2d3690a6c8dd73bd08d8f5a734942210b683501d,last 91 discovery / age 5 / M1 / green / both signs,support only | no payoff selection
+R03,opening,safe / at / through and signed jump,source only for gap interpretation,B1.8,2d3690a6c8dd73bd08d8f5a734942210b683501d,last 91 discovery / age 5 / M1 / green / both signs,support only | no payoff selection
+R04,body,literal wick and strict body crossing,test logical equivalences,B1.8,2d3690a6c8dd73bd08d8f5a734942210b683501d,last 91 discovery / age 5 / M1 / green / both signs,support only | no payoff selection
+R05,colour,aligned / adverse / doji,source versus resolution,B1.8,2d3690a6c8dd73bd08d8f5a734942210b683501d,last 91 discovery / age 5 / M1 / green / both signs,support only | no payoff selection
+R06,shape,body / location / penetration / clearance,continuous support only,B1.8,2d3690a6c8dd73bd08d8f5a734942210b683501d,last 91 discovery / age 5 / M1 / green / both signs,support only | no payoff selection
+R07,timing,touch and breach duration / return count,ordered bids through resolution,B1.8,2d3690a6c8dd73bd08d8f5a734942210b683501d,last 91 discovery / age 5 / M1 / green / both signs,support only | no payoff selection
+R08,collision,common or opposing side at decision,no action tie-break,B1.8,2d3690a6c8dd73bd08d8f5a734942210b683501d,last 91 discovery / age 5 / M1 / green / both signs,support only | no payoff selection

@@ -1,0 +1,7 @@
+id,question,definition,base,version,scope
+NAT01,validity,"inclusive 5s, age5, ready, segment and release continuity",b867d93b57a2738a2d5255c58cd0fcb5ee0ab486,B1.10,91 discovery | 6 levels | both orientations | support only
+NAT02,passage,strict old versus strict updated endpoint,b867d93b57a2738a2d5255c58cd0fcb5ee0ab486,B1.10,91 discovery | 6 levels | both orientations | support only
+NAT03,excursion,observed old touch with neither strict endpoint,b867d93b57a2738a2d5255c58cd0fcb5ee0ab486,B1.10,91 discovery | 6 levels | both orientations | support only
+NAT04,spread,entire quote beyond updated level,b867d93b57a2738a2d5255c58cd0fcb5ee0ab486,B1.10,91 discovery | 6 levels | both orientations | support only
+NAT05,occupation,"12 prior ready grid states, uninterrupted",b867d93b57a2738a2d5255c58cd0fcb5ee0ab486,B1.10,91 discovery | 6 levels | both orientations | support only
+NAT06,concurrency,multiple levels and consecutive publication events,b867d93b57a2738a2d5255c58cd0fcb5ee0ab486,B1.10,91 discovery | 6 levels | both orientations | support only

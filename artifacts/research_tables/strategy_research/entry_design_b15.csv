@@ -1,0 +1,8 @@
+id,contrast,role,hurdle,base,protocol,sensitivity
+N01,relative-outward,primary,1.5,b3d4246494c9468209be96db594e43bfc33b5cff,"B1.5 discovery last 91, all lanes, native bid, ghost history, 5s, H300, stress","fixed proposals quote, circular blocks 5/10, 4000 draws, seed 817"
+N02,translated-outward,secondary,1.5,b3d4246494c9468209be96db594e43bfc33b5cff,"B1.5 discovery last 91, all lanes, native bid, ghost history, 5s, H300, stress","fixed proposals quote, circular blocks 5/10, 4000 draws, seed 817"
+N03,relative-translated,secondary,1.5,b3d4246494c9468209be96db594e43bfc33b5cff,"B1.5 discovery last 91, all lanes, native bid, ghost history, 5s, H300, stress","fixed proposals quote, circular blocks 5/10, 4000 draws, seed 817"
+N04,confirmed-relative,secondary,1.5,b3d4246494c9468209be96db594e43bfc33b5cff,"B1.5 discovery last 91, all lanes, native bid, ghost history, 5s, H300, stress","fixed proposals quote, circular blocks 5/10, 4000 draws, seed 817"
+N05,outward-flat,secondary,0.0,b3d4246494c9468209be96db594e43bfc33b5cff,"B1.5 discovery last 91, all lanes, native bid, ghost history, 5s, H300, stress","fixed proposals quote, circular blocks 5/10, 4000 draws, seed 817"
+N06,relative-flat,secondary,0.0,b3d4246494c9468209be96db594e43bfc33b5cff,"B1.5 discovery last 91, all lanes, native bid, ghost history, 5s, H300, stress","fixed proposals quote, circular blocks 5/10, 4000 draws, seed 817"
+N07,confirmed-flat,secondary,0.0,b3d4246494c9468209be96db594e43bfc33b5cff,"B1.5 discovery last 91, all lanes, native bid, ghost history, 5s, H300, stress","fixed proposals quote, circular blocks 5/10, 4000 draws, seed 817"

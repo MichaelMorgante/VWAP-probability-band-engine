@@ -1,0 +1,32 @@
+session,age,forecast,route,release,status,issued,usable,span,diagnostic
+2025-02-03,5,m1,Common-path empirical,,release_unavailable,255,0,,insufficient
+2025-02-03,5,m5,Common-path empirical,,release_unavailable,255,0,,insufficient
+2025-02-03,5,path_m15,Common-path empirical,,release_unavailable,255,0,,insufficient
+2025-02-03,5,standalone_m15,Unavailable,,release_unavailable,255,0,,insufficient
+2025-02-03,2,m1,Common-path empirical,,release_unavailable,255,0,,insufficient
+2025-02-03,2,m5,Common-path empirical,,release_unavailable,255,0,,insufficient
+2025-02-03,2,path_m15,Common-path empirical,,release_unavailable,255,0,,insufficient
+2025-02-03,2,standalone_m15,Unavailable,,release_unavailable,255,0,,insufficient
+2025-04-25,5,m1,Common-path empirical,2025-04-03,ready,255,255,4.2375131181771053e-13,flat
+2025-04-25,5,m5,Common-path empirical,2025-04-03,ready,255,255,1.1781547959444083e-13,flat
+2025-04-25,5,path_m15,Common-path empirical,2025-04-03,ready,255,255,1.1794037968471116e-13,flat
+2025-04-25,5,standalone_m15,Fine direct,2025-04-03,ready,255,255,1.8699794661125592e-14,flat
+2025-04-25,2,m1,Common-path empirical,2025-04-03,ready,255,255,4.2375131181771053e-13,flat
+2025-04-25,2,m5,Common-path empirical,2025-04-03,ready,255,255,1.1781547959444083e-13,flat
+2025-04-25,2,path_m15,Common-path empirical,2025-04-03,ready,255,255,1.1794037968471116e-13,flat
+2025-04-25,2,standalone_m15,Empirical fallback,2025-04-03,ready,10,10,3.309158502773357e-14,flat
+2025-04-25,2,standalone_m15,Fine direct,2025-04-03,ready,245,245,1.8699794661125592e-14,flat
+2025-07-21,5,m1,Common-path empirical,2025-07-01,ready,255,255,1.8557794190243726e-12,flat
+2025-07-21,5,m5,Common-path empirical,2025-07-01,ready,255,255,7.643607968788046e-13,flat
+2025-07-21,5,path_m15,Common-path empirical,2025-07-01,ready,255,255,3.6846914408528164e-13,flat
+2025-07-21,5,standalone_m15,Empirical fallback,2025-07-01,ready,35,35,3.4795777370533187e-13,flat
+2025-07-21,5,standalone_m15,Fine direct,2025-07-01,ready,220,220,6.6060448533428e-14,flat
+2025-07-21,2,m1,Common-path empirical,2025-07-01,ready,251,251,1.8557794190243726e-12,flat
+2025-07-21,2,m1,Common-path empirical,2025-07-01,state_unavailable,4,0,,insufficient
+2025-07-21,2,m5,Common-path empirical,2025-07-01,ready,251,251,7.643607968788046e-13,flat
+2025-07-21,2,m5,Common-path empirical,2025-07-01,state_unavailable,4,0,,insufficient
+2025-07-21,2,path_m15,Common-path empirical,2025-07-01,ready,251,251,3.6846914408528164e-13,flat
+2025-07-21,2,path_m15,Common-path empirical,2025-07-01,state_unavailable,4,0,,insufficient
+2025-07-21,2,standalone_m15,Empirical fallback,2025-07-01,ready,216,216,3.6846914408528164e-13,flat
+2025-07-21,2,standalone_m15,Fine direct,2025-07-01,ready,35,35,3.28994186627688e-14,flat
+2025-07-21,2,standalone_m15,Unavailable,,state_unavailable,4,0,,insufficient

@@ -1,0 +1,3 @@
+result,feature,common,shared_only,split_only,shared_rate,split_rate,difference,split_component,shared_component
+hold,literal_wick,702,0,367,0.9729344729344729,0.9728718428437793,-6.263009069362724e-05,-6.263009069369412e-05,0.0
+reclaim,aligned_confirmation,606,0,357,0.995049504950495,0.9968847352024922,0.0018352302519971664,0.0018352302519971636,0.0

@@ -1,0 +1,9 @@
+contrast,left,right,hurdle,clock,primary,version
+px-flat,px,flat,0.0,scheduled M5,zero_fee,partition-v1
+matchedpx-flat,matchedpx,flat,0.0,scheduled M5,zero_fee,partition-v1
+single-flat,single,flat,0.0,scheduled M5,zero_fee,partition-v1
+joint-flat,joint,flat,0.0,scheduled M5,zero_fee,partition-v1
+deploy-flat,deploy,flat,0.0,scheduled M5,zero_fee,partition-v1
+joint-single,joint,single,1.5,scheduled M5,zero_fee,partition-v1
+joint-matchedpx,joint,matchedpx,1.5,scheduled M5,zero_fee,partition-v1
+deploy-px,deploy,px,1.5,scheduled M5,zero_fee,partition-v1

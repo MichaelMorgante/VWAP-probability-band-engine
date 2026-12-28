@@ -1,0 +1,15 @@
+gate,prior,changed,changed_dates,opposite
+recovery,stepped,929,91,0
+recovery,resident,850,91,0
+recovery,frozen,929,91,0
+recovery,outward,919,91,0
+recovery,relative,685,91,0
+recovery,confirmed,627,90,0
+recovery,native,559,90,54
+context,stepped,102,61,0
+context,resident,122,64,0
+context,frozen,102,61,0
+context,outward,129,67,0
+context,relative,149,69,0
+context,confirmed,124,65,0
+context,native,420,89,46

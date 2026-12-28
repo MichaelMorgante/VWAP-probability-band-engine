@@ -1,0 +1,14 @@
+id,contrast,role,hurdle,base,protocol,inference
+L01,outNow-outOld,primary,1.5,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L02,inNow-inOld,primary,1.5,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L03,wide-outNow,primary,1.5,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L04,outNow-outLag,secondary,1.5,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L05,wide-wideLag,secondary,1.5,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L06,outOld-flat,secondary,0.0,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L07,outNow-flat,secondary,0.0,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L08,outLag-flat,secondary,0.0,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L09,wide-flat,secondary,0.0,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L10,wideLag-flat,secondary,0.0,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L11,inOld-flat,secondary,0.0,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L12,inNow-flat,secondary,0.0,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817
+L13,reject-flat,secondary,0.0,fcb66797a8d28009abb6d3f785603dac3ca8779a,B1.11 | 91 discovery | inner 5s event | H60 | cap5 | quote and stress,13 joint | 5/10 sessions | 4000 | seed817

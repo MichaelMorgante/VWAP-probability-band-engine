@@ -1,0 +1,7 @@
+id,contrast,hurdle,primary,expiry_s,protocol
+LR01,recover-lagL,1.5,zero_fee,300,LR1 | Pack 37 | missing inherit | prior bit by side | 5/10 | 4000 | 817
+LR02,migrate-lagJ,1.5,zero_fee,300,LR1 | Pack 37 | missing inherit | prior bit by side | 5/10 | 4000 | 817
+LR03,recover-stepped,1.5,zero_fee,300,LR1 | Pack 37 | missing inherit | prior bit by side | 5/10 | 4000 | 817
+LR04,migrate-recover,1.5,zero_fee,300,LR1 | Pack 37 | missing inherit | prior bit by side | 5/10 | 4000 | 817
+LR05,recover-flat,0.0,zero_fee,300,LR1 | Pack 37 | missing inherit | prior bit by side | 5/10 | 4000 | 817
+LR06,migrate-flat,0.0,zero_fee,300,LR1 | Pack 37 | missing inherit | prior bit by side | 5/10 | 4000 | 817

@@ -1,0 +1,13 @@
+id,contrast,hurdle,role,version,base,protocol
+G01,splitS-oldS,1.5,primary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G02,splitA-oldA,1.5,primary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G03,aligned-lag,1.5,primary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G04,aligned-wick,1.5,secondary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G05,adverse-wick,1.5,secondary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G06,aligned-adverse,1.5,secondary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G07,splitS-flat,0.0,secondary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G08,splitA-flat,0.0,secondary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G09,wick-flat,0.0,secondary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G10,aligned-flat,0.0,secondary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G11,adverse-flat,0.0,secondary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817
+G12,lag-flat,0.0,secondary,B1.9,cac300ff4c582535f4fed32947359b5b40564af3,discovery last 91 | M1 resolution | age5 | H300 | stress and quote | 5/10 4000 seed817

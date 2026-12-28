@@ -1,0 +1,7 @@
+scenario,response_ms,latency_ms,slip_total,fee
+visible,0,0,1.0,0.0
+quote,0,1,0.0,0.0
+zero_fee,0,250,1.0,0.0
+stress,0,250,1.0,0.5
+human5,5000,250,1.0,0.0
+human15,15000,250,1.0,0.0

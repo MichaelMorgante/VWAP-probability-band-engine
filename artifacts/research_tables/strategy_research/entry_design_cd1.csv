@@ -1,0 +1,12 @@
+id,contrast,hurdle,primary,source_expiry_s,response_s,cap_s,blocks,seed,reps
+CD01,lag-now,1.5,zero_fee,300,0,5,5/10,817,4000
+CD02,confirm-lag,1.5,zero_fee,300,0,5,5/10,817,4000
+CD03,recover-hold,1.5,zero_fee,300,0,5,5/10,817,4000
+CD04,recover-now,1.5,zero_fee,300,0,5,5/10,817,4000
+CD05,retest-hold,1.5,zero_fee,300,0,5,5/10,817,4000
+CD06,now-flat,0.0,zero_fee,300,0,5,5/10,817,4000
+CD07,hold-flat,0.0,zero_fee,300,0,5,5/10,817,4000
+CD08,lag-flat,0.0,zero_fee,300,0,5,5/10,817,4000
+CD09,confirm-flat,0.0,zero_fee,300,0,5,5/10,817,4000
+CD10,recover-flat,0.0,zero_fee,300,0,5,5/10,817,4000
+CD11,retest-flat,0.0,zero_fee,300,0,5,5/10,817,4000
