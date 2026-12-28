@@ -1,7 +1,6 @@
 """Durable operational replay using only the admitted 2025 archive."""
 import argparse
 from datetime import date
-from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -18,11 +17,8 @@ from src.adaptive_overlay import london_open_ms,write_overlay
 
 
 def model_id():
-    # Bind the journal to the precise source and release bytes (not a Git
-    # branch name or an assumed unchanged calibration directory).
-    releases=release_paths()
-    paths=sorted(set(releases)|{p.relative_to(ROOT).as_posix() for p in (ROOT/"src").glob("*.py")})
-    return sha256("\n".join(f"{p}:{digest(ROOT/p)}" for p in paths).encode()).hexdigest()
+    from scripts.adaptive_assets import model_id as portable_model_id
+    return portable_model_id(ROOT)
 
 
 def archive_inputs(day, *, display_anchors=None):
