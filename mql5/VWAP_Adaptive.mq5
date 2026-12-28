@@ -139,6 +139,27 @@ void SolidLine(string key,double p,color clr,ENUM_LINE_STYLE style,int width=1)
    ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
 }
 
+// One active archive slot. The right endpoint is the next M1 boundary.
+// No previous prices are inferred from this frame.
+bool ArchiveLevel(string key,double price,datetime start,color clr,ENUM_LINE_STYLE style,int width=1)
+{
+   string name=prefix+"SOLID_SLOT_"+key;
+   datetime stop=start+60;
+   if(ObjectFind(0,name)<0 &&
+      !ObjectCreate(0,name,OBJ_TREND,0,start,price,stop,price)) return false;
+   if(!ObjectMove(0,name,0,start,price) || !ObjectMove(0,name,1,stop,price))
+      return false;
+   if(!ObjectSetInteger(0,name,OBJPROP_RAY_LEFT,false) ||
+      !ObjectSetInteger(0,name,OBJPROP_RAY_RIGHT,false)) return false;
+   ObjectSetInteger(0,name,OBJPROP_COLOR,clr);
+   ObjectSetInteger(0,name,OBJPROP_WIDTH,width);
+   ObjectSetInteger(0,name,OBJPROP_STYLE,style);
+   ObjectSetInteger(0,name,OBJPROP_BACK,true);
+   ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
+   ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
+   return true;
+}
+
 void GhostLine(string key,double p,datetime at,color clr,ENUM_LINE_STYLE style)
 {
    string name=prefix+"GHOST_"+key;
@@ -273,7 +294,26 @@ void Render()
    ghosts[0]=ColorGhostRed; ghosts[1]=ColorGhostOrange; ghosts[2]=ColorGhostGreen;
    ghosts[3]=ColorGhostGreen; ghosts[4]=ColorGhostOrange; ghosts[5]=ColorGhostRed;
    string quantiles[6]={"0.5%","5%","15%","85%","95%","99.5%"};
-   if(f[12]=="1")
+   if(f[12]=="1" && f[1]=="A")
+   {
+      long published=StringToInteger(f[14]);
+      if(published%60000!=0)
+      {
+         Hide("invalid M1 publication time");
+         return;
+      }
+      // ReadFrame requires the archive chart to use UTC.
+      datetime start=(datetime)(published/1000);
+      bool drawn=ArchiveLevel("VW",StringToDouble(f[16]),start,ColorVWAP,STYLE_SOLID,2);
+      for(int i=0;i<6 && drawn;i++)
+         drawn=ArchiveLevel(IntegerToString(i),StringToDouble(f[17+i]),start,bands[i],styles[i]);
+      if(!drawn)
+      {
+         Hide("cannot draw archive M1 levels");
+         return;
+      }
+   }
+   else if(f[12]=="1")
    {
       SolidLine("VW",StringToDouble(f[16]),ColorVWAP,STYLE_SOLID,2);
       for(int i=0;i<6;i++) SolidLine(IntegerToString(i),StringToDouble(f[17+i]),bands[i],styles[i]);
@@ -314,6 +354,13 @@ void Render()
    }
    else ObjectsDeleteAll(0,prefix+"GLEG_");
    string header=f[1]=="A"?"ARCHIVE REPLAY — NOT LIVE":"PROVISIONAL SHADOW — NOT VALIDATED";
+   if(f[1]=="A")
+   {
+      header+=" | "+f[2];
+      if(f[12]=="1")
+         header+=" | active M1 from "+TimeToString((datetime)(StringToInteger(f[14])/1000),TIME_SECONDS)+" UTC";
+      else header+=" | M1 unavailable";
+   }
    Comment(header+"\n"+f[3]+" | as of UTC "+
       TimeToString((datetime)(StringToInteger(f[5])/1000),TIME_DATE|TIME_SECONDS)+
       (f[1]=="S"?" | publication lag "+f[8]+" ms | candidate "+StringSubstr(f[11],0,12):"")+
