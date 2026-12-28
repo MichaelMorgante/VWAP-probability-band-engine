@@ -36,7 +36,44 @@ def runtime_paths():
     return output, inputs
 
 
-def check_install():
+def preview_steps(j, folder):
+    """Run only on the temporary synthetic installation session."""
+    from scripts.adaptive_publication import ArchiveDisplay
+    from src.adaptive_journal import FeedBatch
+
+    display = ArchiveDisplay(j, folder)
+    t = j.watermark
+    print("SYNTHETIC | offline display test | no forecast assets")
+    print("Age ms   M1   Ghost   Completed slots")
+    original = None
+    for age in (0, 5000, 5001):
+        if age:
+            j.append(FeedBatch(t+age, (), ()))
+        if not display.publish():
+            raise RuntimeError("Missing new publication")
+        v, f = display.read_pair()
+        count = (len(f)-46)//8
+        if (f[0] != "P7OV2" or count != 6 or int(f[5]) != t+age
+                or int(f[14]) != t or v["quote_timestamp_ms"] != t
+                or f[12] != "1" or f[13] != ("1" if age <= 5000 else "0")
+                or (age <= 5000 and int(f[15]) != t+age)
+                or (age > 5000 and f[23:29] != ["NA"]*6)):
+            raise RuntimeError("Unexpected layer status")
+        geometry = f[16:23]+f[29:37]+f[45:]
+        if original is None:
+            original = geometry
+            print(f"{age:6}   yes  yes     {count}")
+            rows = f[29:37]
+        else:
+            if geometry != original:
+                raise RuntimeError("Structural values changed between minutes")
+            print(f"{age:6}   yes  {'yes' if f[13]=='1' else 'no ':3}     {count}")
+    print("Structural rows from the frame, in points")
+    print(*rows, sep="\n")
+    print("PASS | synthetic stepped display")
+
+
+def check_install(*, preview=False):
     """One isolated installation check. No persisted or published market state."""
     from datetime import date
     from math import sin
@@ -71,6 +108,9 @@ def check_install():
                 x = prices[i:i+60]
                 bar = BidBar(t+i*1000, x[0], max(x), min(x), x[-1], 60)
                 j.append(FeedBatch(t+(i+60)*1000, q, (bar,)))
+            if preview:
+                preview_steps(j, folder)
+                return
             v = snapshot(j)
             write_snapshot(folder/"check.json", v)
             write_overlay(folder/"check.frame", j, v, offset_minutes=0)
@@ -97,7 +137,11 @@ if __name__ == "__main__":
     if sys.version_info[:2] not in ((3, 11), (3, 12)):
         raise SystemExit("Use Python 3.11 or 3.12 for this offline setup.")
     try:
-        check_install()
+        import argparse
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("--preview", action="store_true",
+                            help="Check stepped frames using generated inputs only")
+        check_install(preview=parser.parse_args().preview)
     except (ImportError, ZoneInfoNotFoundError) as exc:
         raise SystemExit(f"{exc} | Install requirements-offline.txt in this interpreter.") from exc
     except (ValueError, OSError) as exc:

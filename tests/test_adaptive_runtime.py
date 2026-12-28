@@ -54,7 +54,7 @@ class RuntimeTests(unittest.TestCase):
                         or f.stem in {"__init__", "boundary_probability", "dynamic_distribution",
                                       "market_state_response", "price_probability"}):
                     archive.write(f, "src/"+f.name)
-            for name in ("adaptive_display.py", "adaptive_runtime.py"):
+            for name in ("adaptive_display.py", "adaptive_runtime.py", "adaptive_publication.py"):
                 archive.write(source/"scripts"/name, "scripts/"+name)
         with ZipFile(package) as archive:
             archive.extractall(self.project)
@@ -64,4 +64,11 @@ class RuntimeTests(unittest.TestCase):
                                 text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("PASS | SYNTHETIC", result.stdout)
+        self.assertEqual(list((self.root/"output folder").iterdir()), [])
+
+        preview = subprocess.run([sys.executable, "-B", "-m", "scripts.adaptive_runtime", "--preview"],
+                                 cwd=self.project, env=env, capture_output=True,
+                                 text=True, timeout=120)
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertIn("PASS | synthetic stepped display", preview.stdout)
         self.assertEqual(list((self.root/"output folder").iterdir()), [])
