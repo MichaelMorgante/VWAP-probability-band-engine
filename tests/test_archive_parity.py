@@ -54,3 +54,19 @@ class ReplayParity(unittest.TestCase):
                 advance_archive(j, ms, bid, ask, bars, at-1234)
                 advance_archive(j, ms, bid, ask, bars, at+5000)
                 self.assertEqual(capture(j), direct)
+                from src.adaptive_journal import FeedBatch
+                current = ArchiveDisplay(j, tmp)
+                for age in (0, 5000, 5001):
+                    if age:
+                        j.append(FeedBatch(at+5000+age, (), ()))
+                    current.publish()
+                    state, frame = current.read_pair()
+                    geometry = frame[16:23]+frame[29:37]+frame[45:]
+                    if not age:
+                        fixed = geometry
+                    self.assertEqual(geometry, fixed)
+                    self.assertEqual(state["structural_ready"], True)
+                    self.assertEqual(state["ghost_ready"], age <= 5000)
+                    self.assertEqual(frame[44], "GAUSS" if age <= 5000 else "N/A")
+                    if age > 5000:
+                        self.assertEqual(frame[23:29], ["NA"]*6)
