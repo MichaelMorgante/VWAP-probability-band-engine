@@ -46,6 +46,7 @@ class JournalSession:
             candidate_id=getattr(calibration,"candidate_id",None)))
         self.failed = False
         self.solid_publications=deque(maxlen=6)
+        self._structural_history=[]
         self.latest_bid_terminal=None
         self._m15_issuances=[]
         self.ny_open=None
@@ -83,7 +84,11 @@ class JournalSession:
             if b.open_ms==self.engine.clock.at(9,30):
                 self.ny_open=b.open
         for u in updates:
-            self.solid_publications.extend(p for p in u.structural if p.model=="RMS15")
+            for p in u.structural:
+                if p.model == "RMS15":
+                    self.solid_publications.append(p)
+                    if p.post_anchor and p.publication_ms < self.engine.events.end:
+                        self._structural_history.append(p)
             if u.forecasts is not None and u.forecasts.bid_terminal is not None:
                 issue=u.forecasts.bid_terminal
                 self.latest_bid_terminal=issue.standalone_m15
@@ -91,6 +96,13 @@ class JournalSession:
 
     def _digest(self, encoded):
         return sha256((self.last_digest + "\n" + encoded).encode()).hexdigest()
+
+    @property
+    def structural_history(self):
+        """Committed post-anchor M1 publications for this session only."""
+        if self.failed:
+            raise RuntimeError("Reopen the committed journal before inspecting history")
+        return tuple(self._structural_history)
 
     @property
     def m15_issuances(self):
