@@ -1,0 +1,5 @@
+# Offline numerical core, CPython 3.11-3.12
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+tzdata==2025.3

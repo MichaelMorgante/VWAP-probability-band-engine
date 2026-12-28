@@ -1,0 +1,104 @@
+"""Offline paths. No research configuration, terminal or data access."""
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _folder(key, default):
+    raw = os.environ.get(key)
+    if raw is None:
+        return default
+    if not raw.strip():
+        raise ValueError(f"{key} is empty. Set a folder or remove the variable.")
+    path = Path(raw).expanduser()
+    if path.anchor and not path.is_absolute():
+        raise ValueError(f"{key} requires an absolute or project-relative path")
+    return (ROOT / path).resolve()
+
+
+def runtime_paths():
+    """Create writable output storage only. Never manufacture missing inputs."""
+    output = _folder("VWAP_RUNTIME_DIR", Path.home() / ".vwap-adaptive").resolve()
+    inputs = _folder("VWAP_INPUT_DIR", None)
+    if inputs is not None:
+        if output.is_relative_to(inputs) or inputs.is_relative_to(output):
+            raise ValueError("Keep VWAP_RUNTIME_DIR and VWAP_INPUT_DIR separate")
+        if not inputs.is_dir():
+            raise ValueError("VWAP_INPUT_DIR is missing or is not a directory")
+    if output == ROOT or output.is_relative_to(ROOT):
+        raise ValueError("Choose VWAP_RUNTIME_DIR outside the extracted project")
+    try:
+        output.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise ValueError("Choose a writable VWAP_RUNTIME_DIR") from exc
+    return output, inputs
+
+
+def check_install():
+    """One isolated installation check. No persisted or published market state."""
+    from datetime import date
+    from math import sin
+    import json
+    from scripts.adaptive_display import replay_header
+    from src.adaptive_calibration import SessionCalibration
+    from src.adaptive_clock import BidBar, Quote, SessionClock
+    from src.adaptive_journal import FeedBatch, JournalSession
+    from src.adaptive_overlay import write_overlay
+    from src.adaptive_snapshot import snapshot, write_snapshot
+
+    output, inputs = runtime_paths()
+    day = date(2025, 7, 9)
+    clock = SessionClock(day)
+    calibration = SessionCalibration(
+        session=day, profile=None, status="calibration_unavailable",
+        contact_scale=None, occupancy=(), economic_shapes=(), held_shapes=(),
+        har=(), fine=(), common_path=(), reach=(), reach_marginals=(),
+        midpoint=(), midpoint_atoms=(), completed_laws=(), raw_competing=(),
+        scheduled_midpoint=(), scheduled_bid=(), held_ghost=(),
+        held_structural=(), empirical_archive_sha256="synthetic")
+    with TemporaryDirectory(prefix="install-", dir=output) as tmp:
+        folder = Path(tmp)
+        t = clock.context_ms
+        prices = [100 + sin(i/7) for i in range(5821)]
+        with JournalSession(folder/"check.sqlite", calibration,
+                            symbol="US100.cash", source_id="synthetic",
+                            model_id="synthetic") as j:
+            for i in range(0, 5820, 60):
+                q = tuple(Quote(t+k*1000, k, prices[k], prices[k]+.1)
+                          for k in range(i+1 if i else 0, i+61))
+                x = prices[i:i+60]
+                bar = BidBar(t+i*1000, x[0], max(x), min(x), x[-1], 60)
+                j.append(FeedBatch(t+(i+60)*1000, q, (bar,)))
+            v = snapshot(j)
+            write_snapshot(folder/"check.json", v)
+            write_overlay(folder/"check.frame", j, v, offset_minutes=0)
+            saved = json.loads((folder/"check.json").read_text(encoding="utf-8"))
+            fields = (folder/"check.frame").read_text(encoding="ascii").split("|")
+            if (len(fields) != 46 or fields[:3] != ["P7OV1", "A", "US100.cash"]
+                    or fields[-1] != "END" or fields[12:14] != ["1", "1"]
+                    or int(fields[5]) != saved["watermark_ms"]
+                    or saved["watermark_ms"] != clock.at(9, 7)
+                    or fields[44] != "GAUSS" or saved["m15_issuances"]
+                    or saved["journal_digest"] != j.last_digest):
+                raise RuntimeError("Synthetic display check failed")
+            header = replay_header(saved)
+    print("PASS | SYNTHETIC INSTALLATION CHECK | no market data")
+    print(header[1])
+    print(header[4])
+    print("Ghost uses Gaussian fallback | no forecast assets loaded")
+    print("External input folder:", "configured, unused" if inputs else "unset, optional")
+
+
+if __name__ == "__main__":
+    import sys
+    from zoneinfo import ZoneInfoNotFoundError
+    if sys.version_info[:2] not in ((3, 11), (3, 12)):
+        raise SystemExit("Use Python 3.11 or 3.12 for this offline setup.")
+    try:
+        check_install()
+    except (ImportError, ZoneInfoNotFoundError) as exc:
+        raise SystemExit(f"{exc} | Install requirements-offline.txt in this interpreter.") from exc
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"Offline check failed: {exc}") from exc

@@ -1,0 +1,55 @@
+# Adaptive VWAP offline setup
+
+Start with the complete project ZIP extracted to a local folder. The installation check works without Git, MT5, an account, price history or calibration files. It exercises the display on generated observations only. This development build does not supply an approved historical dataset or permission to connect a terminal.
+
+## Windows with PowerShell
+
+Use a new extracted copy and 64-bit CPython 3.11 or 3.12. Open the folder containing `src`, `scripts` and `requirements-offline.txt`. Open a terminal there. For Python 3.12, use `py -3.12` in the first command.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-offline.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m scripts.adaptive_runtime
+```
+
+## macOS or Linux
+
+In a fresh extracted folder with a compatible Python interpreter, run
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements-offline.txt
+.venv/bin/python -m pip check
+.venv/bin/python -m scripts.adaptive_runtime
+```
+
+Substitute `python3.12` if needed. Package installation requires a package index or a local wheel source. The check itself runs offline. Stop at the first command that fails.
+
+## Expected result
+
+Look for `PASS | SYNTHETIC INSTALLATION CHECK`, 09:07 New York, 14:07 UK, ready bid and midpoint layers and an explicit Gaussian fallback. The fixture ends before scheduled M15 issuance. There is no market forecast. Temporary journal, JSON and frame files are removed after the check.
+
+## Folders
+
+No settings are required. The default writable folder is `.vwap-adaptive` under the current user's home. Use `VWAP_RUNTIME_DIR` for another writable location outside the extracted project. A missing runtime folder is created automatically. The optional `VWAP_INPUT_DIR` must already exist. Keep the two trees separate. Relative paths resolve from the extracted project root. Setting an input folder grants no data permissions.
+
+For example, to use a sibling output folder in the current PowerShell session, run
+
+```powershell
+$env:VWAP_RUNTIME_DIR = '..\VWAP output'
+.\.venv\Scripts\python.exe -m scripts.adaptive_runtime
+```
+
+## Optional notebook environment
+
+Use the same interpreter to install `requirements-inspection.txt` in place of the core list. It includes the offline dependencies. Select that interpreter as the VS Code Jupyter kernel. The optional profile adds plotting, widgets, table styling and Parquet support. The general research requirements are separate.
+
+A successful setup check does not enable historical replay. Leave archive, snapshot and connection controls unused until the relevant inputs and use have been authorised. A ZIP containing Git LFS pointer text in place of binary calibration files is incomplete for calibrated inspection. Obtain the matching approved package. Do not rename pointers, edit checksums or substitute another version.
+
+## Troubleshooting
+
+- If `scripts` cannot be found, open the extracted project folder containing it. Run the module with `-m`.
+- If a module or time zone is missing, install the appropriate requirements file using the same interpreter that runs the check.
+- For a permission error, point `VWAP_RUNTIME_DIR` to a writable local folder. Leave `VWAP_INPUT_DIR` unset for the synthetic check.
+- When moving computers, recreate the virtual environment from the requirements file. Keep private journals and datasets out of the ZIP.
