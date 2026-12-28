@@ -101,3 +101,48 @@ def write_overlay(path,j,v,**kwargs):
 
 def invalidate_overlay(path):
     write_atomic_text(path,"P7OV1|INVALID|END")
+
+def archive_steps(j, v, *, history_minutes=30, london_open=None):
+    """UTC archive frame with completed historical slots, oldest first."""
+    if (v["mode"] != "archive_replay" or v["candidate_id"] is not None
+            or getattr(j.engine.calibration, "candidate_id", None) is not None
+            or v["session"] != j.engine.clock.session.isoformat()
+            or v["journal_digest"] != j.last_digest
+            or type(history_minutes) is not int or not 0 <= history_minutes <= 30):
+        raise ValueError("Invalid archive history request")
+    base = overlay_payload(j, v, offset_minutes=0, london_open=london_open)
+    if not history_minutes or v["structural"] is None:
+        return base
+    active = v["structural"]
+    at = active["publication_ms"]
+    history = j.structural_history
+    if (not history or history[-1].publication_ms != at or at % 60000
+            or not 0 <= j.watermark-at < 60000
+            or history[-1].reference != active["centre"]
+            or history[-1].levels != tuple(active["levels"])):
+        raise ValueError("Structural history and active publication disagree")
+    fields = base.split("|")[:-1]
+    fields[0] = "P7OV2"
+    lower = max(j.engine.clock.anchor_ms+60000, at-history_minutes*60000)
+    previous = lower-60000
+    for p in history[:-1]:
+        if p.publication_ms < lower:
+            continue
+        if (p.model != "RMS15" or p.session != j.engine.clock.session or not p.post_anchor
+                or p.publication_ms % 60000 or not previous < p.publication_ms < at):
+            raise ValueError("Invalid historical publication")
+        previous = p.publication_ms
+        values = [number(x) for x in (p.reference, *p.levels)]
+        ordered = list(map(float, values[1:4]+values[:1]+values[4:]))
+        if len(ordered) != 7 or ordered[0] <= 0 or any(
+                left >= right for left, right in zip(ordered, ordered[1:])):
+            raise ValueError("Invalid historical geometry")
+        fields.extend([str(previous), *values])
+    payload = "|".join([*fields, "END"])
+    if len(payload) > 10000:
+        raise ValueError("Archive frame exceeds indicator limit")
+    return payload
+
+
+def write_archive_steps(path, j, v, **kwargs):
+    write_atomic_text(path, archive_steps(j, v, **kwargs))
