@@ -92,3 +92,31 @@ class DisplayTests(unittest.TestCase):
                     self.assertEqual(issued[0].expiry_ms, c.at(9, 45))
                     if age == 321:
                         print("SYNTHETIC DISPLAY CHECK", *header, f[42], sep="\n")
+
+class OccupancyHeader(unittest.TestCase):
+    def test_labels_and_inconsistent_releases(self):
+        from src.adaptive_occupancy import MODEL
+
+        d = date(2025, 7, 9)
+        t = SessionClock(d).at(10, 0)
+        g = dict(native_price="midpoint", publication_ms=t, model=MODEL,
+                 target="descriptive_occupancy", release_date=None,
+                 status="raw_gaussian_fallback")
+        v = dict(mode="archive_replay", candidate_id=None,
+                 feed_status="admitted_archive_prefix", symbol="US100.cash",
+                 session=str(d), session_complete=False, watermark_ms=t,
+                 generated_utc_ms=t, quote_timestamp_ms=t, sequence=1,
+                 age_limit_s=5, quote_ready=True, ghost=g, ghost_ready=True,
+                 structural=None, structural_ready=False)
+        self.assertIn("GAUSS | Gaussian fallback", replay_header(v)[-1])
+        g["release_date"] = "2025-07-01"
+        with self.assertRaises(ValueError):
+            replay_header(v)
+        g["status"] = "empirical_descriptive"
+        self.assertIn("EMP | effective 2025-07-01 | descriptive only", replay_header(v)[-1])
+        for change in (dict(release_date="2025-07-10"), dict(release_date=None),
+                       dict(target="terminal"), dict(status="unknown")):
+            with self.assertRaises(ValueError):
+                replay_header(v | dict(ghost=g | change))
+        self.assertEqual(replay_header(v | dict(ghost_ready=False, ghost=None))[-1],
+                         "Ghost occupancy unavailable")

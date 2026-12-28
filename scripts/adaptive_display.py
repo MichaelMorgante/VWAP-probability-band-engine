@@ -58,6 +58,23 @@ def replay_header(v):
 
     solid = layer("structural", 60000, "bid")
     ghost = layer("ghost", 5000, "midpoint")
+    g = v["ghost"]
+    method = "Ghost occupancy unavailable"
+    if g is not None:
+        from datetime import date
+        from src.adaptive_occupancy import MODEL
+
+        if g.get("target") != "descriptive_occupancy" or g.get("model") != MODEL:
+            raise ValueError("Unexpected ghost source")
+        release = g["release_date"]
+        if g["status"] == "raw_gaussian_fallback" and release is None:
+            method = "Ghost occupancy | GAUSS | Gaussian fallback"
+        elif (g["status"] == "empirical_descriptive" and isinstance(release, str)
+              and date.fromisoformat(release) <= day):
+            method = f"Ghost occupancy | EMP | effective {release}"
+        else:
+            raise ValueError("Inconsistent ghost release")
+        method += " | descriptive only"
     when = stamp(v["generated_utc_ms"]).isoformat(timespec="milliseconds")
     return (
         f"ARCHIVE REPLAY | {v['symbol']} | {day} NY | batch {v['sequence']}"
@@ -67,4 +84,5 @@ def replay_header(v):
         f"Last quote UTC {quote} | limit {limit*1000} ms",
         f"M1 bid {solid} | 5s midpoint {ghost} | publication times NY",
         f"Snapshot written UTC {when}",
+        method,
     )
