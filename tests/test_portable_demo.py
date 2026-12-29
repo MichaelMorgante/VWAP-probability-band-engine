@@ -30,36 +30,46 @@ def run_cell(index):
     exec(compile("".join(doc["cells"][index]["source"]), "cell", "exec"), globals())
 
 with redirect_stdout(io.StringIO()) as messages:
-    run_cell(1)
-    with patch("scripts.adaptive_assets.inspection_assets", side_effect=AssertionError) as assets:
-        run_cell(2)
-        assert m15_current is not None, messages.getvalue()[-500:]
-        assert m15_file.layout.display == "none"
-        assert m15_source.value == "demo" and m15_file.disabled and m15_auto.disabled
-        m15_refresh.click()
-        assert m15_current is not None, messages.getvalue()[-500:]
+    import asyncio
+    async def exercise():
+        for i, cell in enumerate(doc["cells"]):
+            if cell["cell_type"] == "code":
+                run_cell(i)
+        assert desk_task is None and "STOPPED" in desk_status.value
+        assert desk_stop.disabled and not desk_start.disabled and m15_current is None
+        desk_start.click()
+        first = desk_task
+        desk_start.click()
+        assert desk_task is first
+        desk_stop.click()
+        await first
+        assert "STOPPED" in desk_status.value and not desk_start.disabled
+        desk_start.click()
+        while m15_current is None and not desk_task.done():
+            await asyncio.sleep(.05)
+        assert m15_current is not None, (desk_status.value, caption.value)
+        assert "RUNNING" in desk_status.value and len(chart.value) > 500
         rows, edges, masses = m15_current
-        assert len(rows) == 15 and np.isnan(masses[7]).all()
-        assert np.all(np.diff(edges) == 5)
-        assert "SYNTHETIC DEMO" in messages.getvalue()
-        m15_pick.value = 7
-        assert "Distribution unavailable" in messages.getvalue()
-        m15_latest.click()
-        assert m15_pick.value == 14
-        m15_clock.value = 15
-        assert m15_current is None and m15_latest.disabled
-        m15_refresh.click()
-        assert m15_current[0][0] == rows[1]
+        assert len(rows) and np.all(np.diff(edges) == 5)
+        assert np.isfinite(masses).any()
+        assert np.allclose(masses[np.isfinite(masses).all(axis=1)].sum(axis=1), 1.)
+        original = packet
+        for h, count in ((60, 1), (300, 5), (900, 15)):
+            horizon.value = h
+            assert packet is original
+            assert len(m15_current[0]) == count
+            assert all(r.horizon_s == h for r in m15_current[0])
         m15_mode.value = False
         m15_route.value = "common_path"
         m15_step.value = 2.5
-        m15_refresh.click()
-        assert len(m15_current[0]) == 16 and np.all(np.diff(m15_current[1]) == 2.5)
         assert m15_current[0][0].channel == "common_path"
-        m15_source.value = "file"
-        assert m15_current is None and not m15_file.disabled and m15_clock.disabled
-        m15_source.value = "demo"
-        assert m15_file.disabled and m15_verified is None
+        assert np.all(np.diff(m15_current[1]) == 2.5)
+        desk_stop.click()
+        await desk_task
+        assert desk_stop.disabled and "STOPPED" in desk_status.value
+        assert m15_current is not None
+    with patch("scripts.adaptive_assets.inspection_assets", side_effect=AssertionError) as assets:
+        asyncio.run(exercise())
         assets.assert_not_called()
 print("PASS | code-only M15 notebook")
 '''
@@ -74,7 +84,8 @@ class PortableDemo(unittest.TestCase):
                 (folder/name).mkdir(parents=True)
             for path in (root/"src").glob("*.py"):
                 shutil.copyfile(path, folder/"src"/path.name)
-            for name in ("adaptive_assets", "adaptive_demo", "adaptive_display", "adaptive_runtime"):
+            for name in ("adaptive_assets", "adaptive_demo", "adaptive_display", "adaptive_runtime",
+                         "adaptive_publication", "adaptive_playback"):
                 shutil.copyfile(root/"scripts"/(name+".py"), folder/"scripts"/(name+".py"))
             nb = "live_trading.ipynb"
             shutil.copyfile(root/"notebooks"/nb, folder/"notebooks"/nb)

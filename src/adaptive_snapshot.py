@@ -52,6 +52,8 @@ def snapshot(session, *, shadow_delay_ms=None):
             target="descriptive_occupancy")
     return dict(schema_version=1,m15_schema_version=1,
         journal_model_id=json.loads(session.identity)["model"],journal_digest=session.last_digest,
+        short_bid_version=1,
+        short_bid_issuances=[asdict(r) for r in session.short_bid_issuances],
         m15_issuances=[asdict(r) for r in session.m15_issuances],
         mode="provisional_shadow" if candidate else "archive_replay",
         candidate_id=candidate,publication_delay_ms=shadow_delay_ms,

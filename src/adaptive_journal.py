@@ -8,7 +8,7 @@ import sqlite3
 
 from .adaptive_clock import Quote, BidBar
 from .adaptive_coordinator import AdaptiveCoordinator
-from .adaptive_m15_view import record_issue
+from .adaptive_m15_view import record_issue, record_short
 
 
 def _json(value):
@@ -49,6 +49,7 @@ class JournalSession:
         self._structural_history=[]
         self.latest_bid_terminal=None
         self._m15_issuances=[]
+        self._short_bid_issuances=[]
         self.ny_open=None
         self.last_id = 0
         self.last_digest = sha256(self.identity.encode()).hexdigest()
@@ -93,6 +94,7 @@ class JournalSession:
                 issue=u.forecasts.bid_terminal
                 self.latest_bid_terminal=issue.standalone_m15
                 self._m15_issuances.extend(record_issue(issue))
+                self._short_bid_issuances.extend(record_short(issue))
 
     def _digest(self, encoded):
         return sha256((self.last_digest + "\n" + encoded).encode()).hexdigest()
@@ -103,6 +105,12 @@ class JournalSession:
         if self.failed:
             raise RuntimeError("Reopen the committed journal before inspecting history")
         return tuple(self._structural_history)
+
+    @property
+    def short_bid_issuances(self):
+        if self.failed:
+            raise RuntimeError("Reopen the committed journal first")
+        return tuple(self._short_bid_issuances)
 
     @property
     def m15_issuances(self):

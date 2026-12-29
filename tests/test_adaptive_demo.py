@@ -36,3 +36,77 @@ class DemoTests(unittest.TestCase):
                     self.assertAlmostEqual(values.sum(), 1.)
                 else:
                     self.assertTrue(np.isnan(values).all())
+
+
+class IntegratedPlayback(unittest.TestCase):
+    def test_shared_restart(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.adaptive_demo import synthetic_session
+
+        def get(stream):
+            return next(p for p in stream if not isinstance(p, int))
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            stream = synthetic_session(root/"first")
+            self.addCleanup(stream.close)
+            first = get(stream)
+            second = get(stream)
+            stream.close()
+            from src.adaptive_m15_view import read_short, select_terminal
+            v, _, m15, releases, _ = first
+            short = read_short(v, m15)
+            self.assertEqual(short, read_short(second[0], second[2]))
+            for h, n in ((60, 1), (300, 5)):
+                rows = select_terminal(v, m15, h, channel="common_path")
+                self.assertEqual(len(rows), n)
+                self.assertEqual(rows[0].expiry_ms, v["watermark_ms"]+60000)
+            with self.assertRaises(ValueError):
+                read_short(dict(v, short_bid_issuances=v["short_bid_issuances"][::-1]), m15)
+            with self.assertRaises(ValueError):
+                select_terminal(v, m15, 600, channel="common_path")
+            self.assertEqual(first[2], second[2])
+            self.assertEqual(len(first[4]), 150)
+            self.assertEqual(first[1][12:14], ["1", "1"])
+            self.assertNotEqual(first[1][15], second[1][15])
+            resumed = synthetic_session(root/"first", reopen=True)
+            fresh = synthetic_session(root/"second")
+            try:
+                third = get(resumed)
+                get(fresh)
+                get(fresh)
+                expected = get(fresh)
+                self.assertEqual(third[0]["journal_digest"], expected[0]["journal_digest"])
+                self.assertEqual(third[2], expected[2])
+                restored = read_short(third[0], third[2])
+                self.assertEqual(restored, read_short(expected[0], expected[2]))
+                self.assertEqual(restored[:len(short)], short)
+                self.assertEqual(third[2][:len(first[2])], first[2])
+                self.assertEqual(len(third[2]), len(first[2])+2)
+            finally:
+                resumed.close()
+                fresh.close()
+
+    def test_native_short_endpoint_masses(self):
+        from scripts.adaptive_demo import _fixtures
+        from src.adaptive_clock import SessionClock
+        from src.adaptive_terminal_state import BidOriginFeatures
+        from src.adaptive_terminal import issue_terminal
+        from src.adaptive_m15_view import record_short, project_terminal, release_key
+        day, path, fine = _fixtures()
+        edges = np.array([999.6, 999.9, 1000., 1000.1, 1000.4])
+        for ready in (True, False):
+            origin = BidOriginFeatures(day, SessionClock(day).at(10, 0), 5,
+                                       1000., 6., 13., 14., 196., 15., ready, ready, None)
+            issue = issue_terminal(origin, (path,), (fine,))
+            short = record_short(issue)
+            masses = project_terminal(short, edges, {release_key(path): path}, day)
+            for i, law in enumerate((issue.m1, issue.m5)):
+                self.assertEqual(law.ready, ready)
+                self.assertEqual(short[i].expiry_ms, law.expiry_ms)
+                if ready:
+                    np.testing.assert_array_equal(masses[i], law.law.partition_masses(edges))
+                    self.assertAlmostEqual(masses[i].sum(), 1.)
+                else:
+                    self.assertTrue(np.isnan(masses[i]).all())
