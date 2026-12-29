@@ -53,3 +53,24 @@ A successful setup check does not enable historical replay. Leave archive, snaps
 - If a module or time zone is missing, install the appropriate requirements file using the same interpreter that runs the check.
 - For a permission error, point `VWAP_RUNTIME_DIR` to a writable local folder. Leave `VWAP_INPUT_DIR` unset for the synthetic check.
 - When moving computers, recreate the virtual environment from the requirements file. Keep private journals and datasets out of the ZIP.
+
+## Synthetic M15 walkthrough
+
+Use the inspection dependencies and select the same Python interpreter as the notebook kernel. From the extracted project root on Windows run
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-inspection.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_portable_demo.py -v
+```
+
+On macOS or Linux replace the interpreter path with `.venv/bin/python`. Expect one passing test with no skips. This checks a temporary source-only copy using the installed interpreter. It does not install software inside that copy.
+
+Open `notebooks/adaptive_probability_inspection.ipynb` in VS Code. Start a fresh kernel. Run just the first code cell (imports and dark theme) and then the last code cell (M15 panel). Skip the research replay cells. Leave Synthetic demo selected. The slider is the minute after 10:00 New York. Choose Show demo after each change.
+
+- At minute 14, Active shows 15 issues. The unavailable 10:07 row is grey. Select it to see the reason. Latest issue returns to 10:14.
+- At minute 15 the 10:00 issue has expired. The 10:01 issue stays active until 10:16. Issued history retains both.
+- Switch between Standalone router and Common-path M15. The synthetic standalone example uses Fine direct when ready and empirical fallback at 10:03 and 10:12. Neither channel estimates which price barrier is reached first.
+- Try an interval of 2.5 points. Each ready row includes both exterior tails in its total. Grey rows have no distribution.
+
+The demonstration uses invented inputs and example parameters. It needs no external files, Git or terminal connection. Snapshot mode is separate and requires authorised inputs and matching calibration assets. Leave that mode unused for the walkthrough. Close the notebook without saving generated outputs.
