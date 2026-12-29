@@ -99,16 +99,53 @@ with redirect_stdout(io.StringIO()) as messages:
         assert m15_current is not None
         assert not desk_rebuild.disabled
         demo_launch.value = "10:12"
+        slot = root.parent/"disconnected fixture"/"MQL5"/"Files"
+        slot.mkdir(parents=True)
+        marker = Path(os.environ["VWAP_RUNTIME_DIR"])/"synthetic-ny-v2"/"current.txt"
+        previous_run = marker.read_text()
+        preview_box.value = True
+        preview_folder.value = str(slot.resolve())
+        assert desk_start.disabled and desk_rebuild.disabled and not demo_launch.disabled
+        preview_confirm.value = True
+        assert not desk_start.disabled and desk_rebuild.disabled
         desk_start.click()
         while m15_current is None and not desk_task.done():
             await asyncio.sleep(.05)
         assert m15_current is not None, desk_status.value
         assert ny(packet[0]["watermark_ms"]).startswith("10:12")
         assert "RECOVERING" in activity.value
+        from scripts.adaptive_demo import synthetic_packet
+        first = packet
+        key, text = synthetic_packet(first)
+        frame = slot/"VWAP_SYN2.frame"
+        ack = slot/"VWAP_SYN2.ack"
+        assert frame.read_text(encoding="ascii") == text
+        assert first[0]["journal_digest"][:10] in display_clock.value
+        assert "chart batch acknowledged" not in display_clock.value
+        assert len(first[4]) == 162 and len(first[1]) == 46+42*8
+        assert marker.read_text() == previous_run
+        ack.write_text(key+"#"+str(int(time.time())), encoding="ascii")
+        await asyncio.sleep(.7)
+        assert "chart batch acknowledged" in display_clock.value
+        horizon.value = 60
+        assert packet is first and frame.read_text(encoding="ascii") == text
+        deadline = time.monotonic()+9
+        while packet is first and not desk_task.done() and time.monotonic()<deadline:
+            ack.write_text(key+"#"+str(int(time.time())), encoding="ascii")
+            await asyncio.sleep(.2)
+        assert packet[0]["watermark_ms"] == first[0]["watermark_ms"]+5000
+        assert packet[2] == first[2] and packet[4] == first[4]
+        assert frame.read_text(encoding="ascii") == synthetic_packet(packet)[1]
+        assert "chart batch acknowledged" not in display_clock.value
         desk_stop.click()
         await desk_task
+        assert not list(slot.iterdir()) and "Frozen" in display_clock.value
+        assert not preview_confirm.value and desk_start.disabled
+        preview_box.value = False
+        assert not desk_start.disabled and not desk_rebuild.disabled
         assert not desk_mode.disabled and len(chart.value) > 500
         desk_mode.value = "live"
+        assert not display_clock.value
         assert packet is None and m15_current is None and not len(chart.value)
         assert "FORECASTS UNAVAILABLE" in caption.value and desk_start.disabled
         assert "scripts.run_adaptive_shadow" not in sys.modules and "MetaTrader5" not in sys.modules
