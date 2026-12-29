@@ -4,7 +4,8 @@ from datetime import datetime,timezone
 from pathlib import Path
 import time
 
-from scripts.run_adaptive_archive import ROOT,model_id
+from scripts.adaptive_runtime import ROOT
+from scripts.adaptive_assets import model_id
 from src.adaptive_clock import NY,SessionClock
 from src.adaptive_prospective import FIRST_SHADOW,load_approved
 from src.adaptive_mt5_feed import MT5HistoryReader
@@ -20,7 +21,19 @@ def now_ms():
     return time.time_ns()//1_000_000
 
 
-def run(args):
+def run(args, *, stop_event=None):
+    """Optional local cancellation. The operator still owns the approval gate."""
+    def stopped():
+        return stop_event is not None and stop_event.is_set()
+
+    def pause():
+        if stop_event is None:
+            time.sleep(0.5)
+        else:
+            stop_event.wait(0.5)
+
+    if stopped():
+        return
     d=datetime.now(NY).date()
     if d<FIRST_SHADOW:
         raise PermissionError("Protected 2026 and earlier dates are not available for shadow use")
@@ -37,15 +50,25 @@ def run(args):
             or state.name.lower() in ("live_state.json","live_context.json")
             or overlay.name.lower()!="adaptive_overlay.frame"):
         raise ValueError("Distinct adaptive-only journal and publication paths required")
+    if stopped():
+        return
     invalidate_overlay(overlay)
     write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
                           "feed_status":"starting","structural_ready":False,"ghost_ready":False})
     # Only after date and Master Audit approval checks is MT5 imported/connected.
-    import MetaTrader5 as mt5
-    from src.mt5_clock import detect_mt5_timestamp_offset_minutes
-    if not mt5.initialize():
-        raise RuntimeError("MT5 initialization failed")
+    connected = False
     try:
+        if stopped():
+            return
+        import MetaTrader5 as mt5
+        from src.mt5_clock import detect_mt5_timestamp_offset_minutes
+        if stopped():
+            return
+        if not mt5.initialize():
+            raise RuntimeError("MT5 initialization failed")
+        connected = True
+        if stopped():
+            return
         account=mt5.account_info()
         if account is None or account.server!=SERVER or not mt5.symbol_select(SYMBOL,True):
             raise RuntimeError("Wrong broker/symbol or disconnected terminal")
@@ -61,11 +84,13 @@ def run(args):
             return float(rates[0]["open"])
         l1,l2=london(),london()
         london_open=l1 if l1==l2 and l1 is not None and l1>0 else None
+        if stopped():
+            return
         reader=MT5HistoryReader(mt5,c,SYMBOL,offset_minutes=offset,provisional=True)
         source=f"mt5-provisional:{SERVER}:{SYMBOL}:{offset}:all:{policy.delay_ms}:{policy.overlap_ms}:{policy.freshness_ms}"
-        with JournalSession(journal,c,symbol=SYMBOL,source_id=source,model_id=model_id()) as j:
+        with JournalSession(journal,c,symbol=SYMBOL,source_id=source,model_id=model_id(ROOT)) as j:
             admission=ShadowAdmission(j,reader,policy)
-            while j.watermark<j.engine.events.end:
+            while not stopped() and j.watermark<j.engine.events.end:
                 if datetime.now(NY).date()!=d:
                     raise RuntimeError("Session changed; recover with a new journal")
                 info=mt5.terminal_info()
@@ -76,10 +101,14 @@ def run(args):
                 newest=int(tick.time_msc)-offset*60000
                 target=policy.target(now,newest,j.engine.events.end)
                 if target<clock.context_ms:
-                    time.sleep(.5)
+                    pause()
                     continue
                 old=j.watermark
+                if stopped():
+                    return
                 admission.advance(now,newest)
+                if stopped():
+                    return
                 if j.watermark>old and target-j.watermark<=1000:
                     v=snapshot(j,shadow_delay_ms=policy.delay_ms)
                     v["operational_latency_ms"]=now_ms()-j.watermark
@@ -91,7 +120,7 @@ def run(args):
                     print("PROVISIONAL",j.watermark,"latency_ms",v["operational_latency_ms"],flush=True)
                 # Backfill at full speed; once caught up, use native polling.
                 if target-j.watermark<=1000:
-                    time.sleep(.5)
+                    pause()
     finally:
         # Fail closed even after an orderly stop; journal remains recoverable.
         try:
@@ -102,7 +131,8 @@ def run(args):
             try:
                 invalidate_overlay(overlay)
             finally:
-                mt5.shutdown()
+                if connected:
+                    mt5.shutdown()
 
 
 def main():

@@ -72,3 +72,30 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(preview.returncode, 0, preview.stderr)
         self.assertIn("PASS | synthetic stepped display", preview.stdout)
         self.assertEqual(list((self.root/"output folder").iterdir()), [])
+
+
+class WorkerIsolationTests(unittest.TestCase):
+    def test_import_and_cancel_without_research_or_terminal(self):
+        import subprocess
+        import sys
+
+        code = """
+import sys
+from threading import Event
+from unittest.mock import patch
+sys.modules["scripts.run_adaptive_archive"] = None
+sys.modules["scripts.build_adaptive_seasonality"] = None
+sys.modules["MetaTrader5"] = None
+from scripts import run_adaptive_shadow as worker
+from scripts.adaptive_runtime import ROOT
+assert worker.ROOT == ROOT
+stop = Event()
+stop.set()
+with patch.object(worker, "load_approved", side_effect=AssertionError) as load:
+    worker.run(None, stop_event=stop)
+    load.assert_not_called()
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", code],
+                                cwd=Path(__file__).resolve().parents[1],
+                                capture_output=True, text=True, timeout=90)
+        self.assertEqual(result.returncode, 0, result.stderr)
