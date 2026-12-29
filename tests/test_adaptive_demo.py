@@ -66,6 +66,31 @@ class IntegratedPlayback(unittest.TestCase):
                 read_short(dict(v, short_bid_issuances=v["short_bid_issuances"][::-1]), m15)
             with self.assertRaises(ValueError):
                 select_terminal(v, m15, 600, channel="common_path")
+            from scripts.adaptive_demo import PreviewLink, synthetic_packet
+            import time
+            self.assertEqual(first[1][0], "P7OV3")
+            self.assertEqual(len(first[1]), 46+30*8)
+            self.assertEqual(int(first[1][45]), int(first[1][14])-30*60000)
+            self.assertEqual(first[1][45:], second[1][45:])
+            folder = root/"MQL5"/"Files"
+            folder.mkdir(parents=True)
+            link = PreviewLink(folder)
+            try:
+                with self.assertRaises(FileExistsError):
+                    PreviewLink(folder)
+                with self.assertRaises(ValueError):
+                    synthetic_packet((first[0], *second[1:]))
+                link.publish(first)
+                self.assertEqual(link.frame.read_text(), synthetic_packet(first)[1])
+                link.ack.write_text(link.key+"#"+str(int(time.time())))
+                self.assertEqual(link.status(), "chart batch acknowledged")
+                link.publish(second)
+                self.assertNotEqual(link.status(), "chart batch acknowledged")
+                link.ack.write_text(link.key+"#"+str(int(time.time())-10))
+                self.assertNotEqual(link.status(), "chart batch acknowledged")
+            finally:
+                link.close()
+            self.assertFalse(list(folder.iterdir()))
             self.assertEqual(first[2], second[2])
             self.assertEqual(len(first[4]), 150)
             self.assertEqual(first[1][12:14], ["1", "1"])
@@ -78,6 +103,10 @@ class IntegratedPlayback(unittest.TestCase):
                 get(fresh)
                 expected = get(fresh)
                 self.assertEqual(third[0]["journal_digest"], expected[0]["journal_digest"])
+                self.assertEqual(third[1][45:], expected[1][45:])
+                self.assertEqual(len(third[1]), 46+31*8)
+                self.assertEqual(third[1][45:-9], first[1][45:-1])
+                self.assertEqual(third[1][-9:-1], [first[1][14], *first[1][16:23]])
                 self.assertEqual(third[2], expected[2])
                 restored = read_short(third[0], third[2])
                 self.assertEqual(restored, read_short(expected[0], expected[2]))

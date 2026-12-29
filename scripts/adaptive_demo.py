@@ -111,15 +111,75 @@ def synthetic_session(folder, reopen=False):
                 if cut <= j.watermark:
                     continue
                 advance_archive(j, ms, bid, ask, bars, cut)
-                display.publish()
+                display.publish(history_minutes=None)
                 v, f = display.read_pair()
                 guard.read(v)
                 rows = tuple(M15Record(**r) for r in v["m15_issuances"])
                 if (v["candidate_id"] is not None or v["calibration_status"] != "synthetic"
                         or read_short(v, rows) != j.short_bid_issuances
                         or rows != j.m15_issuances or v["journal_digest"] != j.last_digest
-                        or f[:6] != ["P7OV2", "A", "US100.cash", str(day),
+                        or f[:6] != ["P7OV3", "A", "US100.cash", str(day),
                                      str(j.last_id), str(cut)] or int(f[6]) != v["generated_utc_ms"]):
                     raise ValueError("Synthetic display generation mismatch")
                 completed = tuple(b for b in bars if b.completion_ms <= cut)
                 yield v, f, rows, releases, completed
+
+def synthetic_packet(publication):
+    v, fields, _, _, bars = publication
+    if (v["journal_model_id"] != "synthetic-desk-v1" or v["candidate_id"] is not None
+            or v["calibration_status"] != "synthetic" or v["session"] != "2025-07-09"
+            or fields[:4] != ["P7OV3", "A", "US100.cash", v["session"]]
+            or fields[4:7] != [str(v[k]) for k in ("sequence", "watermark_ms", "generated_utc_ms")]
+            or fields[7:10] != ["0"]*3 or fields[11] != "archive"
+            or not bars or fields[-1] != "END"
+            or (len(fields)-46) % 8 or len(fields) < 46
+            or any(b.completion_ms > v["watermark_ms"] for b in bars)
+            or bars[-1].completion_ms != int(fields[14])):
+        raise ValueError("Synthetic source or cutoff mismatch")
+    key = "#".join(["SYN1", v["journal_digest"], *fields[4:7]])
+    series = ";".join(f"{b.open_ms//1000},{b.open:.2f},{b.high:.2f},{b.low:.2f},{b.close:.2f},60"
+                      for b in bars)
+    return key, key+"#"+"|".join(fields)+"#"+series
+
+
+class PreviewLink:
+    """One local synthetic preview in a dedicated, already isolated terminal."""
+    def __init__(self, directory):
+        from pathlib import Path
+        p = Path(directory)
+        if (not p.is_absolute() or not p.is_dir() or p.resolve() != p
+                or p.name.lower() != "files" or p.parent.name.lower() != "mql5"
+                or str(p).startswith(("//", chr(92)*2))):
+            raise ValueError("Select the isolated local MQL5/Files directory")
+        self.frame = p/"VWAP_SYN1.frame"
+        self.ack = p/"VWAP_SYN1.ack"
+        if self.ack.exists() or self.ack.is_symlink() or self.frame.is_symlink():
+            raise FileExistsError("Remove old isolated preview files after stopping the old session")
+        self.frame.touch(exist_ok=False)
+        self.key = None
+
+    def publish(self, publication):
+        from src.adaptive_snapshot import write_atomic_text
+        key, packet = synthetic_packet(publication)
+        if self.frame.is_symlink() or self.ack.is_symlink():
+            raise ValueError("Unexpected preview link")
+        if len(packet.encode("ascii")) > 262144:
+            raise ValueError("Oversized preview")
+        write_atomic_text(self.frame, packet)
+        self.key = key
+
+    def status(self):
+        import time
+        try:
+            if self.ack.is_symlink() or self.ack.stat().st_size > 256:
+                return "chart unverified"
+            key, stamp = self.ack.read_text(encoding="ascii").strip().rsplit("#", 1)
+            if key == self.key and -2 <= time.time()-int(stamp) <= 3:
+                return "chart batch acknowledged"
+        except (OSError, ValueError):
+            pass
+        return "chart absent, stale or different batch"
+
+    def close(self):
+        self.frame.unlink(missing_ok=True)
+        self.ack.unlink(missing_ok=True)

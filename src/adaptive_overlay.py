@@ -108,10 +108,11 @@ def archive_steps(j, v, *, history_minutes=30, london_open=None):
             or getattr(j.engine.calibration, "candidate_id", None) is not None
             or v["session"] != j.engine.clock.session.isoformat()
             or v["journal_digest"] != j.last_digest
-            or type(history_minutes) is not int or not 0 <= history_minutes <= 30):
+            or (history_minutes is not None and
+                (type(history_minutes) is not int or not 0 <= history_minutes <= 30))):
         raise ValueError("Invalid archive history request")
     base = overlay_payload(j, v, offset_minutes=0, london_open=london_open)
-    if not history_minutes or v["structural"] is None:
+    if history_minutes == 0 or v["structural"] is None:
         return base
     active = v["structural"]
     at = active["publication_ms"]
@@ -122,8 +123,14 @@ def archive_steps(j, v, *, history_minutes=30, london_open=None):
             or history[-1].levels != tuple(active["levels"])):
         raise ValueError("Structural history and active publication disagree")
     fields = base.split("|")[:-1]
-    fields[0] = "P7OV2"
-    lower = max(j.engine.clock.anchor_ms+60000, at-history_minutes*60000)
+    if history_minutes is None:
+        fields[0] = "P7OV3"
+        lower = j.engine.clock.at(9, 30)
+        if not lower <= at < j.engine.clock.end_ms:
+            raise ValueError("Outside New York operating window")
+    else:
+        fields[0] = "P7OV2"
+        lower = max(j.engine.clock.anchor_ms+60000, at-history_minutes*60000)
     previous = lower-60000
     for p in history[:-1]:
         if p.publication_ms < lower:
@@ -139,7 +146,7 @@ def archive_steps(j, v, *, history_minutes=30, london_open=None):
             raise ValueError("Invalid historical geometry")
         fields.extend([str(previous), *values])
     payload = "|".join([*fields, "END"])
-    if len(payload) > 10000:
+    if len(payload) > (196608 if history_minutes is None else 10000):
         raise ValueError("Archive frame exceeds indicator limit")
     return payload
 

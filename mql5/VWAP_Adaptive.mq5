@@ -4,14 +4,16 @@
 
 input string FrameFile="adaptive_overlay.frame";
 input bool AllowArchivePreview=false;
+input bool SyntheticNotebook=false;
 input bool AllowProvisionalShadow=false;
 input string PreviewChartSymbol="VWAP_P7_PREVIEW";
 input int ArchivePreviewTTLSeconds=900;
 input int ArchiveHistoryMinutes=15;
+input bool FullSessionHistory=true;
 input int ShadowPacketTTLSeconds=5;
 input int GhostPastMinutes=10;
 input int GhostFutureMinutes=10;
-input int GhostLineWidth=2;
+input int GhostLineWidth=1;
 input bool ShowGhostLegend=true;
 input bool ShowMarketContext=true;
 input bool ShowGhostLabels=true;
@@ -149,13 +151,14 @@ void SolidLine(string key,double p,color clr,ENUM_LINE_STYLE style,int width=1)
 bool ArchiveLevel(string key,double price,datetime start,color clr,ENUM_LINE_STYLE style,int width=1)
 {
    string name=prefix+"SOLID_SLOT_"+key;
+   bool ray=StringFind(key,"H_")!=0;
    datetime stop=start+60;
    if(ObjectFind(0,name)<0 &&
       !ObjectCreate(0,name,OBJ_TREND,0,start,price,stop,price)) return false;
    if(!ObjectMove(0,name,0,start,price) || !ObjectMove(0,name,1,stop,price))
       return false;
    if(!ObjectSetInteger(0,name,OBJPROP_RAY_LEFT,false) ||
-      !ObjectSetInteger(0,name,OBJPROP_RAY_RIGHT,false)) return false;
+      !ObjectSetInteger(0,name,OBJPROP_RAY_RIGHT,ray)) return false;
    ObjectSetInteger(0,name,OBJPROP_COLOR,clr);
    ObjectSetInteger(0,name,OBJPROP_WIDTH,width);
    ObjectSetInteger(0,name,OBJPROP_STYLE,style);
@@ -224,12 +227,12 @@ void GhostLabels(string &f[],datetime at,color &ghosts[],string &quantiles[])
 
 bool ValidArchiveSteps(string &f[],int size)
 {
-   if(f[1]!="A" || f[12]!="1" || size>286 || (size-46)%8!=0)
+   if(f[1]!="A" || f[12]!="1" || size>(f[0]=="P7OV3"?7006:286) || (size-46)%8!=0)
       return false;
    if(StringLen(f[14])!=13 || !Numeric(f[14],true)) return false;
    long active=StringToInteger(f[14]);
    if(active<=0 || active%60000!=0) return false;
-   long prior=active-31*60000;
+   long prior=active-(f[0]=="P7OV3"?871:31)*60000;
    for(int k=45;k<size-1;k+=8)
    {
       if(StringLen(f[k])!=13 || !Numeric(f[k],true)) return false;
@@ -251,7 +254,8 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
    string stamp="";
    long lower=StringToInteger(f[14])-ArchiveHistoryMinutes*60000;
    int size=ArraySize(f);
-   if(f[0]=="P7OV2" && ArchiveHistoryMinutes>0)
+   if(FullSessionHistory) lower=0;
+   if((f[0]=="P7OV2" || f[0]=="P7OV3") && (FullSessionHistory || ArchiveHistoryMinutes>0))
    {
       stamp=f[3]+"|"+f[14];
       for(int i=45;i<size-1;i++) stamp+="|"+f[i];
@@ -266,32 +270,153 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
       if(at<lower) continue;
       datetime start=(datetime)(at/1000);
       string key="H_"+f[k]+"_";
-      if(!ArchiveLevel(key+"VW",StringToDouble(f[k+1]),start,ColorVWAP,STYLE_SOLID))
+      if(!ArchiveLevel(key+"VW",StringToDouble(f[k+1]),start,ColorVWAP,STYLE_SOLID,2))
          return false;
       for(int i=0;i<6;i++)
          if(!ArchiveLevel(key+IntegerToString(i),StringToDouble(f[k+2+i]),
                           start,bands[i],styles[i])) return false;
+      // Join only consecutive effective publications, including the last to the active ray.
+      bool finalSlot=(k+8==size-1);
+      int nextTime=finalSlot?14:k+8;
+      int nextValue=finalSlot?16:k+9;
+      if(StringToInteger(f[nextTime])!=at+60000) continue;
+      datetime boundary=start+60;
+      for(int j=0;j<7;j++)
+      {
+         double oldPrice=StringToDouble(f[k+1+j]);
+         double newPrice=StringToDouble(f[nextValue+j]);
+         if(oldPrice==newPrice) continue;
+         string id=prefix+"SOLID_SLOT_"+key+"J"+IntegerToString(j);
+         color ink=ColorVWAP;
+         if(j>0) ink=bands[j-1];
+         if(!ObjectCreate(0,id,OBJ_TREND,0,boundary,oldPrice,boundary,newPrice) ||
+            !ObjectSetInteger(0,id,OBJPROP_RAY_LEFT,false) ||
+            !ObjectSetInteger(0,id,OBJPROP_RAY_RIGHT,false) ||
+            !ObjectSetInteger(0,id,OBJPROP_BACK,true) ||
+            !ObjectSetInteger(0,id,OBJPROP_SELECTABLE,false) ||
+            !ObjectSetInteger(0,id,OBJPROP_COLOR,ink) ||
+            !ObjectSetInteger(0,id,OBJPROP_WIDTH,j==0?2:1)) return false;
+      }
    }
    history_stamp=stamp;
    return true;
 }
 
+string synKey="",synBars="";
+
+bool SyntheticChart()
+{
+   return !TerminalInfoInteger(TERMINAL_CONNECTED) && AllowArchivePreview && !AllowProvisionalShadow &&
+          PreviewChartSymbol=="VWAP_P7_PREVIEW" && _Symbol==PreviewChartSymbol &&
+          _Period==PERIOD_M1 && _Digits==2 && SymbolInfoInteger(_Symbol,SYMBOL_CUSTOM)!=0;
+}
+
+bool ReadSynthetic(string &text)
+{
+   if(!SyntheticChart()) return false;
+   string parts[];
+   if(StringSplit(text,35,parts)!=7 || parts[0]!="SYN1" || !HexId(parts[1])) return false;
+   string core[];
+   if(StringSplit(parts[5],124,core)<46 || core[0]!="P7OV3" || core[1]!="A" ||
+      core[2]!="US100.cash" || core[3]!="2025-07-09" || core[11]!="archive" ||
+      core[4]!=parts[2] || core[5]!=parts[3] || core[6]!=parts[4]) return false;
+   synKey="SYN1#"+parts[1]+"#"+parts[2]+"#"+parts[3]+"#"+parts[4];
+   synBars=parts[6];
+   text=parts[5];
+   return true;
+}
+
+bool SyncSynthetic(string &f[])
+{
+   if(!SyntheticChart() || synKey=="") return false;
+   long batch=StringToInteger(f[4]),cut=StringToInteger(f[5]);
+   if(batch<151 || batch>184 || (long)TimeGMT()*1000-StringToInteger(f[6])>15000)
+      return false;
+   int index=(int)(batch-151);
+   long t0=(long)D'2025.07.09 11:30:00';
+   int n=150+index/2;
+   if(cut!=(t0+n*60)*1000+(index%2)*5000 || f[12]!="1" ||
+      StringToInteger(f[14])!=(t0+n*60)*1000) return false;
+   string lines[];
+   if(ArraySize(f)!=46+(n-120)*8) return false;
+   for(int j=120;j<n;j++)
+      if(StringToInteger(f[45+(j-120)*8])!=(t0+j*60)*1000) return false;
+   if(StringSplit(synBars,59,lines)!=n) return false;
+   MqlRates rates[];
+   if(ArrayResize(rates,n)!=n) return false;
+   for(int i=0;i<n;i++)
+   {
+      string a[];
+      if(StringSplit(lines[i],44,a)!=6 || a[0]!=IntegerToString(t0+i*60) || a[5]!="60")
+         return false;
+      for(int k=1;k<=4;k++)
+         if(!Positive(a[k]) || DoubleToString(StringToDouble(a[k]),2)!=a[k]) return false;
+      rates[i].time=(datetime)(t0+i*60);
+      rates[i].open=StringToDouble(a[1]);
+      rates[i].high=StringToDouble(a[2]);
+      rates[i].low=StringToDouble(a[3]);
+      rates[i].close=StringToDouble(a[4]);
+      rates[i].tick_volume=60;
+      rates[i].real_volume=0;
+      rates[i].spread=0;
+      if(rates[i].low>MathMin(rates[i].open,rates[i].close) ||
+         rates[i].high<MathMax(rates[i].open,rates[i].close)) return false;
+   }
+   if(!SeriesInfoInteger(_Symbol,PERIOD_M1,SERIES_SYNCHRONIZED)) return false;
+   int count=Bars(_Symbol,PERIOD_M1);
+   if(count<1 || count>n) return false;
+   if(count>0)
+   {
+      MqlRates current[];
+      if(CopyRates(_Symbol,PERIOD_M1,0,count,current)!=count) return false;
+      for(int j=0;j<count;j++)
+         if(current[j].time!=rates[j].time || current[j].tick_volume!=60 ||
+            MathAbs(current[j].open-rates[j].open)>0.000001 ||
+            MathAbs(current[j].high-rates[j].high)>0.000001 ||
+            MathAbs(current[j].low-rates[j].low)>0.000001 ||
+            MathAbs(current[j].close-rates[j].close)>0.000001) return false;
+   }
+   if(count<n)
+   {
+      MqlRates extra[];
+      if(ArrayCopy(extra,rates,0,count,n-count)!=n-count) return false;
+      ResetLastError();
+      int added=CustomRatesUpdate(_Symbol,extra);
+      if(added!=n-count) Print("Synthetic M1 update failed: ",GetLastError());
+      return false; // Wait for a separate timer pass to read back the bars.
+   }
+   return true;
+}
+
+void AckSynthetic()
+{
+   if(!SyntheticChart() || synKey=="") return;
+   int h=FileOpen("VWAP_SYN1.ack",FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ);
+   if(h==INVALID_HANDLE) return;
+   FileWriteString(h,synKey+"#"+IntegerToString((long)TimeGMT()));
+   FileClose(h);
+}
+
 bool ReadFrame(string &f[])
 {
-   int h=FileOpen(FrameFile,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
+   if(SyntheticNotebook && !SyntheticChart()) return false;
+   string sourceFile=SyntheticNotebook?"VWAP_SYN1.frame":FrameFile;
+   int h=FileOpen(sourceFile,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
    if(h==INVALID_HANDLE) return false;
-   if(FileSize(h)>10000) { FileClose(h); return false; }
+   if(FileSize(h)>(SyntheticNotebook?262144:10000)) { FileClose(h); return false; }
    string text=FileReadString(h);
    bool ended=FileIsEnding(h);
    FileClose(h);
    if(!ended) return false;
+   if(SyntheticNotebook && !ReadSynthetic(text)) return false;
+   if(StringLen(text)>(SyntheticNotebook?196608:10000)) return false;
    int size=StringSplit(text,124,f);
    if(size<46 || f[size-1]!="END") return false;
    if(f[0]=="P7OV1")
    {
       if(size!=46) return false;
    }
-   else if(f[0]=="P7OV2")
+   else if(f[0]=="P7OV2" || (SyntheticNotebook && f[0]=="P7OV3"))
    {
       if(!ValidArchiveSteps(f,size)) return false;
    }
@@ -347,6 +472,7 @@ bool ReadFrame(string &f[])
       for(int i=24;i<=28;i++) if(StringToDouble(f[i])<=StringToDouble(f[i-1])) return false;
    }
    else for(int i=23;i<=28;i++) if(f[i]!="NA") return false;
+   if(SyntheticNotebook && !SyncSynthetic(f)) return false;
    last_session=f[3]; last_mode=f[1]; last_candidate=f[11];
    last_sequence=seq; last_watermark=w; last_generated=g;
    return true;
@@ -421,11 +547,17 @@ bool MarketContext(string &f[])
 void Render()
 {
    string f[];
-   if(!ReadFrame(f)) { Hide("invalid, stale, missing or unauthorised frame"); return; }
+   if(!ReadFrame(f))
+   {
+      // A missing render cannot renew the acknowledgement.
+      Hide(SyntheticNotebook?"SYNTHETIC | waiting, stale or mismatched bars/frame":
+                              "invalid, stale, missing or unauthorised frame");
+      return;
+   }
    color bands[6];
    bands[0]=ColorBand3; bands[1]=ColorBand2; bands[2]=ColorBand1;
    bands[3]=ColorBand1; bands[4]=ColorBand2; bands[5]=ColorBand3;
-   ENUM_LINE_STYLE styles[6]={STYLE_DASHDOT,STYLE_DASH,STYLE_DOT,STYLE_DOT,STYLE_DASH,STYLE_DASHDOT};
+   ENUM_LINE_STYLE styles[6]={STYLE_SOLID,STYLE_SOLID,STYLE_SOLID,STYLE_SOLID,STYLE_SOLID,STYLE_SOLID};
    color ghosts[6];
    ghosts[0]=ColorGhostRed; ghosts[1]=ColorGhostOrange; ghosts[2]=ColorGhostGreen;
    ghosts[3]=ColorGhostGreen; ghosts[4]=ColorGhostOrange; ghosts[5]=ColorGhostRed;
@@ -463,7 +595,7 @@ void Render()
    {
       datetime at=(datetime)(StringToInteger(f[15])/1000+StringToInteger(f[7])*60);
       for(int i=0;i<6;i++)
-         GhostLine(IntegerToString(i),StringToDouble(f[23+i]),at,ghosts[i],styles[i]);
+         GhostLine(IntegerToString(i),StringToDouble(f[23+i]),at,ghosts[i],STYLE_DOT);
       GhostLabels(f,at,ghosts,quantiles);
    }
    else ObjectsDeleteAll(0,prefix+"GHOST_");
@@ -495,6 +627,8 @@ void Render()
    else ObjectsDeleteAll(0,prefix+"GLEG_");
    bool desk=MarketContext(f);
    string header=f[1]=="A"?"ARCHIVE REPLAY — NOT LIVE":"PROVISIONAL SHADOW — NOT VALIDATED";
+   if(SyntheticNotebook)
+      header="SYNTHETIC | batch "+f[4]+" | "+StringSubstr(synKey,5,10)+" | UTC M1";
    if(f[1]=="A")
    {
       header+=" | "+f[2];
@@ -507,10 +641,12 @@ void Render()
       (f[1]=="S"?" | publication lag "+f[8]+" ms | candidate "+StringSubstr(f[11],0,12):"")+
       (desk?"":"\n"+f[40]+"\n"+f[41]+"\n"+f[42])+"\n"+f[43]);
    ChartRedraw();
+   if(SyntheticNotebook) AckSynthetic();
 }
 
 int OnInit()
 {
+   if(SyntheticNotebook && !SyntheticChart()) return INIT_PARAMETERS_INCORRECT;
    history_stamp="";
    if(ArchiveHistoryMinutes<0 || ArchiveHistoryMinutes>30 ||
       ArchivePreviewTTLSeconds<1 || ArchivePreviewTTLSeconds>3600 ||
@@ -518,7 +654,7 @@ int OnInit()
       GhostPastMinutes<1 || GhostFutureMinutes<1 ||
       GhostPastMinutes>10 || GhostFutureMinutes>10 ||
       GhostLineWidth<1 || GhostLineWidth>3) return INIT_PARAMETERS_INCORRECT;
-   EventSetTimer(1);
+   if(!EventSetTimer(1)) return INIT_FAILED;
    return INIT_SUCCEEDED;
 }
 void OnTimer(){ Render(); }
@@ -531,6 +667,6 @@ int OnCalculate(const int rates_total,const int prev_calculated,const datetime &
    const double &open[],const double &high[],const double &low[],const double &close[],
    const long &tick_volume[],const long &volume[],const int &spread[])
 {
-   // No chart prices are read by the adaptive renderer.
+   // The synthetic preview checks stored custom bars separately. No estimation here.
    return rates_total;
 }

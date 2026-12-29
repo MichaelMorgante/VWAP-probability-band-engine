@@ -27,8 +27,8 @@ class ArchiveDisplay:
         if j.failed:
             invalidate_overlay(self.frame)
             raise RuntimeError("Failed journal. Reopen committed history.")
-        if type(history_minutes) is not int or not 0 <= history_minutes <= 30:
-            raise ValueError("History must be 0 to 30 minutes")
+        if history_minutes is not None and (type(history_minutes) is not int or not 0 <= history_minutes <= 30):
+            raise ValueError("Use None for the NY session or 0 to 30 minutes")
         if self._last == key:
             self.read_pair()
             return False
