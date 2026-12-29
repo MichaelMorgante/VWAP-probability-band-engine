@@ -13,6 +13,7 @@ input int GhostPastMinutes=10;
 input int GhostFutureMinutes=10;
 input int GhostLineWidth=2;
 input bool ShowGhostLegend=true;
+input bool ShowMarketContext=true;
 input bool ShowGhostLabels=true;
 input int GhostLegendYOffset=112;
 input int TableXOffset=205;
@@ -351,6 +352,72 @@ bool ReadFrame(string &f[])
    return true;
 }
 
+void DeskRow(string id,string caption,string value,int top,int row,int gap,int col,color ink)
+{
+   int y=top+row*gap;
+   Label("DESK_K"+id,caption,24,y,C'157,174,195',10,true);
+   Label("DESK_V"+id,value,col,y,ink,10,true);
+}
+
+bool MarketContext(string &f[])
+{
+   int dpi=(int)MathMax(96,TerminalInfoInteger(TERMINAL_SCREEN_DPI));
+   int gap=(int)MathCeil(20.0*dpi/96.0);
+   int width=(int)MathCeil(386.0*dpi/96.0);
+   int height=gap*8+16;
+   int top=(int)ChartGetInteger(0,CHART_HEIGHT_IN_PIXELS,0)-height-24;
+   int limit=(ShowGhostLegend && f[13]=="1")?
+             GhostLegendYOffset+7*TableRowGap+16:112;
+   if(!ShowMarketContext || top<limit ||
+      ChartGetInteger(0,CHART_WIDTH_IN_PIXELS,0)<width+TableXOffset+42)
+   {
+      if(ObjectFind(0,prefix+"DESK_BG")>=0) ObjectsDeleteAll(0,prefix+"DESK_");
+      return false;
+   }
+   string bg=prefix+"DESK_BG";
+   if(ObjectFind(0,bg)<0 && !ObjectCreate(0,bg,OBJ_RECTANGLE_LABEL,0,0,0)) return false;
+   ObjectSetInteger(0,bg,OBJPROP_CORNER,CORNER_LEFT_UPPER);
+   ObjectSetInteger(0,bg,OBJPROP_XDISTANCE,12);
+   ObjectSetInteger(0,bg,OBJPROP_YDISTANCE,top);
+   ObjectSetInteger(0,bg,OBJPROP_XSIZE,width);
+   ObjectSetInteger(0,bg,OBJPROP_YSIZE,height);
+   ObjectSetInteger(0,bg,OBJPROP_BGCOLOR,C'16,22,31');
+   ObjectSetInteger(0,bg,OBJPROP_BORDER_TYPE,BORDER_FLAT);
+   ObjectSetInteger(0,bg,OBJPROP_COLOR,C'52,67,86');
+   ObjectSetInteger(0,bg,OBJPROP_SELECTABLE,false);
+   ObjectSetInteger(0,bg,OBJPROP_HIDDEN,true);
+   int col=24+(int)MathCeil(158.0*dpi/96.0);
+   int y=top+8;
+   color ink=C'227,235,246',accent=C'125,206,245';
+   string solid="Unavailable",local="Unavailable",method="Unavailable";
+   string law="Unavailable",mass="Unavailable";
+   if(f[12]=="1" && StringFind(f[40],"Structural RMS15 ")==0)
+      solid=StringSubstr(f[40],StringLen("Structural RMS15 "));
+   if(f[13]=="1" && StringFind(f[41],"Ghost midpoint RMS ")==0)
+   {
+      local=StringSubstr(f[41],StringLen("Ghost midpoint RMS "));
+      method=(f[44]=="EMP"?"Empirical":"Gaussian fallback");
+   }
+   string marker=": P(origin +/-10) ";
+   int pos=StringFind(f[42],marker);
+   if(pos>4 && StringFind(f[42],"M15 ")==0)
+   {
+      law=StringSubstr(f[42],4,pos-4);
+      mass=StringSubstr(f[42],pos+StringLen(marker));
+   }
+   StringReplace(solid,"; close z ","  z ");
+   StringReplace(local,"; z ","  z ");
+   Label("DESK_HEAD","MARKET CONTEXT",24,y,accent,10,true);
+   Label("DESK_MODE",f[1]=="A"?"REPLAY":"PROVISIONAL",col,y,accent,10,true);
+   DeskRow("1","M1 bid RMS15",solid,y,1,gap,col,ink);
+   DeskRow("2","5s midpoint RMS",local,y,2,gap,col,ink);
+   DeskRow("3","Ghost occupancy",method,y,3,gap,col,ink);
+   Label("DESK_SUB","M15 TERMINAL BID",24,y+5*gap,accent,10,true);
+   DeskRow("4","Method",law,y,6,gap,col,ink);
+   DeskRow("5","Origin +/-10 pts",mass,y,7,gap,col,ink);
+   return true;
+}
+
 void Render()
 {
    string f[];
@@ -426,6 +493,7 @@ void Render()
       }
    }
    else ObjectsDeleteAll(0,prefix+"GLEG_");
+   bool desk=MarketContext(f);
    string header=f[1]=="A"?"ARCHIVE REPLAY — NOT LIVE":"PROVISIONAL SHADOW — NOT VALIDATED";
    if(f[1]=="A")
    {
@@ -437,7 +505,7 @@ void Render()
    Comment(header+"\n"+f[3]+" | as of UTC "+
       TimeToString((datetime)(StringToInteger(f[5])/1000),TIME_DATE|TIME_SECONDS)+
       (f[1]=="S"?" | publication lag "+f[8]+" ms | candidate "+StringSubstr(f[11],0,12):"")+
-      "\n"+f[40]+"\n"+f[41]+"\n"+f[42]+"\n"+f[43]);
+      (desk?"":"\n"+f[40]+"\n"+f[41]+"\n"+f[42])+"\n"+f[43]);
    ChartRedraw();
 }
 
