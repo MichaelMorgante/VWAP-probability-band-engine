@@ -307,7 +307,7 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
    return true;
 }
 
-string synKey="",synBars="";
+string synKey="",synBars="",synDigest="",acceptedDigest="";
 string outlook[];
 
 bool ValidOutlook(string text,long cut)
@@ -326,8 +326,14 @@ bool ValidOutlook(string text,long cut)
    if(outlook[2]=="NA" && outlook[6]!="NA") return false;
    if(outlook[1]=="NA" && (outlook[4]!="NA" || outlook[5]!="NA")) return false;
    // SYN2 is restricted to the dated synthetic clock, not a broker timezone.
-   if(outlook[3]!="NA" && outlook[3]!=(cut<(long)D'2025.07.09 14:15:00'*1000?"10:00":"10:15"))
-      return false;
+   if(outlook[3]!="NA")
+   {
+      if(cut<(long)D'2025.07.09 13:45:00'*1000) return false;
+      string expected="09:45";
+      if(cut>=(long)D'2025.07.09 14:00:00'*1000) expected="10:00";
+      if(cut>=(long)D'2025.07.09 14:15:00'*1000) expected="10:15";
+      if(outlook[3]!=expected) return false;
+   }
    string note=outlook[7];
    if(note=="ABOVE" || note=="BELOW")
       return outlook[4]!="NA" && (note=="ABOVE"?StringToDouble(outlook[4])>0:StringToDouble(outlook[4])<0);
@@ -352,6 +358,7 @@ bool ReadSynthetic(string &text)
       core[4]!=parts[2] || core[5]!=parts[3] || core[6]!=parts[4]) return false;
    if(!ValidOutlook(parts[7],StringToInteger(core[5]))) return false;
    synKey="SYN2#"+parts[1]+"#"+parts[2]+"#"+parts[3]+"#"+parts[4];
+   synDigest=parts[1];
    synBars=parts[6];
    text=parts[5];
    return true;
@@ -361,13 +368,18 @@ bool SyncSynthetic(string &f[])
 {
    if(!SyntheticChart() || synKey=="") return false;
    long batch=StringToInteger(f[4]),cut=StringToInteger(f[5]);
-   if(batch<151 || batch>184 || (long)TimeGMT()*1000-StringToInteger(f[6])>15000)
-      return false;
-   int index=(int)(batch-151);
    long t0=(long)D'2025.07.09 11:30:00';
-   int n=150+index/2;
-   if(cut!=(t0+n*60)*1000+(index%2)*5000 || f[12]!="1" ||
+   long first=(t0+120*60)*1000;
+   long last=(t0+166*60)*1000+5000;
+   if(cut<first || cut>last || cut%5000!=0 ||
+      (long)TimeGMT()*1000-StringToInteger(f[6])>15000) return false;
+   // Batch counts vary with the launch and recovery history.
+   int n=(int)((cut-t0*1000)/60000);
+   if(batch<n+1 || batch>121+(cut-first)/5000 || f[12]!="1" ||
       StringToInteger(f[14])!=(t0+n*60)*1000) return false;
+   if(f[13]=="1" && (StringToInteger(f[15])!=cut || f[44]!="GAUSS")) return false;
+   if(last_sequence>=0 && ((batch==last_sequence && synDigest!=acceptedDigest) ||
+      (batch>last_sequence && (cut<=last_watermark || synDigest==acceptedDigest)))) return false;
    string lines[];
    if(ArraySize(f)!=46+(n-120)*8) return false;
    for(int j=120;j<n;j++)
@@ -402,6 +414,7 @@ bool SyncSynthetic(string &f[])
       if(CopyRates(_Symbol,PERIOD_M1,0,count,current)!=count) return false;
       for(int j=0;j<count;j++)
          if(current[j].time!=rates[j].time || current[j].tick_volume!=60 ||
+            current[j].spread!=0 || current[j].real_volume!=0 ||
             MathAbs(current[j].open-rates[j].open)>0.000001 ||
             MathAbs(current[j].high-rates[j].high)>0.000001 ||
             MathAbs(current[j].low-rates[j].low)>0.000001 ||
@@ -503,7 +516,11 @@ bool ReadFrame(string &f[])
       for(int i=24;i<=28;i++) if(StringToDouble(f[i])<=StringToDouble(f[i-1])) return false;
    }
    else for(int i=23;i<=28;i++) if(f[i]!="NA") return false;
-   if(SyntheticNotebook && !SyncSynthetic(f)) return false;
+   if(SyntheticNotebook)
+   {
+      if(!SyncSynthetic(f)) return false;
+      acceptedDigest=synDigest;
+   }
    last_session=f[3]; last_mode=f[1]; last_candidate=f[11];
    last_sequence=seq; last_watermark=w; last_generated=g;
    return true;

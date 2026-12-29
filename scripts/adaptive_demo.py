@@ -122,7 +122,7 @@ def synthetic_session(folder, reopen=False, *, launch="10:00", show_saved=False,
                 advance(cut)
                 yield minute
         for minute in range(47):
-            for offset in (0, 5000):
+            for offset in range(0, 60000 if minute < 46 else 10000, 5000):
                 cut = c.at(9, 30)+minute*60000+offset
                 if cut < first or (cut == j.watermark and not show_saved):
                     continue
@@ -213,7 +213,29 @@ def synthetic_packet(publication):
             or any(b.completion_ms > v["watermark_ms"] for b in bars)
             or bars[-1].completion_ms != int(fields[14])):
         raise ValueError("Synthetic source or cutoff mismatch")
+    from scripts.adaptive_publication import check_archive_ghost
     from src.adaptive_snapshot import activity_fields
+    from src.adaptive_overlay import number
+    clock = SessionClock(date(2025, 7, 9))
+    cut = v["watermark_ms"]
+    active = cut-cut%60000
+    opening = clock.at(9, 30)
+    count = (active-clock.context_ms)//60000
+    solid = v["structural"]
+    if (v["mode"] != "archive_replay" or v["symbol"] != "US100.cash"
+            or not opening <= cut <= clock.at(10, 16)+5000 or cut%5000
+            or not count+1 <= v["sequence"] <= 121+(cut-opening)//5000
+            or len(bars) != count or any(
+                b.open_ms != clock.context_ms+i*60000 or b.tick_volume != 60
+                for i, b in enumerate(bars))
+            or fields[12] != "1" or not v["structural_ready"] or solid is None
+            or solid["publication_ms"] != active or fields[14] != str(active)
+            or fields[16:23] != [number(x) for x in (solid["centre"], *solid["levels"])]
+            or fields[45:-1:8] != [str(x) for x in range(opening, active, 60000)]):
+        raise ValueError("Inconsistent synthetic session clock, bars or structure")
+    check_archive_ghost(v, fields)
+    if v["ghost_ready"] and fields[44] != "GAUSS":
+        raise ValueError("Unexpected synthetic ghost method")
     panel = ",".join(activity_fields(v))
     key = "#".join(["SYN2", v["journal_digest"], *fields[4:7]])
     series = ";".join(f"{b.open_ms//1000},{b.open:.2f},{b.high:.2f},{b.low:.2f},{b.close:.2f},60"
@@ -236,6 +258,7 @@ class PreviewLink:
             raise FileExistsError("Remove old isolated preview files after stopping the old session")
         self.frame.touch(exist_ok=False)
         self.key = None
+        self.generated = None
 
     def publish(self, publication):
         from src.adaptive_snapshot import write_atomic_text
@@ -246,6 +269,7 @@ class PreviewLink:
             raise ValueError("Oversized preview")
         write_atomic_text(self.frame, packet)
         self.key = key
+        self.generated = publication[0]["generated_utc_ms"]
 
     def status(self):
         import time
@@ -253,7 +277,10 @@ class PreviewLink:
             if self.ack.is_symlink() or self.ack.stat().st_size > 256:
                 return "chart unverified"
             key, stamp = self.ack.read_text(encoding="ascii").strip().rsplit("#", 1)
-            if key == self.key and -2 <= time.time()-int(stamp) <= 3:
+            now = time.time()
+            if (key == self.key and self.generated is not None
+                    and -2 <= now-self.generated/1000 <= 15 and stamp.isdecimal()
+                    and int(stamp) >= self.generated//1000 and -2 <= now-int(stamp) <= 3):
                 return "chart batch acknowledged"
         except (OSError, ValueError):
             pass

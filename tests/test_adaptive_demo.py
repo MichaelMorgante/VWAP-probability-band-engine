@@ -89,10 +89,21 @@ class IntegratedPlayback(unittest.TestCase):
                     PreviewLink(folder)
                 with self.assertRaises(ValueError):
                     synthetic_packet((first[0], *second[1:]))
+                with self.assertRaises(ValueError):
+                    synthetic_packet((*first[:4], (first[4][1], *first[4][1:])))
+                altered = first[1].copy()
+                altered[45] = str(int(altered[45])+60000)
+                with self.assertRaises(ValueError):
+                    synthetic_packet((first[0], altered, *first[2:]))
                 link.publish(first)
                 self.assertEqual(link.frame.read_text(), synthetic_packet(first)[1])
                 link.ack.write_text(link.key+"#"+str(int(time.time())))
                 self.assertEqual(link.status(), "chart batch acknowledged")
+                from unittest.mock import patch
+                future = first[0]["generated_utc_ms"]//1000 + 17
+                link.ack.write_text(link.key+"#"+str(future))
+                with patch("time.time", return_value=future):
+                    self.assertNotEqual(link.status(), "chart batch acknowledged")
                 link.publish(second)
                 self.assertNotEqual(link.status(), "chart batch acknowledged")
                 link.ack.write_text(link.key+"#"+str(int(time.time())-10))
@@ -107,9 +118,20 @@ class IntegratedPlayback(unittest.TestCase):
             resumed = synthetic_session(root/"first", reopen=True)
             fresh = synthetic_session(root/"second")
             try:
+                get(fresh)
+                get(fresh)
+                for offset in range(10000, 60000, 5000):
+                    intra = get(resumed)
+                    reference = get(fresh)
+                    self.assertEqual(intra[0]["watermark_ms"], v["watermark_ms"]+offset)
+                    self.assertEqual(intra[1][15], str(v["watermark_ms"]+offset))
+                    self.assertEqual(intra[1][14], first[1][14])
+                    self.assertEqual(intra[1][45:], first[1][45:])
+                    self.assertEqual(intra[2], first[2])
+                    self.assertEqual(intra[4], first[4])
+                    self.assertEqual(intra[0]["journal_digest"], reference[0]["journal_digest"])
+                    synthetic_packet(intra)
                 third = get(resumed)
-                get(fresh)
-                get(fresh)
                 expected = get(fresh)
                 self.assertEqual(third[0]["journal_digest"], expected[0]["journal_digest"])
                 self.assertEqual(third[1][45:], expected[1][45:])
@@ -165,7 +187,11 @@ class IntegratedPlayback(unittest.TestCase):
                 self.assertEqual(next(x for x in run if x == 115), 115)
                 opening = next(x for x in run if isinstance(x, tuple))
                 self.assertEqual(opening[0]["watermark_ms"], c.at(9,30))
+                from scripts.adaptive_demo import synthetic_packet
+                self.assertEqual(len(synthetic_packet(opening)[1].split("#")[6].split(";")), 120)
                 early8 = get(run, c.at(9,38))
+                quarter = get(run, c.at(9,45))
+                self.assertEqual(synthetic_packet(quarter)[1].split("#")[7].split(",")[3], "09:45")
                 early42 = get(run, c.at(10,12))
                 after = get(run, c.at(10,12)+5000)
             with closing(desk_session(root, "09:38")) as run:
@@ -204,6 +230,12 @@ class IntegratedPlayback(unittest.TestCase):
             with closing(desk_session(root, "10:12", rebuild=True)) as run:
                 late = next(q for q in run if isinstance(q, tuple))
                 compare(early42, late)
+                a, b = (synthetic_packet(x)[1].split("#") for x in (early42, late))
+                self.assertEqual(a[3], b[3])
+                self.assertNotEqual(a[2], b[2])
+                self.assertEqual(a[6:], b[6:])
+                self.assertEqual(len(b[6].split(";")), 162)
+                self.assertEqual(len(late[1]), 46+42*8)
                 self.assertEqual(list(late[0]["synthetic_origins"].values()).count("Reconstructed"), 42)
             self.assertNotEqual(marker.read_text(), saved)
             self.assertTrue((home/saved/"synthetic.sqlite").is_file())
