@@ -74,3 +74,16 @@ Open `notebooks/live_trading.ipynb` in VS Code. Select the inspection kernel and
 - Try an interval of 2.5 points. Each ready row includes both exterior tails in its total. Grey rows have no distribution.
 
 The demonstration uses invented inputs and example parameters. It needs no external files, Git or terminal connection. Snapshot mode is separate and requires authorised inputs and matching calibration assets. Leave that mode unused for the walkthrough. Close the notebook without saving generated outputs.
+
+## Checking a downloaded ZIP
+
+Synthetic mode works without calibration assets. Keep the original ZIP. After installing the dependencies, run this optional check from the extracted project root in PowerShell.
+
+```powershell
+$zip = Read-Host 'Full path of the downloaded ZIP without quotation marks'
+.\.venv\Scripts\python.exe -m scripts.adaptive_assets --check-zip "$zip"
+```
+
+The check reads ZIP metadata. A pointer-sized file is too small for the expected binary. Missing, ambiguous or unusable entries also block calibrated setup. Listed means only that the entry passed the inventory check. It does not prove that the contents are correct.
+
+If the download is incomplete, stay in Synthetic demo. Obtain a complete, version-matched package from the project maintainer once approved. Extract into a new folder. Do not merge files from other versions or change checksums. An approved installation must still pass the original manifest, hash, model compatibility and release checks. A successful inventory never enables broker access.

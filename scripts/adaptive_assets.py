@@ -57,3 +57,60 @@ def inspection_assets(root):
     if manifest_for(root, catalogue) != frozen:
         raise ValueError("Frozen release manifest differs")
     return model_id(root), frozen["candidate_id"], catalogue
+
+
+def zip_inventory(path):
+    """Inspect member metadata only. Never extract or decode calibration data."""
+    from zipfile import ZipFile
+    from collections import Counter
+
+    with ZipFile(path) as package:
+        entries = package.infolist()
+    anchor = "notebooks/live_trading.ipynb"
+    roots = [e.filename[:-len(anchor)] for e in entries
+             if e.filename == anchor or e.filename.endswith("/"+anchor)]
+    if len(roots) != 1:
+        raise ValueError("Expected one project containing the operational notebook")
+    prefix = roots[0]
+    names = Counter(e.filename.casefold() for e in entries)
+    members = {e.filename: e for e in entries}
+    required = (anchor, "mql5/VWAP_Adaptive.mq5", "requirements-inspection.txt",
+                "requirements-offline.txt", "scripts/adaptive_demo.py",
+                "scripts/adaptive_display.py", "scripts/adaptive_runtime.py",
+                "scripts/adaptive_assets.py", "src/adaptive_coordinator.py")
+    large = ("artifacts/model_releases/common_path_atoms_2025.parquet",
+             "artifacts/model_releases/native_empirical_atoms_2025.npz")
+    result = {}
+    for name in dict.fromkeys((*required, MANIFEST, *release_paths(), *large)):
+        key = prefix+name
+        entry = members.get(key)
+        if names[key.casefold()] > 1:
+            status = "ambiguous"
+        elif entry is None:
+            status = "missing"
+        elif entry.file_size == 0 or entry.flag_bits & 1 or (entry.external_attr >> 28) == 10:
+            status = "unusable"
+        elif name in large and entry.file_size <= 1024:
+            status = "pointer-sized"
+        else:
+            status = "listed"
+        result[name] = status
+    return result
+
+
+if __name__ == "__main__":
+    import argparse
+    from zipfile import BadZipFile
+
+    parser = argparse.ArgumentParser(description="Check ZIP listings without opening data files")
+    parser.add_argument("--check-zip", type=Path, required=True)
+    try:
+        report = zip_inventory(parser.parse_args().check_zip)
+    except (BadZipFile, OSError, ValueError) as exc:
+        raise SystemExit(f"Cannot inspect ZIP: {exc}")
+    for name, status in report.items():
+        if status != "listed" or name.endswith((".npz", ".parquet")):
+            print(status, name)
+    print("ZIP inventory only | no payloads verified | no activation")
+    if any(status != "listed" for status in report.values()):
+        raise SystemExit("Incomplete package. Do not use calibrated mode.")

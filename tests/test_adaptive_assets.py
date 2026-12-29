@@ -73,3 +73,24 @@ class AssetTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 assets.inspection_assets(self.root)
         self.loader.assert_not_called()
+
+
+class ZipInventoryTests(unittest.TestCase):
+    def test_zip_inventory_never_opens_members(self):
+        from zipfile import ZipFile
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"download.zip"
+            root = "VWAP project/"
+            atoms = "artifacts/model_releases/native_empirical_atoms_2025.npz"
+            other = "artifacts/model_releases/common_path_atoms_2025.parquet"
+            with ZipFile(path, "w") as z:
+                z.writestr(root+"notebooks/live_trading.ipynb", "{}")
+                z.writestr(root+atoms, "version https://git-lfs.github.com/spec/v1\n")
+                z.writestr(root+other, b"x"*2048)
+            with patch.object(ZipFile, "open", side_effect=AssertionError):
+                report = assets.zip_inventory(path)
+            self.assertEqual(report[atoms], "pointer-sized")
+            self.assertEqual(report[other], "listed")
+            self.assertEqual(report[assets.MANIFEST], "missing")
+            self.assertEqual(report["notebooks/live_trading.ipynb"], "listed")
