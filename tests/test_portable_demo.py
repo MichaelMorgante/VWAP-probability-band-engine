@@ -38,6 +38,24 @@ with redirect_stdout(io.StringIO()) as messages:
                 run_cell(i)
         assert desk_task is None and "STOPPED" in desk_status.value
         assert desk_stop.disabled and not desk_start.disabled and m15_current is None
+        assert desk_mode.value == "synthetic"
+        desk_mode.value = "live"
+        assert desk_start.disabled and desk_rebuild.disabled and desk_stop.disabled
+        assert "LOCKED" in desk_status.value and "2027-01-01" in desk_status.value
+        terminal_input.value = "C:/Example/terminal64.exe"
+        format_button.click()
+        assert "Format accepted" in format_result.value
+        symbol_input.value = "OTHER"
+        assert not format_result.value
+        format_button.click()
+        assert "Only US100.cash" in format_result.value
+        start(desk_start)
+        assert desk_task is None and packet is None
+        desk_mode.value = "historical"
+        start(desk_rebuild)
+        assert desk_task is None and desk_start.disabled and desk_rebuild.disabled
+        assert "LOCKED" in desk_status.value and "HISTORICAL" in desk_status.value
+        desk_mode.value = "synthetic"
         desk_start.click()
         first = desk_task
         desk_start.click()
@@ -50,6 +68,11 @@ with redirect_stdout(io.StringIO()) as messages:
             await asyncio.sleep(.05)
         assert m15_current is not None, (desk_status.value, caption.value)
         assert "RUNNING" in desk_status.value and len(chart.value) > 500
+        assert desk_mode.disabled and "Last quote" in desk_status.value
+        desk_mode.value = "live"
+        assert desk_mode.value == "synthetic" and "SYNTHETIC" in desk_status.value
+        assert "Active terminal forecasts ready" in desk_status.value
+        assert "M5 " in desk_status.value and "M15 terminal" in desk_status.value
         rows, edges, masses = m15_current
         assert len(rows) and np.all(np.diff(edges) == 5)
         assert np.isfinite(masses).any()
@@ -81,6 +104,11 @@ with redirect_stdout(io.StringIO()) as messages:
         assert "RECOVERING" in activity.value
         desk_stop.click()
         await desk_task
+        assert not desk_mode.disabled and len(chart.value) > 500
+        desk_mode.value = "live"
+        assert packet is None and m15_current is None and not len(chart.value)
+        assert "FORECASTS UNAVAILABLE" in caption.value and desk_start.disabled
+        assert "scripts.run_adaptive_shadow" not in sys.modules and "MetaTrader5" not in sys.modules
     with patch("scripts.adaptive_assets.inspection_assets", side_effect=AssertionError) as assets:
         asyncio.run(exercise())
         assets.assert_not_called()

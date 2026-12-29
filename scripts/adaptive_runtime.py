@@ -6,6 +6,27 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 
 
+SYMBOL = "US100.cash"
+SERVER = "FTMO-Server"
+
+
+def demo_terminal(value, symbol, server):
+    """Validate the proposed Windows settings without probing a terminal."""
+    from pathlib import PureWindowsPath
+    if symbol != SYMBOL or server != SERVER:
+        raise ValueError("Only US100.cash on FTMO-Server is supported.")
+    raw = str(value or "").strip()
+    if raw.startswith('"') and raw.endswith('"'):
+        raw = raw[1:-1]
+    p = PureWindowsPath(raw)
+    if (not p.is_absolute() or len(p.drive) != 2 or not p.drive[0].isalpha()
+            or p.name.lower() != "terminal64.exe" or ".." in p.parts
+            or any(c in '<>:"|?*' or ord(c)<32 for c in raw[2:])
+            or any(x.endswith((" ", ".")) for x in p.parts[1:])):
+        raise ValueError("Expected a local Windows path ending in terminal64.exe.")
+    return p
+
+
 def _folder(key, default):
     raw = os.environ.get(key)
     if raw is None:

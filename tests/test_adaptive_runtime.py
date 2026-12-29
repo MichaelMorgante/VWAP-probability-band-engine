@@ -75,6 +75,53 @@ class RuntimeTests(unittest.TestCase):
 
 
 class WorkerIsolationTests(unittest.TestCase):
+    def test_demo_settings_and_identity(self):
+        from types import SimpleNamespace
+        from scripts import run_adaptive_shadow as worker
+        from pathlib import PureWindowsPath
+        def validate(s, symbol="US100.cash", server="FTMO-Server"):
+            return runtime.demo_terminal(s, symbol, server)
+        path = "C:/Example/terminal64.exe"
+        terminal = validate('"'+path+'"')
+        self.assertEqual(terminal, PureWindowsPath(path))
+        for bad in ("", "terminal64.exe", "C:/Example", "//host/share/terminal64.exe",
+                    "C:/../terminal64.exe", "C:/folder/other.exe", "C:/bad?/terminal64.exe"):
+            with self.assertRaises(ValueError):
+                validate(bad)
+        with self.assertRaises(ValueError):
+            validate(path, symbol="OTHER")
+        with self.assertRaises(ValueError):
+            validate(path, server="Other")
+        info = SimpleNamespace(connected=True, path="C:/Example", data_path="C:/Isolated")
+        account = SimpleNamespace(server="FTMO-Server", trade_mode=0, login=7)
+        fake = SimpleNamespace(ACCOUNT_TRADE_MODE_DEMO=0, terminal_info=lambda:info,
+                               account_info=lambda:account)
+        overlay = PureWindowsPath("C:/Isolated/MQL5/Files/adaptive_overlay.frame")
+        self.assertEqual(worker.require_demo(fake, terminal, overlay), 7)
+        for obj, attr, value in ((info, "connected", False), (info, "path", "C:/Other"),
+                                 (info, "data_path", "C:/Other"), (account, "login", 8),
+                                 (account, "server", "Other"), (account, "trade_mode", 2),
+                                 (fake, "ACCOUNT_TRADE_MODE_DEMO", None)):
+            with patch.object(obj, attr, value), self.assertRaises(RuntimeError):
+                worker.require_demo(fake, terminal, overlay, 7)
+
+    def test_worker_permissions_precede_terminal_checks(self):
+        from datetime import date
+        from types import SimpleNamespace
+        from scripts import run_adaptive_shadow as worker
+        with patch.object(worker, "datetime") as clock, patch.object(
+                worker, "load_approved", side_effect=PermissionError) as approval, patch.object(
+                worker, "demo_terminal", side_effect=AssertionError) as terminal:
+            clock.now.return_value.date.return_value = date(2026, 12, 31)
+            with self.assertRaises(PermissionError):
+                worker.run(None)
+            approval.assert_not_called()
+            clock.now.return_value.date.return_value = date(2027, 1, 4)
+            with self.assertRaises(PermissionError):
+                worker.run(SimpleNamespace(activation=None))
+            approval.assert_called_once_with(worker.ROOT, None)
+            terminal.assert_not_called()
+
     def test_import_and_cancel_without_research_or_terminal(self):
         import subprocess
         import sys

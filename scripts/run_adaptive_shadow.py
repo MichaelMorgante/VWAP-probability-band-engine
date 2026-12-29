@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 import time
 
-from scripts.adaptive_runtime import ROOT
+from scripts.adaptive_runtime import ROOT, SYMBOL, SERVER, demo_terminal
 from scripts.adaptive_assets import model_id
 from src.adaptive_clock import NY,SessionClock
 from src.adaptive_prospective import FIRST_SHADOW,load_approved
@@ -14,8 +14,22 @@ from src.adaptive_shadow import ShadowPolicy,ShadowAdmission
 from src.adaptive_snapshot import snapshot,write_snapshot
 from src.adaptive_overlay import london_open_ms,write_overlay,invalidate_overlay
 
-SYMBOL="US100.cash"
-SERVER="FTMO-Server"
+def require_demo(mt5, terminal, overlay, expected_login=None):
+    """Verify the selected instance and demo identity before reading market data."""
+    from pathlib import PureWindowsPath
+    info = mt5.terminal_info()
+    if (info is None or not info.connected or not info.path or not info.data_path
+            or PureWindowsPath(info.path) != terminal.parent
+            or PureWindowsPath(overlay).parent != PureWindowsPath(info.data_path)/"MQL5"/"Files"):
+        raise RuntimeError("Disconnected or unexpected terminal or overlay location")
+    account = mt5.account_info()
+    demo = getattr(mt5, "ACCOUNT_TRADE_MODE_DEMO", None)
+    if (account is None or demo is None or account.trade_mode != demo
+            or account.server != SERVER or not account.login
+            or (expected_login is not None and account.login != expected_login)):
+        raise RuntimeError("Expected an unchanged demo account on the supported server")
+    return account.login
+
 
 def now_ms():
     return time.time_ns()//1_000_000
@@ -43,18 +57,22 @@ def run(args, *, stop_event=None):
     clock=SessionClock(d)
     if not clock.context_ms<=now_ms()<clock.at(14,0)+60000:
         raise RuntimeError("Start within the approved native NY session")
+    terminal = demo_terminal(getattr(args, "terminal", None), SYMBOL, SERVER)
+    if (not Path(terminal).is_file() or Path(terminal).resolve() != Path(terminal)):
+        raise ValueError("Expected a local, unredirected terminal executable")
     state=Path(args.state)
     journal=Path(args.journal)
     overlay=Path(args.overlay)
-    if (len({state.resolve(),journal.resolve(),overlay.resolve(),Path(args.activation).resolve()})!=4
+    if (any(p.resolve() != p.absolute() for p in (overlay,state,journal))
+            or tuple(x.lower() for x in overlay.parent.parts[-2:]) != ("mql5","files")
+            or terminal in (state.resolve(), journal.resolve(), overlay.resolve())
+            or len({state.resolve(),journal.resolve(),overlay.resolve(),Path(args.activation).resolve()})!=4
             or state.name.lower() in ("live_state.json","live_context.json")
             or overlay.name.lower()!="adaptive_overlay.frame"):
         raise ValueError("Distinct adaptive-only journal and publication paths required")
     if stopped():
         return
-    invalidate_overlay(overlay)
-    write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
-                          "feed_status":"starting","structural_ready":False,"ghost_ready":False})
+    publishing = False
     # Only after date and Master Audit approval checks is MT5 imported/connected.
     connected = False
     try:
@@ -64,17 +82,22 @@ def run(args, *, stop_event=None):
         from src.mt5_clock import detect_mt5_timestamp_offset_minutes
         if stopped():
             return
-        if not mt5.initialize():
+        if not mt5.initialize(str(terminal)):
             raise RuntimeError("MT5 initialization failed")
         connected = True
         if stopped():
             return
-        account=mt5.account_info()
-        if account is None or account.server!=SERVER or not mt5.symbol_select(SYMBOL,True):
-            raise RuntimeError("Wrong broker/symbol or disconnected terminal")
+        login = require_demo(mt5, terminal, overlay.resolve())
+        publishing = True
+        invalidate_overlay(overlay)
+        write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
+                              "feed_status":"starting","structural_ready":False,"ghost_ready":False})
+        if not mt5.symbol_select(SYMBOL,True):
+            raise RuntimeError("Supported symbol unavailable")
         offset=detect_mt5_timestamp_offset_minutes(SYMBOL)
         if offset!=args.offset_minutes:
             raise RuntimeError("Configured timestamp offset failed live verification")
+        require_demo(mt5, terminal, overlay.resolve(), login)
         # London open is presentation-only and outside the native engine context.
         ldn=(london_open_ms(clock)+offset*60000)//1000
         def london():
@@ -89,13 +112,14 @@ def run(args, *, stop_event=None):
         reader=MT5HistoryReader(mt5,c,SYMBOL,offset_minutes=offset,provisional=True)
         source=f"mt5-provisional:{SERVER}:{SYMBOL}:{offset}:all:{policy.delay_ms}:{policy.overlap_ms}:{policy.freshness_ms}"
         with JournalSession(journal,c,symbol=SYMBOL,source_id=source,model_id=model_id(ROOT)) as j:
+            require_demo(mt5, terminal, overlay.resolve(), login)
             admission=ShadowAdmission(j,reader,policy)
             while not stopped() and j.watermark<j.engine.events.end:
                 if datetime.now(NY).date()!=d:
                     raise RuntimeError("Session changed; recover with a new journal")
-                info=mt5.terminal_info()
+                require_demo(mt5, terminal, overlay.resolve(), login)
                 tick=mt5.symbol_info_tick(SYMBOL)
-                if info is None or not info.connected or tick is None or not 0<tick.bid<=tick.ask:
+                if tick is None or not 0<tick.bid<=tick.ask:
                     raise RuntimeError("Missing connected native quote")
                 now=now_ms()
                 newest=int(tick.time_msc)-offset*60000
@@ -109,7 +133,9 @@ def run(args, *, stop_event=None):
                 admission.advance(now,newest)
                 if stopped():
                     return
-                if j.watermark>old and target-j.watermark<=1000:
+                require_demo(mt5, terminal, overlay.resolve(), login)
+                if (clock.at(9,30) <= j.watermark < j.engine.events.end
+                        and j.watermark>old and target-j.watermark<=1000):
                     v=snapshot(j,shadow_delay_ms=policy.delay_ms)
                     v["operational_latency_ms"]=now_ms()-j.watermark
                     if v["operational_latency_ms"]>policy.delay_ms+policy.freshness_ms:
@@ -124,12 +150,14 @@ def run(args, *, stop_event=None):
     finally:
         # Fail closed even after an orderly stop; journal remains recoverable.
         try:
-            write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
-                                 "feed_status":"stopped_or_failed","structural_ready":False,
-                                 "ghost_ready":False})
+            if publishing:
+                write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
+                                     "feed_status":"stopped_or_failed","structural_ready":False,
+                                     "ghost_ready":False})
         finally:
             try:
-                invalidate_overlay(overlay)
+                if publishing:
+                    invalidate_overlay(overlay)
             finally:
                 if connected:
                     mt5.shutdown()
@@ -137,6 +165,7 @@ def run(args, *, stop_event=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--terminal",type=Path,required=True)
     p.add_argument("--activation",type=Path,required=True)
     p.add_argument("--journal",type=Path,required=True)
     p.add_argument("--state",type=Path,required=True)
