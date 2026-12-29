@@ -1,89 +1,82 @@
-# Adaptive VWAP offline setup
+# Adaptive VWAP | Windows quick start
 
-Start with the complete project ZIP extracted to a local folder. The installation check works without Git, MT5, an account, price history or calibration files. It exercises the display on generated observations only. This development build does not supply an approved historical dataset or permission to connect a terminal.
+Use an approved project ZIP and an empty local folder. The synthetic example needs no Git, MT5, data subscription, calibration package, private paths or credentials. This build has no connected or historical notebook run. Keep isolated preview off.
 
-## Windows with PowerShell
+## 1. Prepare the project
 
-Use a new extracted copy and 64-bit CPython 3.11 or 3.12. Open the folder containing `src`, `scripts` and `requirements-offline.txt`. Open a terminal there. For Python 3.12, use `py -3.12` in the first command.
+Install 64-bit CPython 3.11 or 3.12 and VS Code with the Python and Jupyter extensions. Keep the ZIP. Extract the approved copy into a short writable path. Open the inner folder containing `src`, `scripts`, `notebooks` and `requirements-inspection.txt` in VS Code. Open a PowerShell terminal there.
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-offline.txt
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m scripts.adaptive_runtime
-```
+## 2. Install once
 
-## macOS or Linux
-
-In a fresh extracted folder with a compatible Python interpreter, run
-
-```bash
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements-offline.txt
-.venv/bin/python -m pip check
-.venv/bin/python -m scripts.adaptive_runtime
-```
-
-Substitute `python3.12` if needed. Package installation requires a package index or a local wheel source. The check itself runs offline. Stop at the first command that fails.
-
-## Expected result
-
-Look for `PASS | SYNTHETIC INSTALLATION CHECK`, 09:07 New York, 14:07 UK, ready bid and midpoint layers and an explicit Gaussian fallback. The fixture ends before scheduled M15 issuance. There is no market forecast. Temporary journal, JSON and frame files are removed after the check.
-
-## Folders
-
-No settings are required. The default writable folder is `.vwap-adaptive` under the current user's home. Use `VWAP_RUNTIME_DIR` for another writable location outside the extracted project. A missing runtime folder is created automatically. The optional `VWAP_INPUT_DIR` must already exist. Keep the two trees separate. Relative paths resolve from the extracted project root. Setting an input folder grants no data permissions.
-
-For example, to use a sibling output folder in the current PowerShell session, run
+Paste this block once in the fresh folder. For 3.12 replace `-3.11` with `-3.12`. Installation requires a package index or configured local wheels. The check uses generated observations offline. No script activation or execution policy change is needed.
 
 ```powershell
-$env:VWAP_RUNTIME_DIR = '..\VWAP output'
-.\.venv\Scripts\python.exe -m scripts.adaptive_runtime
+& {
+    if (!(Test-Path -LiteralPath '.\requirements-inspection.txt' -PathType Leaf)) { throw 'Open the extracted project root' }
+    if (Test-Path -LiteralPath '.\.venv') { throw 'Use a fresh folder or the existing installation below' }
+    py -3.11 -m venv .venv
+    if ($LASTEXITCODE -ne 0) { throw 'Check the installed Python version' }
+    $python = '.\.venv\Scripts\python.exe'
+    & $python -m pip install -r requirements-inspection.txt
+    if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
+    & $python -m pip check
+    if ($LASTEXITCODE -ne 0) { throw 'Check package compatibility' }
+    & $python -m scripts.adaptive_runtime
+    if ($LASTEXITCODE -ne 0) { throw 'Offline check failed' }
+}
 ```
 
-## Optional notebook environment
+Expect `PASS | SYNTHETIC INSTALLATION CHECK`. The short sample ends at 09:07 New York with a Gaussian fallback before the first operational forecast. The check removes its temporary journal and publications. It does not start the model.
 
-Use the same interpreter to install `requirements-inspection.txt` in place of the core list. It includes the offline dependencies. Select that interpreter as the VS Code Jupyter kernel. The optional profile adds plotting, widgets, table styling and Parquet support. The general research requirements are separate.
+## 3. Open the notebook
 
-A successful setup check does not enable historical replay. Leave archive, snapshot and connection controls unused until the relevant inputs and use have been authorised. A ZIP containing Git LFS pointer text in place of binary calibration files is incomplete for calibrated inspection. Obtain the matching approved package. Do not rename pointers, edit checksums or substitute another version.
+Open `notebooks/live_trading.ipynb`. Choose **Select Kernel** and the Python interpreter in this copy's `.venv`. Use **Run All** once.
 
-## Troubleshooting
+1. Section 1 should show **SYNTHETIC SETUP**, clock support and a writable runtime. Calibration files can be missing or pointer-sized in this mode. Their status is separate from the synthetic check.
+2. In section 2 leave **Synthetic** selected. Section 3 needs no action. Leave isolated preview unchecked.
+3. In section 4 expect **STOPPED**. Press **Start model** and wait for **RUNNING**. The simulated launch clock is for this example only.
+4. Section 5 updates automatically. Choose M1, M5 or M15. Each row represents a forecast for the bid at expiry. Grey indicates unavailable. Details contains issued history, routing, intervals and exterior tails.
+5. Press **Stop** in section 4 and wait for **STOPPED**. A frozen display is retained. After a restart use **Run All** and **Start model** to resume. **Rebuild session** starts a separate synthetic journal. Use it to repeat the example after 10:16:05 NY.
 
-- If `scripts` cannot be found, open the extracted project folder containing it. Run the module with `-m`.
-- If a module or time zone is missing, install the appropriate requirements file using the same interpreter that runs the check.
-- For a permission error, point `VWAP_RUNTIME_DIR` to a writable local folder. Leave `VWAP_INPUT_DIR` unset for the synthetic check.
-- When moving computers, recreate the virtual environment from the requirements file. Keep private journals and datasets out of the ZIP.
+The operational start is 09:30 New York. A 10:12 example reconstructs the intervening 42 minutes with the earlier estimator context. The London display clock follows daylight saving. Reconstructed and during-replay labels describe synthetic history.
 
-## Synthetic M15 walkthrough
+## Existing installation and troubleshooting
 
-Use the inspection dependencies and select the same Python interpreter as the notebook kernel. From the extracted project root on Windows run
+Open the same project and select the same kernel on later visits. To repair an interrupted package installation in this copy, run the following commands one at a time. Stop at the first error.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-inspection.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_portable_demo.py -v
+.\.venv\Scripts\python.exe -m scripts.adaptive_runtime
 ```
 
-On macOS or Linux replace the interpreter path with `.venv/bin/python`. Expect one passing test with no skips. This checks a temporary source-only copy using the installed interpreter. It does not install software inside that copy.
+- If `py` is unavailable, use the full path to the installed 64-bit Python executable with PowerShell's call operator and omit the launcher version flag.
+- For missing widgets, modules or clock data, check the selected kernel, restart it and run all cells in order. If another copy is loaded, close that kernel and open the correct project folder.
+- If files are missing, extract the approved package into a fresh folder. Recreate the environment on a different computer. Never copy a virtual environment, journal or personal settings into the package.
+- Output defaults to `.vwap-adaptive` under your home folder and is created automatically. For a different writable location set `VWAP_RUNTIME_DIR` outside the project before starting VS Code. Relative paths resolve from the project root. Leave `VWAP_INPUT_DIR` unset. If configured, it must exist and be separate from output. No setting grants access to data.
+- For the smaller command-line check alone, install `requirements-offline.txt` in a fresh environment. The notebook needs the inspection profile, which includes that core.
 
-Open `notebooks/live_trading.ipynb` in VS Code. Select the inspection kernel and choose **Run All**. The synthetic heatmap opens automatically. The slider selects the minute after 10:00 New York. Choose **Show demo** after each change. Leave Snapshot unused unless the inputs and installed catalogue are authorised.
+## ZIP and calibration status
 
-- At minute 14, Active shows 15 issues. The unavailable 10:07 row is grey. Select it to see the reason. Latest issue returns to 10:14.
-- At minute 15 the 10:00 issue has expired. The 10:01 issue stays active until 10:16. Issued history retains both.
-- Switch between Standalone router and Common-path M15. The synthetic standalone example uses Fine direct when ready and empirical fallback at 10:03 and 10:12. Neither channel estimates which price barrier is reached first.
-- Try an interval of 2.5 points. Each ready row includes both exterior tails in its total. Grey rows have no distribution.
-
-The demonstration uses invented inputs and example parameters. It needs no external files, Git or terminal connection. Snapshot mode is separate and requires authorised inputs and matching calibration assets. Leave that mode unused for the walkthrough. Close the notebook without saving generated outputs.
-
-## Checking a downloaded ZIP
-
-Synthetic mode works without calibration assets. Keep the original ZIP. After installing the dependencies, run this optional check from the extracted project root in PowerShell.
+Section 1 checks file metadata in the extracted folder. For a separately authorised original ZIP, you can also inspect its directory listing from this installation. Substitute the actual ZIP path and keep the quotes.
 
 ```powershell
-$zip = Read-Host 'Full path of the downloaded ZIP without quotation marks'
-.\.venv\Scripts\python.exe -m scripts.adaptive_assets --check-zip "$zip"
+.\.venv\Scripts\python.exe -m scripts.adaptive_assets --check-zip "C:\Example\project.zip"
 ```
 
-The check reads ZIP metadata. A pointer-sized file is too small for the expected binary. Missing, ambiguous or unusable entries also block calibrated setup. Listed means only that the entry passed the inventory check. It does not prove that the contents are correct.
+Both checks flag a missing entry or a pointer-sized Parquet or NPZ file. The ZIP command exits unsuccessfully for an incomplete inventory. This blocks calibrated use. Synthetic playback remains independent. Listed only means the entry passed the metadata checks. A larger corrupt file can also pass. The existing manifest, hashes, release identity and model compatibility checks still apply before any authorised calibrated use.
 
-If the download is incomplete, stay in Synthetic demo. Obtain a complete, version-matched package from the project maintainer once approved. Extract into a new folder. Do not merge files from other versions or change checksums. An approved installation must still pass the original manifest, hash, model compatibility and release checks. A successful inventory never enables broker access.
+[GitHub's archive settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository) determine whether the download includes Git LFS objects. If the files are absent, use Synthetic. For future approved calibrated use obtain a complete version-matched ZIP from the maintainer and extract it separately. Never combine releases, rename pointers or change checksums.
+
+## Other platforms
+
+For offline checks on macOS or Linux use a compatible 64-bit Python 3.11 or 3.12. Run each command separately and stop on the first failure.
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements-inspection.txt
+.venv/bin/python -m pip check
+.venv/bin/python -m scripts.adaptive_runtime
+```
+
+For 3.12 substitute `python3.12`. Select this environment in VS Code. Windows MT5 operation is outside this check.

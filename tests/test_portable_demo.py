@@ -1,7 +1,6 @@
 """Exercise the M15 notebook from a code-only copy using the inspection profile."""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -36,6 +35,10 @@ with redirect_stdout(io.StringIO()) as messages:
         for i, cell in enumerate(doc["cells"]):
             if cell["cell_type"] == "code":
                 run_cell(i)
+        assert "SYNTHETIC SETUP" in setup_status.value and "Runtime writable" in setup_status.value
+        assert "Calibration: incomplete" in setup_status.value
+        assert "parquet missing" in setup_status.value and "npz missing" in setup_status.value
+        assert not (root/".git").exists() and not (root/"artifacts").exists()
         assert desk_task is None and "STOPPED" in desk_status.value
         assert desk_stop.disabled and not desk_start.disabled and m15_current is None
         assert desk_mode.value == "synthetic"
@@ -120,16 +123,21 @@ class PortableDemo(unittest.TestCase):
     def test_code_only_notebook(self):
         root = Path(__file__).resolve().parents[1]
         with TemporaryDirectory() as tmp:
+            from scripts.adaptive_assets import DESK_FILES
+            from zipfile import ZipFile
             folder = Path(tmp)/"VWAP extracted copy"
-            for name in ("src", "scripts", "notebooks"):
-                (folder/name).mkdir(parents=True)
+            package = Path(tmp)/"offline.zip"
+            names = set(DESK_FILES)
             for path in (root/"src").glob("*.py"):
-                shutil.copyfile(path, folder/"src"/path.name)
-            for name in ("adaptive_assets", "adaptive_demo", "adaptive_display", "adaptive_runtime",
-                         "adaptive_publication", "adaptive_playback"):
-                shutil.copyfile(root/"scripts"/(name+".py"), folder/"scripts"/(name+".py"))
-            nb = "live_trading.ipynb"
-            shutil.copyfile(root/"notebooks"/nb, folder/"notebooks"/nb)
+                if ((path.name.startswith("adaptive_") and "mt5" not in path.name)
+                        or path.stem in {"__init__", "boundary_probability", "dynamic_distribution",
+                                         "market_state_response", "price_probability"}):
+                    names.add("src/"+path.name)
+            with ZipFile(package, "w") as z:
+                for name in sorted(names):
+                    z.write(root/name, folder.name+"/"+name)
+            with ZipFile(package) as z:
+                z.extractall(tmp)
             result = subprocess.run([sys.executable, "-I", "-c", CHECK], cwd=folder,
                                     capture_output=True, text=True, timeout=120)
             self.assertEqual(result.returncode, 0, result.stderr[-2000:])

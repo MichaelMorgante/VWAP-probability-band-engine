@@ -94,3 +94,32 @@ class ZipInventoryTests(unittest.TestCase):
             self.assertEqual(report[other], "listed")
             self.assertEqual(report[assets.MANIFEST], "missing")
             self.assertEqual(report["notebooks/live_trading.ipynb"], "listed")
+
+    def test_extracted_copy_and_zip_agree_without_reading_payloads(self):
+        from zipfile import ZipFile
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)/"New PC"
+            path = Path(tmp)/"test.zip"
+            first, second = assets.LFS_FILES
+            with ZipFile(path, "w") as package:
+                for name in assets.inventory_names():
+                    if name == assets.MANIFEST:
+                        continue
+                    payload = b"version https://git-lfs.github.com/spec/v1" if name == first else b"x"*2048
+                    item = root/name
+                    item.parent.mkdir(parents=True, exist_ok=True)
+                    item.write_bytes(payload)
+                    package.writestr("Project/"+name, payload)
+            with patch.object(Path, "open", side_effect=AssertionError), patch.object(
+                    ZipFile, "open", side_effect=AssertionError):
+                report = assets.folder_inventory(root)
+                self.assertEqual(report, assets.zip_inventory(path))
+            self.assertEqual((report[first], report[second]), ("pointer-sized", "listed"))
+            self.assertIn("incomplete (2 flagged)", assets.inventory_summary(report)[1])
+            (root/first).write_bytes(b"x"*2048)
+            (root/assets.MANIFEST).write_bytes(b"invalid")
+            report = assets.folder_inventory(root)
+            self.assertIn("integrity unverified", assets.inventory_summary(report)[1])
+            (root/second).unlink()
+            (root/second).mkdir()
+            self.assertEqual(assets.folder_inventory(root)[second], "unusable")
