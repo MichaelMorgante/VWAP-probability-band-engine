@@ -23,6 +23,7 @@ input bool ShowSetupEligibility=true;
 input bool ShowActivity=true;
 input bool ShowGhostLabels=true;
 input int GhostLegendYOffset=112;
+input int ContextBottomInset=20;  // Increase to raise the lower-left panel
 input int TableXOffset=205;
 input int TableYOffset=22;
 input int TableRowGap=16;
@@ -133,7 +134,8 @@ void Label(string key,string s,int x,int y,color clr,int size,bool left=false)
    ObjectSetInteger(0,name,OBJPROP_COLOR,clr);
    ObjectSetInteger(0,name,OBJPROP_FONTSIZE,size);
    ObjectSetString(0,name,OBJPROP_FONT,"Consolas");
-   ObjectSetString(0,name,OBJPROP_TEXT,Pretty(s));
+   // Headings like SETUP ELIGIBILITY must bypass movement substitutions.
+   ObjectSetString(0,name,OBJPROP_TEXT,left?s:Pretty(s));
    ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
    ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
 }
@@ -173,23 +175,33 @@ bool ArchiveLevel(string key,double price,datetime start,color clr,ENUM_LINE_STY
    return true;
 }
 
-void GhostLine(string key,double p,datetime at,color clr,ENUM_LINE_STYLE style)
+bool GhostLine(string key,double p,datetime at,color clr,ENUM_LINE_STYLE style)
 {
    string name=prefix+"GHOST_"+key;
    datetime from=at-GhostPastMinutes*60,to=at+GhostFutureMinutes*60;
-   if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_TREND,0,from,p,to,p)) return;
-   ObjectMove(0,name,0,from,p);
-   ObjectMove(0,name,1,to,p);
-   ObjectSetInteger(0,name,OBJPROP_WIDTH,GhostLineWidth);
-   // Wider MT5 lines use solid style; pastel ghost colours and finite length
-   // distinguish them from the unchanged structural geometry.
-   ObjectSetInteger(0,name,OBJPROP_STYLE,GhostLineWidth==1?style:STYLE_SOLID);
-   ObjectSetInteger(0,name,OBJPROP_COLOR,FadeGhost(clr));
-   ObjectSetInteger(0,name,OBJPROP_RAY_LEFT,false);
-   ObjectSetInteger(0,name,OBJPROP_RAY_RIGHT,false);
-   ObjectSetInteger(0,name,OBJPROP_BACK,true);
-   ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
-   ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
+   if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_TREND,0,from,p,to,p)) return false;
+   return ObjectMove(0,name,0,from,p) && ObjectMove(0,name,1,to,p) &&
+          ObjectSetInteger(0,name,OBJPROP_WIDTH,GhostLineWidth) &&
+          ObjectSetInteger(0,name,OBJPROP_STYLE,GhostLineWidth==1?style:STYLE_SOLID) &&
+          ObjectSetInteger(0,name,OBJPROP_COLOR,FadeGhost(clr)) &&
+          ObjectSetInteger(0,name,OBJPROP_RAY_LEFT,false) &&
+          ObjectSetInteger(0,name,OBJPROP_RAY_RIGHT,false) &&
+          ObjectSetInteger(0,name,OBJPROP_BACK,true) &&
+          ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false) &&
+          ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
+}
+
+int legendBottom=0,legendRight=0,deskTop=0,deskRight=0;
+
+int Pixels(int value)
+{
+   return (int)MathCeil(value*MathMax(96.0,(double)TerminalInfoInteger(TERMINAL_SCREEN_DPI))/96.0);
+}
+
+int LeftClearance()
+{
+   // Reserve the controls and the status comment without changing any chart settings.
+   return Pixels(ChartGetInteger(0,CHART_SHOW_ONE_CLICK)!=0?148:112);
 }
 
 // Labels are anchored to the exact boundary price at the finite segment end.
@@ -200,6 +212,9 @@ void GhostLabels(string &f[],datetime at,color &ghosts[],string &quantiles[])
    datetime to=at+GhostFutureMinutes*60;
    int order[6]={2,3,1,4,0,5};
    int used_y[6],n=0;
+   int spacing=Pixels(16),labelWidth=Pixels(52);
+   int tableBottom=TableYOffset+13*TableRowGap+Pixels(30);
+   int tableWidth=TableXOffset+Pixels(12);
    int w=(int)ChartGetInteger(0,CHART_WIDTH_IN_PIXELS,0);
    int h=(int)ChartGetInteger(0,CHART_HEIGHT_IN_PIXELS,0);
    for(int k=0;k<6;k++)
@@ -209,11 +224,14 @@ void GhostLabels(string &f[],datetime at,color &ghosts[],string &quantiles[])
       double p=StringToDouble(f[23+i]);
       int px=0,py=0;
       bool visible=ShowGhostLabels && ChartTimePriceToXY(0,0,to,p,px,py)
-                   && px>=0 && px+48<w && py>=8 && py<h-8;
+                   && px>=0 && px+labelWidth<w && py>=spacing && py<h-spacing;
+      if(visible && ((px<legendRight && py-spacing<legendBottom) ||
+                     (deskRight>0 && px<deskRight && py+spacing>deskTop) ||
+                     (px+labelWidth>w-tableWidth && py-spacing<tableBottom))) visible=false;
       if(visible)
       {
          for(int j=0;j<n;j++)
-            if(MathAbs(py-used_y[j])<14) { visible=false; break; }
+            if(MathAbs(py-used_y[j])<spacing) { visible=false; break; }
       }
       if(!visible) { ObjectDelete(0,name); continue; }
       if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_TEXT,0,to,p)) continue;
@@ -575,8 +593,10 @@ bool MarketContext(string &f[])
    int gap=(int)MathCeil(18.0*dpi/96.0);
    int width=(int)MathCeil(332.0*dpi/96.0);
    int h=(int)ChartGetInteger(0,CHART_HEIGHT_IN_PIXELS,0);
-   int limit=(ShowGhostLegend && f[13]=="1")?GhostLegendYOffset+8*TableRowGap+24:120;
-   int available=(h-limit-42)/gap;
+   deskTop=0;
+   deskRight=0;
+   int limit=legendBottom+Pixels(8);
+   int available=(h-limit-20-ContextBottomInset)/gap;
    bool regime=ShowRegime, probs=ShowRegimeProbabilities, setup=ShowSetupEligibility;
    bool vol=ShowVolatilityOutlook, note=ShowActivity;
    int rows=(regime?6:0)+(probs?4:0)+(vol?9:0)+(setup?6:0)+(note?2:0);
@@ -591,7 +611,9 @@ bool MarketContext(string &f[])
       layout="";
       return false;
    }
-   int height=rows*gap+20,top=h-height-20;
+   int height=rows*gap+20,top=h-height-ContextBottomInset;
+   deskTop=top;
+   deskRight=width+Pixels(16);
    string current=IntegerToString(top)+"/"+IntegerToString(rows)+"/"+IntegerToString(gap);
    if(current!=layout) ObjectsDeleteAll(0,prefix+"DESK_");
    layout=current;
@@ -705,8 +727,11 @@ void Render()
    {
       datetime at=(datetime)(StringToInteger(f[15])/1000+StringToInteger(f[7])*60);
       for(int i=0;i<6;i++)
-         GhostLine(IntegerToString(i),StringToDouble(f[23+i]),at,ghosts[i],STYLE_DOT);
-      GhostLabels(f,at,ghosts,quantiles);
+         if(!GhostLine(IntegerToString(i),StringToDouble(f[23+i]),at,ghosts[i],STYLE_DOT))
+         {
+            Hide("cannot draw finite ghost snapshot");
+            return;
+         }
    }
    else ObjectsDeleteAll(0,prefix+"GHOST_");
    int x=TableXOffset,y=TableYOffset;
@@ -723,12 +748,20 @@ void Render()
    Label("S5",f[36],x,y,MoveColor(f[36],TableTextColor),TableFontSize); y+=TableRowGap;
    Label("LDN",f[37],x,y,ColorSessionLabel,TableFontSize); y+=TableRowGap;
    Label("NY",f[38],x,y,ColorSessionLabel,TableFontSize);
-   if(f[13]=="1" && ShowGhostLegend)
+   int gy=(int)MathMax(LeftClearance(),GhostLegendYOffset);
+   int lineGap=(int)MathMax(TableRowGap,Pixels((int)MathCeil(1.6*TableFontSize)));
+   int legendEnd=gy+7*lineGap+Pixels(8);
+   int legendWidth=Pixels((int)MathMax(240,24*TableFontSize));
+   legendBottom=LeftClearance();
+   legendRight=legendWidth;
+   if(f[13]=="1" && ShowGhostLegend &&
+      ChartGetInteger(0,CHART_HEIGHT_IN_PIXELS,0)>legendEnd &&
+      ChartGetInteger(0,CHART_WIDTH_IN_PIXELS,0)>legendWidth+TableXOffset+24)
    {
-      int gy=(int)MathMax(0,GhostLegendYOffset);
+      legendBottom=legendEnd;
       Label("GLEG_TITLE","Ghost "+f[44]+" | occupancy",12,gy,TableTextColor,TableFontSize,true);
-      gy+=TableRowGap+4;
-      for(int i=5;i>=0;i--,gy+=TableRowGap)
+      gy+=lineGap+4;
+      for(int i=5;i>=0;i--,gy+=lineGap)
       {
          string row=quantiles[i]+"  "+DoubleToString(StringToDouble(f[23+i]),_Digits);
          Label("GLEG_"+IntegerToString(i),row,12,gy,ghosts[i],TableFontSize,true);
@@ -736,6 +769,11 @@ void Render()
    }
    else ObjectsDeleteAll(0,prefix+"GLEG_");
    bool desk=MarketContext(f);
+   if(f[13]=="1")
+   {
+      datetime ghostAt=(datetime)(StringToInteger(f[15])/1000+StringToInteger(f[7])*60);
+      GhostLabels(f,ghostAt,ghosts,quantiles);
+   }
    string header=f[1]=="A"?"ARCHIVE REPLAY — NOT LIVE":"PROVISIONAL SHADOW — NOT VALIDATED";
    if(SyntheticNotebook)
       header="SYNTHETIC | batch "+f[4]+" | "+StringSubstr(synKey,5,10)+" | UTC M1";
@@ -758,6 +796,8 @@ int OnInit()
 {
    if(SyntheticNotebook && !SyntheticChart()) return INIT_PARAMETERS_INCORRECT;
    history_stamp="";
+   if(ContextBottomInset<0 || ContextBottomInset>4096 ||
+      GhostLegendYOffset<0 || GhostLegendYOffset>4096) return INIT_PARAMETERS_INCORRECT;
    if(ArchiveHistoryMinutes<0 || ArchiveHistoryMinutes>30 ||
       ArchivePreviewTTLSeconds<1 || ArchivePreviewTTLSeconds>3600 ||
       ShadowPacketTTLSeconds<1 || ShadowPacketTTLSeconds>10 ||
