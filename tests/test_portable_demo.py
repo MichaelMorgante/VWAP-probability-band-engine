@@ -25,14 +25,16 @@ for key in list(os.environ):
         del os.environ[key]
 import matplotlib
 matplotlib.use("Agg")
-doc = json.loads(Path("notebooks/adaptive_probability_inspection.ipynb").read_text(encoding="utf-8"))
+doc = json.loads(Path("notebooks/live_trading.ipynb").read_text(encoding="utf-8"))
 def run_cell(index):
     exec(compile("".join(doc["cells"][index]["source"]), "cell", "exec"), globals())
 
 with redirect_stdout(io.StringIO()) as messages:
     run_cell(1)
     with patch("scripts.adaptive_assets.inspection_assets", side_effect=AssertionError) as assets:
-        run_cell(5)
+        run_cell(2)
+        assert m15_current is not None, messages.getvalue()[-500:]
+        assert m15_file.layout.display == "none"
         assert m15_source.value == "demo" and m15_file.disabled and m15_auto.disabled
         m15_refresh.click()
         assert m15_current is not None, messages.getvalue()[-500:]
@@ -74,7 +76,7 @@ class PortableDemo(unittest.TestCase):
                 shutil.copyfile(path, folder/"src"/path.name)
             for name in ("adaptive_assets", "adaptive_demo", "adaptive_display", "adaptive_runtime"):
                 shutil.copyfile(root/"scripts"/(name+".py"), folder/"scripts"/(name+".py"))
-            nb = "adaptive_probability_inspection.ipynb"
+            nb = "live_trading.ipynb"
             shutil.copyfile(root/"notebooks"/nb, folder/"notebooks"/nb)
             result = subprocess.run([sys.executable, "-I", "-c", CHECK], cwd=folder,
                                     capture_output=True, text=True, timeout=120)

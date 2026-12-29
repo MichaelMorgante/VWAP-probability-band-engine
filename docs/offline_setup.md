@@ -66,7 +66,7 @@ Use the inspection dependencies and select the same Python interpreter as the no
 
 On macOS or Linux replace the interpreter path with `.venv/bin/python`. Expect one passing test with no skips. This checks a temporary source-only copy using the installed interpreter. It does not install software inside that copy.
 
-Open `notebooks/adaptive_probability_inspection.ipynb` in VS Code. Start a fresh kernel. Run just the first code cell (imports and dark theme) and then the last code cell (M15 panel). Skip the research replay cells. Leave Synthetic demo selected. The slider is the minute after 10:00 New York. Choose Show demo after each change.
+Open `notebooks/live_trading.ipynb` in VS Code. Select the inspection kernel and choose **Run All**. The synthetic heatmap opens automatically. The slider selects the minute after 10:00 New York. Choose **Show demo** after each change. Leave Snapshot unused unless the inputs and installed catalogue are authorised.
 
 - At minute 14, Active shows 15 issues. The unavailable 10:07 row is grey. Select it to see the reason. Latest issue returns to 10:14.
 - At minute 15 the 10:00 issue has expired. The 10:01 issue stays active until 10:16. Issued history retains both.
