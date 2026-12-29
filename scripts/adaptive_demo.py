@@ -136,10 +136,12 @@ def synthetic_packet(publication):
             or any(b.completion_ms > v["watermark_ms"] for b in bars)
             or bars[-1].completion_ms != int(fields[14])):
         raise ValueError("Synthetic source or cutoff mismatch")
-    key = "#".join(["SYN1", v["journal_digest"], *fields[4:7]])
+    from src.adaptive_snapshot import activity_fields
+    panel = ",".join(activity_fields(v))
+    key = "#".join(["SYN2", v["journal_digest"], *fields[4:7]])
     series = ";".join(f"{b.open_ms//1000},{b.open:.2f},{b.high:.2f},{b.low:.2f},{b.close:.2f},60"
                       for b in bars)
-    return key, key+"#"+"|".join(fields)+"#"+series
+    return key, key+"#"+"|".join(fields)+"#"+series+"#"+panel
 
 
 class PreviewLink:
@@ -151,8 +153,8 @@ class PreviewLink:
                 or p.name.lower() != "files" or p.parent.name.lower() != "mql5"
                 or str(p).startswith(("//", chr(92)*2))):
             raise ValueError("Select the isolated local MQL5/Files directory")
-        self.frame = p/"VWAP_SYN1.frame"
-        self.ack = p/"VWAP_SYN1.ack"
+        self.frame = p/"VWAP_SYN2.frame"
+        self.ack = p/"VWAP_SYN2.ack"
         if self.ack.exists() or self.ack.is_symlink() or self.frame.is_symlink():
             raise FileExistsError("Remove old isolated preview files after stopping the old session")
         self.frame.touch(exist_ok=False)

@@ -47,6 +47,8 @@ class JournalSession:
         self.failed = False
         self.solid_publications=deque(maxlen=6)
         self._structural_history=[]
+        self.activity = {}
+        self.activity_context = None
         self.latest_bid_terminal=None
         self._m15_issuances=[]
         self._short_bid_issuances=[]
@@ -90,6 +92,23 @@ class JournalSession:
                     self.solid_publications.append(p)
                     if p.post_anchor and p.publication_ms < self.engine.events.end:
                         self._structural_history.append(p)
+            bundle = u.forecasts
+            if bundle is not None:
+                for event in bundle.scheduled:
+                    ctx = event.origin.price_context
+                    if ctx.native_price == "midpoint":
+                        self.activity_context = ctx
+                        break
+                for f in (*bundle.midpoint_variation, *bundle.minute_variation):
+                    key = (f.horizon_s, f.model, f.target)
+                    if key == (60, "EWMA 1s H60", "future_1s_realized_variation"):
+                        self.activity["m1"] = (f, None)
+                    elif key == (300, "HAR-RV 5s", "future_1s_realized_variation"):
+                        self.activity["m5"] = (f, bundle.recent_mid_300)
+                    elif key == (300, "Seasonal", "future_1s_realized_variation"):
+                        self.activity["seasonal"] = (f, None)
+                    elif key == (900, "Local H15", "future_bid_close_M1_realized_variation"):
+                        self.activity["m15"] = (f, bundle.recent_bid_900)
             if u.forecasts is not None and u.forecasts.bid_terminal is not None:
                 issue=u.forecasts.bid_terminal
                 self.latest_bid_terminal=issue.standalone_m15

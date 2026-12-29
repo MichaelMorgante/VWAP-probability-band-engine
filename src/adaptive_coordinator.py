@@ -47,6 +47,8 @@ class OriginIssues:
     economic_context: object | None
     executable: tuple
     executable_status: str
+    recent_mid_300: float | None = None
+    recent_bid_900: float | None = None
 
 
 @dataclass(frozen=True)
@@ -274,6 +276,11 @@ class AdaptiveCoordinator:
                 ct.append(issue_contact_terminal(contact,terminal.path.origin,c.completed_laws,c.fine))
         if not (terminal or mid or minutevar or transition or reach or scheduled or raw or e0 or economic):
             return None
+        recent_mid = self.mid.rv(300) if any(f.horizon_s == 300 for f in midvar) else None
+        recent_bid = None
+        if minutevar and len(self.minute.post) >= 16:
+            closes = self.minute.post[-16:]
+            recent_bid = sum((b-a)**2 for a,b in zip(closes, closes[1:]))
         return OriginIssues(self.clock.session,t,self.age_limit_s,c.status,terminal,tuple(mid),tuple(midvar),
                             tuple(minutevar),tuple(transition),tuple(reach),tuple(scheduled),tuple(raw),
-                            tuple(e0),tuple(ct),economic,tuple(risk),risk_status)
+                            tuple(e0),tuple(ct),economic,tuple(risk),risk_status,recent_mid,recent_bid)

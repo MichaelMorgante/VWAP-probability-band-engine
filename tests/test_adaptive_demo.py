@@ -68,6 +68,15 @@ class IntegratedPlayback(unittest.TestCase):
                 select_terminal(v, m15, 600, channel="common_path")
             from scripts.adaptive_demo import PreviewLink, synthetic_packet
             import time
+            from src.adaptive_snapshot import activity_fields
+            self.assertEqual(first[0]["activity"], second[0]["activity"])
+            parts = synthetic_packet(first)[1].split("#")
+            self.assertEqual((parts[0], len(parts)), ("SYN2", 8))
+            self.assertEqual(parts[-1].split(","), list(activity_fields(v)))
+            self.assertEqual(v["activity"]["m5"]["status"], "release_unavailable")
+            self.assertEqual(activity_fields(v)[1], "NA")
+            self.assertEqual(activity_fields(v)[3], "10:00")
+            self.assertGreater(v["activity"]["m1"]["points"], 0)
             self.assertEqual(first[1][0], "P7OV3")
             self.assertEqual(len(first[1]), 46+30*8)
             self.assertEqual(int(first[1][45]), int(first[1][14])-30*60000)
@@ -107,6 +116,8 @@ class IntegratedPlayback(unittest.TestCase):
                 self.assertEqual(len(third[1]), 46+31*8)
                 self.assertEqual(third[1][45:-9], first[1][45:-1])
                 self.assertEqual(third[1][-9:-1], [first[1][14], *first[1][16:23]])
+                self.assertEqual(third[0]["activity"], expected[0]["activity"])
+                self.assertEqual(third[0]["activity"]["m15"], v["activity"]["m15"])
                 self.assertEqual(third[2], expected[2])
                 restored = read_short(third[0], third[2])
                 self.assertEqual(restored, read_short(expected[0], expected[2]))
@@ -116,6 +127,35 @@ class IntegratedPlayback(unittest.TestCase):
             finally:
                 resumed.close()
                 fresh.close()
+
+    def test_activity_scales_and_cutoffs(self):
+        from dataclasses import replace
+        from datetime import date
+        from src.adaptive_clock import SessionClock
+        from src.adaptive_variation import VariationForecast
+        from src.adaptive_terminal_state import MinuteVariationForecast
+        from src.adaptive_snapshot import _activity_view, _activity_change
+        d = date(2025, 7, 9)
+        t = SessionClock(d).at(10, 0)
+        har = VariationForecast(d, t, 300, 5, "HAR-RV 5s", "ready", 144., None)
+        base = replace(har, model="Seasonal", expected_rv=225.)
+        h15 = MinuteVariationForecast(d, t, "Local H15", 400., None)
+        records = {"m5": (har, 100.), "seasonal": (base, None), "m15": (h15, 100.)}
+        def view(age, fresh=True):
+            return _activity_view(records, d, t+age, fresh)
+        row = view(5000)["m5"]
+        self.assertEqual(row["points"], 12.)
+        self.assertAlmostEqual(row["vs_recent"], 20.)
+        self.assertAlmostEqual(row["vs_seasonal"], -20.)
+        self.assertAlmostEqual(view(899999)["m15"]["vs_recent"], 100.)
+        self.assertIsNone(view(900000)["m15"]["points"])
+        self.assertIsNone(view(15000)["m5"]["points"])
+        self.assertIsNone(view(0, False)["m15"]["points"])
+        self.assertIsNone(view(-1)["m5"]["points"])
+        records["seasonal"] = (replace(base, origin_ms=t-15000), None)
+        self.assertIsNone(view(0)["m5"]["vs_seasonal"])
+        for invalid in (0., -1., None, float("nan"), float("inf")):
+            self.assertIsNone(_activity_change(144., invalid))
 
     def test_native_short_endpoint_masses(self):
         from scripts.adaptive_demo import _fixtures

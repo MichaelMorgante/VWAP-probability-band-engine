@@ -16,6 +16,11 @@ input int GhostFutureMinutes=10;
 input int GhostLineWidth=1;
 input bool ShowGhostLegend=true;
 input bool ShowMarketContext=true;
+input bool ShowRegime=true;
+input bool ShowRegimeProbabilities=true;
+input bool ShowVolatilityOutlook=true;
+input bool ShowSetupEligibility=true;
+input bool ShowActivity=true;
 input bool ShowGhostLabels=true;
 input int GhostLegendYOffset=112;
 input int TableXOffset=205;
@@ -303,6 +308,31 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
 }
 
 string synKey="",synBars="";
+string outlook[];
+
+bool ValidOutlook(string text,long cut)
+{
+   if(StringSplit(text,44,outlook)!=8) return false;
+   for(int i=0;i<7;i++)
+   {
+      if(i==3 || outlook[i]=="NA") continue;
+      string v=outlook[i];
+      if(i>3 && StringSubstr(v,0,1)=="+") v=StringSubstr(v,1);
+      if(!Numeric(v) || StringLen(v)>12) return false;
+      double n=StringToDouble(v);
+      if(!MathIsValidNumber(n) || (i<3 && n<0) || (i>3 && n< -100)) return false;
+   }
+   if((outlook[2]=="NA")!=(outlook[3]=="NA")) return false;
+   if(outlook[2]=="NA" && outlook[6]!="NA") return false;
+   if(outlook[1]=="NA" && (outlook[4]!="NA" || outlook[5]!="NA")) return false;
+   // SYN2 is restricted to the dated synthetic clock, not a broker timezone.
+   if(outlook[3]!="NA" && outlook[3]!=(cut<(long)D'2025.07.09 14:15:00'*1000?"10:00":"10:15"))
+      return false;
+   string note=outlook[7];
+   if(note=="ABOVE" || note=="BELOW")
+      return outlook[4]!="NA" && (note=="ABOVE"?StringToDouble(outlook[4])>0:StringToDouble(outlook[4])<0);
+   return note=="NA" || note=="WIDER" || note=="NARROWER";
+}
 
 bool SyntheticChart()
 {
@@ -315,12 +345,13 @@ bool ReadSynthetic(string &text)
 {
    if(!SyntheticChart()) return false;
    string parts[];
-   if(StringSplit(text,35,parts)!=7 || parts[0]!="SYN1" || !HexId(parts[1])) return false;
+   if(StringSplit(text,35,parts)!=8 || parts[0]!="SYN2" || !HexId(parts[1])) return false;
    string core[];
    if(StringSplit(parts[5],124,core)<46 || core[0]!="P7OV3" || core[1]!="A" ||
       core[2]!="US100.cash" || core[3]!="2025-07-09" || core[11]!="archive" ||
       core[4]!=parts[2] || core[5]!=parts[3] || core[6]!=parts[4]) return false;
-   synKey="SYN1#"+parts[1]+"#"+parts[2]+"#"+parts[3]+"#"+parts[4];
+   if(!ValidOutlook(parts[7],StringToInteger(core[5]))) return false;
+   synKey="SYN2#"+parts[1]+"#"+parts[2]+"#"+parts[3]+"#"+parts[4];
    synBars=parts[6];
    text=parts[5];
    return true;
@@ -391,7 +422,7 @@ bool SyncSynthetic(string &f[])
 void AckSynthetic()
 {
    if(!SyntheticChart() || synKey=="") return;
-   int h=FileOpen("VWAP_SYN1.ack",FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ);
+   int h=FileOpen("VWAP_SYN2.ack",FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ);
    if(h==INVALID_HANDLE) return;
    FileWriteString(h,synKey+"#"+IntegerToString((long)TimeGMT()));
    FileClose(h);
@@ -400,7 +431,7 @@ void AckSynthetic()
 bool ReadFrame(string &f[])
 {
    if(SyntheticNotebook && !SyntheticChart()) return false;
-   string sourceFile=SyntheticNotebook?"VWAP_SYN1.frame":FrameFile;
+   string sourceFile=SyntheticNotebook?"VWAP_SYN2.frame":FrameFile;
    int h=FileOpen(sourceFile,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
    if(h==INVALID_HANDLE) return false;
    if(FileSize(h)>(SyntheticNotebook?262144:10000)) { FileClose(h); return false; }
@@ -478,28 +509,75 @@ bool ReadFrame(string &f[])
    return true;
 }
 
-void DeskRow(string id,string caption,string value,int top,int row,int gap,int col,color ink)
+string DeskValue(int i,string suffix)
 {
-   int y=top+row*gap;
-   Label("DESK_K"+id,caption,24,y,C'157,174,195',10,true);
-   Label("DESK_V"+id,value,col,y,ink,10,true);
+   if(!SyntheticNotebook || ArraySize(outlook)!=8 || outlook[i]=="NA") return "N/A";
+   return outlook[i]+suffix;
+}
+
+void DeskTitle(string id,string title,int y,int x2)
+{
+   Label("DESK_T"+id,title,24,y,C'140,210,241',10,true);
+   string name=prefix+"DESK_RULE"+id;
+   if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_RECTANGLE_LABEL,0,0,0)) return;
+   ObjectSetInteger(0,name,OBJPROP_CORNER,CORNER_LEFT_UPPER);
+   ObjectSetInteger(0,name,OBJPROP_XDISTANCE,x2-54);
+   ObjectSetInteger(0,name,OBJPROP_YDISTANCE,y+8);
+   ObjectSetInteger(0,name,OBJPROP_XSIZE,54);
+   ObjectSetInteger(0,name,OBJPROP_YSIZE,1);
+   ObjectSetInteger(0,name,OBJPROP_BGCOLOR,C'57,83,103');
+   ObjectSetInteger(0,name,OBJPROP_BORDER_TYPE,BORDER_FLAT);
+   ObjectSetInteger(0,name,OBJPROP_COLOR,C'57,83,103');
+   ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
+   ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
+}
+
+void DeskEntry(int y,int right,string caption,string value="N/A")
+{
+   string id=IntegerToString(y);
+   Label("DESK_K"+id,caption,24,y,C'184,198,213',9,true);
+   color ink=value=="N/A"?C'120,133,148':C'231,241,248';
+   Label("DESK_V"+id,value,right,y,ink,9,true);
+   ObjectSetInteger(0,prefix+"DESK_V"+id,OBJPROP_ANCHOR,ANCHOR_RIGHT_UPPER);
+}
+
+string DeskSentence()
+{
+   if(!SyntheticNotebook || ArraySize(outlook)!=8) return "N/A";
+   if(outlook[7]=="ABOVE") return "M5 activity forecast above recent.";
+   if(outlook[7]=="BELOW") return "M5 activity forecast below recent.";
+   if(outlook[7]=="WIDER") return "Bands widened on the latest close.";
+   if(outlook[7]=="NARROWER") return "Bands narrowed on the latest close.";
+   return "N/A";
 }
 
 bool MarketContext(string &f[])
 {
+   static string layout="";
    int dpi=(int)MathMax(96,TerminalInfoInteger(TERMINAL_SCREEN_DPI));
-   int gap=(int)MathCeil(20.0*dpi/96.0);
-   int width=(int)MathCeil(386.0*dpi/96.0);
-   int height=gap*8+16;
-   int top=(int)ChartGetInteger(0,CHART_HEIGHT_IN_PIXELS,0)-height-24;
-   int limit=(ShowGhostLegend && f[13]=="1")?
-             GhostLegendYOffset+7*TableRowGap+16:112;
-   if(!ShowMarketContext || top<limit ||
+   int gap=(int)MathCeil(18.0*dpi/96.0);
+   int width=(int)MathCeil(332.0*dpi/96.0);
+   int h=(int)ChartGetInteger(0,CHART_HEIGHT_IN_PIXELS,0);
+   int limit=(ShowGhostLegend && f[13]=="1")?GhostLegendYOffset+8*TableRowGap+24:120;
+   int available=(h-limit-42)/gap;
+   bool regime=ShowRegime, probs=ShowRegimeProbabilities, setup=ShowSetupEligibility;
+   bool vol=ShowVolatilityOutlook, note=ShowActivity;
+   int rows=(regime?6:0)+(probs?4:0)+(vol?9:0)+(setup?6:0)+(note?2:0);
+   // Remove entire inactive groups before allowing an overlap.
+   if(rows>available && setup) { setup=false; rows-=6; }
+   if(rows>available && probs) { probs=false; rows-=4; }
+   if(rows>available && regime) { regime=false; rows-=6; }
+   if(!ShowMarketContext || rows==0 || rows>available ||
       ChartGetInteger(0,CHART_WIDTH_IN_PIXELS,0)<width+TableXOffset+42)
    {
-      if(ObjectFind(0,prefix+"DESK_BG")>=0) ObjectsDeleteAll(0,prefix+"DESK_");
+      if(layout!="") ObjectsDeleteAll(0,prefix+"DESK_");
+      layout="";
       return false;
    }
+   int height=rows*gap+20,top=h-height-20;
+   string current=IntegerToString(top)+"/"+IntegerToString(rows)+"/"+IntegerToString(gap);
+   if(current!=layout) ObjectsDeleteAll(0,prefix+"DESK_");
+   layout=current;
    string bg=prefix+"DESK_BG";
    if(ObjectFind(0,bg)<0 && !ObjectCreate(0,bg,OBJ_RECTANGLE_LABEL,0,0,0)) return false;
    ObjectSetInteger(0,bg,OBJPROP_CORNER,CORNER_LEFT_UPPER);
@@ -512,35 +590,50 @@ bool MarketContext(string &f[])
    ObjectSetInteger(0,bg,OBJPROP_COLOR,C'52,67,86');
    ObjectSetInteger(0,bg,OBJPROP_SELECTABLE,false);
    ObjectSetInteger(0,bg,OBJPROP_HIDDEN,true);
-   int col=24+(int)MathCeil(158.0*dpi/96.0);
-   int y=top+8;
-   color ink=C'227,235,246',accent=C'125,206,245';
-   string solid="Unavailable",local="Unavailable",method="Unavailable";
-   string law="Unavailable",mass="Unavailable";
-   if(f[12]=="1" && StringFind(f[40],"Structural RMS15 ")==0)
-      solid=StringSubstr(f[40],StringLen("Structural RMS15 "));
-   if(f[13]=="1" && StringFind(f[41],"Ghost midpoint RMS ")==0)
+   int y=top+10;
+   if(regime)
    {
-      local=StringSubstr(f[41],StringLen("Ghost midpoint RMS "));
-      method=(f[44]=="EMP"?"Empirical":"Gaussian fallback");
+      DeskTitle("R","MARKET REGIME",y,width); y+=gap;
+      DeskEntry(y,width,"Structure"); y+=gap;
+      DeskEntry(y,width,"Persistence"); y+=gap;
+      DeskEntry(y,width,"Volatility"); y+=gap;
+      DeskEntry(y,width,"Trend maturity"); y+=gap;
+      DeskEntry(y,width,"Local state"); y+=gap;
    }
-   string marker=": P(origin +/-10) ";
-   int pos=StringFind(f[42],marker);
-   if(pos>4 && StringFind(f[42],"M15 ")==0)
+   if(probs)
    {
-      law=StringSubstr(f[42],4,pos-4);
-      mass=StringSubstr(f[42],pos+StringLen(marker));
+      DeskTitle("P","REGIME PROBABILITIES",y,width); y+=gap;
+      DeskEntry(y,width,"Continuation"); y+=gap;
+      DeskEntry(y,width,"Mean reversion"); y+=gap;
+      DeskEntry(y,width,"Transition"); y+=gap;
    }
-   StringReplace(solid,"; close z ","  z ");
-   StringReplace(local,"; z ","  z ");
-   Label("DESK_HEAD","MARKET CONTEXT",24,y,accent,10,true);
-   Label("DESK_MODE",f[1]=="A"?"REPLAY":"PROVISIONAL",col,y,accent,10,true);
-   DeskRow("1","M1 bid RMS15",solid,y,1,gap,col,ink);
-   DeskRow("2","5s midpoint RMS",local,y,2,gap,col,ink);
-   DeskRow("3","Ghost occupancy",method,y,3,gap,col,ink);
-   Label("DESK_SUB","M15 TERMINAL BID",24,y+5*gap,accent,10,true);
-   DeskRow("4","Method",law,y,6,gap,col,ink);
-   DeskRow("5","Origin +/-10 pts",mass,y,7,gap,col,ink);
+   if(vol)
+   {
+      DeskTitle("V","VOLATILITY OUTLOOK",y,width); y+=gap;
+      DeskEntry(y,width,"M1 activity (mid)",DeskValue(0," pts")); y+=gap;
+      DeskEntry(y,width,"M5 activity (mid)",DeskValue(1," pts")); y+=gap;
+      DeskEntry(y,width,"M15 activity (bid)",DeskValue(2," pts")); y+=gap;
+      DeskEntry(y,width,"M15 issued",DeskValue(3," NY")); y+=gap;
+      DeskEntry(y,width,"M5 vs recent",DeskValue(4,"%")); y+=gap;
+      DeskEntry(y,width,"M5 vs seasonal",DeskValue(5,"%")); y+=gap;
+      DeskEntry(y,width,"M15 vs recent",DeskValue(6,"%")); y+=gap;
+      DeskEntry(y,width,"State"); y+=gap;
+   }
+   if(setup)
+   {
+      DeskTitle("S","SETUP ELIGIBILITY",y,width); y+=gap;
+      DeskEntry(y,width,"S continuation"); y+=gap;
+      DeskEntry(y,width,"A reclaim"); y+=gap;
+      DeskEntry(y,width,"Reverse S"); y+=gap;
+      DeskEntry(y,width,"Ghost recovery"); y+=gap;
+      DeskEntry(y,width,"VWAP bounce"); y+=gap;
+   }
+   if(note)
+   {
+      DeskTitle("A","MARKET ACTIVITY",y,width); y+=gap;
+      string msg=DeskSentence();
+      Label("DESK_NOTE",msg,24,y,msg=="N/A"?C'120,133,148':C'218,231,241',9,true);
+   }
    return true;
 }
 
