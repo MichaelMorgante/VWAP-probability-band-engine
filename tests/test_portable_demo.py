@@ -23,6 +23,7 @@ os.environ["PATH"] = ""
 for key in list(os.environ):
     if key.startswith("VWAP_"):
         del os.environ[key]
+os.environ["VWAP_RUNTIME_DIR"] = str(root.parent/"synthetic runtime")
 import matplotlib
 matplotlib.use("Agg")
 doc = json.loads(Path("notebooks/live_trading.ipynb").read_text(encoding="utf-8"))
@@ -53,6 +54,8 @@ with redirect_stdout(io.StringIO()) as messages:
         assert len(rows) and np.all(np.diff(edges) == 5)
         assert np.isfinite(masses).any()
         assert np.allclose(masses[np.isfinite(masses).all(axis=1)].sum(axis=1), 1.)
+        assert desk_rebuild.disabled
+        assert packet[0]["synthetic_origins"]
         original = packet
         for h, count in ((60, 1), (300, 5), (900, 15)):
             horizon.value = h
@@ -68,6 +71,16 @@ with redirect_stdout(io.StringIO()) as messages:
         await desk_task
         assert desk_stop.disabled and "STOPPED" in desk_status.value
         assert m15_current is not None
+        assert not desk_rebuild.disabled
+        demo_launch.value = "10:12"
+        desk_start.click()
+        while m15_current is None and not desk_task.done():
+            await asyncio.sleep(.05)
+        assert m15_current is not None, desk_status.value
+        assert ny(packet[0]["watermark_ms"]).startswith("10:12")
+        assert "RECOVERING" in activity.value
+        desk_stop.click()
+        await desk_task
     with patch("scripts.adaptive_assets.inspection_assets", side_effect=AssertionError) as assets:
         asyncio.run(exercise())
         assets.assert_not_called()

@@ -127,6 +127,7 @@ def snapshot(session, *, shadow_delay_ms=None):
         midpoint_efficiency_60s=efficiency,
         activity=_activity_view(session.activity, a.clock.session, t, quote_ready and active),
         journal_model_id=json.loads(session.identity)["model"],journal_digest=session.last_digest,
+        **({"synthetic_origins": dict(session.synthetic_origins)} if session.synthetic_origins else {}),
         short_bid_version=1,
         short_bid_issuances=[asdict(r) for r in session.short_bid_issuances],
         m15_issuances=[asdict(r) for r in session.m15_issuances],

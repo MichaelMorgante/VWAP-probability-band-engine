@@ -61,11 +61,11 @@ def demo_view(minute):
     return day, SessionClock(day).at(10, minute), rows[:2*(minute+1)], releases
 
 
-def synthetic_session(folder, reopen=False):
+def synthetic_session(folder, reopen=False, *, launch="10:00", show_saved=False, output=None):
     """Yield warmup progress, then one verified publication at each display cut."""
     from pathlib import Path
     from scripts.adaptive_display import ArchiveRefresh
-    from scripts.adaptive_playback import advance_archive
+    from scripts.adaptive_playback import advance_archive, ny_start, reconcile_prefix
     from scripts.adaptive_publication import ArchiveDisplay
     from src.adaptive_calibration import SessionCalibration
     from src.adaptive_clock import BidBar
@@ -96,21 +96,38 @@ def synthetic_session(folder, reopen=False):
     db = folder/"synthetic.sqlite"
     if db.exists() != reopen:
         raise ValueError("Use a fresh temporary session or explicitly reopen its journal")
+    if launch not in ("09:25", "09:30", "09:38", "10:00", "10:12"):
+        raise ValueError("Unsupported synthetic start")
+    requested = c.at(*map(int, launch.split(":")))
+    from hashlib import sha256
+    signature = sha256(repr((profile, fine, path)).encode()+path.endpoints.tobytes()+path.events.tobytes())
     guard = ArchiveRefresh()
-    with JournalSession(db, cal, symbol="US100.cash", source_id="synthetic-clock-v1",
+    with JournalSession(db, cal, symbol="US100.cash", source_id="synthetic-clock-v2:"+signature.hexdigest(),
                         model_id="synthetic-desk-v1") as j:
-        display = ArchiveDisplay(j, folder)
-        for minute in range(5, 150, 5):
+        if reopen:
+            reconcile_prefix(j, ms, bid, ask, bars)
+        first = ny_start(c, requested, j.watermark)
+        if first > c.at(10, 16)+5000:
+            raise ValueError("Journal outside synthetic support")
+        display = ArchiveDisplay(j, output if output is not None else folder)
+
+        def advance(cut):
+            advance_archive(j, ms, bid, ask, bars, cut, synthetic_before_ms=requested)
+
+        for minute in range(5, 170, 5):
             cut = start+minute*60000
+            if cut >= first:
+                break
             if cut > j.watermark:
-                advance_archive(j, ms, bid, ask, bars, cut)
+                advance(cut)
                 yield minute
-        for minute in range(17):
+        for minute in range(47):
             for offset in (0, 5000):
-                cut = c.at(10, minute)+offset
-                if cut <= j.watermark:
+                cut = c.at(9, 30)+minute*60000+offset
+                if cut < first or (cut == j.watermark and not show_saved):
                     continue
-                advance_archive(j, ms, bid, ask, bars, cut)
+                if cut > j.watermark:
+                    advance(cut)
                 display.publish(history_minutes=None)
                 v, f = display.read_pair()
                 guard.read(v)
@@ -121,8 +138,68 @@ def synthetic_session(folder, reopen=False):
                         or f[:6] != ["P7OV3", "A", "US100.cash", str(day),
                                      str(j.last_id), str(cut)] or int(f[6]) != v["generated_utc_ms"]):
                     raise ValueError("Synthetic display generation mismatch")
+                if set(v.get("synthetic_origins", {})) != {str(r.origin_ms) for r in rows}:
+                    raise ValueError("Missing synthetic forecast origin labels")
                 completed = tuple(b for b in bars if b.completion_ms <= cut)
                 yield v, f, rows, releases, completed
+
+def desk_session(root, launch="10:00", *, rebuild=False):
+    """Own one synthetic writer. Select a new journal only after its first verified pair."""
+    from contextlib import closing
+    from pathlib import Path
+    import sqlite3
+    from tempfile import TemporaryDirectory
+    from uuid import uuid4
+    from src.adaptive_snapshot import write_atomic_text
+
+    home = Path(root)/"synthetic-ny-v2"
+    home.mkdir(parents=True, exist_ok=True)
+    marker = home/"current.txt"
+    lock = home/"writer.sqlite"
+    if home.is_symlink() or marker.is_symlink() or lock.is_symlink():
+        raise ValueError("Unexpected synthetic runtime link")
+    with closing(sqlite3.connect(lock, timeout=0)) as owner:
+        try:
+            owner.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError as exc:
+            raise RuntimeError("Cannot lock the demo. Check for another running notebook.") from exc
+        resume = marker.exists() and not rebuild
+        if not rebuild and not resume and any(home.glob("*/synthetic.sqlite")):
+            raise ValueError("No current journal selected. Use Rebuild session to start a separate run.")
+        token = marker.read_text(encoding="ascii") if resume else uuid4().hex
+        if len(token) != 32 or any(ch not in "0123456789abcdef" for ch in token):
+            raise ValueError("Invalid synthetic journal selection")
+        folder = home/token
+        db = folder/"synthetic.sqlite"
+        if resume:
+            if folder.is_symlink() or db.is_symlink() or not db.is_file() or db.stat().st_size == 0:
+                raise ValueError("Saved journal missing or invalid. Original selection preserved.")
+            yield "RECOVERING"
+        else:
+            yield "REBUILDING" if rebuild else "PREPARING"
+            folder.mkdir()
+        with TemporaryDirectory() as output, closing(synthetic_session(
+                folder, reopen=resume, launch=launch, show_saved=True, output=output)) as stream:
+            published = False
+            try:
+                for item in stream:
+                    if isinstance(item, int):
+                        yield item
+                        continue
+                    if not published:
+                        if not resume:
+                            write_atomic_text(marker, token)
+                        published = True
+                    yield item
+            finally:
+                stream.close()
+                # Keep every selected journal. Remove only our own incomplete new attempt.
+                if not resume and not published and not marker.is_symlink() and (
+                        not marker.exists() or marker.read_text(encoding="ascii") != token):
+                    for suffix in ("-wal", "-shm", ""):
+                        Path(str(db)+suffix).unlink(missing_ok=True)
+                    folder.rmdir()
+
 
 def synthetic_packet(publication):
     v, fields, _, _, bars = publication

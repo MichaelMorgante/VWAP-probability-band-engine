@@ -128,6 +128,90 @@ class IntegratedPlayback(unittest.TestCase):
                 resumed.close()
                 fresh.close()
 
+    def test_ny_start_recovery_and_rebuild(self):
+        from contextlib import closing
+        from datetime import date
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.adaptive_demo import desk_session
+        from src.adaptive_clock import SessionClock
+        from src.adaptive_m15_view import select_terminal, project_terminal
+
+        c = SessionClock(date(2025, 7, 9))
+        def get(stream, stop):
+            return next(q for q in stream if isinstance(q, tuple)
+                        and q[0]["watermark_ms"] == stop)
+
+        def compare(left, right):
+            ignored = {"sequence", "generated_utc_ms", "journal_digest", "synthetic_origins"}
+            def state(p):
+                v, f, rows, _, bars = p
+                return ({k:x for k,x in v.items() if k not in ignored},
+                        f[:4]+f[5:6]+f[7:], rows, bars)
+            self.assertEqual(state(left), state(right))
+            for h, channel in ((60,"common_path"), (300,"common_path"),
+                               (900,"common_path"), (900,"standalone")):
+                def grid(p):
+                    v, _, records, releases, _ = p
+                    rows = select_terminal(v, records, h, channel=channel)
+                    self.assertEqual(len(rows), h//60)
+                    return project_terminal(rows, absolute_edges(rows), releases, c.session)
+                np.testing.assert_array_equal(grid(left), grid(right))
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with closing(desk_session(root/"early", "09:25")) as run:
+                self.assertEqual(next(run), "PREPARING")
+                self.assertEqual(next(x for x in run if x == 115), 115)
+                opening = next(x for x in run if isinstance(x, tuple))
+                self.assertEqual(opening[0]["watermark_ms"], c.at(9,30))
+                early8 = get(run, c.at(9,38))
+                early42 = get(run, c.at(10,12))
+                after = get(run, c.at(10,12)+5000)
+            with closing(desk_session(root, "09:38")) as run:
+                eight = get(run, c.at(9,38))
+                self.assertEqual(eight[1][45:], early8[1][45:])
+                self.assertEqual(eight[2], early8[2])
+                with closing(desk_session(root)) as duplicate:
+                    with self.assertRaisesRegex(RuntimeError, "lock"):
+                        next(duplicate)
+            with closing(desk_session(root, "10:12")) as run:
+                self.assertEqual(next(run), "RECOVERING")
+                resumed = get(run, c.at(10,12))
+                compare(early42, resumed)
+                tags = resumed[0]["synthetic_origins"]
+                self.assertEqual(tags[str(c.at(9,38))], "During replay")
+                self.assertEqual(tags[str(c.at(9,39))], "Reconstructed")
+                self.assertEqual(tags[str(c.at(10,12))], "During replay")
+                compare(after, get(run, c.at(10,12)+5000))
+            home = root/"synthetic-ny-v2"
+            marker = home/"current.txt"
+            saved = marker.read_text()
+            with closing(desk_session(root, "09:30", rebuild=True)) as attempt:
+                self.assertEqual(next(attempt), "REBUILDING")
+                self.assertEqual(next(attempt), 5)
+            self.assertEqual(marker.read_text(), saved)
+            with closing(desk_session(root, "09:30")) as run:
+                restored = next(q for q in run if isinstance(q, tuple))
+                compare(after, restored)
+                self.assertEqual(tags, restored[0]["synthetic_origins"])
+            from unittest.mock import patch
+            with patch("scripts.adaptive_demo.sin", return_value=0.):
+                with closing(desk_session(root, "10:12")) as conflict:
+                    with self.assertRaisesRegex(ValueError, "Committed observations differ"):
+                        next(q for q in conflict if isinstance(q, tuple))
+            self.assertEqual(marker.read_text(), saved)
+            with closing(desk_session(root, "10:12", rebuild=True)) as run:
+                late = next(q for q in run if isinstance(q, tuple))
+                compare(early42, late)
+                self.assertEqual(list(late[0]["synthetic_origins"].values()).count("Reconstructed"), 42)
+            self.assertNotEqual(marker.read_text(), saved)
+            self.assertTrue((home/saved/"synthetic.sqlite").is_file())
+            (home/marker.read_text()/"synthetic.sqlite").rename(home/"moved.sqlite")
+            with closing(desk_session(root)) as run:
+                with self.assertRaisesRegex(ValueError, "missing"):
+                    next(run)
+
     def test_activity_scales_and_cutoffs(self):
         from dataclasses import replace
         from datetime import date

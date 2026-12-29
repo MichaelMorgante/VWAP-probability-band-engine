@@ -20,9 +20,11 @@ class FeedBatch:
     through_ms: int
     quotes: tuple
     bars: tuple
+    synthetic_before_ms: int | None = None
 
     def encode(self):
-        return _json({"through_ms": self.through_ms,
+        tag = {} if self.synthetic_before_ms is None else {"synthetic_before_ms": self.synthetic_before_ms}
+        return _json({**tag, "through_ms": self.through_ms,
                       "quotes": [asdict(q) for q in self.quotes],
                       "bars": [asdict(b) for b in self.bars]})
 
@@ -30,7 +32,8 @@ class FeedBatch:
     def decode(cls, encoded):
         v = json.loads(encoded)
         return cls(v["through_ms"], tuple(Quote(**q) for q in v["quotes"]),
-                   tuple(BidBar(**b) for b in v["bars"]))
+                   tuple(BidBar(**b) for b in v["bars"]),
+                   v.get("synthetic_before_ms"))
 
 
 class JournalSession:
@@ -50,6 +53,7 @@ class JournalSession:
         self.activity = {}
         self.activity_context = None
         self.latest_bid_terminal=None
+        self.synthetic_origins = {}
         self._m15_issuances=[]
         self._short_bid_issuances=[]
         self.ny_open=None
@@ -111,6 +115,9 @@ class JournalSession:
                         self.activity["m15"] = (f, bundle.recent_bid_900)
             if u.forecasts is not None and u.forecasts.bid_terminal is not None:
                 issue=u.forecasts.bid_terminal
+                if batch.synthetic_before_ms is not None:
+                    self.synthetic_origins[str(bundle.origin_ms)] = (
+                        "Reconstructed" if bundle.origin_ms < batch.synthetic_before_ms else "During replay")
                 self.latest_bid_terminal=issue.standalone_m15
                 self._m15_issuances.extend(record_issue(issue))
                 self._short_bid_issuances.extend(record_short(issue))

@@ -6,7 +6,7 @@ from src.adaptive_clock import Quote
 from src.adaptive_journal import FeedBatch
 
 
-def advance_archive(j, ms, bid, ask, bars, stop):
+def advance_archive(j, ms, bid, ask, bars, stop, *, synthetic_before_ms=None):
     """Caller guarantees a verified complete source matching the journal identity.
 
     Times are UTC milliseconds. Preserve the existing minute batch boundaries
@@ -18,6 +18,10 @@ def advance_archive(j, ms, bid, ask, bars, stop):
         raise ValueError("A healthy historical journal is required")
     if type(stop) is not int or not clock.context_ms <= stop <= j.engine.events.end:
         raise ValueError("Invalid replay cutoff")
+    if synthetic_before_ms is not None and (
+            j.engine.calibration.status != "synthetic" or type(synthetic_before_ms) is not int
+            or not clock.context_ms <= synthetic_before_ms < j.engine.events.end):
+        raise ValueError("Invalid synthetic start")
     if stop < j.watermark:
         raise ValueError("Cannot rewind a durable session")
     if not len(ms) == len(bid) == len(ask):
@@ -32,9 +36,36 @@ def advance_archive(j, ms, bid, ask, bars, stop):
             raise ValueError("Native millisecond timestamps required")
         quotes = tuple(Quote(int(ms[x]), x, float(bid[x]), float(ask[x]))
                        for x in range(i, n))
-        j.append(FeedBatch(t, quotes, tuple(bars[k:end])))
+        j.append(FeedBatch(t, quotes, tuple(bars[k:end]), synthetic_before_ms))
         i, k = n, end
     return i
+
+def reconcile_prefix(j, ms, bid, ask, bars):
+    """Compare all committed observations, including quote groups at the watermark."""
+    if j.failed or not len(ms) == len(bid) == len(ask):
+        raise ValueError("Cannot reconcile this prefix")
+    i = k = count = 0
+    for batch in j.iter_batches():
+        n = bisect_right(ms, batch.through_ms, lo=i)
+        end = bisect_right(bars, batch.through_ms, lo=k, key=lambda b: b.completion_ms)
+        if (batch.quotes != tuple(Quote(int(ms[x]), x, float(bid[x]), float(ask[x]))
+                                  for x in range(i, n)) or batch.bars != tuple(bars[k:end])):
+            raise ValueError("Committed observations differ. Recovery stopped.")
+        i, k = n, end
+        count += 1
+    if count != j.last_id:
+        raise ValueError("Journal changed during reconciliation")
+
+
+def ny_start(clock, requested, committed):
+    """Wall-clock conversion belongs to the caller. All arguments are UTC milliseconds."""
+    if (type(requested) is not int or type(committed) is not int
+            or not clock.context_ms-1 <= committed < clock.end_ms
+            or not clock.context_ms <= requested < clock.end_ms):
+        raise ValueError("Outside session")
+    opening = clock.at(9, 30)
+    return max(opening, requested, committed)
+
 
 def check_native_prefix(clock, ms, bid, ask, bars, end):
     """Check a complete [context, end) quote slice against completed M1 bars.
