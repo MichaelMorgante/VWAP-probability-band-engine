@@ -140,6 +140,44 @@ class WorkerIsolationTests(unittest.TestCase):
             with patch.object(obj, attr, value), self.assertRaises(RuntimeError):
                 worker.require_demo(fake, terminal, overlay, 7)
 
+    def test_desk_gate_and_paths(self):
+        from datetime import date
+        from queue import SimpleQueue
+        from threading import Event
+        from scripts import run_adaptive_shadow as worker
+        from src.adaptive_clock import SessionClock
+        from pathlib import PureWindowsPath
+        stop, events = Event(), SimpleQueue()
+        selected = PureWindowsPath("C:/Example/terminal64.exe")
+        day = date(2027,1,4)
+        with TemporaryDirectory() as tmp, patch.object(worker, "datetime") as clock, patch.object(
+                worker, "now_ms", return_value=SessionClock(day).at(10,12)), patch.object(
+                worker,"load_approved",side_effect=PermissionError) as approval, patch.object(
+                worker,"demo_terminal",side_effect=AssertionError), patch.dict(os.environ, {}):
+            clock.now.return_value.date.return_value = day
+            root = Path(tmp).resolve()
+            os.environ["VWAP_RUNTIME_DIR"] = str(root/"user home")
+            os.environ.pop("VWAP_INPUT_DIR",None)
+            with patch.object(runtime,"desk_activation",return_value=None):
+                with self.assertRaises(PermissionError):
+                    worker.desk_worker(selected,120,events,stop_event=stop)
+            approval.assert_not_called()
+            ref = root/"invalid"
+            import json
+            ref.write_text(json.dumps(dict(candidate_id=worker.CANDIDATE,
+                approved_from=day.isoformat(), approved_until=day.isoformat())),encoding="utf-8")
+            with patch.object(runtime,"desk_activation",return_value=ref):
+                with self.assertRaises(PermissionError):
+                    worker.desk_worker(selected,120,events,stop_event=stop)
+                approval.assert_called_once_with(worker.ROOT,ref)
+                with patch.object(worker,"run") as runner:
+                    worker.desk_worker(selected,120,events,stop_event=stop)
+                    args = runner.call_args.args[0]
+                    self.assertEqual(args.journal.parent,root/"user home"/"provisional"/day.isoformat())
+                    self.assertIsNone(args.overlay)
+                    self.assertIs(runner.call_args.kwargs["stop_event"],stop)
+                    self.assertFalse(args.journal.exists() or args.state.exists())
+
     def test_worker_permissions_precede_terminal_checks(self):
         from datetime import date
         from types import SimpleNamespace

@@ -57,6 +57,23 @@ def runtime_paths():
     return output, inputs
 
 
+def desk_activation():
+    """An operator-provided reference only. The worker verifies the approval."""
+    from datetime import datetime
+    from src.adaptive_clock import NY
+    from src.adaptive_release_policy import FIRST_SHADOW
+    if datetime.now(NY).date() < FIRST_SHADOW:
+        return None
+    raw = os.environ.get("VWAP_SHADOW_ACTIVATION", "").strip()
+    if not raw:
+        return None
+    path = Path(raw)
+    if (not path.is_absolute() or raw.startswith(("//", chr(92)*2))
+            or path.is_relative_to(ROOT) or ".." in path.parts):
+        return None
+    return path
+
+
 def desk_preferences(*, save=None):
     """Only user-selected defaults. No account, session, preview or activation state."""
     import json
@@ -73,8 +90,12 @@ def desk_preferences(*, save=None):
         data = json.loads(path.read_text(encoding="utf-8"))
     else:
         data = save
+    if type(data) is dict and "offset" not in data:
+        data = dict(data, offset=None)
     if (type(data) is not dict or set(data) != {
-            "mode","symbol","server","terminal","zone","horizon","bin_points"}
+            "mode","symbol","server","terminal","zone","horizon","bin_points","offset"}
+            or (data["offset"] is not None and (type(data["offset"]) is not int
+                or abs(data["offset"]) > 840 or data["offset"] % 15))
             or data["mode"] not in ("synthetic","historical","live")
             or data["symbol"] != SYMBOL or data["server"] != SERVER
             or type(data["terminal"]) is not str or type(data["zone"]) is not str

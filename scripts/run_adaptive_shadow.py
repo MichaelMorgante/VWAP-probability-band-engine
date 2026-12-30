@@ -35,7 +35,68 @@ def now_ms():
     return time.time_ns()//1_000_000
 
 
-def run(args, *, stop_event=None):
+CANDIDATE = "079eae11c53a93b06be0a8c42987dfd2a6c965d78737dc4a9c1d372df92ed299"
+
+
+def desk_worker(terminal, offset, events, *, stop_event):
+    """Run the existing gated worker. The notebook receives metadata, never an MT5 handle."""
+    from contextlib import closing
+    import sqlite3
+    from types import SimpleNamespace
+    from scripts.adaptive_runtime import desk_activation, runtime_paths
+    if stop_event.is_set():
+        return
+    activation = desk_activation()
+    day = datetime.now(NY).date()
+    if (day < FIRST_SHADOW or activation is None or not activation.is_file()
+            or activation.resolve() != activation or activation.is_symlink()):
+        raise PermissionError("Separate local demo approval required")
+    if type(offset) is not int or abs(offset)>840 or offset%15:
+        raise ValueError("Select the expected server clock offset")
+    clock = SessionClock(day)
+    if now_ms() >= clock.at(14,0):
+        raise RuntimeError("New York session closed")
+    directory = runtime_paths()[0]/"provisional"/day.isoformat()
+    if directory.resolve()!=directory or activation.is_relative_to(directory):
+        raise ValueError("Keep approvals and session files separate")
+    directory.mkdir(parents=True, exist_ok=True)
+    args = SimpleNamespace(activation=activation, terminal=terminal, offset_minutes=offset,
+                           journal=directory/"session.sqlite", state=directory/"state.json",
+                           overlay=None, delay_ms=3000, overlap_ms=120000, freshness_ms=5000)
+    lock = directory/"writer.sqlite"
+    if any(p.is_symlink() or p.resolve()!=p for p in (lock,args.journal,args.state)):
+        raise ValueError("Unexpected session path")
+    with closing(sqlite3.connect(lock,timeout=0)) as owner:
+        try:
+            owner.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError as exc:
+            raise RuntimeError("Check for another running notebook") from exc
+        if now_ms()<clock.context_ms:
+            events.put("Waiting for 07:30 NY context")
+            while now_ms()<clock.context_ms:
+                if stop_event.wait(1):
+                    return
+        if datetime.now(NY).date()!=day:
+            raise RuntimeError("Start again for the new NY date")
+        events.put("Checking approval and frozen assets")
+        run(args,stop_event=stop_event,events=events)
+
+
+def desk_source(state, overlay, identity, calibration, policy, offset):
+    from scripts.adaptive_publication import read_shadow_pair
+    from src.adaptive_m15_view import release_index
+    from functools import partial
+    read = partial(read_shadow_pair, state, overlay, session=calibration.session,
+                   model_id=identity, candidate_id=calibration.candidate_id,
+                   policy=policy, offset_minutes=offset)
+    return read, release_index(calibration), overlay
+
+
+def run(args, *, stop_event=None, events=None):
+    def notify(note):
+        if events is not None:
+            events.put(note)
+
     """Optional local cancellation. The operator still owns the approval gate."""
     def stopped():
         return stop_event is not None and stop_event.is_set()
@@ -51,7 +112,16 @@ def run(args, *, stop_event=None):
     d=datetime.now(NY).date()
     if d<FIRST_SHADOW:
         raise PermissionError("Protected 2026 and earlier dates are not available for shadow use")
+    if events is not None:
+        import json
+        from datetime import date
+        record = json.loads(Path(args.activation).read_text(encoding="utf-8"))
+        if (not isinstance(record,dict) or record.get("candidate_id")!=CANDIDATE
+                or not date.fromisoformat(record["approved_from"])<=d<=date.fromisoformat(record["approved_until"])):
+            raise PermissionError("No approval for this candidate and NY date")
     candidate=load_approved(ROOT,args.activation)
+    if events is not None and candidate.candidate_id != CANDIDATE:
+        raise PermissionError("Unexpected prospective candidate")
     c=candidate.for_session(d)
     policy=ShadowPolicy(args.delay_ms,args.overlap_ms,args.freshness_ms)
     clock=SessionClock(d)
@@ -62,14 +132,22 @@ def run(args, *, stop_event=None):
         raise ValueError("Expected a local, unredirected terminal executable")
     state=Path(args.state)
     journal=Path(args.journal)
-    overlay=Path(args.overlay)
-    if (any(p.resolve() != p.absolute() for p in (overlay,state,journal))
-            or tuple(x.lower() for x in overlay.parent.parts[-2:]) != ("mql5","files")
-            or terminal in (state.resolve(), journal.resolve(), overlay.resolve())
-            or len({state.resolve(),journal.resolve(),overlay.resolve(),Path(args.activation).resolve()})!=4
-            or state.name.lower() in ("live_state.json","live_context.json")
-            or overlay.name.lower()!="adaptive_overlay.frame"):
-        raise ValueError("Distinct adaptive-only journal and publication paths required")
+    if events is not None and (journal.parent.name!=d.isoformat() or now_ms()>=clock.at(14,0)):
+        raise RuntimeError("Outside today's operational session")
+
+    def checked_overlay(path):
+        overlay=Path(path)
+        if (any(p.resolve() != p.absolute() for p in (overlay,state,journal))
+                or tuple(x.lower() for x in overlay.parent.parts[-2:]) != ("mql5","files")
+                or terminal in (state.resolve(), journal.resolve(), overlay.resolve())
+                or len({state.resolve(),journal.resolve(),overlay.resolve(),Path(args.activation).resolve()})!=4
+                or state.name.lower() in ("live_state.json","live_context.json")
+                or overlay.name.lower()!="adaptive_overlay.frame"):
+            raise ValueError("Distinct adaptive-only journal and publication paths required")
+        if not overlay.parent.is_dir() or overlay.is_symlink():
+            raise ValueError("The selected terminal needs its own local MQL5 Files directory")
+        return overlay
+    overlay=checked_overlay(args.overlay) if events is None else None
     if stopped():
         return
     publishing = False
@@ -78,6 +156,9 @@ def run(args, *, stop_event=None):
     try:
         if stopped():
             return
+        if events is not None and (datetime.now(NY).date()!=d or not clock.context_ms<=now_ms()<clock.at(14,0)):
+            raise RuntimeError("Outside the NY session")
+        notify("Opening the selected demo terminal")
         import MetaTrader5 as mt5
         from src.mt5_clock import detect_mt5_timestamp_offset_minutes
         if stopped():
@@ -87,7 +168,13 @@ def run(args, *, stop_event=None):
         connected = True
         if stopped():
             return
+        if overlay is None:
+            info = mt5.terminal_info()
+            if info is None or not info.data_path or not Path(info.data_path).is_absolute():
+                raise RuntimeError("Cannot identify the selected terminal data folder")
+            overlay = checked_overlay(Path(info.data_path)/"MQL5"/"Files"/"adaptive_overlay.frame")
         login = require_demo(mt5, terminal, overlay.resolve())
+        notify("Demo connected | verifying market clock")
         publishing = True
         invalidate_overlay(overlay)
         write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
@@ -111,12 +198,20 @@ def run(args, *, stop_event=None):
             return
         reader=MT5HistoryReader(mt5,c,SYMBOL,offset_minutes=offset,provisional=True)
         source=f"mt5-provisional:{SERVER}:{SYMBOL}:{offset}:all:{policy.delay_ms}:{policy.overlap_ms}:{policy.freshness_ms}"
-        with JournalSession(journal,c,symbol=SYMBOL,source_id=source,model_id=model_id(ROOT)) as j:
+        identity = model_id(ROOT)
+        notify("Checking saved session" if journal.exists() else "Preparing session")
+        with JournalSession(journal,c,symbol=SYMBOL,source_id=source,model_id=identity) as j:
             require_demo(mt5, terminal, overlay.resolve(), login)
             admission=ShadowAdmission(j,reader,policy)
+            if events is not None:
+                notify(desk_source(state,overlay,identity,c,policy,offset))
+            progress = None
             while not stopped() and j.watermark<j.engine.events.end:
                 if datetime.now(NY).date()!=d:
                     raise RuntimeError("Session changed; recover with a new journal")
+                if events is not None and now_ms()>=clock.at(14,0):
+                    notify("New York session closed")
+                    break
                 require_demo(mt5, terminal, overlay.resolve(), login)
                 tick=mt5.symbol_info_tick(SYMBOL)
                 if tick is None or not 0<tick.bid<=tick.ask:
@@ -144,7 +239,14 @@ def run(args, *, stop_event=None):
                     if stopped():
                         return
                     write_atomic_text(overlay,frame)
-                    print("PROVISIONAL",j.watermark,"latency_ms",v["operational_latency_ms"],flush=True)
+                    if events is None:
+                        print("PROVISIONAL",j.watermark,"latency_ms",v["operational_latency_ms"],flush=True)
+                if events is not None:
+                    step = ("Catching up" if target-j.watermark>1000 else
+                            "Waiting for 09:30 NY" if j.watermark<clock.at(9,30) else "Monitoring")
+                    if step != progress:
+                        notify(step)
+                        progress = step
                 # Backfill at full speed; once caught up, use native polling.
                 if target-j.watermark<=1000:
                     pause()
