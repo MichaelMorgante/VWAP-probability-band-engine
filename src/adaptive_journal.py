@@ -21,9 +21,18 @@ class FeedBatch:
     quotes: tuple
     bars: tuple
     synthetic_before_ms: int | None = None
+    shadow_from_ms: int | None = None
+
+    def __post_init__(self):
+        if self.shadow_from_ms is not None and (
+                type(self.shadow_from_ms) is not int or self.shadow_from_ms <= 0
+                or self.synthetic_before_ms is not None):
+            raise ValueError("Invalid provisional origin boundary")
 
     def encode(self):
         tag = {} if self.synthetic_before_ms is None else {"synthetic_before_ms": self.synthetic_before_ms}
+        if self.shadow_from_ms is not None:
+            tag["shadow_from_ms"] = self.shadow_from_ms
         return _json({**tag, "through_ms": self.through_ms,
                       "quotes": [asdict(q) for q in self.quotes],
                       "bars": [asdict(b) for b in self.bars]})
@@ -33,7 +42,7 @@ class FeedBatch:
         v = json.loads(encoded)
         return cls(v["through_ms"], tuple(Quote(**q) for q in v["quotes"]),
                    tuple(BidBar(**b) for b in v["bars"]),
-                   v.get("synthetic_before_ms"))
+                   v.get("synthetic_before_ms"), v.get("shadow_from_ms"))
 
 
 class JournalSession:
@@ -54,6 +63,8 @@ class JournalSession:
         self.activity_context = None
         self.latest_bid_terminal=None
         self.synthetic_origins = {}
+        self._provisional = bool(getattr(calibration, "candidate_id", None))
+        self._shadow_origins = {}
         self._m15_issuances=[]
         self._short_bid_issuances=[]
         self.ny_open=None
@@ -78,6 +89,7 @@ class JournalSession:
                 if i != self.last_id + 1 or digest != self._digest(encoded):
                     raise ValueError("Corrupt native journal chain")
                 b = FeedBatch.decode(encoded)
+                self._check_source(b)
                 updates=self.engine.advance(b.through_ms, quotes=b.quotes, bars=b.bars)
                 self._remember(b,updates)
                 self.last_id, self.last_digest = i, digest
@@ -85,6 +97,17 @@ class JournalSession:
         except Exception:
             self.db.close()
             raise
+
+    def _check_source(self, batch):
+        if ((self._provisional and batch.synthetic_before_ms is not None)
+                or (not self._provisional and batch.shadow_from_ms is not None)):
+            raise ValueError("Origin metadata conflicts with journal mode")
+
+    @property
+    def shadow_origins(self):
+        if self.failed or not self._provisional:
+            raise RuntimeError("Expected a valid provisional journal")
+        return dict(self._shadow_origins)
 
     def _remember(self,batch,updates):
         for b in batch.bars:
@@ -118,6 +141,12 @@ class JournalSession:
                 if batch.synthetic_before_ms is not None:
                     self.synthetic_origins[str(bundle.origin_ms)] = (
                         "Reconstructed" if bundle.origin_ms < batch.synthetic_before_ms else "During replay")
+                if self._provisional:
+                    origin = bundle.origin_ms
+                    boundary = batch.shadow_from_ms
+                    self._shadow_origins[str(origin)] = (
+                        "Unknown" if boundary is None else
+                        "Reconstructed" if origin < boundary else "During run")
                 self.latest_bid_terminal=issue.standalone_m15
                 self._m15_issuances.extend(record_issue(issue))
                 self._short_bid_issuances.extend(record_short(issue))
@@ -150,6 +179,7 @@ class JournalSession:
         if self.failed:
             raise RuntimeError("Discard failed journal session and recover committed inputs")
         try:
+            self._check_source(batch)
             encoded = batch.encode()
             digest = self._digest(encoded)
             self.db.execute("BEGIN IMMEDIATE")

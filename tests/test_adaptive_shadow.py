@@ -228,6 +228,67 @@ class ShadowTests(unittest.TestCase):
                 os.environ.pop("VWAP_INPUT_DIR",None)
                 asyncio.run(exercise())
 
+    def test_origin_history_survives_restarts(self):
+        from dataclasses import replace
+        day = date(2027,1,4)
+        c = invented_shadow(day)
+        t = SessionClock(day).at(10,0)
+        class Tape:
+            def candidate(self,p,cut,seq):
+                return FeedBatch(cut,tuple(q for q in quotes if p<q.timestamp_ms<=cut),
+                                 tuple(b for b in bars if p<b.completion_ms<=cut))
+        with tempfile.TemporaryDirectory() as tmp:
+            def opened(name="j"):
+                return JournalSession(Path(tmp)/name,c,symbol="US100.cash",
+                                      source_id="invented",model_id="test")
+            with opened("reference") as ref:
+                generated_prefix(ref)
+                batches=list(ref.iter_batches())
+                quotes=[q for b in batches for q in b.quotes]
+                bars=[bar for b in batches for bar in b.bars]
+                self.assertEqual(set(ref.shadow_origins.values()),{"Unknown"})
+                self.assertNotIn("shadow_from_ms",batches[0].encode())
+                with self.assertRaises(ValueError):
+                    replace(batches[0],synthetic_before_ms=t,shadow_from_ms=t)
+                for i in range(4):
+                    a=t+i*60000
+                    bid=[quotes[-1].bid]+[1000.]*59
+                    bars.append(BidBar(a,bid[0],max(bid),min(bid),bid[-1],60))
+                    quotes.extend(Quote(a+k*1000,len(quotes),1000.,1000.1) for k in range(1,61))
+                    ref.append(Tape().candidate(a,a+60000,0))
+                expected=ref.m15_issuances,ref.short_bid_issuances
+            with opened() as j:
+                for b in batches[:-1]:
+                    j.append(b)
+                admit=ShadowAdmission(j,Tape(),ShadowPolicy())
+                def advance(cut):
+                    admit.advance(cut+3000,cut+2000)
+                advance(t)
+                self.assertEqual(j.shadow_origins[str(t)],"Reconstructed")
+                advance(t+60000)
+                self.assertEqual(j.shadow_origins[str(t+60000)],"During run")
+                first=j.shadow_origins
+                first.clear()
+                self.assertTrue(j.shadow_origins)
+                first=j.shadow_origins
+            with opened() as j:
+                self.assertEqual(j.shadow_origins,first)
+                admit=ShadowAdmission(j,Tape(),ShadowPolicy())
+                advance(t+120000)
+                advance(t+180000)
+                self.assertEqual(j.shadow_origins[str(t+120000)],"Reconstructed")
+                self.assertEqual(j.shadow_origins[str(t+180000)],"During run")
+                # Poll after a stall. No current issue may be inferred from stale history.
+                admit.advance(t+255000,t+254000)
+                self.assertEqual(j.shadow_origins[str(t+240000)],"Reconstructed")
+                self.assertEqual((j.m15_issuances,j.short_bid_issuances),expected)
+                saved=j.shadow_origins
+                digest=j.last_digest
+            with opened() as j:
+                ShadowAdmission(j,Tape(),ShadowPolicy())
+                self.assertEqual((j.shadow_origins,j.last_digest),(saved,digest))
+                self.assertEqual((j.m15_issuances,j.short_bid_issuances),expected)
+
     def test_delay_restart_revision(self):
         d=date(2027,1,4); t=SessionClock(d).context_ms
         c=fixture(d); c.status="prospective_shadow_unvalidated"; c.candidate_id="a"*64
