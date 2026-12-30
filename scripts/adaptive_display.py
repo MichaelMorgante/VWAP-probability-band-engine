@@ -148,6 +148,25 @@ def m15_summary(rows, as_of):
         describe("standalone", "Standalone"), describe("common_path", "Common path")))
 
 
+def issue_sources(v):
+    """Validate one label per origin shared by the routes and short endpoints."""
+    shadow = v["mode"] == "provisional_shadow"
+    if shadow:
+        key, other = "shadow_origins", "synthetic_origins"
+        allowed = ("During run", "Reconstructed", "Unknown")
+    else:
+        key, other = "synthetic_origins", "shadow_origins"
+        allowed = ("During replay", "Reconstructed")
+        if key not in v and other not in v and v.get("calibration_status") != "synthetic":
+            return {}
+    labels = v.get(key)
+    if (other in v or not isinstance(labels, dict)
+            or set(labels) != {str(r["origin_ms"]) for r in v["m15_issuances"]}
+            or any(label not in allowed for label in labels.values())):
+        raise ValueError("Inconsistent terminal issue sources")
+    return labels
+
+
 class ArchiveRefresh:
     """One in-memory replay selection. Caller verifies assets and snapshot first."""
 
@@ -169,7 +188,9 @@ class ArchiveRefresh:
                 or len(digest) != 64 or any(x not in "0123456789abcdef" for x in digest)):
             raise ValueError("Invalid replay batch or journal digest")
         rows = v["m15_issuances"]
-        frozen = tuple(json.dumps(r, sort_keys=True, allow_nan=False) for r in rows)
+        labels = issue_sources(v)
+        frozen = tuple((json.dumps(r, sort_keys=True, allow_nan=False),
+                        labels.get(str(r["origin_ms"]))) for r in rows)
         if self._last is not None:
             key, batch, prior, previous_digest, issued = self._last
             if identity != key or seq < batch or t < prior:

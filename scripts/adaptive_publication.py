@@ -15,7 +15,7 @@ def read_shadow_pair(state, overlay, *, session, model_id, candidate_id,
     from src.adaptive_m15_view import read_m15_snapshot, read_short
     from src.adaptive_overlay import publication_digest
     from src.adaptive_snapshot import activity_fields
-    from scripts.adaptive_display import archive_m15_rows
+    from scripts.adaptive_display import archive_m15_rows, issue_sources
 
     state, overlay = Path(state), Path(overlay)
     if (state.is_symlink() or overlay.is_symlink() or not overlay.is_file()
@@ -52,6 +52,7 @@ def read_shadow_pair(state, overlay, *, session, model_id, candidate_id,
     if archive_m15_rows(v,session) != rows:
         raise ValueError("Inconsistent terminal release")
     read_short(v,rows)
+    issue_sources(v)
     after = state.stat()
     if (overlay.read_bytes() != frame or not before.st_ino == after.st_ino
             or before.st_mtime_ns != after.st_mtime_ns or before.st_size != after.st_size):

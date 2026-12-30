@@ -82,6 +82,8 @@ with redirect_stdout(io.StringIO()) as messages:
         assert np.allclose(masses[np.isfinite(masses).all(axis=1)].sum(axis=1), 1.)
         assert desk_rebuild.disabled
         assert packet[0]["synthetic_origins"]
+        assert "Session origins 31" in display_clock.value
+        assert "Reconstructed 30" in display_clock.value and "During replay 1" in display_clock.value
         original = packet
         for h, count in ((60, 1), (300, 5), (900, 15)):
             horizon.value = h
@@ -127,6 +129,8 @@ with redirect_stdout(io.StringIO()) as messages:
         assert m15_current is not None, desk_status.value
         assert ny(packet[0]["watermark_ms"]).startswith("10:12")
         assert "RECOVERING" in activity.value
+        assert "Session origins 43" in display_clock.value
+        assert "Reconstructed 41" in display_clock.value and "During replay 2" in display_clock.value
         from scripts.adaptive_demo import synthetic_packet
         first = packet
         key, text = synthetic_packet(first)
@@ -156,6 +160,7 @@ with redirect_stdout(io.StringIO()) as messages:
         await desk_task
         assert not list(slot.iterdir()) and "Frozen" in display_clock.value
         assert "Final notebook batch unconfirmed" in display_clock.value
+        assert "Session origins 43" in display_clock.value
         assert "10:12:00 NY" in display_clock.value and "10:12:05 NY" in display_clock.value
         assert demo_launch.value == "auto"
         assert not preview_confirm.value and desk_start.disabled

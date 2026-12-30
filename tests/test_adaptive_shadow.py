@@ -115,6 +115,19 @@ class ShadowTests(unittest.TestCase):
             v,rows,asof=read(t+3000)
             self.assertEqual(v["journal_digest"],j.last_digest)
             self.assertEqual(rows,j.m15_issuances)
+            self.assertEqual(v["shadow_origins"],j.shadow_origins)
+            from src.adaptive_overlay import publication_digest
+            from scripts.adaptive_display import ArchiveRefresh
+            guard = ArchiveRefresh()
+            guard.check_prefix(v)
+            labels = dict(v["shadow_origins"])
+            for bad in ({}, {**labels,str(t):"During replay"}, {**labels,"0":"Unknown"}):
+                wrong = dict(v,shadow_origins=bad)
+                wrong["publication_sha256"] = publication_digest(wrong,first)
+                write_snapshot(state,wrong)
+                with self.assertRaisesRegex(ValueError,"issue sources"):
+                    read(t+3000)
+            write_snapshot(state,old)
             releases=release_index(c)
             def active(h,ch="common_path"):
                 return select_terminal(v,rows,h,channel=ch,as_of_ms=asof)
@@ -132,6 +145,11 @@ class ShadowTests(unittest.TestCase):
                 read(t+60000)
             frame.write_bytes(later.encode("ascii"))
             v,rows,asof=read(t+60000)
+            changed = dict(labels)
+            changed[str(t)] = "During run"
+            with self.assertRaisesRegex(ValueError,"earlier M15"):
+                guard.check_prefix(dict(v,shadow_origins=changed))
+            guard.check_prefix(v)
             self.assertEqual([len(active(h)) for h in (60,300,900)],[0,4,14])
             self.assertEqual(active(900,"standalone"),initial[1:])
             np.testing.assert_array_equal(project_terminal(initial,edges,releases,d),grid)
@@ -204,6 +222,8 @@ class ShadowTests(unittest.TestCase):
                 ui["horizon"].value=60
                 self.assertEqual(len(ui["m15_current"][0]),1)
                 self.assertIn("00:01 left",ui["issue_card"].value)
+                self.assertIn("Unknown",ui["issue_card"].value)
+                self.assertIn("Unknown 31",ui["display_clock"].value)
                 now=t+60000
                 await until(lambda:ui["m15_current"] is None)
                 self.assertFalse(ui["chart"].value or ui["issue_card"].value)
@@ -283,10 +303,12 @@ class ShadowTests(unittest.TestCase):
                 self.assertEqual(j.shadow_origins[str(t+240000)],"Reconstructed")
                 self.assertEqual((j.m15_issuances,j.short_bid_issuances),expected)
                 saved=j.shadow_origins
+                self.assertEqual(frozen_pair(j)[0]["shadow_origins"],saved)
                 digest=j.last_digest
             with opened() as j:
                 ShadowAdmission(j,Tape(),ShadowPolicy())
                 self.assertEqual((j.shadow_origins,j.last_digest),(saved,digest))
+                self.assertEqual(frozen_pair(j)[0]["shadow_origins"],saved)
                 self.assertEqual((j.m15_issuances,j.short_bid_issuances),expected)
 
     def test_delay_restart_revision(self):

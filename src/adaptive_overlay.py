@@ -178,7 +178,8 @@ def shadow_publication(j, *, policy, offset_minutes, london_open=None):
             or not 0 <= t-v["quote_timestamp_ms"] <= policy.freshness_ms
             or not policy.delay_ms <= latency <= policy.delay_ms+policy.freshness_ms):
         raise ValueError("Unsupported shadow source, cutoff or freshness")
-    v.update(operational_latency_ms=latency, broker_offset_minutes=offset_minutes,
+    v.update(shadow_origins=j.shadow_origins,
+             operational_latency_ms=latency, broker_offset_minutes=offset_minutes,
              transport_freshness_ms=policy.freshness_ms)
     base = overlay_payload(j, v, offset_minutes=offset_minutes,
                            london_open=london_open, latency_ms=latency)
