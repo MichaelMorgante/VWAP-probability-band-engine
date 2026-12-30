@@ -53,6 +53,10 @@ Development diagnostics in section 2 contains a separate offline example. Its sy
 
 The Stop control below the heatmap and the one beside Start are two views of the same button. Use either once. If you enter a replacement terminal path, clear the Forget checkbox before saving.
 
+A temporary mismatch between the notebook and chart files clears the display while the notebook waits for a valid pair. A publication history conflict means a validated pair failed the consistency check against the session already displayed. The notebook requests shutdown. Keep the journal intact and investigate before restarting.
+
+If a display write fails repeatedly, check the named file for conflicting access and verify write permissions. Avoid editing publication files. Never delete a journal to clear a display error.
+
 ## Existing installation and troubleshooting
 
 Open the same project and select the same kernel on later visits. If setup was interrupted, check that `.venv/Scripts/python.exe` exists in this copy. If it is missing, extract a fresh copy into a different folder. If it exists, run these commands individually to finish the install. Stop at the first error.

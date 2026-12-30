@@ -356,6 +356,25 @@ class ShadowTests(unittest.TestCase):
                 self.assertIsNone(ui["packet"])
                 self.assertTrue(exited.is_set())
                 self.assertFalse(ui["desk_start"].disabled)
+                # Two individually valid pairs claim different provenance
+                # for the same committed batch. Stop the generated worker.
+                from src.adaptive_overlay import publication_digest
+                now=t+59000
+                exited.clear()
+                task=launch(produce)
+                await until(lambda:ui["packet"] is not None)
+                changed=dict(v["shadow_origins"])
+                self.assertEqual(changed[str(t)],"Unknown")
+                changed[str(t)]="During run"
+                conflict=dict(v,shadow_origins=changed)
+                conflict["publication_sha256"]=publication_digest(conflict,text)
+                write_snapshot(state,conflict)
+                await asyncio.wait_for(task,5)
+                self.assertTrue(exited.is_set())
+                self.assertIn("Publication history conflict",ui["desk_status"].value)
+                self.assertIn("ERROR",ui["desk_status"].value)
+                self.assertIsNone(ui["packet"])
+                self.assertFalse(ui["chart"].value or ui["display_clock"].value)
                 now=t+59001
                 def broken(*,stop_event):
                     raise RuntimeError("Generated startup failure")
