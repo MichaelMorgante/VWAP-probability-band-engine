@@ -1,6 +1,6 @@
 # Adaptive VWAP | Windows quick start
 
-Use the ordinary GitHub repository download for a revision you are authorised to use. No separately assembled application ZIP is needed. The synthetic example needs no Git, MT5, data subscription, calibration package, private paths or credentials. This build has no connected or historical notebook run. Keep isolated preview off.
+Use the complete repository. The operational model needs no Git, research branch or personal cache. This development revision has no approval for connected operation or terminal preflight. Keep MT5 closed. The instructions below describe the intended approved workflow.
 
 ## 1. Prepare the project
 
@@ -18,26 +18,23 @@ For Python 3.12 use `-3.12`. The command creates `.venv`, installs the packages 
 
 Wait for **Setup complete**. The checks use invented data. Missing calibration assets are reported separately and do not prevent the offline demo. No broker or historical feed is opened.
 
+## MT5 indicator
+
+Only after separate permission for the selected installation, open its data folder from MT5 and copy `mql5/VWAP_Adaptive.mq5` to MQL5/Indicators. Compile that copy in MetaEditor with F7. Resolve warnings or errors before attaching it once to the US100.cash M1 chart. For approved read-only use, keep the default adaptive_overlay.frame file, FullSessionHistory on, SyntheticNotebook and AllowArchivePreview off. AllowProvisionalShadow is for explicitly approved sessions only. The indicator cannot authorise a connection. Keep any old operational indicators off that chart.
+
 ## 3. Open the notebook
 
-Open `notebooks/live_trading.ipynb`. Choose **Select Kernel** and the interpreter in this project's `.venv`. Use **Run All** once.
+Open `notebooks/live_trading.ipynb` with the project's .venv kernel. Run All prepares the controls. Live is always the initial view. Enter the full local terminal64.exe path and select the expected broker UTC offset for this session. The worker independently verifies the offset. Select your own display zone. Choose M1, M5 or M15 and use Details for bin width. Save defaults while stopped. The terminal field clears after saving. Leave it blank to keep the path, or choose Forget and save again. No credentials belong here.
 
-1. Section 1 should say **Ready for offline demo**. Installation details include the calibration file inventory. Leave **Offline demo** selected in section 2. Skip the MT5 step.
-2. Press **Start model** in section 4. The notebook resumes the saved simulation automatically. There is no start time to enter.
-3. Section 5 updates automatically. Choose M1, M5 or M15. Each row gives a distribution for the bid at expiry. Grey rows indicate unavailable forecasts. Use **Details** for history, routes, intervals and tails.
-4. Press **Stop** in section 4. The last display freezes. After a restart use **Run All** and **Start model**. Once the demo ends use **Repeat demo** to start a new example and retain the previous journal.
+Preferences are local plain text under the runtime directory. They grant no permissions. Never commit settings, notebook outputs or journals. Setup from a clean download does not require a pre-existing runtime directory. An older Windows installation needs the updated inspection requirements once before authorised use.
 
-### Remember settings on this PC
+## 4. Operating after approval
 
-While stopped, choose a mode and local time zone in section 2. Choose a horizon and bin width in section 5 while the offline view is available. Return to section 2 and press **Save defaults**. The current choices are stored in desk-settings.json under the local runtime folder. Live can also remember the supported terminal path. Use **Forget saved terminal on save** and save again to remove it. Never enter credentials or commit personal paths or notebook outputs.
+Open the approved demo terminal and chart first. Press Start model. Separate local approval, the existing frozen release checks and a matching demo on FTMO-Server are required. Live never falls back to invented prices. A provisional feed is not evidence of completeness. If locked, leave the terminal closed and seek the scoped approval decision.
 
-On the next Run All, the notebook restores those defaults and waits for you. Saving Live or Historical leaves Start locked. Neither the isolated preview folder nor any approval, login or account details are saved. The demo still uses invented prices. Recovery uses its separate committed journal.
+Startup prepares context from 07:30 New York with the existing 09:00 anchor. Publication starts at 09:30. A late start catches up. Resume uses the same day's local provisional journal and verifies its prefix. Check the observation age, estimator status, chart acknowledgement and issuance labels. A missing acknowledgement means the chart is unconfirmed. The heatmap expires rows against the display clock. Stop closes the worker and clears live publications. After interruption use the same settings and Start again. If the prefix, clock, account or model differs, stop and investigate. Never overwrite a disputed journal.
 
-### Optional demo controls
-
-A fresh automatic demo begins at 10:00 New York so there are already several forecast rows. The example ends at 10:16:05. **Demo options** contains test times. For example, 09:38 simulates joining eight minutes after the 09:30 open and 10:12 simulates joining 42 minutes late. Both use the original estimator context. These are simulated clocks only. Leave the isolated chart preview off. Live and Historical are locked in this build.
-
-**Rebuild session** starts a separate demo. Normal restart uses the saved journal. A selected earlier time cannot rewind it. Displayed London time follows daylight saving.
+Development diagnostics in section 2 contains a separate offline example. Its synthetic clock, preview and rebuild controls apply only to that simulation. Previously issued rows belong to the selected session. This notebook does not select historical market dates. Keep the isolated preview off outside authorised disconnected tests.
 
 ## Existing installation and troubleshooting
 
@@ -69,7 +66,7 @@ Section 1 checks file metadata in the extracted folder. For a separately authori
 
 Both checks flag a missing entry or a pointer-sized Parquet or NPZ file. The ZIP command exits unsuccessfully for an incomplete inventory. This blocks calibrated use. Synthetic playback remains independent. Listed only means the entry passed the metadata checks. A larger corrupt file can also pass. The existing manifest, hashes, release identity and model compatibility checks still apply before any authorised calibrated use.
 
-[GitHub's archive settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository) determine whether the download includes Git LFS objects. If the files are absent, use Synthetic. Calibrated use requires separately authorised matching release objects and successful integrity and compatibility checks. Report missing objects to the maintainer. Never combine releases, rename pointers or change checksums.
+[GitHub's archive settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository) determine whether the download includes Git LFS objects. Missing files block calibrated use. Calibrated use requires separately authorised matching release objects and successful integrity and compatibility checks. Report missing objects to the maintainer. Never combine releases, rename pointers or change checksums.
 
 ## Other platforms
 

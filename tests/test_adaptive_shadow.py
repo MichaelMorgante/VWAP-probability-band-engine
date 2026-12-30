@@ -194,9 +194,8 @@ class ShadowTests(unittest.TestCase):
             j.append(FeedBatch(t+56000,quotes,()))
             v,text=frozen_pair(j,180)
             state,frame=Path(tmp)/"state.json",Path(tmp)/"display.frame"
-            def read(now):
-                return read_shadow_pair(state,frame,session=d,model_id="test",
-                    candidate_id=c.candidate_id,policy=ShadowPolicy(),offset_minutes=180,now_ms=now)
+            from scripts import run_adaptive_shadow as bridge
+            source=bridge.desk_source(state,frame,"test",c,ShadowPolicy(),180)
             ui={}
             async def exercise():
                 for cell in doc["cells"]:
@@ -224,10 +223,21 @@ class ShadowTests(unittest.TestCase):
                             raise TimeoutError("No stop received")
                     finally:
                         exited.set()
+                ui["desk_activation"]=lambda: True
+                ui["select_mode"]()
+                ui["terminal_input"].value="C:/Example/terminal64.exe"
+                ui["broker_offset"].value=180
                 def launch(worker):
-                    ui["start"](ui["desk_start"],generated=dict(worker=worker,read=read,
-                        releases=release_index(c),clock_ms=lambda:now,overlay=frame))
+                    def fake(path,offset,events,*,stop_event):
+                        if path.name!="terminal64.exe" or offset!=180:
+                            raise AssertionError("Wrong selection")
+                        events.put("Monitoring")
+                        events.put(source)
+                        worker(stop_event=stop_event)
+                    runner.side_effect=fake
+                    ui["desk_start"].click()
                     return ui["desk_task"]
+                stamp.side_effect=lambda:now
                 task=launch(produce)
                 self.assertIs(launch(produce),task)
                 await until(lambda:"Publication absent" in ui["caption"].value)
@@ -235,6 +245,11 @@ class ShadowTests(unittest.TestCase):
                 await until(lambda:ui["m15_current"] is not None)
                 self.assertEqual(len(ui["m15_current"][0]),15)
                 self.assertIn("current batch unconfirmed",ui["desk_status"].value)
+                self.assertIn("CONNECTED",ui["desk_status"].value)
+                self.assertNotIn("synthetic",ui["desk_status"].value.lower())
+                self.assertIn("MT5 PROVISIONAL",ui["display_clock"].value)
+                self.assertIn("MT5 provisional",ui["activity_detail"].value)
+                self.assertEqual(runner.call_count,1)
                 from scripts.adaptive_publication import shadow_chart_status
                 ack=frame.with_name("VWAP_P9S1.ack")
                 parts=text.split("#")
@@ -292,7 +307,9 @@ class ShadowTests(unittest.TestCase):
                 self.assertIsNone(ui["packet"])
             with patch.dict(os.environ,{"VWAP_RUNTIME_DIR":tmp,"MPLBACKEND":"Agg"}), redirect_stdout(io.StringIO()):
                 os.environ.pop("VWAP_INPUT_DIR",None)
-                asyncio.run(exercise())
+                os.environ.pop("VWAP_SHADOW_ACTIVATION",None)
+                with patch.object(bridge,"desk_worker") as runner, patch.object(bridge,"now_ms") as stamp:
+                    asyncio.run(exercise())
 
     def test_origin_history_survives_restarts(self):
         from dataclasses import replace

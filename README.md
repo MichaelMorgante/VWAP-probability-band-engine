@@ -2,12 +2,12 @@
 
 ## Start here | Adaptive VWAP
 
-**One notebook for discretionary monitoring.** This revision runs an offline demo with invented prices. Live and Historical are locked. The demo needs no Git, MT5, broker login, market archive or calibration download.
+**[Live trading](notebooks/live_trading.ipynb)** opens on the New York MT5 controls for US100.cash. This is a development revision. Read-only demo access requires separate approval. No connected session, account check or trade starts on opening the notebook.
 
-1. **Download** the repository using **Code > Download ZIP**. Extract the whole folder. Open the folder containing `src` and `notebooks` in VS Code with the Python and Jupyter extensions.
-2. **Install once** with 64-bit Python 3.11 on Windows. Run `py -3.11 -m scripts.adaptive_runtime --setup-notebook` in the VS Code terminal. For Python 3.12 use `-3.12`. This creates a local `.venv`, installs the notebook packages and runs an offline check. Already set up? Skip this step.
-3. **Open** [live_trading.ipynb](notebooks/live_trading.ipynb), select the project's `.venv` kernel and choose **Run All**. Leave **Offline demo** selected.
-4. **Start model** in section 4. The heatmap in section 5 updates automatically. Choose M1, M5 or M15. Press **Stop** in section 4 to freeze the display.
+1. Download the whole repository and extract it. In VS Code use the Python and Jupyter extensions. Install once with 64-bit Windows Python 3.11 using `py -3.11 -m scripts.adaptive_runtime --setup-notebook` in the project folder. Use `-3.12` for 3.12.
+2. Follow the [one-time indicator instructions](docs/offline_setup.md#mt5-indicator) only when authorised. Use the selected demo terminal and the single adaptive indicator.
+3. Open the live notebook, choose the project .venv kernel and Run All. Save your local preferences. Once authorised, Start model handles catch-up and the M1/M5/M15 heatmap. Stop ends the worker.
+4. Use [Strategy Lab](notebooks/strategy_lab.ipynb) for registered historical research. Historical playback is outside the live controls.
 
 [Setup and troubleshooting](docs/offline_setup.md) | [Canonical MT5 indicator](mql5/VWAP_Adaptive.mq5) | [Strategy Lab requirements](docs/offline_setup.md#strategy-lab)
 
@@ -514,7 +514,7 @@ It steps through historical data one bar at a time using only information that w
 
 #### `live_trading.ipynb`
 
-Operational controls, synthetic session recovery and an updating M1, M5 or M15 terminal bid heatmap.
+Read-only MT5 controls, session recovery and an updating M1, M5 or M15 terminal bid heatmap.
 
 ### Automated execution workflow
 
@@ -566,7 +566,7 @@ V5 is the modular engine that combines the strongest ideas from the previous ver
 |---|---|---|
 | Probability research | `notebooks/backtest_research.ipynb`, `src/calibration.py`, `src/labelling.py`, `src/zones.py` | Build VWAP/TWAP bands, classify zones, label outcomes, and calibrate historical probabilities. |
 | Replay validation | `notebooks/replay_python.ipynb`, `src/replay.py` | Step through historical candles without look-ahead bias and validate state transitions. |
-| Adaptive VWAP | `notebooks/live_trading.ipynb`, `mql5/VWAP_Adaptive.mq5` | Synthetic session, probability heatmap and adaptive indicator source. |
+| Adaptive VWAP | `notebooks/live_trading.ipynb`, `mql5/VWAP_Adaptive.mq5` | Gated monitoring, probability heatmap and adaptive indicator source. |
 | Automated execution research | `notebooks/automated_execution_research.ipynb` | Prototype rule-based entries, execution assumptions, risk controls, and filter comparisons. |
 | Versioned automated backtests | `notebooks/automated_vwap_v1.ipynb` to `notebooks/automated_vwap_v4_5.ipynb` | Compare isolated automated strategy versions across multiple historical regimes. |
 | Current automated engine | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Main modular automated VWAP backtest runner combining the strongest continuation, filtering, routing, runner, logging, and diagnostic ideas. |
@@ -631,7 +631,7 @@ This notebook replays historical data bar by bar. It is useful for checking that
 
 ### 3. Adaptive VWAP
 
-Use the [offline setup](docs/offline_setup.md). The operational notebook does not generate indicators or launch a terminal.
+Use the [operational setup](docs/offline_setup.md). Start is subject to approval.
 
 ### 4. Automated strategy research workflow
 

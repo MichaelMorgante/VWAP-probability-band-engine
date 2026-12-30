@@ -35,14 +35,15 @@ with redirect_stdout(io.StringIO()) as messages:
         for i, cell in enumerate(doc["cells"]):
             if cell["cell_type"] == "code":
                 run_cell(i)
-        assert "SYNTHETIC SETUP" in setup_status.value and "Runtime writable" in setup_status.value
+        assert "INSTALLATION" in setup_status.value and "Runtime writable" in setup_status.value
         assert "Calibration: incomplete" in setup_status.value
         assert "parquet missing" in setup_status.value and "npz missing" in setup_status.value
         assert not (root/".git").exists() and not (root/"artifacts").exists()
-        assert desk_task is None and "STOPPED" in desk_status.value
-        assert desk_stop.disabled and not desk_start.disabled and m15_current is None
-        assert desk_mode.value == "synthetic" and demo_launch.value == "auto"
-        assert desk_mode.label == "Offline demo" and desk_start.description == "Start model"
+        assert desk_task is None and "LOCKED" in desk_status.value
+        assert desk_stop.disabled and desk_start.disabled and m15_current is None
+        assert desk_mode.value == "live" and demo_launch.value == "auto"
+        assert all(k!="historical" for _,k in desk_mode.options)
+        assert desk_mode.label == "Live" and desk_start.description == "Start model"
         assert options.selected_index is None and setup_details.selected_index is None
         assert "Automatic" in options.get_title(0) and "09:38" not in options.get_title(0)
         assert demo_launch in demo_settings.children and desk_rebuild in demo_settings.children
@@ -59,10 +60,6 @@ with redirect_stdout(io.StringIO()) as messages:
         assert "Only US100.cash" in format_result.value
         start(desk_start)
         assert desk_task is None and packet is None
-        desk_mode.value = "historical"
-        start(desk_rebuild)
-        assert desk_task is None and desk_start.disabled and desk_rebuild.disabled
-        assert "LOCKED" in desk_status.value and "HISTORICAL" in desk_status.value
         desk_mode.value = "synthetic"
         desk_start.click()
         first = desk_task
@@ -231,13 +228,14 @@ with redirect_stdout(io.StringIO()) as messages:
         desk_mode.value = "live"
         terminal_input.value = "C:/Example/terminal64.exe"
         symbol_input.value = "US100.cash"
+        broker_offset.value = 180
         clock_input.value = "UTC"
         save_defaults.click()
         assert "Saved on this PC" in settings_note.value and not terminal_input.value
         for i in (3,5,7):
             run_cell(i)
         assert desk_mode.value=="live" and desk_task is None and desk_start.disabled
-        assert zone.key=="UTC" and horizon.value==300 and m15_step.value==2.5
+        assert broker_offset.value==180 and zone.key=="UTC" and horizon.value==300 and m15_step.value==2.5
         assert not terminal_input.value and saved_terminal.endswith("terminal64.exe")
         format_button.click()
         assert "Format accepted" in format_result.value
