@@ -77,6 +77,7 @@ with redirect_stdout(io.StringIO()) as messages:
         assert m15_current is not None, (desk_status.value, caption.value)
         assert "RUNNING" in desk_status.value and len(chart.value) > 500
         assert desk_mode.disabled and "Last quote" in desk_status.value
+        assert save_defaults.disabled and clock_input.disabled
         desk_mode.value = "live"
         assert desk_mode.value == "synthetic" and "SYNTHETIC" in desk_status.value
         assert "Active terminal forecasts ready" in desk_status.value
@@ -197,6 +198,29 @@ with redirect_stdout(io.StringIO()) as messages:
             await desk_task
             assert factory.call_args.kwargs["rebuild"] and factory.call_count == 2
             assert "ERROR" not in desk_status.value
+        horizon.value = 300
+        m15_step.value = 2.5
+        desk_mode.value = "live"
+        terminal_input.value = "C:/Example/terminal64.exe"
+        symbol_input.value = "US100.cash"
+        clock_input.value = "UTC"
+        save_defaults.click()
+        assert "Saved on this PC" in settings_note.value and not terminal_input.value
+        for i in (3,5,7):
+            run_cell(i)
+        assert desk_mode.value=="live" and desk_task is None and desk_start.disabled
+        assert zone.key=="UTC" and horizon.value==300 and m15_step.value==2.5
+        assert not terminal_input.value and saved_terminal.endswith("terminal64.exe")
+        format_button.click()
+        assert "Format accepted" in format_result.value
+        forget_terminal.value = True
+        save_defaults.click()
+        assert not desk_preferences()["terminal"]
+        pref = Path(os.environ["VWAP_RUNTIME_DIR"])/"desk-settings.json"
+        pref.write_text("{}", encoding="ascii")
+        for i in (3,5):
+            run_cell(i)
+        assert "unreadable" in settings_note.value and desk_start.disabled and packet is None
         assert "scripts.run_adaptive_shadow" not in sys.modules and "MetaTrader5" not in sys.modules
     with patch("scripts.adaptive_assets.inspection_assets", side_effect=AssertionError) as assets:
         asyncio.run(exercise())

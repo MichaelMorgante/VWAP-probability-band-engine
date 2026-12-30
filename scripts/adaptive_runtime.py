@@ -57,6 +57,46 @@ def runtime_paths():
     return output, inputs
 
 
+def desk_preferences(*, save=None):
+    """Only user-selected defaults. No account, session, preview or activation state."""
+    import json
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+    path = runtime_paths()[0]/"desk-settings.json"
+    if path.is_symlink():
+        raise ValueError("Settings must be a regular local file")
+    if save is None:
+        if not path.exists():
+            return None
+        if not path.is_file() or path.stat().st_size > 8192:
+            raise ValueError("Unexpected settings file")
+        data = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        data = save
+    if (type(data) is not dict or set(data) != {
+            "mode","symbol","server","terminal","zone","horizon","bin_points"}
+            or data["mode"] not in ("synthetic","historical","live")
+            or data["symbol"] != SYMBOL or data["server"] != SERVER
+            or type(data["terminal"]) is not str or type(data["zone"]) is not str
+            or type(data["horizon"]) is not int or data["horizon"] not in (1,5,15)
+            or type(data["bin_points"]) not in (int,float)
+            or not 0 < data["bin_points"] < float("inf")):
+        raise ValueError("Check mode, instrument, terminal and heatmap defaults")
+    try:
+        ZoneInfo(data["zone"])
+    except (ZoneInfoNotFoundError, ValueError, OSError) as exc:
+        raise ValueError("Choose a valid display time zone") from exc
+    clean = data.copy()
+    if data["terminal"]:
+        clean["terminal"] = str(demo_terminal(data["terminal"], SYMBOL, SERVER))
+    if save is not None:
+        from src.adaptive_snapshot import write_snapshot
+        if len(json.dumps(clean).encode("utf-8")) > 8192:
+            raise ValueError("Settings too long")
+        write_snapshot(path,clean)
+    return clean
+
+
 def preview_steps(j, folder):
     """Run only on the temporary synthetic installation session."""
     from scripts.adaptive_publication import ArchiveDisplay

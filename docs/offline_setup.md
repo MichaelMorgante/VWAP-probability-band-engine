@@ -27,6 +27,12 @@ Open `notebooks/live_trading.ipynb`. Choose **Select Kernel** and the interprete
 3. Section 5 updates automatically. Choose M1, M5 or M15. Each row gives a distribution for the bid at expiry. Grey rows indicate unavailable forecasts. Use **Details** for history, routes, intervals and tails.
 4. Press **Stop** in section 4. The last display freezes. After a restart use **Run All** and **Start model**. Once the demo ends use **Repeat demo** to start a new example and retain the previous journal.
 
+### Remember settings on this PC
+
+While stopped, choose a mode and local time zone in section 2. Choose a horizon and bin width in section 5 while the offline view is available. Return to section 2 and press **Save defaults**. The current choices are stored in desk-settings.json under the local runtime folder. Live can also remember the supported terminal path. Use **Forget saved terminal on save** and save again to remove it. Never enter credentials or commit personal paths or notebook outputs.
+
+On the next Run All, the notebook restores those defaults and waits for you. Saving Live or Historical leaves Start locked. Neither the isolated preview folder nor any approval, login or account details are saved. The demo still uses invented prices. Recovery uses its separate committed journal.
+
 ### Optional demo controls
 
 A fresh automatic demo begins at 10:00 New York so there are already several forecast rows. The example ends at 10:16:05. **Demo options** contains test times. For example, 09:38 simulates joining eight minutes after the 09:30 open and 10:12 simulates joining 42 minutes late. Both use the original estimator context. These are simulated clocks only. Leave the isolated chart preview off. Live and Historical are locked in this build.

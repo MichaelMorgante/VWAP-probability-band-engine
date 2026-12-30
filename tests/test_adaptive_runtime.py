@@ -42,6 +42,20 @@ class RuntimeTests(unittest.TestCase):
             runtime.runtime_paths()
         self.assertFalse((self.root / "inputs").exists())
 
+    def test_local_preferences_are_data_only(self):
+        self.assertIsNone(runtime.desk_preferences())
+        good = dict(mode="live",symbol=runtime.SYMBOL,server=runtime.SERVER,
+                    terminal="C:/Example/terminal64.exe",zone="Europe/London",horizon=15,bin_points=5.)
+        saved = runtime.desk_preferences(save=good)
+        self.assertEqual(saved,runtime.desk_preferences())
+        for change in (dict(mode="auto"),dict(login=123),dict(approval=True),
+                       dict(preview=True),dict(zone="xx/unknown"),dict(horizon=True),
+                       dict(symbol="OTHER"),dict(terminal="bad"),dict(bin_points=float("nan"))):
+            with self.assertRaises(ValueError):
+                runtime.desk_preferences(save=good | change)
+            self.assertEqual(saved,runtime.desk_preferences())
+        self.assertFalse(list(self.project.iterdir()))
+
     def test_setup_only_in_a_fresh_copy(self):
         with patch("subprocess.run") as run:
             with self.assertRaisesRegex(ValueError, "Extract"):
