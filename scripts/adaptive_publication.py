@@ -21,6 +21,7 @@ def read_shadow_pair(state, overlay, *, session, model_id, candidate_id,
     if (state.is_symlink() or overlay.is_symlink() or not overlay.is_file()
             or not 0 < overlay.stat().st_size <= 196608):
         raise ValueError("Missing or redirected publication")
+    before = state.stat()
     frame = overlay.read_bytes()
     v, rows, asof = read_m15_snapshot(state, model_id=model_id,
                                       candidate_id=candidate_id, now_ms=now_ms)
@@ -51,8 +52,10 @@ def read_shadow_pair(state, overlay, *, session, model_id, candidate_id,
     if archive_m15_rows(v,session) != rows:
         raise ValueError("Inconsistent terminal release")
     read_short(v,rows)
-    if overlay.read_bytes() != frame:
-        raise ValueError("Frame changed during read")
+    after = state.stat()
+    if (overlay.read_bytes() != frame or not before.st_ino == after.st_ino
+            or before.st_mtime_ns != after.st_mtime_ns or before.st_size != after.st_size):
+        raise ValueError("Publication changed during read")
     return v, rows, asof
 
 

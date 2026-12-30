@@ -155,6 +155,78 @@ class ShadowTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read(t+60000)
 
+    def test_notebook_consumes_generated_pair(self):
+        import asyncio, io, json, os
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+        from scripts.adaptive_publication import read_shadow_pair
+        from src.adaptive_m15_view import release_index
+        from src.adaptive_snapshot import write_snapshot
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]
+        doc=json.loads((root/"notebooks/live_trading.ipynb").read_text(encoding="utf-8"))
+        d=date(2027,7,7)
+        c=invented_shadow(d)
+        with tempfile.TemporaryDirectory() as tmp, JournalSession(
+                Path(tmp)/"j",c,symbol="US100.cash",source_id="invented",model_id="test") as j:
+            generated_prefix(j)
+            t=j.watermark
+            old,prior=frozen_pair(j,180)
+            quotes=tuple(Quote(t+i*1000,9000+i,1000.,1000.1) for i in range(1,57))
+            j.append(FeedBatch(t+56000,quotes,()))
+            v,text=frozen_pair(j,180)
+            state,frame=Path(tmp)/"state.json",Path(tmp)/"display.frame"
+            def read(now):
+                return read_shadow_pair(state,frame,session=d,model_id="test",
+                    candidate_id=c.candidate_id,policy=ShadowPolicy(),offset_minutes=180,now_ms=now)
+            ui={}
+            async def exercise():
+                for cell in doc["cells"]:
+                    if cell["cell_type"]=="code":
+                        exec(compile("".join(cell["source"]),"desk","exec"),ui)
+                now=t+59000
+                async def until(ok):
+                    for _ in range(200):
+                        if task.done():
+                            await task
+                            self.fail("Unexpected monitor exit")
+                        if ok():
+                            return
+                        await asyncio.sleep(.05)
+                    self.fail("Display did not update")
+                task=asyncio.create_task(ui["watch_pairs"](read,release_index(c),lambda:now))
+                ui["desk_task"]=task
+                await until(lambda:"Publication absent" in ui["caption"].value)
+                write_snapshot(state,v)
+                frame.write_bytes(text.encode("ascii"))
+                await until(lambda:ui["m15_current"] is not None)
+                self.assertEqual(len(ui["m15_current"][0]),15)
+                ui["horizon"].value=60
+                self.assertEqual(len(ui["m15_current"][0]),1)
+                now=t+60000
+                await until(lambda:ui["m15_current"] is None)
+                self.assertFalse(ui["chart"].value)
+                self.assertTrue(ui["activity_detail"].value)
+                ui["horizon"].value=300
+                self.assertEqual(len(ui["m15_current"][0]),4)
+                ui["horizon"].value=900
+                self.assertEqual(len(ui["m15_current"][0]),14)
+                frame.write_bytes(prior.encode("ascii"))
+                await until(lambda:ui["packet"] is None)
+                self.assertFalse(ui["chart"].value or ui["activity_detail"].value)
+                frame.write_bytes(text.encode("ascii"))
+                await until(lambda:ui["packet"] is not None)
+                now=t+65001
+                await until(lambda:ui["packet"] is None)
+                self.assertFalse(ui["display_clock"].value or ui["chart"].value)
+                ui["desk_stop"].click()
+                await asyncio.wait_for(task,3)
+                self.assertIn("STOPPED",ui["desk_status"].value)
+                self.assertIsNone(ui["packet"])
+            with patch.dict(os.environ,{"VWAP_RUNTIME_DIR":tmp,"MPLBACKEND":"Agg"}), redirect_stdout(io.StringIO()):
+                os.environ.pop("VWAP_INPUT_DIR",None)
+                asyncio.run(exercise())
+
     def test_delay_restart_revision(self):
         d=date(2027,1,4); t=SessionClock(d).context_ms
         c=fixture(d); c.status="prospective_shadow_unvalidated"; c.candidate_id="a"*64

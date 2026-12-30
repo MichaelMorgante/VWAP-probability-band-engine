@@ -155,10 +155,15 @@ class ArchiveRefresh:
         self._last = None
 
     def read(self, v):
-        import json
-
         header = replay_header(v)
-        identity = (v["session"], v["symbol"], v["journal_model_id"])
+        self.check_prefix(v)
+        return header
+
+    def check_prefix(self, v):
+        """Call after validating the snapshot and both short endpoints."""
+        import json
+        identity = (v["session"], v["symbol"], v["journal_model_id"],
+                    v.get("mode"), v.get("candidate_id"))
         seq, t, digest = v["sequence"], v["watermark_ms"], v["journal_digest"]
         if (type(seq) is not int or seq < 0 or not isinstance(digest, str)
                 or len(digest) != 64 or any(x not in "0123456789abcdef" for x in digest)):
@@ -178,4 +183,3 @@ class ArchiveRefresh:
             if any(r["origin_ms"] <= prior for r in rows[len(issued):]):
                 raise ValueError("A new M15 issuance predates the last committed cutoff")
         self._last = identity, seq, t, digest, frozen
-        return header
