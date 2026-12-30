@@ -88,11 +88,24 @@ with redirect_stdout(io.StringIO()) as messages:
             assert packet is original
             assert len(m15_current[0]) == count
             assert all(r.horizon_s == h for r in m15_current[0])
+            latest = m15_current[0][-1]
+            assert ny(latest.expiry_ms)[:8] in issue_card.value
+            assert f"{latest.origin_bid:.2f}" in issue_card.value
+            assert f"{h//60:02d}:00 left" in issue_card.value
         m15_mode.value = False
         m15_route.value = "common_path"
         m15_step.value = 2.5
         assert m15_current[0][0].channel == "common_path"
         assert np.all(np.diff(m15_current[1]) == 2.5)
+        m15_pick.value = 0
+        assert "Expired" in issue_card.value and "Reconstructed" in issue_card.value
+        assert ny(m15_current[0][0].origin_ms)[:8] in issue_card.value
+        m15_latest.click()
+        assert "15:00 left" in issue_card.value and packet is original
+        m15_step.value = 0
+        assert not issue_card.value and not chart.value and activity_detail.value
+        m15_step.value = 2.5
+        assert issue_card.value and chart.value and packet is original
         desk_stop.click()
         await desk_task
         assert desk_stop.disabled and "STOPPED" in desk_status.value
@@ -136,6 +149,7 @@ with redirect_stdout(io.StringIO()) as messages:
             await asyncio.sleep(.2)
         assert packet[0]["watermark_ms"] == first[0]["watermark_ms"]+5000
         assert packet[2] == first[2] and packet[4] == first[4]
+        assert "00:55 left" in issue_card.value
         assert frame.read_text(encoding="ascii") == synthetic_packet(packet)[1]
         assert "chart batch acknowledged" not in display_clock.value
         desk_stop.click()
@@ -149,7 +163,7 @@ with redirect_stdout(io.StringIO()) as messages:
         assert not desk_start.disabled and not desk_rebuild.disabled
         assert not desk_mode.disabled and len(chart.value) > 500
         desk_mode.value = "live"
-        assert not display_clock.value
+        assert not display_clock.value and not issue_card.value
         assert packet is None and m15_current is None and not len(chart.value)
         assert "FORECASTS UNAVAILABLE" in caption.value and desk_start.disabled
         assert "scripts.run_adaptive_shadow" not in sys.modules and "MetaTrader5" not in sys.modules

@@ -203,9 +203,10 @@ class ShadowTests(unittest.TestCase):
                 self.assertEqual(len(ui["m15_current"][0]),15)
                 ui["horizon"].value=60
                 self.assertEqual(len(ui["m15_current"][0]),1)
+                self.assertIn("00:01 left",ui["issue_card"].value)
                 now=t+60000
                 await until(lambda:ui["m15_current"] is None)
-                self.assertFalse(ui["chart"].value)
+                self.assertFalse(ui["chart"].value or ui["issue_card"].value)
                 self.assertTrue(ui["activity_detail"].value)
                 ui["horizon"].value=300
                 self.assertEqual(len(ui["m15_current"][0]),4)
@@ -218,7 +219,7 @@ class ShadowTests(unittest.TestCase):
                 await until(lambda:ui["packet"] is not None)
                 now=t+65001
                 await until(lambda:ui["packet"] is None)
-                self.assertFalse(ui["display_clock"].value or ui["chart"].value)
+                self.assertFalse(ui["display_clock"].value or ui["chart"].value or ui["issue_card"].value)
                 ui["desk_stop"].click()
                 await asyncio.wait_for(task,3)
                 self.assertIn("STOPPED",ui["desk_status"].value)
