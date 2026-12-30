@@ -2,11 +2,13 @@
 
 ## Start here | Adaptive VWAP
 
-1. Use the [Windows ZIP setup](docs/offline_setup.md) in a fresh folder. The synthetic session works without Git, MT5, historical data or calibration files.
+1. On GitHub, select **Code > Download ZIP** on the approved revision containing this guide. Extract the whole folder and follow the [Windows setup](docs/offline_setup.md). The synthetic session works without Git, MT5, historical data or calibration files.
 2. Open [live_trading.ipynb](notebooks/live_trading.ipynb) in VS Code, select the new inspection kernel and choose **Run All**. The model starts in **STOPPED**.
 3. Leave **Synthetic** selected. Press **Start model** in section 4. Watch the M15 heatmap in section 5 or switch to M1 or M5. Press **Stop** to finish.
 
 The single adaptive chart source is [VWAP_Adaptive.mq5](mql5/VWAP_Adaptive.mq5). Live and Historical remain locked in this notebook. Older descriptions and screenshots below cover research and previous versions.
+
+Use `requirements-inspection.txt` for this notebook. Keep the research `requirements.txt` in a separate environment. The [historical Strategy Lab](notebooks/strategy_lab.ipynb) depends on a restricted research checkout and verified external checkpoints. See [what the download supports](docs/offline_setup.md#strategy-lab).
 
 ## Research background
 
@@ -45,7 +47,7 @@ It now supports:
 
 The long-term purpose is to develop a modular research workflow where each strategy idea can be isolated, tested, compared, and later promoted into a cleaner `.py` execution/backtest engine if it proves robust.
 
-## Current Main Notebook
+## Legacy automated research notebook
 
 The current main automated strategy notebook is:
 
@@ -579,11 +581,11 @@ git clone https://github.com/MichaelMorgante/VWAP-probability-band-engine.git
 cd VWAP-probability-band-engine
 ```
 
-Create and activate a virtual environment:
+In a separate research checkout, create and activate its environment in PowerShell.
 
-```bash
+```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 ```
 
 Install dependencies:

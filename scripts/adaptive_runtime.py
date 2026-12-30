@@ -152,6 +152,29 @@ def check_install(*, preview=False):
     print("External input folder:", "configured, unused" if inputs else "unset, optional")
 
 
+def check_notebook():
+    """Check the extracted desk and its Python imports without starting a kernel."""
+    import sys
+    if sys.maxsize <= 2**32:
+        raise ValueError("Select 64-bit Python for the notebook")
+    from scripts.adaptive_assets import DESK_FILES, folder_inventory, inventory_summary
+    report = folder_inventory(ROOT)
+    missing = [name for name in DESK_FILES
+               if name.endswith((".py", ".ipynb")) and report[name] != "listed"]
+    if missing:
+        raise ValueError("Extract the full project. Check " + ", ".join(missing))
+    from zoneinfo import ZoneInfo
+    from scripts.adaptive_demo import PreviewLink, desk_session
+    from scripts.adaptive_playback import advance_archive
+    from scripts.adaptive_publication import ArchiveDisplay
+    import ipykernel, ipywidgets, jinja2, matplotlib.pyplot, pyarrow
+    ZoneInfo("America/New_York")
+    ZoneInfo("Europe/London")
+    print(*inventory_summary(report), sep="\n")
+    if report["mql5/VWAP_Adaptive.mq5"] != "listed":
+        print("Indicator source unavailable | notebook only")
+
+
 if __name__ == "__main__":
     import sys
     from zoneinfo import ZoneInfoNotFoundError
@@ -162,8 +185,16 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("--preview", action="store_true",
                             help="Check stepped frames using generated inputs only")
-        check_install(preview=parser.parse_args().preview)
+        parser.add_argument("--notebook", action="store_true",
+                            help="Also check notebook imports and extracted project files")
+        args = parser.parse_args()
+        profile = "requirements-inspection.txt" if args.notebook else "requirements-offline.txt"
+        if args.notebook:
+            check_notebook()
+        check_install(preview=args.preview)
+        if args.notebook:
+            print("Notebook imports ready | open notebooks/live_trading.ipynb in this environment")
     except (ImportError, ZoneInfoNotFoundError) as exc:
-        raise SystemExit(f"{exc} | Install requirements-offline.txt in this interpreter.") from exc
+        raise SystemExit(f"{exc} | Install {profile} in this interpreter.") from exc
     except (ValueError, OSError) as exc:
         raise SystemExit(f"Offline check failed: {exc}") from exc
