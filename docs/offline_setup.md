@@ -35,8 +35,8 @@ Open `notebooks/live_trading.ipynb`. Choose **Select Kernel** and the Python int
 
 1. Section 1 should show **SYNTHETIC SETUP**, clock support and a writable runtime. Calibration files can be missing or pointer-sized in this mode. Their status is separate from the synthetic check.
 2. In section 2 leave **Synthetic** selected. Section 3 needs no action. Leave isolated preview unchecked.
-3. In section 4 expect **STOPPED**. Press **Start model** and wait for **RUNNING**. The simulated launch clock is for this example only.
-4. Section 5 updates automatically. Choose M1, M5 or M15. Each row represents a forecast for the bid at expiry. Grey indicates unavailable. Details contains issued history, routing, intervals and exterior tails.
+3. In section 4 expect **STOPPED**. Press **Start model** and wait for **RUNNING**. Auto starts a fresh session at 10:00 NY or resumes the saved synthetic clock. Choose a later time for explicit catch-up.
+4. Section 5 updates automatically. Choose M1, M5 or M15. Each row represents a forecast for the bid at expiry. Grey indicates unavailable. Details follows the latest issue. Pick an earlier issue to hold it while visible. Choose Latest issue to follow again. History, routing, intervals and exterior tails are available there.
 5. Press **Stop** in section 4 and wait for **STOPPED**. A frozen display is retained. After a restart use **Run All** and **Start model** to resume. **Rebuild session** starts a separate synthetic journal. Use it to repeat the example after 10:16:05 NY.
 
 The operational start is 09:30 New York. A 10:12 example reconstructs the intervening 42 minutes with the earlier estimator context. The London display clock follows daylight saving. Reconstructed and during-replay labels describe synthetic history.

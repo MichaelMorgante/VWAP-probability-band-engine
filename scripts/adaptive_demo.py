@@ -96,16 +96,24 @@ def synthetic_session(folder, reopen=False, *, launch="10:00", show_saved=False,
     db = folder/"synthetic.sqlite"
     if db.exists() != reopen:
         raise ValueError("Use a fresh temporary session or explicitly reopen its journal")
-    if launch not in ("09:25", "09:30", "09:38", "10:00", "10:12"):
+    starts = {s: c.at(*map(int, s.split(":")))
+              for s in ("09:25", "09:30", "09:38", "10:00", "10:12")}
+    if launch != "auto" and launch not in starts:
         raise ValueError("Unsupported synthetic start")
-    requested = c.at(*map(int, launch.split(":")))
+    requested = starts["10:00"] if launch == "auto" else starts[launch]
     from hashlib import sha256
     signature = sha256(repr((profile, fine, path)).encode()+path.endpoints.tobytes()+path.events.tobytes())
     guard = ArchiveRefresh()
     with JournalSession(db, cal, symbol="US100.cash", source_id="synthetic-clock-v2:"+signature.hexdigest(),
                         model_id="synthetic-desk-v1") as j:
         if reopen:
-            reconcile_prefix(j, ms, bid, ask, bars)
+            tail = reconcile_prefix(j, ms, bid, ask, bars)
+            if launch == "auto":
+                # Keep the original reconstruction boundary, even between minutes.
+                if (tail is None or type(tail.synthetic_before_ms) is not int
+                        or tail.synthetic_before_ms not in starts.values()):
+                    raise ValueError("Cannot verify the saved synthetic launch clock")
+                requested = tail.synthetic_before_ms
         first = ny_start(c, requested, j.watermark)
         if first > c.at(10, 16)+5000:
             raise ValueError("Journal outside synthetic support")
@@ -143,7 +151,7 @@ def synthetic_session(folder, reopen=False, *, launch="10:00", show_saved=False,
                 completed = tuple(b for b in bars if b.completion_ms <= cut)
                 yield v, f, rows, releases, completed
 
-def desk_session(root, launch="10:00", *, rebuild=False):
+def desk_session(root, launch="auto", *, rebuild=False):
     """Own one synthetic writer. Select a new journal only after its first verified pair."""
     from contextlib import closing
     from pathlib import Path
@@ -269,6 +277,7 @@ class PreviewLink:
             raise ValueError("Oversized preview")
         write_atomic_text(self.frame, packet)
         self.key = key
+        self.expected = packet.encode("ascii")
         self.generated = publication[0]["generated_utc_ms"]
 
     def status(self):
@@ -281,6 +290,10 @@ class PreviewLink:
             if (key == self.key and self.generated is not None
                     and -2 <= now-self.generated/1000 <= 15 and stamp.isdecimal()
                     and int(stamp) >= self.generated//1000 and -2 <= now-int(stamp) <= 3):
+                if (self.frame.is_symlink() or not self.frame.is_file()
+                        or self.frame.stat().st_size != len(self.expected)
+                        or self.frame.read_bytes() != self.expected):
+                    return "chart frame missing or changed"
                 return "chart batch acknowledged"
         except (OSError, ValueError):
             pass

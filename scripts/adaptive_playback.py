@@ -44,6 +44,7 @@ def reconcile_prefix(j, ms, bid, ask, bars):
     """Compare all committed observations, including quote groups at the watermark."""
     if j.failed or not len(ms) == len(bid) == len(ask):
         raise ValueError("Cannot reconcile this prefix")
+    tail = None
     i = k = count = 0
     for batch in j.iter_batches():
         n = bisect_right(ms, batch.through_ms, lo=i)
@@ -52,9 +53,11 @@ def reconcile_prefix(j, ms, bid, ask, bars):
                                   for x in range(i, n)) or batch.bars != tuple(bars[k:end])):
             raise ValueError("Committed observations differ. Recovery stopped.")
         i, k = n, end
+        tail = batch
         count += 1
     if count != j.last_id:
         raise ValueError("Journal changed during reconciliation")
+    return tail
 
 
 def ny_start(clock, requested, committed):

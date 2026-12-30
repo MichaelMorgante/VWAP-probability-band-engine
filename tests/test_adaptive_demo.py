@@ -100,6 +100,12 @@ class IntegratedPlayback(unittest.TestCase):
                 link.ack.write_text(link.key+"#"+str(int(time.time())))
                 self.assertEqual(link.status(), "chart batch acknowledged")
                 from unittest.mock import patch
+                raw = link.frame.read_bytes()
+                link.frame.write_bytes(raw[:-1]+b"!")
+                self.assertNotEqual(link.status(), "chart batch acknowledged")
+                link.frame.unlink()
+                self.assertNotEqual(link.status(), "chart batch acknowledged")
+                link.frame.write_bytes(raw)
                 future = first[0]["generated_utc_ms"]//1000 + 17
                 link.ack.write_text(link.key+"#"+str(future))
                 with patch("time.time", return_value=future):
@@ -176,7 +182,8 @@ class IntegratedPlayback(unittest.TestCase):
                 def grid(p):
                     v, _, records, releases, _ = p
                     rows = select_terminal(v, records, h, channel=channel)
-                    self.assertEqual(len(rows), h//60)
+                    origins = 1+(v["watermark_ms"]-c.at(9,30))//60000
+                    self.assertEqual(len(rows), min(h//60, origins))
                     return project_terminal(rows, absolute_edges(rows), releases, c.session)
                 np.testing.assert_array_equal(grid(left), grid(right))
 
@@ -201,6 +208,16 @@ class IntegratedPlayback(unittest.TestCase):
                 with closing(desk_session(root)) as duplicate:
                     with self.assertRaisesRegex(RuntimeError, "lock"):
                         next(duplicate)
+                plus5 = get(run, c.at(9,38)+5000)
+                plus10 = get(run, c.at(9,38)+10000)
+            with closing(desk_session(root)) as run:
+                saved = next(p for p in run if isinstance(p, tuple))
+                self.assertEqual(saved[0]["watermark_ms"], c.at(9,38)+10000)
+                self.assertEqual(saved[0]["journal_digest"], plus10[0]["journal_digest"])
+                self.assertEqual(saved[0]["synthetic_origins"], plus10[0]["synthetic_origins"])
+                compare(saved, plus10)
+                resumed15 = get(run, c.at(9,38)+15000)
+                self.assertEqual(resumed15[2], plus5[2])
             with closing(desk_session(root, "10:12")) as run:
                 self.assertEqual(next(run), "RECOVERING")
                 resumed = get(run, c.at(10,12))

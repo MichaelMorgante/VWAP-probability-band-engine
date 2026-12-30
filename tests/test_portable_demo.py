@@ -41,7 +41,7 @@ with redirect_stdout(io.StringIO()) as messages:
         assert not (root/".git").exists() and not (root/"artifacts").exists()
         assert desk_task is None and "STOPPED" in desk_status.value
         assert desk_stop.disabled and not desk_start.disabled and m15_current is None
-        assert desk_mode.value == "synthetic"
+        assert desk_mode.value == "synthetic" and demo_launch.value == "auto"
         desk_mode.value = "live"
         assert desk_start.disabled and desk_rebuild.disabled and desk_stop.disabled
         assert "LOCKED" in desk_status.value and "2027-01-01" in desk_status.value
@@ -122,11 +122,12 @@ with redirect_stdout(io.StringIO()) as messages:
         assert frame.read_text(encoding="ascii") == text
         assert first[0]["journal_digest"][:10] in display_clock.value
         assert "chart batch acknowledged" not in display_clock.value
+        assert "WAITING FOR CHART" in desk_status.value
         assert len(first[4]) == 162 and len(first[1]) == 46+42*8
         assert marker.read_text() == previous_run
         ack.write_text(key+"#"+str(int(time.time())), encoding="ascii")
         await asyncio.sleep(.7)
-        assert "chart batch acknowledged" in display_clock.value
+        assert "chart batch acknowledged" in display_clock.value and "RUNNING" in desk_status.value
         horizon.value = 60
         assert packet is first and frame.read_text(encoding="ascii") == text
         deadline = time.monotonic()+9
@@ -140,6 +141,9 @@ with redirect_stdout(io.StringIO()) as messages:
         desk_stop.click()
         await desk_task
         assert not list(slot.iterdir()) and "Frozen" in display_clock.value
+        assert "Final notebook batch unconfirmed" in display_clock.value
+        assert "10:12:00 NY" in display_clock.value and "10:12:05 NY" in display_clock.value
+        assert demo_launch.value == "auto"
         assert not preview_confirm.value and desk_start.disabled
         preview_box.value = False
         assert not desk_start.disabled and not desk_rebuild.disabled
