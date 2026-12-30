@@ -331,7 +331,7 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
 string synKey="",synBars="",synDigest="",acceptedDigest="";
 string outlook[];
 string shadowDigest="",lastShadowDigest="";
-long shadowOpen=0;
+long shadowOpen=0,shadowFreshness=0;
 
 bool ValidOutlook(string text,long cut,long opening=0)
 {
@@ -470,6 +470,25 @@ void AckSynthetic()
    FileClose(h);
 }
 
+// A response to a specific accepted cut. No settings or account data leave MT5.
+void AckShadow(string &f[])
+{
+   if(SyntheticNotebook || !AllowProvisionalShadow || f[1]!="S" ||
+      !TerminalInfoInteger(TERMINAL_CONNECTED) || _Symbol!=f[2] ||
+      _Period!=PERIOD_M1 || !HexId(shadowDigest)) return;
+   long stamp=(long)TimeGMT();
+   long now=stamp*1000;
+   if(now>=shadowOpen+270*60000 ||
+      now-StringToInteger(f[6])>ShadowPacketTTLSeconds*1000 ||
+      now-StringToInteger(f[5])>StringToInteger(f[9])+shadowFreshness) return;
+   string msg="P9ACK1#"+f[3]+"#"+f[11]+"#"+shadowDigest+"#"+f[4]+"#"+
+              f[5]+"#"+f[6]+"#"+IntegerToString(stamp);
+   int h=FileOpen("VWAP_P9S1.ack",FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ);
+   if(h==INVALID_HANDLE) return;
+   FileWriteString(h,msg);
+   FileClose(h);
+}
+
 bool ReadFrame(string &f[])
 {
    if(SyntheticNotebook && !SyntheticChart()) return false;
@@ -581,7 +600,11 @@ bool ReadFrame(string &f[])
       if(!SyncSynthetic(f)) return false;
       acceptedDigest=synDigest;
    }
-   if(shadow) lastShadowDigest=shadowDigest;
+   if(shadow)
+   {
+      lastShadowDigest=shadowDigest;
+      shadowFreshness=freshness;
+   }
    last_session=f[3]; last_mode=f[1]; last_candidate=f[11];
    last_sequence=seq; last_watermark=w; last_generated=g;
    return true;
@@ -829,6 +852,7 @@ void Render()
       (desk?"":"\n"+f[40]+"\n"+f[41]+"\n"+f[42])+"\n"+f[43]);
    ChartRedraw();
    if(SyntheticNotebook) AckSynthetic();
+   else if(f[1]=="S") AckShadow(f);
 }
 
 int OnInit()

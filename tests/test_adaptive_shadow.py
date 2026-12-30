@@ -212,13 +212,33 @@ class ShadowTests(unittest.TestCase):
                             return
                         await asyncio.sleep(.05)
                     self.fail("Display did not update")
-                task=asyncio.create_task(ui["watch_pairs"](read,release_index(c),lambda:now))
+                task=asyncio.create_task(ui["watch_pairs"](read,release_index(c),lambda:now,overlay=frame))
                 ui["desk_task"]=task
                 await until(lambda:"Publication absent" in ui["caption"].value)
                 write_snapshot(state,v)
                 frame.write_bytes(text.encode("ascii"))
                 await until(lambda:ui["m15_current"] is not None)
                 self.assertEqual(len(ui["m15_current"][0]),15)
+                self.assertIn("current batch unconfirmed",ui["desk_status"].value)
+                from scripts.adaptive_publication import shadow_chart_status
+                ack=frame.with_name("VWAP_P9S1.ack")
+                parts=text.split("#")
+                core=parts[5].split("|")
+                fields=["P9ACK1",core[3],core[11],parts[1],*core[4:7],str(now//1000)]
+                for index in range(len(fields)):
+                    wrong=fields.copy()
+                    wrong[index]="0"
+                    ack.write_bytes("#".join(wrong).encode("ascii"))
+                    self.assertIn("unconfirmed",shadow_chart_status(frame,v,now))
+                good="#".join(fields).encode("ascii")
+                ack.write_bytes(good)
+                await until(lambda:"indicator acknowledged batch" in ui["display_clock"].value)
+                self.assertIn("unconfirmed",shadow_chart_status(frame,v,now+3001))
+                self.assertIn("unconfirmed",shadow_chart_status(frame,v,now-1))
+                ack.write_bytes(good[:-3])
+                await until(lambda:"current batch unconfirmed" in ui["display_clock"].value)
+                self.assertTrue(ui["chart"].value)
+                ack.write_bytes(good)
                 ui["horizon"].value=60
                 self.assertEqual(len(ui["m15_current"][0]),1)
                 self.assertIn("00:01 left",ui["issue_card"].value)
@@ -233,6 +253,7 @@ class ShadowTests(unittest.TestCase):
                 ui["horizon"].value=900
                 self.assertEqual(len(ui["m15_current"][0]),14)
                 frame.write_bytes(prior.encode("ascii"))
+                self.assertIn("unconfirmed",shadow_chart_status(frame,v,now))
                 await until(lambda:ui["packet"] is None)
                 self.assertFalse(ui["chart"].value or ui["activity_detail"].value)
                 frame.write_bytes(text.encode("ascii"))

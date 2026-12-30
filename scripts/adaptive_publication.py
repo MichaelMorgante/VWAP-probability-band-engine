@@ -60,6 +60,38 @@ def read_shadow_pair(state, overlay, *, session, model_id, candidate_id,
     return v, rows, asof
 
 
+def shadow_chart_status(overlay, v, now_ms):
+    """Best-effort receipt for a pair already validated by read_shadow_pair."""
+    from src.adaptive_overlay import publication_digest
+    missing = "MT5 | current batch unconfirmed"
+    if overlay is None or v.get("mode") != "provisional_shadow":
+        return missing
+    frame = Path(overlay)
+    ack = frame.with_name("VWAP_P9S1.ack")
+    try:
+        if (ack.is_symlink() or frame.is_symlink() or not ack.is_file()
+                or not frame.is_file() or not 0 < ack.stat().st_size <= 256
+                or not 0 < frame.stat().st_size <= 196608):
+            return missing
+        text = ack.read_bytes()
+        key, stamp = text.decode("ascii").rsplit("#", 1)
+        expected = "#".join(["P9ACK1", v["session"], v["candidate_id"], v["journal_digest"],
+                             str(v["sequence"]), str(v["watermark_ms"]), str(v["generated_utc_ms"])])
+        made = v["generated_utc_ms"]
+        if (key != expected or not stamp.isdecimal() or len(stamp) != 10
+                or not made//1000 <= int(stamp) <= now_ms//1000
+                or not 0 <= now_ms-int(stamp)*1000 <= 3000
+                or not 0 <= now_ms-made <= 5000
+                or now_ms-v["watermark_ms"] > v["publication_delay_ms"]+v["transport_freshness_ms"]):
+            return missing
+        if (publication_digest(v,frame.read_bytes().decode("ascii")) != v["publication_sha256"]
+                or ack.read_bytes() != text):
+            return missing
+        return "MT5 | indicator acknowledged batch "+str(v["sequence"])
+    except (OSError, ValueError, TypeError, KeyError):
+        return missing
+
+
 class ArchiveDisplay:
     def __init__(self, journal, output):
         identity = json.loads(journal.identity)
