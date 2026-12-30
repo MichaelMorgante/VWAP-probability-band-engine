@@ -120,3 +120,120 @@ def load_day(root, day):
         return pd.read_csv(regular(root/day/name), float_precision="round_trip",
                            skip_blank_lines=False)
     return validate(day, read("m1.csv"), read("ticks.csv"))
+
+
+from scripts.entry_contact import episodes
+from scripts import entry_passage as execution
+from scripts.historical_accounts import ledger120
+from src.adaptive_geometry import StructuralState
+from src.adaptive_replay import native_bars
+
+
+@dataclass(frozen=True)
+class Entry:
+    label: str
+    inputs: tuple
+    clock: str
+    parameters: tuple
+    detect: object
+
+
+def green_hold(minutes, ms, bid):
+    # episodes owns frozen contact, interruptions, freshness and rearming.
+    for e in episodes(minutes, ms, bid):
+        if e["level"] == "green" and e["state"] == "hold" and e["signal"]:
+            yield e["origin"], e["start"], int(e["signal"])
+
+
+ENTRIES = {"S": Entry("S - Directional green hold", ("RMS15", "native_bid"),
+                      "M1", ("side", "window"), green_hold)}
+BRACKETS = {name: execution.EXITS[name] for name in ("B29", "B36")}
+FIELDS = ["session", "arm", "source", "slot", "origin", "side"]
+OUTCOMES = ["rule", "status", "reason", "cause", "entry", "price", "trigger",
+            "exit", "liquidation", "known", "net"]
+
+
+def decision_grid(data, through=264):
+    clock = clock_for(data.day)
+    if type(through) is not int or not 0 <= through <= 264:
+        raise ValueError("Unsupported decision cutoff")
+    state = StructuralState(clock)
+    first = clock.at(9, 30)
+    rows = []
+    for bar in native_bars(data.bars.iloc[:120+through]):
+        t = bar.completion_ms
+        p = state.update(bar, as_of_ms=t)
+        if t >= first:
+            i = int(np.searchsorted(data.ms, t, side="right"))-1
+            if i < 0:
+                raise ValueError("Missing initial quote")
+            rows.append((data.day, t, p.close, p.reference, p.width, int(t-data.ms[i])))
+    if len(rows) != through+1:
+        raise ValueError("Incomplete structural context")
+    return pd.DataFrame(rows, columns=["session","origin","close","centre","width","lag_ms"])
+
+
+def discover(data, arm, through=264):
+    spec = ENTRIES[arm]
+    if (spec.clock != "M1" or set(spec.inputs) - {"RMS15", "native_bid"}
+            or set(spec.parameters) != {"side", "window"}):
+        raise ValueError("Unsupported entry contract")
+    grid = decision_grid(data, through)
+    first = int(grid.origin.iloc[0])
+    end = int(np.searchsorted(data.ms, first+through*60000, side="right"))
+    rows = []
+    previous = -1
+    for t, source, side in spec.detect(grid, data.ms[:end], data.bid[:end]):
+        if (not first <= source <= t <= first+through*60000 or t <= previous
+                or (source-first)%60000 or (t-first)%60000 or side not in (-1, 1)):
+            raise ValueError("Invalid proposal clock, order or direction")
+        previous = t
+        rows.append((data.day, arm, (source-first)//60000, (t-first)//60000, t, side))
+    return rows
+
+
+def simulate_day(data, arm, rules, side=0, window=(0, 264)):
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
+    if (not rules or len(set(rules)) != len(rules) or set(rules)-BRACKETS.keys()
+            or side not in (-1,0,1) or not 0 <= window[0] <= window[1] <= 264):
+        raise ValueError("Unsupported execution or entry settings")
+    # Filtering is downstream of the complete contact lifecycle. Neither the
+    # chosen start nor the last eligible minute resets or truncates a position.
+    signals = [row for row in discover(data, arm)
+               if window[0] <= row[3] <= window[1] and side in (0, row[5])]
+    values = []
+    if signals:
+        quotes = execution.tape(data.ms, data.bid, data.ask)
+        for signal in signals:
+            for rule in rules:
+                r = execution.passage(quotes, signal[4], signal[5], rule, execution.PRIMARY)
+                if r["status"] not in ("resolved", "no_fill", "unresolved"):
+                    raise ValueError("Signal outside executable support")
+                values.append((*signal, *(r[k] for k in OUTCOMES)))
+    return pd.DataFrame(values, columns=FIELDS+OUTCOMES)
+
+
+def account(rows, days, arm, rule):
+    if not days or days != sorted(set(days)) or not set(days).issubset(DAYS):
+        raise ValueError("Invalid account calendar")
+    x = rows.loc[rows.rule.eq(rule)].copy()
+    if not x.arm.eq(arm).all() or not x.session.isin(days).all():
+        raise ValueError("Unexpected opportunity population")
+    for k in ("entry", "exit", "net"):
+        x[k] = x[k].astype(float)
+    return ledger120(x, arm_order=[arm], days=days, rules=[rule])
+
+
+def run(folder, first, last, arm, rule, side=0, window=(0,264), progress=None):
+    root, available = dataset(folder)
+    days = interval(available, first, last)
+    parts = []
+    for i, day in enumerate(days, 1):
+        if progress:
+            progress(i, len(days), day)
+        result = simulate_day(load_day(root, day), arm, [rule], side, window)
+        if not result.empty:
+            parts.append(result)
+    rows = pd.concat(parts, ignore_index=True) if parts else result
+    return account(rows, days, arm, rule)
