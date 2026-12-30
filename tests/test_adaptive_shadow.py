@@ -252,6 +252,37 @@ class ShadowTests(unittest.TestCase):
                 publish.set()
                 await until(lambda:ui["m15_current"] is not None)
                 self.assertEqual(len(ui["m15_current"][0]),15)
+                original_pair = ui["packet"]
+                rows, edges, masses = ui["m15_current"]
+                limits = ui["m15_lo"], ui["m15_hi"]
+                self.assertEqual(tuple(w.value for w in limits),(edges[0],edges[-1]))
+                self.assertTrue(all(w.disabled for w in limits))
+                old_table = ui["display_probability_table"]
+                tables = []
+                ui["display_probability_table"] = tables.append
+                try:
+                    ui["m15_auto_bounds"].value=False
+                    self.assertFalse(any(w.disabled for w in limits))
+                    self.assertEqual(tuple(ui["m15_current"][1]),tuple(edges))
+                    self.assertEqual(tables,[])
+                    ui["details"].selected_index=0
+                    self.assertEqual(len(tables),2)
+                    self.assertEqual(len(tables[0]),len(edges)+1)
+                    self.assertEqual(len(tables[1]),len(rows))
+                    ui["m15_pick"].value=1
+                    self.assertIn(ui["ny"](rows[1].origin_ms)[:8],ui["issue_card"].value)
+                    ui["details"].selected_index=None
+                    tables.clear()
+                    limits[0].value=float(edges[1])
+                    self.assertEqual(ui["m15_current"][1][0],edges[1])
+                    self.assertEqual(ui["m15_pick"].value,1)
+                    ui["m15_auto_bounds"].value=True
+                    self.assertEqual(tuple(ui["m15_current"][1]),tuple(edges))
+                    self.assertEqual(tables,[])
+                    self.assertIs(ui["packet"],original_pair)
+                    ui["m15_latest"].click()
+                finally:
+                    ui["display_probability_table"] = old_table
                 self.assertIn("current batch unconfirmed",ui["desk_status"].value)
                 self.assertIn("CONNECTED",ui["desk_status"].value)
                 self.assertIn("cutoff age 3000 ms",ui["display_clock"].value)
