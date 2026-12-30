@@ -146,19 +146,21 @@ bool ArchiveLevel(string key,double price,datetime start,color clr,ENUM_LINE_STY
    string name=prefix+"SOLID_SLOT_"+key;
    bool ray=StringFind(key,"H_")!=0;
    datetime stop=start+60;
-   if(ObjectFind(0,name)<0 &&
-      !ObjectCreate(0,name,OBJ_TREND,0,start,price,stop,price)) return false;
-   if(!ObjectMove(0,name,0,start,price) || !ObjectMove(0,name,1,stop,price))
+   // Completed slots have unique times. The seven current rays keep their IDs.
+   if(!ray || ObjectFind(0,name)<0)
+   {
+      if(!ObjectCreate(0,name,OBJ_TREND,0,start,price,stop,price)) return false;
+   }
+   else if(!ObjectMove(0,name,0,start,price) || !ObjectMove(0,name,1,stop,price))
       return false;
    if(!ObjectSetInteger(0,name,OBJPROP_RAY_LEFT,false) ||
       !ObjectSetInteger(0,name,OBJPROP_RAY_RIGHT,ray)) return false;
-   ObjectSetInteger(0,name,OBJPROP_COLOR,clr);
-   ObjectSetInteger(0,name,OBJPROP_WIDTH,width);
-   ObjectSetInteger(0,name,OBJPROP_STYLE,style);
-   ObjectSetInteger(0,name,OBJPROP_BACK,true);
-   ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
-   ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
-   return true;
+   return ObjectSetInteger(0,name,OBJPROP_COLOR,clr) &&
+          ObjectSetInteger(0,name,OBJPROP_WIDTH,width) &&
+          ObjectSetInteger(0,name,OBJPROP_STYLE,style) &&
+          ObjectSetInteger(0,name,OBJPROP_BACK,true) &&
+          ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false) &&
+          ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
 }
 
 bool GhostLine(string key,double p,datetime at,color clr,ENUM_LINE_STYLE style)
@@ -260,20 +262,33 @@ bool ValidSteps(string &f[],int size)
 
 bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
 {
+   static int previousSlots=0;
    string stamp="";
+   int firstSlot=45;
    long lower=StringToInteger(f[14])-ArchiveHistoryMinutes*60000;
    int size=ArraySize(f);
    if(FullSessionHistory) lower=0;
    if((f[0]=="P7OV2" || f[0]=="P7OV3") && (FullSessionHistory || ArchiveHistoryMinutes>0))
    {
-      stamp=f[3]+"|"+f[7]+"|"+f[14];
-      for(int i=45;i<size-1;i++) stamp+="|"+f[i];
+      // Encode the active row exactly like a completed slot, with a final delimiter.
+      // The next publication must contain this entire prefix to reuse any objects.
+      stamp=f[0]+"|"+f[1]+"|"+f[2]+"|"+f[3]+"|"+f[7]+"|"+f[11]+"|";
+      for(int i=45;i<size-1;i++) stamp+=f[i]+"|";
+      stamp+=f[14]+"|";
+      for(int j=16;j<=22;j++) stamp+=f[j]+"|";
    }
    if(stamp==history_stamp) return true;
-   ObjectsDeleteAll(0,prefix+"SOLID_SLOT_H_");
+   int slots=(size-46)/8;
+   bool appendOnly=(FullSessionHistory && history_stamp!="" &&
+                    slots>previousSlots && StringFind(stamp,history_stamp)==0);
+   if(appendOnly)
+      firstSlot+=8*previousSlots;
+   else if(ObjectsDeleteAll(0,prefix+"SOLID_SLOT_H_")<0)
+      return false;
    history_stamp="";
+   previousSlots=0;
    if(stamp=="") return true;
-   for(int k=45;k<size-1;k+=8)
+   for(int k=firstSlot;k<size-1;k+=8)
    {
       long at=StringToInteger(f[k]);
       if(at<lower) continue;
@@ -304,9 +319,11 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
             !ObjectSetInteger(0,id,OBJPROP_BACK,true) ||
             !ObjectSetInteger(0,id,OBJPROP_SELECTABLE,false) ||
             !ObjectSetInteger(0,id,OBJPROP_COLOR,ink) ||
+            !ObjectSetInteger(0,id,OBJPROP_HIDDEN,true) ||
             !ObjectSetInteger(0,id,OBJPROP_WIDTH,j==0?2:1)) return false;
       }
    }
+   previousSlots=slots;
    history_stamp=stamp;
    return true;
 }
