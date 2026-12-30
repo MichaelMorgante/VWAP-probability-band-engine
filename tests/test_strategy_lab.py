@@ -32,3 +32,16 @@ class Lab(unittest.TestCase):
             for key in base:
                 self.assertTrue(tables[key].equals(base[key]), key)
             self.assertEqual(len(tables["candles"]),12)
+
+class Simulation(unittest.TestCase):
+    def test_calendar(self):
+        from scripts.strategy_simulation import DAYS, interval, clock_for, load_day
+        self.assertEqual([sum(d.startswith(str(y)) for d in DAYS)
+                          for y in (2022, 2023, 2024)], [246, 245, 249])
+        for bad in ("2022-03-18", "2023-05-25", "2025-06-03", "2026-01-02"):
+            with self.assertRaises(ValueError):
+                load_day(None, bad)
+        with self.assertRaises(ValueError):
+            interval([DAYS[0], DAYS[2]], DAYS[0], DAYS[2])
+        self.assertEqual(clock_for("2022-01-03").context_ms % 86400000, 45000000)
+        self.assertEqual(clock_for("2022-07-05").context_ms % 86400000, 41400000)

@@ -197,3 +197,6 @@ artifacts/research_tables/stochastic_boundary/ordered_paths/*failed*
 
 !artifacts/research_tables/prospective_probability/
 !artifacts/research_tables/prospective_probability/common_path_release_parameters.csv
+
+# Local Strategy Lab observations stay private.
+/data/strategy_lab/
