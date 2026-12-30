@@ -8,42 +8,34 @@ Install 64-bit CPython 3.11 or 3.12 and VS Code with the Python and Jupyter exte
 
 ## 2. Install once
 
-Paste this block once in the fresh folder. It installs the notebook dependencies, including the numerical core. Do not install the separate research requirements in this environment. For 3.12 replace `-3.11` with `-3.12`. Installation requires a package index or configured local wheels. The check uses generated observations offline. No script activation or execution policy change is needed.
+For a fresh download with 64-bit Python 3.11, run this command in the project folder.
 
-```powershell
-& {
-    if (!(Test-Path -LiteralPath '.\requirements-inspection.txt' -PathType Leaf)) { throw 'Open the extracted project root' }
-    if (Test-Path -LiteralPath '.\.venv') { throw 'Use a fresh folder or the existing installation below' }
-    $ErrorActionPreference = 'Stop'
-    py -3.11 -m venv .venv
-    if ($LASTEXITCODE -ne 0) { throw 'Check the installed Python version' }
-    $python = '.\.venv\Scripts\python.exe'
-    & $python -m pip install -r requirements-inspection.txt
-    if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
-    & $python -m pip check
-    if ($LASTEXITCODE -ne 0) { throw 'Check package compatibility' }
-    & $python -m scripts.adaptive_runtime --notebook
-    if ($LASTEXITCODE -ne 0) { throw 'Offline check failed' }
-}
-```
+~~~powershell
+py -3.11 -m scripts.adaptive_runtime --setup-notebook
+~~~
 
-Expect `PASS | SYNTHETIC INSTALLATION CHECK` and `Notebook imports ready`. These confirm the short numerical check and notebook imports. Verify the widget display in step 3. The short sample ends at 09:07 New York with a Gaussian fallback before the first operational forecast. The check removes its temporary journal and publications. It does not start the model.
+For Python 3.12 use `-3.12`. The command creates `.venv`, installs the packages in `requirements-inspection.txt` and runs the dependency and offline notebook checks. It requires a package index or configured local wheels. It leaves an existing `.venv` alone. There is no activation command or PowerShell policy change. Keep research packages in a separate environment.
+
+Wait for **Setup complete**. The checks use invented data. Missing calibration assets are reported separately and do not prevent the offline demo. No broker or historical feed is opened.
 
 ## 3. Open the notebook
 
-Open `notebooks/live_trading.ipynb`. Choose **Select Kernel** and the Python interpreter in this copy's `.venv`. Use **Run All** once.
+Open `notebooks/live_trading.ipynb`. Choose **Select Kernel** and the interpreter in this project's `.venv`. Use **Run All** once.
 
-1. Section 1 should show **SYNTHETIC SETUP**, clock support and a writable runtime. Calibration files can be missing or pointer-sized in this mode. Their status is separate from the synthetic check.
-2. In section 2 leave **Synthetic** selected. Section 3 needs no action. Leave isolated preview unchecked.
-3. In section 4 expect **STOPPED**. Press **Start model** and wait for **RUNNING**. Auto starts a fresh session at 10:00 NY or resumes the saved synthetic clock. Choose a later time for explicit catch-up.
-4. Section 5 updates automatically. Choose M1, M5 or M15. Each row represents a forecast for the bid at expiry. Grey indicates unavailable. Details follows the latest issue. Pick an earlier issue to hold it while visible. Choose Latest issue to follow again. History, routing, intervals and exterior tails are available there.
-5. Press **Stop** in section 4 and wait for **STOPPED**. A frozen display is retained. After a restart use **Run All** and **Start model** to resume. **Rebuild session** starts a separate synthetic journal. Use it to repeat the example after 10:16:05 NY.
+1. Section 1 should say **Ready for offline demo**. Installation details include the calibration file inventory. Leave **Offline demo** selected in section 2. Skip the MT5 step.
+2. Press **Start model** in section 4. The notebook resumes the saved simulation automatically. There is no start time to enter.
+3. Section 5 updates automatically. Choose M1, M5 or M15. Each row gives a distribution for the bid at expiry. Grey rows indicate unavailable forecasts. Use **Details** for history, routes, intervals and tails.
+4. Press **Stop** in section 4. The last display freezes. After a restart use **Run All** and **Start model**. Once the demo ends use **Repeat demo** to start a new example and retain the previous journal.
 
-The operational start is 09:30 New York. A 10:12 example reconstructs the intervening 42 minutes with the earlier estimator context. The London display clock follows daylight saving. Reconstructed and during-replay labels describe synthetic history.
+### Optional demo controls
+
+A fresh automatic demo begins at 10:00 New York so there are already several forecast rows. The example ends at 10:16:05. **Demo options** contains test times. For example, 09:38 simulates joining eight minutes after the 09:30 open and 10:12 simulates joining 42 minutes late. Both use the original estimator context. These are simulated clocks only. Leave the isolated chart preview off. Live and Historical are locked in this build.
+
+**Rebuild session** starts a separate demo. Normal restart uses the saved journal. A selected earlier time cannot rewind it. Displayed London time follows daylight saving.
 
 ## Existing installation and troubleshooting
 
-Open the same project and select the same kernel on later visits. To repair an interrupted package installation in this copy, run the following commands one at a time. Stop at the first error.
+Open the same project and select the same kernel on later visits. If setup was interrupted, check that `.venv/Scripts/python.exe` exists in this copy. If it is missing, extract a fresh copy into a different folder. If it exists, run these commands individually to finish the install. Stop at the first error.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-inspection.txt

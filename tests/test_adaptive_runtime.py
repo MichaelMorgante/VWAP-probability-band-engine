@@ -42,6 +42,27 @@ class RuntimeTests(unittest.TestCase):
             runtime.runtime_paths()
         self.assertFalse((self.root / "inputs").exists())
 
+    def test_setup_only_in_a_fresh_copy(self):
+        with patch("subprocess.run") as run:
+            with self.assertRaisesRegex(ValueError, "Extract"):
+                runtime.setup_notebook()
+            self.assertFalse((self.project/".venv").exists())
+            for name in ("requirements-inspection.txt", "requirements-offline.txt",
+                         "src/adaptive_clock.py", "notebooks/live_trading.ipynb"):
+                p = self.project/name
+                p.parent.mkdir(exist_ok=True)
+                p.touch()
+            run.return_value.returncode = 1
+            with self.assertRaisesRegex(ValueError, "environment failed"):
+                runtime.setup_notebook()
+            self.assertEqual(run.call_count, 1)
+            keep = self.project/".venv"/"keep"
+            keep.write_text("original")
+            with self.assertRaisesRegex(ValueError, "already exists"):
+                runtime.setup_notebook()
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(keep.read_text(), "original")
+
     def test_install_without_git_research_or_broker(self):
         import subprocess
         import sys

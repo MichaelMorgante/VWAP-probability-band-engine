@@ -175,6 +175,35 @@ def check_notebook():
         print("Indicator source unavailable | notebook only")
 
 
+def setup_notebook():
+    """Explicit first install only. Never run from the notebook or at import."""
+    import subprocess
+    import sys
+    if sys.maxsize <= 2**32 or sys.version_info[:2] not in ((3,11),(3,12)):
+        raise ValueError("Use 64-bit Python 3.11 or 3.12")
+    for name in ("requirements-inspection.txt", "requirements-offline.txt",
+                 "notebooks/live_trading.ipynb", "src/adaptive_clock.py"):
+        if not (ROOT/name).is_file():
+            raise ValueError("Extract the whole repository first. Missing "+name)
+    env = ROOT/".venv"
+    try:
+        env.mkdir()
+    except FileExistsError as exc:
+        raise ValueError(".venv already exists. Nothing changed. See Existing installation in docs/offline_setup.md") from exc
+    python = str(env/("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+    for step, command in (
+        ("Creating the project environment", [sys.executable, "-I", "-m", "venv", str(env)]),
+        ("Installing notebook packages", [python, "-I", "-m", "pip", "--require-virtualenv",
+                                           "install", "-r", "requirements-inspection.txt"]),
+        ("Checking package compatibility", [python, "-I", "-m", "pip", "check"]),
+        ("Checking the offline notebook", [python, "-m", "scripts.adaptive_runtime", "--notebook"]),
+    ):
+        print(step, flush=True)
+        if subprocess.run(command, cwd=ROOT).returncode:
+            raise ValueError(step+" failed. See Existing installation in docs/offline_setup.md")
+    print("Setup complete | Select the .venv kernel in notebooks/live_trading.ipynb and Run All")
+
+
 if __name__ == "__main__":
     import sys
     from zoneinfo import ZoneInfoNotFoundError
@@ -187,8 +216,15 @@ if __name__ == "__main__":
                             help="Check stepped frames using generated inputs only")
         parser.add_argument("--notebook", action="store_true",
                             help="Also check notebook imports and extracted project files")
+        parser.add_argument("--setup-notebook", action="store_true",
+                            help="Create a fresh .venv, install packages and check the notebook")
         args = parser.parse_args()
-        profile = "requirements-inspection.txt" if args.notebook else "requirements-offline.txt"
+        profile = "requirements-inspection.txt" if args.notebook or args.setup_notebook else "requirements-offline.txt"
+        if args.setup_notebook:
+            if args.preview or args.notebook:
+                parser.error("Run --setup-notebook by itself")
+            setup_notebook()
+            raise SystemExit(0)
         if args.notebook:
             check_notebook()
         check_install(preview=args.preview)

@@ -2,13 +2,16 @@
 
 ## Start here | Adaptive VWAP
 
-1. On GitHub, select **Code > Download ZIP** on the approved revision containing this guide. Extract the whole folder and follow the [Windows setup](docs/offline_setup.md). The synthetic session works without Git, MT5, historical data or calibration files.
-2. Open [live_trading.ipynb](notebooks/live_trading.ipynb) in VS Code, select the new inspection kernel and choose **Run All**. The model starts in **STOPPED**.
-3. Leave **Synthetic** selected. Press **Start model** in section 4. Watch the M15 heatmap in section 5 or switch to M1 or M5. Press **Stop** to finish.
+**One notebook for discretionary monitoring.** This revision runs an offline demo with invented prices. Live and Historical are locked. The demo needs no Git, MT5, broker login, market archive or calibration download.
 
-The single adaptive chart source is [VWAP_Adaptive.mq5](mql5/VWAP_Adaptive.mq5). Live and Historical remain locked in this notebook. Older descriptions and screenshots below cover research and previous versions.
+1. **Download** the repository using **Code > Download ZIP**. Extract the whole folder. Open the folder containing `src` and `notebooks` in VS Code with the Python and Jupyter extensions.
+2. **Install once** with 64-bit Python 3.11 on Windows. Run `py -3.11 -m scripts.adaptive_runtime --setup-notebook` in the VS Code terminal. For Python 3.12 use `-3.12`. This creates a local `.venv`, installs the notebook packages and runs an offline check. Already set up? Skip this step.
+3. **Open** [live_trading.ipynb](notebooks/live_trading.ipynb), select the project's `.venv` kernel and choose **Run All**. Leave **Offline demo** selected.
+4. **Start model** in section 4. The heatmap in section 5 updates automatically. Choose M1, M5 or M15. Press **Stop** in section 4 to freeze the display.
 
-Use `requirements-inspection.txt` for this notebook. Keep the research `requirements.txt` in a separate environment. The [historical Strategy Lab](notebooks/strategy_lab.ipynb) depends on a restricted research checkout and verified external checkpoints. See [what the download supports](docs/offline_setup.md#strategy-lab).
+[Setup and troubleshooting](docs/offline_setup.md) | [Canonical MT5 indicator](mql5/VWAP_Adaptive.mq5) | [Strategy Lab requirements](docs/offline_setup.md#strategy-lab)
+
+The research environment and Strategy Lab have separate data and reproduction requirements. The descriptions and screenshots below include earlier versions.
 
 ## Research background
 
