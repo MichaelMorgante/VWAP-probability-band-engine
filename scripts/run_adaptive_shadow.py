@@ -38,7 +38,82 @@ def now_ms():
 CANDIDATE = "079eae11c53a93b06be0a8c42987dfd2a6c965d78737dc4a9c1d372df92ed299"
 
 
-def desk_worker(terminal, offset, events, *, stop_event):
+class TerminalChoice(RuntimeError):
+    """An authorised scan found installations that need operator selection."""
+    def __init__(self, paths):
+        super().__init__("Confirm the intended running installation")
+        self.paths = tuple(map(str, paths))
+
+
+def _session_id(pid):
+    import ctypes
+    session = ctypes.c_uint32()
+    if not ctypes.windll.kernel32.ProcessIdToSessionId(pid, ctypes.byref(session)):
+        raise RuntimeError("Cannot verify the Windows session")
+    return session.value
+
+
+def _running_terminals():
+    """Called only inside the approved worker. No filesystem search or bridge probe."""
+    import os
+    if os.name != "nt":
+        raise RuntimeError("Use the supported Windows installation")
+    import psutil  # already installed with ipykernel
+    mine = _session_id(os.getpid())
+    found = {}
+    try:
+        for pid in psutil.pids():
+            try:
+                process = psutil.Process(pid)
+                if process.name().casefold() != "terminal64.exe":
+                    continue
+            except psutil.NoSuchProcess:
+                continue
+            if _session_id(pid) != mine:
+                continue
+            path = demo_terminal(process.exe(), SYMBOL, SERVER)
+            if not process.is_running() or path in found:
+                raise RuntimeError("Terminal identity is uncertain. Leave one instance per path open.")
+            found[path] = process
+    except psutil.Error as exc:
+        raise RuntimeError("Unable to identify running terminals reliably") from exc
+    return found
+
+
+def _choose_terminal(requested, automatic, running):
+    if not running:
+        raise RuntimeError("Open the intended MT5 terminal before Start")
+    if requested is not None and requested not in running:
+        raise RuntimeError("Selected terminal is not running. Check Advanced settings.")
+    if automatic and (requested is None or len(running) != 1):
+        raise TerminalChoice(running)
+    if requested is None:
+        raise ValueError("Manual mode requires a terminal path")
+    return requested, running[requested]
+
+
+def _same_terminal(path, process, automatic):
+    running = _running_terminals()
+    other = running.get(path)
+    if (other is None or (automatic and len(running) != 1)
+            or other.pid != process.pid or other.create_time() != process.create_time()
+            or not process.is_running()):
+        raise RuntimeError("Running terminal changed. Review the selection and restart.")
+
+
+def _verified_offset(expected, check):
+    from src.mt5_clock import detect_mt5_timestamp_offset_minutes
+    check()
+    actual = detect_mt5_timestamp_offset_minutes(SYMBOL)
+    check()
+    if type(actual) is not int or abs(actual)>840 or actual%15:
+        raise RuntimeError("Could not verify the terminal clock")
+    if expected is not None and (type(expected) is not int or actual != expected):
+        raise RuntimeError("Verified broker time differs from the manual UTC offset")
+    return actual
+
+
+def desk_worker(terminal, offset, events, *, stop_event, automatic=False):
     """Run the existing gated worker. The notebook receives metadata, never an MT5 handle."""
     from contextlib import closing
     import sqlite3
@@ -51,8 +126,10 @@ def desk_worker(terminal, offset, events, *, stop_event):
     if (day < FIRST_SHADOW or activation is None or not activation.is_file()
             or activation.resolve() != activation or activation.is_symlink()):
         raise PermissionError("Separate local demo approval required")
-    if type(offset) is not int or abs(offset)>840 or offset%15:
-        raise ValueError("Select the expected server clock offset")
+    if type(automatic) is not bool or (automatic and offset is not None):
+        raise ValueError("Automatic mode requires clock detection")
+    if offset is not None and (type(offset) is not int or abs(offset)>840 or offset%15):
+        raise ValueError("Invalid expected server clock offset")
     clock = SessionClock(day)
     if now_ms() >= clock.at(14,0):
         raise RuntimeError("New York session closed")
@@ -61,6 +138,7 @@ def desk_worker(terminal, offset, events, *, stop_event):
         raise ValueError("Keep approvals and session files separate")
     directory.mkdir(parents=True, exist_ok=True)
     args = SimpleNamespace(activation=activation, terminal=terminal, offset_minutes=offset,
+                           automatic=automatic,
                            journal=directory/"session.sqlite", state=directory/"state.json",
                            overlay=None, delay_ms=3000, overlap_ms=120000, freshness_ms=5000)
     lock = directory/"writer.sqlite"
@@ -162,20 +240,30 @@ def run(args, *, stop_event=None, events=None):
                 or not date.fromisoformat(record["approved_from"])<=d<=date.fromisoformat(record["approved_until"])):
             raise PermissionError("No approval for this candidate and NY date")
     candidate=load_approved(ROOT,args.activation)
-    if events is not None and candidate.candidate_id != CANDIDATE:
+    if candidate.candidate_id != CANDIDATE:
         raise PermissionError("Unexpected prospective candidate")
     c=candidate.for_session(d)
     policy=ShadowPolicy(args.delay_ms,args.overlap_ms,args.freshness_ms)
     clock=SessionClock(d)
     if not clock.context_ms<=now_ms()<clock.at(14,0)+60000:
         raise RuntimeError("Start within the approved native NY session")
-    terminal = demo_terminal(getattr(args, "terminal", None), SYMBOL, SERVER)
+    automatic = events is not None and getattr(args, "automatic", False) is True
+    raw = getattr(args, "terminal", None)
+    terminal = None if automatic and raw is None else demo_terminal(raw, SYMBOL, SERVER)
+    journal = Path(args.journal)
+    def allowed():
+        if datetime.now(NY).date()!=d or (events is not None and not clock.context_ms<=now_ms()<clock.at(14,0)):
+            raise RuntimeError("Outside today's NY session")
+    if events is not None and journal.parent.name!=d.isoformat():
+        raise RuntimeError("Unexpected journal date")
+    if stopped():
+        return
+    allowed()
+    notify("Checking running MT5 installations")
+    terminal, process = _choose_terminal(terminal, automatic, _running_terminals())
     if (not Path(terminal).is_file() or Path(terminal).resolve() != Path(terminal)):
         raise ValueError("Expected a local, unredirected terminal executable")
     state=Path(args.state)
-    journal=Path(args.journal)
-    if events is not None and (journal.parent.name!=d.isoformat() or now_ms()>=clock.at(14,0)):
-        raise RuntimeError("Outside today's operational session")
 
     def checked_overlay(path):
         overlay=Path(path)
@@ -200,9 +288,11 @@ def run(args, *, stop_event=None, events=None):
             return
         if events is not None and (datetime.now(NY).date()!=d or not clock.context_ms<=now_ms()<clock.at(14,0)):
             raise RuntimeError("Outside the NY session")
-        notify("Opening the selected demo terminal")
+        notify("Checking the selected running terminal")
         import MetaTrader5 as mt5
-        from src.mt5_clock import detect_mt5_timestamp_offset_minutes
+        allowed()
+        _same_terminal(terminal,process,automatic)
+        allowed()
         if stopped():
             return
         if not mt5.initialize(str(terminal)):
@@ -210,6 +300,9 @@ def run(args, *, stop_event=None, events=None):
         connected = True
         if stopped():
             return
+        allowed()
+        _same_terminal(terminal,process,automatic)
+        allowed()
         if overlay is None:
             info = mt5.terminal_info()
             if info is None or not info.data_path or not Path(info.data_path).is_absolute():
@@ -225,10 +318,9 @@ def run(args, *, stop_event=None, events=None):
         def check():
             if stopped():
                 raise _Stopped()
-            if datetime.now(NY).date()!=d:
-                raise RuntimeError("Session changed. Start again for the new NY date")
-            if events is not None and not clock.context_ms<=now_ms()<clock.at(14,0):
-                raise RuntimeError("Outside the NY session")
+            allowed()
+            if not process.is_running():
+                raise RuntimeError("Selected terminal exited. Reopen it and press Start again.")
             require_demo(mt5, terminal, overlay.resolve(), login)
             if stopped():
                 raise _Stopped()
@@ -237,11 +329,9 @@ def run(args, *, stop_event=None, events=None):
         check()
         if not mt5.symbol_select(SYMBOL,True):
             raise RuntimeError("Supported symbol unavailable")
-        check()
-        offset=detect_mt5_timestamp_offset_minutes(SYMBOL)
-        check()
-        if offset!=args.offset_minutes:
-            raise RuntimeError("Configured timestamp offset failed live verification")
+        offset = _verified_offset(args.offset_minutes, check)
+        sign = "+" if offset >= 0 else "-"
+        notify(f"Broker clock verified | UTC{sign}{abs(offset)//60:02d}:{abs(offset)%60:02d}")
         # London open is presentation-only and outside the native engine context.
         ldn=(london_open_ms(clock)+offset*60000)//1000
         def london():

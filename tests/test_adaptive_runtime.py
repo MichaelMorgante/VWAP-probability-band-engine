@@ -60,6 +60,20 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(saved,runtime.desk_preferences())
         self.assertFalse(list(self.project.iterdir()))
 
+    def test_connection_defaults(self):
+        import json
+        old = dict(mode="live",symbol=runtime.SYMBOL,server=runtime.SERVER,
+                   terminal="C:/Desk/terminal64.exe",zone="UTC",horizon=5,bin_points=5.,offset=120)
+        file = runtime.runtime_paths()[0]/"desk-settings.json"
+        file.write_text(json.dumps(old),encoding="utf-8")
+        self.assertEqual(runtime.desk_preferences()["connection"],"manual")
+        for method in ("automatic","manual"):
+            new = runtime.desk_preferences(save=dict(old,connection=method,offset=None))
+            self.assertEqual(new,runtime.desk_preferences())
+            self.assertEqual(new["connection"],method)
+        with self.assertRaises(ValueError):
+            runtime.desk_preferences(save=dict(old,connection="any"))
+
     def test_setup_only_in_a_fresh_copy(self):
         with patch("subprocess.run") as run:
             with self.assertRaisesRegex(ValueError, "Extract"):
@@ -182,6 +196,121 @@ class WorkerIsolationTests(unittest.TestCase):
                     self.assertIs(runner.call_args.kwargs["stop_event"],stop)
                     self.assertFalse(args.journal.exists() or args.state.exists())
 
+    def test_connection_selection(self):
+        from scripts import run_adaptive_shadow as w
+        from pathlib import PureWindowsPath
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        import sys
+        a,b = (PureWindowsPath("C:/"+p+"/terminal64.exe") for p in ("One","Two"))
+        def process(pid,path):
+            proc=Mock(pid=pid)
+            proc.name.return_value="terminal64.exe"
+            proc.exe.return_value=str(path)
+            proc.is_running.return_value=True
+            proc.create_time.return_value=123
+            return proc
+        procs={1:process(1,a),2:process(2,b)}
+        fake=SimpleNamespace(pids=lambda:list(procs),Process=procs.get,
+                             Error=RuntimeError,NoSuchProcess=LookupError)
+        with patch.object(w,"_session_id",return_value=9), patch.dict(sys.modules,
+                {"os":SimpleNamespace(name="nt",getpid=lambda:10),"psutil":fake}):
+            both=w._running_terminals()
+            self.assertEqual(set(both),{a,b})
+            procs[2]=process(2,a)
+            with self.assertRaises(RuntimeError):
+                w._running_terminals()
+        one={a:both[a]}
+        self.assertEqual(w._choose_terminal(a,True,one),(a,both[a]))
+        self.assertEqual(w._choose_terminal(b,False,both),(b,both[b]))
+        for path,available in ((None,one),(a,both),(None,both)):
+            with self.assertRaises(w.TerminalChoice):
+                w._choose_terminal(path,True,available)
+        for auto in (False,True):
+            for available in ({},one):
+                with self.assertRaises(RuntimeError):
+                    w._choose_terminal(b,auto,available)
+        replacement=process(1,a)
+        replacement.create_time.return_value=124
+        with patch.object(w,"_running_terminals",return_value={a:replacement}):
+            with self.assertRaises(RuntimeError):
+                w._same_terminal(a,both[a],True)
+
+    def test_connection_before_history(self):
+        import json, sys
+        from datetime import date
+        from types import SimpleNamespace
+        from queue import SimpleQueue
+        from unittest.mock import Mock
+        from scripts import run_adaptive_shadow as w
+        from src import mt5_clock
+        day=date(2027,1,4)
+        root=Path(self.enterContext(TemporaryDirectory())).resolve()
+        exe=root/"terminal64.exe"
+        exe.touch()
+        (root/"MQL5"/"Files").mkdir(parents=True)
+        ref=root/"test-only"
+        ref.write_text(json.dumps(dict(candidate_id=w.CANDIDATE,
+            approved_from=str(day),approved_until=str(day))),encoding="utf-8")
+        args=SimpleNamespace(activation=ref,terminal=exe,automatic=True,offset_minutes=None,
+            journal=root/str(day)/"test.sqlite",state=root/"test.json",
+            delay_ms=3000,overlap_ms=120000,freshness_ms=5000)
+        api=Mock()
+        api.terminal_info.return_value=SimpleNamespace(data_path=str(root))
+        proc=Mock(pid=7)
+        proc.create_time.return_value=100
+        proc.is_running.return_value=True
+        self.enterContext(patch.dict(sys.modules,{"MetaTrader5":api}))
+        self.enterContext(patch.object(w,"datetime")).now.return_value.date.return_value=day
+        self.enterContext(patch.object(w,"now_ms",return_value=w.SessionClock(day).at(10,0)))
+        self.enterContext(patch.object(w,"load_approved",return_value=Mock(candidate_id=w.CANDIDATE)))
+        self.enterContext(patch.object(w,"demo_terminal",return_value=exe))
+        self.enterContext(patch.object(w,"require_demo",return_value=7))
+        self.enterContext(patch.object(w,"_running_terminals",return_value={exe:proc}))
+        detect=self.enterContext(patch.object(mt5_clock,"detect_mt5_timestamp_offset_minutes"))
+        detect.side_effect=[RuntimeError("No clock"),120,180]
+        with self.assertRaisesRegex(RuntimeError,"No clock"):
+            w.run(args,events=SimpleQueue())
+        api.copy_rates_range.assert_not_called()
+        api.copy_ticks_range.assert_not_called()
+        api.initialize.assert_called_once_with(str(exe))
+        api.copy_rates_range.side_effect=RuntimeError("End of mock")
+        for minutes in (120,180):
+            with self.assertRaisesRegex(RuntimeError,"End of mock"):
+                w.run(args,events=SimpleQueue())
+            opening=w.london_open_ms(w.SessionClock(day))//1000+minutes*60
+            self.assertEqual(api.copy_rates_range.call_args.args[-2:],(opening,opening))
+        self.assertEqual(detect.call_count,3)
+        self.assertEqual(api.shutdown.call_count,3)
+        self.assertFalse(args.journal.exists())
+
+    def test_connection_clock_and_restart(self):
+        from scripts import run_adaptive_shadow as w
+        from src import mt5_clock
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        import sys
+        check = Mock()
+        mt5=Mock()
+        def ticks(minutes):
+            return [SimpleNamespace(time=10000,time_msc=10000000+minutes*60000+i)
+                    for i in (0,100,200)]
+        mt5.symbol_info_tick.side_effect=ticks(120)+ticks(180)+ticks(180)
+        with patch.dict(sys.modules,{"MetaTrader5":mt5}), patch.object(mt5_clock,"time") as clock:
+            clock.monotonic.return_value=0
+            clock.time.return_value=10000
+            self.assertEqual(w._verified_offset(None,check),120)
+            self.assertEqual(w._verified_offset(None,check),180)
+            with self.assertRaisesRegex(RuntimeError,"differs"):
+                w._verified_offset(120,check)
+            self.assertEqual(mt5.symbol_info_tick.call_count,9)
+            clock.monotonic.side_effect=[0,11]
+            with self.assertRaisesRegex(RuntimeError,"Could not verify"):
+                w._verified_offset(180,check)
+        with patch.object(mt5_clock,"detect_mt5_timestamp_offset_minutes",return_value=120):
+            with self.assertRaisesRegex(RuntimeError,"Disconnected"):
+                w._verified_offset(None,Mock(side_effect=[None,RuntimeError("Disconnected")]))
+
     def test_display_write_contention(self):
         from unittest.mock import Mock
         from scripts import run_adaptive_shadow as worker
@@ -234,6 +363,7 @@ class WorkerIsolationTests(unittest.TestCase):
         from datetime import date
         from types import SimpleNamespace
         from scripts import run_adaptive_shadow as worker
+        scan = self.enterContext(patch.object(worker,"_running_terminals",side_effect=AssertionError))
         with patch.object(worker, "datetime") as clock, patch.object(
                 worker, "load_approved", side_effect=PermissionError) as approval, patch.object(
                 worker, "demo_terminal", side_effect=AssertionError) as terminal:
@@ -246,6 +376,7 @@ class WorkerIsolationTests(unittest.TestCase):
                 worker.run(SimpleNamespace(activation=None))
             approval.assert_called_once_with(worker.ROOT, None)
             terminal.assert_not_called()
+            scan.assert_not_called()
 
     def test_import_and_cancel_without_research_or_terminal(self):
         import subprocess

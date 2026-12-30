@@ -51,6 +51,8 @@ with redirect_stdout(io.StringIO()) as messages:
         assert desk_start.disabled and desk_rebuild.disabled and desk_stop.disabled
         assert "LOCKED" in desk_status.value and "2027-01-01" in desk_status.value
         assert options.layout.display == "none"
+        assert connection_mode.value=="automatic" and advanced_settings.selected_index is None
+        connection_mode.value="manual"
         terminal_input.value = "C:/Example/terminal64.exe"
         format_button.click()
         assert "Format accepted" in format_result.value
@@ -235,6 +237,7 @@ with redirect_stdout(io.StringIO()) as messages:
         for i in (3,5,7):
             run_cell(i)
         assert desk_mode.value=="live" and desk_task is None and desk_start.disabled
+        assert connection_mode.value=="manual"
         assert broker_offset.value==180 and zone.key=="UTC" and horizon.value==300 and m15_step.value==2.5
         assert not terminal_input.value and saved_terminal.endswith("terminal64.exe")
         format_button.click()

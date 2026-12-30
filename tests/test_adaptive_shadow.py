@@ -225,18 +225,43 @@ class ShadowTests(unittest.TestCase):
                         exited.set()
                 ui["desk_activation"]=lambda: True
                 ui["select_mode"]()
+                self.assertEqual(ui["connection_mode"].value,"automatic")
+                self.assertIsNone(ui["advanced_settings"].selected_index)
+                self.assertEqual(runner.call_count,0)
+                from pathlib import PureWindowsPath
+                a,b = (PureWindowsPath("C:/"+p+"/terminal64.exe") for p in ("Example","Other"))
+                runner.side_effect=bridge.TerminalChoice([a])
+                ui["desk_start"].click()
+                await asyncio.wait_for(ui["desk_task"],3)
+                self.assertEqual(runner.call_args.args[:2],(None,None))
+                self.assertTrue(runner.call_args.kwargs["automatic"])
+                self.assertEqual(ui["found_paths"].value,str(a))
+                ui["use_path"].click()
+                self.assertEqual(ui["desk_preferences"]()["connection"],"automatic")
+                self.assertEqual(ui["saved_terminal"],str(a))
+                runner.side_effect=bridge.TerminalChoice([a,b])
+                ui["desk_start"].click()
+                await asyncio.wait_for(ui["desk_task"],3)
+                self.assertEqual(runner.call_args.args[:2],(a,None))
+                self.assertIsNone(ui["found_paths"].value)
+                ui["found_paths"].value=str(a)
+                ui["use_path"].click()
+                self.assertEqual(ui["desk_preferences"]()["connection"],"manual")
+                self.assertIsNone(ui["broker_offset"].value)
+                previous_task=ui["desk_task"]
+                runner.reset_mock()
                 ui["terminal_input"].value="C:/Example/terminal64.exe"
                 ui["broker_offset"].value=180
                 ui["forget_terminal"].value=True
                 ui["save_defaults"].click()
                 self.assertIn("Not saved",ui["settings_note"].value)
                 ui["desk_start"].click()
-                self.assertIsNone(ui["desk_task"])
+                self.assertIs(ui["desk_task"],previous_task)
                 self.assertEqual(runner.call_count,0)
                 ui["forget_terminal"].value=False
                 def launch(worker):
-                    def fake(path,offset,events,*,stop_event):
-                        if path.name!="terminal64.exe" or offset!=180:
+                    def fake(path,offset,events,*,stop_event,automatic):
+                        if automatic or path.name!="terminal64.exe" or offset!=180:
                             raise AssertionError("Wrong selection")
                         events.put(source)
                         if worker is produce:

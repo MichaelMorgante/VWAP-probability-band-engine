@@ -90,10 +90,15 @@ def desk_preferences(*, save=None):
         data = json.loads(path.read_text(encoding="utf-8"))
     else:
         data = save
+    if type(data) is dict and "connection" not in data:
+        # Preserve the meaning of existing explicit selections.
+        manual = bool(data.get("terminal")) or data.get("offset") is not None
+        data = dict(data, connection="manual" if manual else "automatic")
     if type(data) is dict and "offset" not in data:
         data = dict(data, offset=None)
     if (type(data) is not dict or set(data) != {
-            "mode","symbol","server","terminal","zone","horizon","bin_points","offset"}
+            "mode","symbol","server","terminal","zone","horizon","bin_points","offset","connection"}
+            or data["connection"] not in ("automatic","manual")
             or (data["offset"] is not None and (type(data["offset"]) is not int
                 or abs(data["offset"]) > 840 or data["offset"] % 15))
             or data["mode"] not in ("synthetic","historical","live")
