@@ -189,7 +189,17 @@ def shadow_publication(j, *, policy, offset_minutes, london_open=None):
                       ",".join(activity_fields(v)), core))
     if not frame.isascii() or frame.count("#") != 5 or len(frame) > 196608:
         raise ValueError("Invalid shadow frame")
+    v["publication_sha256"] = publication_digest(v, frame)
     return v, frame
+
+
+def publication_digest(v, frame):
+    """Match the two files across replacements. This is not approval evidence."""
+    from hashlib import sha256
+    import json
+    body = {k: value for k, value in v.items() if k != "publication_sha256"}
+    text = json.dumps(body, sort_keys=True, allow_nan=False, separators=(",", ":"))
+    return sha256((text+"\n"+frame).encode("utf-8")).hexdigest()
 
 
 def write_archive_steps(path, j, v, **kwargs):

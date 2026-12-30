@@ -93,6 +93,68 @@ class ShadowTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     frozen_pair(j)
 
+    def test_paired_publication_and_wall_expiry(self):
+        from scripts.adaptive_publication import read_shadow_pair
+        from src.adaptive_snapshot import write_snapshot
+        from src.adaptive_m15_view import (select_terminal, release_index,
+                                          project_terminal, absolute_edges)
+        import numpy as np
+        d=date(2027,7,7)
+        c=invented_shadow(d)
+        with tempfile.TemporaryDirectory() as tmp, JournalSession(
+                Path(tmp)/"j",c,symbol="US100.cash",source_id="invented",model_id="test") as j:
+            state,frame=Path(tmp)/"state.json",Path(tmp)/"display.frame"
+            generated_prefix(j)
+            old,first=frozen_pair(j,180)
+            frame.write_bytes(first.encode("ascii"))
+            def read(t,offset=180):
+                return read_shadow_pair(state,frame,session=d,model_id="test",
+                    candidate_id=c.candidate_id,policy=ShadowPolicy(),offset_minutes=offset,now_ms=t)
+            t=j.watermark
+            write_snapshot(state,old)
+            v,rows,asof=read(t+3000)
+            self.assertEqual(v["journal_digest"],j.last_digest)
+            self.assertEqual(rows,j.m15_issuances)
+            releases=release_index(c)
+            def active(h,ch="common_path"):
+                return select_terminal(v,rows,h,channel=ch,as_of_ms=asof)
+            initial=active(900,"standalone")
+            edges=absolute_edges(initial)
+            grid=project_terminal(initial,edges,releases,d)
+            self.assertTrue(np.isfinite(grid).any())
+            self.assertEqual([len(active(h)) for h in (60,300,900)],[1,5,15])
+            # Last quote at 10:00:57, visible at precisely 10:01:00.
+            quotes=tuple(Quote(t+i*1000,9000+i,1000.,1000.1) for i in range(1,58))
+            j.append(FeedBatch(t+57000,quotes,()))
+            new,later=frozen_pair(j,180)
+            write_snapshot(state,new)
+            with self.assertRaises(ValueError):
+                read(t+60000)
+            frame.write_bytes(later.encode("ascii"))
+            v,rows,asof=read(t+60000)
+            self.assertEqual([len(active(h)) for h in (60,300,900)],[0,4,14])
+            self.assertEqual(active(900,"standalone"),initial[1:])
+            np.testing.assert_array_equal(project_terminal(initial,edges,releases,d),grid)
+            self.assertEqual(len(select_terminal(v,rows,60,channel="common_path",
+                             active=False,as_of_ms=asof)),31)
+            for bad in (None,t+59999,t+65001):
+                with self.assertRaises(ValueError):
+                    select_terminal(v,rows,900,as_of_ms=bad)
+            with self.assertRaises(ValueError):
+                read(t+60000,120)
+            with self.assertRaises(ValueError):
+                read(t+65001)
+            frame.write_bytes((later[:-1]+"!").encode("ascii"))
+            with self.assertRaises(ValueError):
+                read(t+60000)
+            frame.write_bytes(later.encode("ascii"))
+            write_snapshot(state,dict(new,short_bid_issuances=[]))
+            with self.assertRaises(ValueError):
+                read(t+60000)
+            write_snapshot(state,dict(mode="provisional_shadow",feed_status="stopped_or_failed"))
+            with self.assertRaises(ValueError):
+                read(t+60000)
+
     def test_delay_restart_revision(self):
         d=date(2027,1,4); t=SessionClock(d).context_ms
         c=fixture(d); c.status="prospective_shadow_unvalidated"; c.candidate_id="a"*64

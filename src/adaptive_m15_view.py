@@ -172,8 +172,25 @@ def select_m15(records, as_of_ms, *, channel="standalone", active=True):
                  and r.origin_ms <= as_of_ms and (not active or as_of_ms < r.expiry_ms))
 
 
-def select_terminal(snapshot, m15, seconds, *, channel="standalone", active=True):
+def select_terminal(snapshot, m15, seconds, *, channel="standalone", active=True,
+                    as_of_ms=None):
+    # Expire on the display clock. Never advance the publication or issue rows.
     t = snapshot["watermark_ms"]
+    if snapshot.get("mode") == "provisional_shadow":
+        from .adaptive_clock import SessionClock
+        generated = snapshot["generated_utc_ms"]
+        delay = snapshot["publication_delay_ms"]
+        fresh = snapshot["transport_freshness_ms"]
+        clock = SessionClock(date.fromisoformat(snapshot["session"]))
+        if (type(as_of_ms) is not int or snapshot["session_complete"]
+                or snapshot["feed_status"] != "observational_agreement_only"
+                or not 1000 <= fresh <= 5000 or not 1000 <= delay <= 60000
+                or not t+delay <= generated <= as_of_ms < clock.at(14,0)
+                or as_of_ms-generated > 5000 or as_of_ms-t > delay+fresh):
+            raise ValueError("Missing or stale provisional display clock")
+        t = as_of_ms
+    elif as_of_ms is not None and as_of_ms != t:
+        raise ValueError("Playback must use its committed cutoff")
     if seconds == 900:
         return select_m15(m15, t, channel=channel, active=active)
     if seconds not in (60, 300) or channel != "common_path":
