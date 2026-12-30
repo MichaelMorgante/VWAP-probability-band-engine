@@ -114,3 +114,56 @@ class Simulation(unittest.TestCase):
             b.advance(*group)
         for key in ("entry","price","trigger","exit","liquidation","status","net"):
             self.assertEqual(b.rows[0][key],r[key])
+
+    def test_independent_notebook(self):
+        import os, shutil, subprocess, sys, tempfile
+        from pathlib import Path
+        project = Path(__file__).resolve().parents[1]
+        d,bars,ticks = self.observations()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()/"code only"
+            for folder in ("src","scripts"):
+                (root/folder).mkdir(parents=True)
+                for file in (project/folder).glob("*.py"):
+                    shutil.copyfile(file,root/folder/file.name)
+            shutil.copyfile(project/"notebooks"/"strategy_lab.ipynb",root/"lab.ipynb")
+            source = root.parent/"inputs"
+            (source/d).mkdir(parents=True)
+            (source/"dataset.json").write_text(json.dumps(dict(symbol="US100.cash",
+                server="FTMO-Server",clock="UTC_ms",order="native",bars="bid_M1_open")))
+            bars.to_csv(source/d/"m1.csv",index=False)
+            ticks.to_csv(source/d/"ticks.csv",index=False)
+            code = """
+import sys, json, os
+from pathlib import Path
+root=Path.cwd()
+sys.path.insert(0,str(root))
+assert not (root/"artifacts").exists() and not (root/".git").exists()
+assert not Path(os.environ["VWAP_RESEARCH_DATA_DIR"]).exists()
+for c in json.loads(Path("lab.ipynb").read_text(encoding="utf-8"))["cells"]:
+    if c["cell_type"]=="code":
+        exec("".join(c["source"]))
+assert "tape" not in globals() and "scripts.historical_geometry" not in sys.modules
+assert "MetaTrader5" not in sys.modules
+path,scan,first,last,arm,rule,direction,window,go,info = simulation_controls
+assert go.disabled
+path.value=str(root.parent/"inputs")
+scan.click()
+assert first.value == last.value == sim.DAYS[0] and not go.disabled
+go.click()
+assert "Complete." in info.value, info.value
+rule.value="B36"
+direction.value=1
+window.index=(0,1)
+go.click()
+assert "Complete." in info.value, info.value
+assert "scripts.historical_geometry" not in sys.modules
+assert "MetaTrader5" not in sys.modules
+print("PASS code only")
+"""
+            env = dict(os.environ, VWAP_RESEARCH_DATA_DIR=str(root.parent/"absent"),
+                       MPLBACKEND="Agg",OPENBLAS_NUM_THREADS="1",PYTHONIOENCODING="utf-8")
+            res = subprocess.run([sys.executable,"-I","-B","-X","utf8","-c",code],
+                    cwd=root,env=env,capture_output=True,encoding="utf-8",timeout=150)
+            self.assertEqual(res.returncode,0,res.stdout[-800:]+res.stderr[-1200:])
+            self.assertIn("PASS code only",res.stdout)
