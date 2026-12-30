@@ -254,6 +254,8 @@ class ShadowTests(unittest.TestCase):
                 self.assertEqual(len(ui["m15_current"][0]),15)
                 self.assertIn("current batch unconfirmed",ui["desk_status"].value)
                 self.assertIn("CONNECTED",ui["desk_status"].value)
+                self.assertIn("cutoff age 3000 ms",ui["display_clock"].value)
+                self.assertIn("published quote age 3000 ms at display",ui["display_clock"].value)
                 self.assertNotIn("synthetic",ui["desk_status"].value.lower())
                 self.assertIn("MT5 PROVISIONAL",ui["display_clock"].value)
                 self.assertIn("MT5 provisional",ui["activity_detail"].value)
@@ -282,8 +284,16 @@ class ShadowTests(unittest.TestCase):
                 self.assertIn("00:01 left",ui["issue_card"].value)
                 self.assertIn("Unknown",ui["issue_card"].value)
                 self.assertIn("Unknown 31",ui["display_clock"].value)
-                now=t+60000
-                await until(lambda:ui["m15_current"] is None)
+                original = ui["present"]
+                def cross_minute(*args):
+                    nonlocal now
+                    info = original(*args)
+                    now=t+60000
+                    ui["present"]=original
+                    return info
+                ui["present"]=cross_minute
+                await until(lambda:now==t+60000 and ui["packet"] is not None
+                            and ui["display_ms"]==now and ui["m15_current"] is None)
                 self.assertFalse(ui["chart"].value or ui["issue_card"].value)
                 self.assertTrue(ui["activity_detail"].value)
                 ui["horizon"].value=300

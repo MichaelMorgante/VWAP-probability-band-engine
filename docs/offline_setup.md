@@ -34,6 +34,10 @@ Open the approved demo terminal and chart first. Press Start model. Separate loc
 
 Startup prepares context from 07:30 New York with the existing 09:00 anchor. Publication starts at 09:30. A late start catches up. Resume uses the same day's local provisional journal and verifies its prefix. Check the observation age, estimator status, chart acknowledgement and issuance labels. A missing acknowledgement means the chart is unconfirmed. The heatmap expires rows against the display clock. Stop closes the worker and clears live publications. After interruption use the same settings and Start again. If the prefix, clock, account or model differs, stop and investigate. Never overwrite a disputed journal.
 
+During startup the two catch-up times show the reconstructed cutoff and the current target in New York. A saved session is checked before new observations are accepted. Stop is cooperative. Wait for STOPPED while any in-flight request or local replay finishes. If ERROR appears, resolve the reported issue before restarting.
+
+The quote age at the publication cutoff describes the model input. The age at display includes the publication delay and time spent rendering. The terminal may have newer ticks. A chart acknowledgement covers only the identified batch. A newer batch may briefly be unconfirmed between indicator refreshes. If this persists, check the indicator message on US100.cash M1 and the selected terminal folder. Treat a hidden or unconfirmed chart as unavailable.
+
 Development diagnostics in section 2 contains a separate offline example. Its synthetic clock, preview and rebuild controls apply only to that simulation. Previously issued rows belong to the selected session. This notebook does not select historical market dates. Keep the isolated preview off outside authorised disconnected tests.
 
 ## Existing installation and troubleshooting

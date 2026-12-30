@@ -330,6 +330,7 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
 
 string synKey="",synBars="",synDigest="",acceptedDigest="";
 string outlook[];
+string frameProblem="";
 string shadowDigest="",lastShadowDigest="";
 long shadowOpen=0,shadowFreshness=0;
 
@@ -475,31 +476,55 @@ void AckShadow(string &f[])
 {
    if(SyntheticNotebook || !AllowProvisionalShadow || f[1]!="S" ||
       !TerminalInfoInteger(TERMINAL_CONNECTED) || _Symbol!=f[2] ||
-      _Period!=PERIOD_M1 || !HexId(shadowDigest)) return;
+      _Period!=PERIOD_M1 || !HexId(shadowDigest))
+   {
+      Hide("chart or connection changed during redraw");
+      return;
+   }
    long stamp=(long)TimeGMT();
    long now=stamp*1000;
    if(now>=shadowOpen+270*60000 ||
       now-StringToInteger(f[6])>ShadowPacketTTLSeconds*1000 ||
-      now-StringToInteger(f[5])>StringToInteger(f[9])+shadowFreshness) return;
+      now-StringToInteger(f[5])>StringToInteger(f[9])+shadowFreshness)
+   {
+      Hide("publication expired during redraw | levels hidden");
+      return;
+   }
    string msg="P9ACK1#"+f[3]+"#"+f[11]+"#"+shadowDigest+"#"+f[4]+"#"+
               f[5]+"#"+f[6]+"#"+IntegerToString(stamp);
    int h=FileOpen("VWAP_P9S1.ack",FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_SHARE_READ);
-   if(h==INVALID_HANDLE) return;
-   FileWriteString(h,msg);
+   if(h==INVALID_HANDLE)
+   {
+      Comment("Adaptive VWAP | provisional chart | cannot write acknowledgement");
+      return;
+   }
+   uint written=FileWriteString(h,msg);
    FileClose(h);
+   if(written!=(uint)StringLen(msg))
+      Comment("Adaptive VWAP | provisional chart | incomplete acknowledgement");
 }
 
 bool ReadFrame(string &f[])
 {
+   frameProblem="frame rejected | check notebook status and indicator settings";
    if(SyntheticNotebook && !SyntheticChart()) return false;
    string sourceFile=SyntheticNotebook?"VWAP_SYN2.frame":FrameFile;
    int h=FileOpen(sourceFile,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
-   if(h==INVALID_HANDLE) return false;
+   if(h==INVALID_HANDLE)
+   {
+      frameProblem="waiting for a readable frame | check notebook and terminal folder";
+      return false;
+   }
    if(FileSize(h)>(SyntheticNotebook?262144:(AllowProvisionalShadow?196608:10000))) { FileClose(h); return false; }
    string text=FileReadString(h);
    bool ended=FileIsEnding(h);
    FileClose(h);
    if(!ended) return false;
+   if(text=="P7OV1|INVALID|END")
+   {
+      frameProblem="no active publication | check Start or Stop status in notebook";
+      return false;
+   }
    if(SyntheticNotebook && !ReadSynthetic(text)) return false;
    shadowOpen=0;
    shadowDigest="";
@@ -555,6 +580,12 @@ bool ReadFrame(string &f[])
       string day=TimeToString((datetime)(shadowOpen/1000),TIME_DATE);
       StringReplace(day,".","-");
       long utcMinute=(shadowOpen/60000)%1440;
+      if(shadow && delay>=1000 && delay<=60000 && freshness>=1000 && freshness<=5000 &&
+         (now-g>ShadowPacketTTLSeconds*1000 || now-w>delay+freshness))
+      {
+         frameProblem="stale publication | levels hidden until a fresh frame arrives";
+         return false;
+      }
       if(!shadow || !TerminalInfoInteger(TERMINAL_CONNECTED) || _Period!=PERIOD_M1 ||
          freshness<1000 || freshness>5000 || now-w>delay+freshness ||
          now>=shadowOpen+270*60000 || shadowOpen%60000!=0 || (utcMinute!=810 && utcMinute!=870) ||
@@ -744,12 +775,35 @@ bool MarketContext(string &f[])
 
 void Render()
 {
+   if(AllowProvisionalShadow && (AllowArchivePreview || SyntheticNotebook))
+   {
+      Hide("conflicting display modes | check indicator settings");
+      return;
+   }
+   if(!AllowProvisionalShadow && !AllowArchivePreview && !SyntheticNotebook)
+   {
+      Hide("display off | separate approval required for a connected demo");
+      return;
+   }
+   if(AllowProvisionalShadow)
+   {
+      if(_Symbol!="US100.cash" || _Period!=PERIOD_M1)
+      {
+         Hide("wrong chart | requires US100.cash M1");
+         return;
+      }
+      if(!TerminalInfoInteger(TERMINAL_CONNECTED))
+      {
+         Hide("terminal disconnected | levels hidden");
+         return;
+      }
+   }
    string f[];
    if(!ReadFrame(f))
    {
       // A missing render cannot renew the acknowledgement.
       Hide(SyntheticNotebook?"SYNTHETIC | waiting, stale or mismatched bars/frame":
-                              "invalid, stale, missing or unauthorised frame");
+                              frameProblem);
       return;
    }
    color bands[6];
