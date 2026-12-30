@@ -54,7 +54,11 @@ Open the same project and select the same kernel on later visits. If setup was i
 
 ## Strategy Lab
 
-The operational notebook does not need a research checkout. The existing Strategy Lab reproduces registered historical results. Its first cell verifies the research branch, admission register, geometry metadata, proposals and fixed paths before the interactive controls can run. A GitHub download lacks the checkout metadata and private checkpoints. Installing Git, naming a branch or setting the operational input folder cannot supply those records. The historical archive also inherits a fixed location from the original acquisition workflow. Keep approved reproductions in their original environment.
+The read-only [Strategy Lab](../notebooks/strategy_lab.ipynb) is separate from the live model. It uses registered historical inputs. A repository download provides the code. The user must separately hold permission and the exact existing research checkpoints. No sample, alternate period or private cache is silently substituted.
+
+The default data root is VWAP-research-data alongside the project folder. To use a different location, set the existing VWAP_RESEARCH_DATA_DIR to the absolute data root before opening VS Code and restart the kernel. Keep this folder outside the repository. It must contain historical_extension with the admitted ny_0730_1500_v1 archive, plan and register, its sibling geometry_exploratory_v1 and historical_fixed_paths_v1 folders, and structural_proposals_v1.json. Keep the repository's historical_geometry and historical_entry tables intact.
+
+This notebook checks the reviewed helper contents across LF and CRLF checkouts, the admission plan, and the existing register, provenance, quarantines, 740-session population, proposal and path checks. Use a fresh project kernel with assertions enabled. Changes to the reviewed helper set need provenance review. Formal research reproduction and acquisition scripts retain their original checkout and access controls. No dataset access is granted by changing a path.
 
 ## ZIP and calibration status
 
