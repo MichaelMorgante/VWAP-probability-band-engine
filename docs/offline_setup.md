@@ -40,6 +40,19 @@ The quote age at the publication cutoff describes the model input. The age at di
 
 Development diagnostics in section 2 contains a separate offline example. Its synthetic clock, preview and rebuild controls apply only to that simulation. Previously issued rows belong to the selected session. This notebook does not select historical market dates. Keep the isolated preview off outside authorised disconnected tests.
 
+### Reading the notebook status
+
+| Status | What to do |
+|---|---|
+| LOCKED | Leave MT5 closed. Saved preferences and the calendar cannot grant approval. |
+| STARTING or WAITING | Read the stage in section 4. During catch-up, wait for the current publication. No manual rebuild is needed. |
+| CONNECTED | Check the cutoff, quote age, estimator readiness and chart acknowledgement separately. A provisional feed cannot certify completeness. |
+| STOPPING | Allow a running request or local replay to finish. |
+| STOPPED | The notebook worker has ended. You can close the kernel. |
+| ERROR | Read the reported stage. Preserve the journal and investigate before starting again. |
+
+The Stop control below the heatmap and the one beside Start are two views of the same button. Use either once. If you enter a replacement terminal path, clear the Forget checkbox before saving.
+
 ## Existing installation and troubleshooting
 
 Open the same project and select the same kernel on later visits. If setup was interrupted, check that `.venv/Scripts/python.exe` exists in this copy. If it is missing, extract a fresh copy into a different folder. If it exists, run these commands individually to finish the install. Stop at the first error.

@@ -11,7 +11,27 @@
 
 [Setup and troubleshooting](docs/offline_setup.md) | [Canonical MT5 indicator](mql5/VWAP_Adaptive.mq5) | [Strategy Lab requirements](docs/offline_setup.md#strategy-lab)
 
-The research environment and Strategy Lab have separate data and reproduction requirements. The descriptions and screenshots below include earlier versions.
+### Which notebook should I open?
+
+| Goal | Open | What to expect |
+|---|---|---|
+| Monitor US100.cash | [Live trading](notebooks/live_trading.ipynb) | Run All prepares the controls. A separate decision is required for a read-only demo. |
+| Run registered historical tests | [Strategy Lab](notebooks/strategy_lab.ipynb) | Requires the matching admitted datasets and checkpoints. See [Strategy Lab setup](docs/offline_setup.md#strategy-lab). |
+| Inspect the earlier investigations | Research notebooks listed below | Their datasets, assumptions and reproduction rules are specific to each investigation. |
+
+### What the adaptive screen shows
+
+After approval, **Start model** checks the selected demo terminal and recovers the New York session. Context begins at 07:30 NY, the structural anchor is 09:00 and the operational display starts at 09:30. Local time labels follow your chosen zone. Joining late needs no manual date or warmup. After an interruption, use the same installation and Start again. Preserve the journal if recovery reports a conflict.
+
+- **MT5** shows a blue VWAP and six solid bands. Each step starts when its completed M1 publication becomes available. The latest segment extends right. Dotted ghost levels are finite five-second snapshots.
+- **The notebook** shows terminal bid probability by absolute price interval. M15 is the default. M1 and M5 use common-path endpoints. Changing the horizon changes the view only. Each origin keeps its own forecast and expiry. Details includes both tails and previously issued rows.
+- **Status** distinguishes model readiness, quote age and an acknowledgement for the displayed batch. An unconfirmed chart is unavailable. The activity scale is the square root of forecast realised variation in points. Grey N/A fields carry no prediction or trade recommendation.
+- **Stop** is available beside Start and below the heatmap. Both views control one session. Wait for STOPPED before closing the kernel.
+
+The following material documents the research history. Earlier screenshots, trading rules and V5 results belong to those experiments. Phase 8 promoted no strategy.
+
+<details>
+<summary>Earlier research, model versions and reproducibility notes</summary>
 
 ## Research background
 
@@ -26,7 +46,7 @@ The repository now contains two connected layers:
 
 The project is research-focused. It does not automatically place live trades.
 
-## Current Project Scope
+## Earlier project scope
 
 The engine has evolved from a VWAP probability-band overlay into a broader intraday strategy research environment.
 
@@ -52,17 +72,11 @@ The long-term purpose is to develop a modular research workflow where each strat
 
 ## Legacy automated research notebook
 
-The current main automated strategy notebook is:
-
-    notebooks/automated_vwap_v5_modular_engine.ipynb
-
-This is the latest modular engine and should be treated as the primary automated backtest runner.
-
-Earlier automated notebooks are kept for research history and version isolation. They are useful for understanding how the strategy evolved, but V5 is the current combined engine.
+The V5 modular notebook preserves earlier automated experiments. Use Strategy Lab for registered historical tests.
 
 ## Legacy MT5 screenshots
 
-The live MT5 overlay displays VWAP probability bands, z-score/zone context, mean-reversion probability, continuation probability, signal state, session distance, volume behaviour, and Adaptive Trend Health directly on the trading chart.
+The earlier MT5 overlay displayed VWAP probability bands, z-score/zone context, mean-reversion probability, continuation probability, signal state, session distance, volume behaviour, and Adaptive Trend Health directly on the trading chart.
 
 ![Live MT5 overlay with volume spike](docs/images/mt5-live-overlay-volume-spike.png)
 
@@ -347,13 +361,13 @@ The notebooks export research artifacts such as:
 | V3 | `notebooks/automated_vwap_v3.ipynb` | Second-close green reclaim / rejection continuation setup. |
 | V4 | `notebooks/automated_vwap_v4.ipynb` | Dynamic regime selector designed to route between continuation modules. |
 | V4.5 | `notebooks/automated_vwap_v4_5.ipynb` | V4 regime selector plus conditional V2 trend-health safety filtering. |
-| V5 | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Current main automated engine. Modular strategy framework with V1/V2/V3/V4-style components, intelligent routing, optional manual module toggles, runner/exit-manager controls, richer diagnostics, skipped-signal logging, and experiment tracking. |
+| V5 | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Legacy automated engine. Modular strategy framework with V1/V2/V3/V4-style components, intelligent routing, optional manual module toggles, runner/exit-manager controls, richer diagnostics, skipped-signal logging, and experiment tracking. |
 
 V5 is currently the main automated strategy notebook. Earlier notebooks are preserved as isolated research versions so that each idea can be tested independently before being combined into the modular engine.
 
 ## Automated VWAP V5 Modular Engine
 
-`automated_vwap_v5_modular_engine.ipynb` is the current main automated backtest notebook.
+`automated_vwap_v5_modular_engine.ipynb` is the legacy automated backtest notebook.
 
 V5 combines the earlier strategy experiments into a more modular research engine. Instead of treating V1, V2, V3, V4, and V4.5 as separate dead-end notebooks, V5 uses them as strategy components that can be toggled, routed, filtered, and compared.
 
@@ -556,7 +570,7 @@ V4.5 extends V4 by adding conditional V2 trend-health protection.
 
 #### `automated_vwap_v5_modular_engine.ipynb`
 
-Current main automated strategy notebook.
+Legacy automated strategy notebook.
 
 V5 is the modular engine that combines the strongest ideas from the previous versions. It supports module toggles, intelligent routing, configurable entry filters, V2 trend-health controls, S-tier / A-tier diagnostics, runner-mode settings, exit-management controls, skipped-signal analysis, multi-dataset comparison, and automatic experiment logging.
 
@@ -569,7 +583,7 @@ V5 is the modular engine that combines the strongest ideas from the previous ver
 | Adaptive VWAP | `notebooks/live_trading.ipynb`, `mql5/VWAP_Adaptive.mq5` | Gated monitoring, probability heatmap and adaptive indicator source. |
 | Automated execution research | `notebooks/automated_execution_research.ipynb` | Prototype rule-based entries, execution assumptions, risk controls, and filter comparisons. |
 | Versioned automated backtests | `notebooks/automated_vwap_v1.ipynb` to `notebooks/automated_vwap_v4_5.ipynb` | Compare isolated automated strategy versions across multiple historical regimes. |
-| Current automated engine | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Main modular automated VWAP backtest runner combining the strongest continuation, filtering, routing, runner, logging, and diagnostic ideas. |
+| Legacy V5 engine | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Main modular automated VWAP backtest runner combining the strongest continuation, filtering, routing, runner, logging, and diagnostic ideas. |
 
 The live overlay is intended as a discretionary decision-support tool. The automated notebooks are historical research/backtest tools. Neither layer currently places live trades automatically.
 
@@ -639,7 +653,7 @@ Open:
 
     notebooks/automated_vwap_v5_modular_engine.ipynb
 
-This is the current main automated VWAP backtest runner.
+This is the legacy automated VWAP backtest runner.
 
 Use this notebook to:
 
@@ -663,18 +677,9 @@ Earlier automated notebooks are kept for version isolation:
 
 These earlier notebooks are useful for checking whether a new V5 result is genuinely coming from the combined modular logic or from one specific inherited component.
 
-## Key Live Outputs
+## Earlier live outputs
 
-The live engine writes a JSON state file containing values such as:
-
-| Field type            | Examples                                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Reference / bands     | VWAP/TWAP, sigma bands, z-score, zone                                                                        |
-| Signal context        | signal type, signal display, bias, setup type, suppression reason                                            |
-| Probability context   | mean-reversion probability, continuation probability, edge gap                                               |
-| Adaptive Trend Health | trend state, trend hold, average red shift, last red shift, spread state, orange pressure, compression state |
-
-The MQL5 overlay reads this JSON file and displays the live state directly on the MT5 chart.
+The legacy display used a JSON state file with signal and trend fields. The adaptive worker publishes a notebook snapshot and an indicator frame from one committed state. The single adaptive indicator reads the frame in the selected terminal. No manual JSON selection or file transfer is required during operation.
 
 ## Automated Backtest Outputs
 
@@ -693,7 +698,7 @@ Typical outputs include:
 
 This is designed so that different strategy versions can be tested without losing track of which settings produced which result.
 
-## Configuration Notes
+## Legacy research configuration
 
 Most key parameters are controlled in:
 
@@ -769,7 +774,7 @@ The aim is not to curve-fit one perfect backtest. The aim is to build a research
 - The live MT5 overlay is discretionary decision support and does not automatically execute trades.
 
 
-## Repository Structure
+## Earlier repository structure
 
 ```text
 VWAP-probability-band-engine/
@@ -832,6 +837,8 @@ VWAP-probability-band-engine/
 ├── README.md
 └── requirements.txt
 ```
+
+</details>
 
 ## License
 
