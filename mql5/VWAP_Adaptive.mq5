@@ -140,21 +140,7 @@ void Label(string key,string s,int x,int y,color clr,int size,bool left=false)
    ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
 }
 
-void SolidLine(string key,double p,color clr,ENUM_LINE_STYLE style,int width=1)
-{
-   string name=prefix+"SOLID_"+key;
-   if(ObjectFind(0,name)<0 && !ObjectCreate(0,name,OBJ_HLINE,0,0,p)) return;
-   ObjectSetDouble(0,name,OBJPROP_PRICE,p);
-   ObjectSetInteger(0,name,OBJPROP_COLOR,clr);
-   ObjectSetInteger(0,name,OBJPROP_WIDTH,width);
-   ObjectSetInteger(0,name,OBJPROP_STYLE,style);
-   ObjectSetInteger(0,name,OBJPROP_BACK,true);
-   ObjectSetInteger(0,name,OBJPROP_SELECTABLE,false);
-   ObjectSetInteger(0,name,OBJPROP_HIDDEN,true);
-}
-
-// One active archive slot. The right endpoint is the next M1 boundary.
-// No previous prices are inferred from this frame.
+// Current rays and completed horizontal segments use the same drawing routine.
 bool ArchiveLevel(string key,double price,datetime start,color clr,ENUM_LINE_STYLE style,int width=1)
 {
    string name=prefix+"SOLID_SLOT_"+key;
@@ -248,9 +234,9 @@ void GhostLabels(string &f[],datetime at,color &ghosts[],string &quantiles[])
    }
 }
 
-bool ValidArchiveSteps(string &f[],int size)
+bool ValidSteps(string &f[],int size)
 {
-   if(f[1]!="A" || f[12]!="1" || size>(f[0]=="P7OV3"?7006:286) || (size-46)%8!=0)
+   if(f[12]!="1" || size>(f[0]=="P7OV3"?7006:286) || (size-46)%8!=0)
       return false;
    if(StringLen(f[14])!=13 || !Numeric(f[14],true)) return false;
    long active=StringToInteger(f[14]);
@@ -280,7 +266,7 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
    if(FullSessionHistory) lower=0;
    if((f[0]=="P7OV2" || f[0]=="P7OV3") && (FullSessionHistory || ArchiveHistoryMinutes>0))
    {
-      stamp=f[3]+"|"+f[14];
+      stamp=f[3]+"|"+f[7]+"|"+f[14];
       for(int i=45;i<size-1;i++) stamp+="|"+f[i];
    }
    if(stamp==history_stamp) return true;
@@ -291,7 +277,7 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
    {
       long at=StringToInteger(f[k]);
       if(at<lower) continue;
-      datetime start=(datetime)(at/1000);
+      datetime start=(datetime)(at/1000+StringToInteger(f[7])*60);
       string key="H_"+f[k]+"_";
       if(!ArchiveLevel(key+"VW",StringToDouble(f[k+1]),start,ColorVWAP,STYLE_SOLID,2))
          return false;
@@ -327,8 +313,10 @@ bool RenderHistory(string &f[],color &bands[],ENUM_LINE_STYLE &styles[])
 
 string synKey="",synBars="",synDigest="",acceptedDigest="";
 string outlook[];
+string shadowDigest="",lastShadowDigest="";
+long shadowOpen=0;
 
-bool ValidOutlook(string text,long cut)
+bool ValidOutlook(string text,long cut,long opening=0)
 {
    if(StringSplit(text,44,outlook)!=8) return false;
    for(int i=0;i<7;i++)
@@ -343,8 +331,14 @@ bool ValidOutlook(string text,long cut)
    if((outlook[2]=="NA")!=(outlook[3]=="NA")) return false;
    if(outlook[2]=="NA" && outlook[6]!="NA") return false;
    if(outlook[1]=="NA" && (outlook[4]!="NA" || outlook[5]!="NA")) return false;
-   // SYN2 is restricted to the dated synthetic clock, not a broker timezone.
-   if(outlook[3]!="NA")
+   // The worker supplies the NY opening instant. Validate the label only.
+   if(opening>0 && outlook[3]!="NA")
+   {
+      if(cut<opening || cut>=opening+270*60000) return false;
+      int minutes=570+15*(int)((cut-opening)/900000);
+      if(outlook[3]!=StringFormat("%02d:%02d",minutes/60,minutes%60)) return false;
+   }
+   else if(outlook[3]!="NA")
    {
       if(cut<(long)D'2025.07.09 13:45:00'*1000) return false;
       string expected="09:45";
@@ -465,22 +459,41 @@ bool ReadFrame(string &f[])
    string sourceFile=SyntheticNotebook?"VWAP_SYN2.frame":FrameFile;
    int h=FileOpen(sourceFile,FILE_READ|FILE_TXT|FILE_ANSI|FILE_SHARE_READ|FILE_SHARE_WRITE);
    if(h==INVALID_HANDLE) return false;
-   if(FileSize(h)>(SyntheticNotebook?262144:10000)) { FileClose(h); return false; }
+   if(FileSize(h)>(SyntheticNotebook?262144:(AllowProvisionalShadow?196608:10000))) { FileClose(h); return false; }
    string text=FileReadString(h);
    bool ended=FileIsEnding(h);
    FileClose(h);
    if(!ended) return false;
    if(SyntheticNotebook && !ReadSynthetic(text)) return false;
-   if(StringLen(text)>(SyntheticNotebook?196608:10000)) return false;
+   shadowOpen=0;
+   shadowDigest="";
+   if(!SyntheticNotebook) ArrayResize(outlook,0);
+   bool shadow=(!SyntheticNotebook && AllowProvisionalShadow && StringFind(text,"P9S1#")==0);
+   string panel="";
+   long freshness=0;
+   if(shadow)
+   {
+      string parts[];
+      if(StringSplit(text,35,parts)!=6 || !HexId(parts[1]) ||
+         StringLen(parts[2])!=13 || !Numeric(parts[2],true)) return false;
+      shadowDigest=parts[1];
+      shadowOpen=StringToInteger(parts[2]);
+      if(!Numeric(parts[3],true) || StringLen(parts[3])!=4) return false;
+      freshness=StringToInteger(parts[3]);
+      panel=parts[4];
+      text=parts[5];
+   }
+   if(StringLen(text)>((SyntheticNotebook || shadow)?196608:10000)) return false;
    int size=StringSplit(text,124,f);
-   if(size<46 || f[size-1]!="END") return false;
+   if(size<46 || f[size-1]!="END" || (shadow!=(f[1]=="S"))) return false;
+   if(shadow && f[0]!=(f[12]=="1"?"P7OV3":"P7OV1")) return false;
    if(f[0]=="P7OV1")
    {
       if(size!=46) return false;
    }
-   else if(f[0]=="P7OV2" || (SyntheticNotebook && f[0]=="P7OV3"))
+   else if(f[0]=="P7OV2" || ((SyntheticNotebook || shadow) && f[0]=="P7OV3"))
    {
-      if(!ValidArchiveSteps(f,size)) return false;
+      if(!ValidSteps(f,size)) return false;
    }
    else return false;
    if(f[2]!="US100.cash" || StringLen(f[3])!=10) return false;
@@ -503,6 +516,18 @@ bool ReadFrame(string &f[])
    {
       // The indicator is not an activation authority. It also enforces
       // operator consent, exact symbol, freshness and explicit shadow mode.
+      string day=TimeToString((datetime)(shadowOpen/1000),TIME_DATE);
+      StringReplace(day,".","-");
+      long utcMinute=(shadowOpen/60000)%1440;
+      if(!shadow || !TerminalInfoInteger(TERMINAL_CONNECTED) || _Period!=PERIOD_M1 ||
+         freshness<1000 || freshness>5000 || now-w>delay+freshness ||
+         now>=shadowOpen+270*60000 || shadowOpen%60000!=0 || (utcMinute!=810 && utcMinute!=870) ||
+         day!=f[3] || w<shadowOpen || w>=shadowOpen+270*60000 ||
+         (f[12]=="1" && StringToInteger(f[14])<shadowOpen) ||
+         (size>46 && StringToInteger(f[45])<shadowOpen) ||
+         latency!=g-w || latency<delay || !ValidOutlook(panel,w,shadowOpen)) return false;
+      if(last_session==f[3] && ((seq==last_sequence && shadowDigest!=lastShadowDigest) ||
+         (seq>last_sequence && (w<=last_watermark || shadowDigest==lastShadowDigest)))) return false;
       if(!AllowProvisionalShadow || _Symbol!=f[2] || !HexId(f[11]) ||
          StringToInteger(StringSubstr(f[3],0,4))<2027 ||
          delay<1000 || delay>60000 || latency<0 || latency>delay+5000 ||
@@ -539,6 +564,7 @@ bool ReadFrame(string &f[])
       if(!SyncSynthetic(f)) return false;
       acceptedDigest=synDigest;
    }
+   if(shadow) lastShadowDigest=shadowDigest;
    last_session=f[3]; last_mode=f[1]; last_candidate=f[11];
    last_sequence=seq; last_watermark=w; last_generated=g;
    return true;
@@ -546,7 +572,7 @@ bool ReadFrame(string &f[])
 
 string DeskValue(int i,string suffix)
 {
-   if(!SyntheticNotebook || ArraySize(outlook)!=8 || outlook[i]=="NA") return "N/A";
+   if(ArraySize(outlook)!=8 || outlook[i]=="NA") return "N/A";
    return outlook[i]+suffix;
 }
 
@@ -578,7 +604,7 @@ void DeskEntry(int y,int right,string caption,string value="N/A")
 
 string DeskSentence()
 {
-   if(!SyntheticNotebook || ArraySize(outlook)!=8) return "N/A";
+   if(ArraySize(outlook)!=8) return "N/A";
    if(outlook[7]=="ABOVE") return "M5 activity forecast above recent.";
    if(outlook[7]=="BELOW") return "M5 activity forecast below recent.";
    if(outlook[7]=="WIDER") return "Bands widened on the latest close.";
@@ -694,7 +720,7 @@ void Render()
    ghosts[0]=ColorGhostRed; ghosts[1]=ColorGhostOrange; ghosts[2]=ColorGhostGreen;
    ghosts[3]=ColorGhostGreen; ghosts[4]=ColorGhostOrange; ghosts[5]=ColorGhostRed;
    string quantiles[6]={"0.5%","5%","15%","85%","95%","99.5%"};
-   if(f[12]=="1" && f[1]=="A")
+   if(f[12]=="1")
    {
       long published=StringToInteger(f[14]);
       if(published%60000!=0)
@@ -702,21 +728,16 @@ void Render()
          Hide("invalid M1 publication time");
          return;
       }
-      // ReadFrame requires the archive chart to use UTC.
-      datetime start=(datetime)(published/1000);
+      // Convert once at the chart boundary. Archive offset is zero.
+      datetime start=(datetime)(published/1000+StringToInteger(f[7])*60);
       bool drawn=ArchiveLevel("VW",StringToDouble(f[16]),start,ColorVWAP,STYLE_SOLID,2);
       for(int i=0;i<6 && drawn;i++)
          drawn=ArchiveLevel(IntegerToString(i),StringToDouble(f[17+i]),start,bands[i],styles[i]);
       if(!drawn || !RenderHistory(f,bands,styles))
       {
-         Hide("cannot draw archive M1 levels");
+         Hide("cannot draw stepped M1 levels");
          return;
       }
-   }
-   else if(f[12]=="1")
-   {
-      SolidLine("VW",StringToDouble(f[16]),ColorVWAP,STYLE_SOLID,2);
-      for(int i=0;i<6;i++) SolidLine(IntegerToString(i),StringToDouble(f[17+i]),bands[i],styles[i]);
    }
    else
    {
@@ -784,6 +805,7 @@ void Render()
          header+=" | active M1 from "+TimeToString((datetime)(StringToInteger(f[14])/1000),TIME_SECONDS)+" UTC";
       else header+=" | M1 unavailable";
    }
+   if(f[1]=="S") header+=" | batch "+f[4]+" | "+StringSubstr(shadowDigest,0,10);
    Comment(header+"\n"+f[3]+" | as of UTC "+
       TimeToString((datetime)(StringToInteger(f[5])/1000),TIME_DATE|TIME_SECONDS)+
       (f[1]=="S"?" | publication lag "+f[8]+" ms | candidate "+StringSubstr(f[11],0,12):"")+

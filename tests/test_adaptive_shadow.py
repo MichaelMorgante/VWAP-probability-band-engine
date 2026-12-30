@@ -17,7 +17,82 @@ class Reader:
         return FeedBatch(t,tuple(q for q in self.q if p<q.timestamp_ms<=t),
                          tuple(b for b in self.b if p<b.completion_ms<=t))
 
+def invented_shadow(day):
+    from scripts.adaptive_demo import _fixtures
+    from src.adaptive_release_policy import ProspectiveReleases
+    from src.adaptive_seasonality import SeasonalProfile
+    _,path,fine = _fixtures()
+    profile = SeasonalProfile(day,date(2025,7,8),100,"synthetic",
+                              (1.,)*26,(1.,)*26,(1.,)*20)
+    c = fixture(day,profile)
+    c.status = "prospective_shadow_unvalidated"
+    c.candidate_id = "a"*64
+    for name in ("occupancy","economic_shapes","held_shapes","har","fine",
+                 "common_path","reach","midpoint","completed_laws","raw_competing",
+                 "scheduled_midpoint","scheduled_bid","held_ghost","held_structural"):
+        values = {"common_path":(path,),"fine":(fine,)}.get(name,())
+        setattr(c,name,ProspectiveReleases(day,c.candidate_id,values))
+    return c
+
+
+def generated_prefix(j):
+    from math import sin
+    start = j.engine.clock.context_ms
+    prices = [round(1000+8*sin(i/71)+4*sin(i/19)+.002*i,2) for i in range(9001)]
+    for i in range(0,9000,60):
+        bids = prices[i:i+60]
+        bar = BidBar(start+i*1000,bids[0],max(bids),min(bids),bids[-1],60)
+        quotes = tuple(Quote(start+k*1000,k,prices[k],prices[k]+.1)
+                       for k in range(i+1 if i else 0,i+61))
+        j.append(FeedBatch(bar.completion_ms,quotes,(bar,)))
+
+
+def frozen_pair(j,offset=120,latency=3000):
+    from datetime import datetime, timezone
+    from unittest.mock import patch
+    from src.adaptive_overlay import shadow_publication
+    with patch("src.adaptive_snapshot.datetime",wraps=datetime) as now:
+        now.now.return_value=datetime.fromtimestamp((j.watermark+latency)/1000,timezone.utc)
+        return shadow_publication(j,policy=ShadowPolicy(),offset_minutes=offset)
+
+
 class ShadowTests(unittest.TestCase):
+    def test_shadow_steps_and_context(self):
+        from src.adaptive_snapshot import activity_fields
+        d=date(2027,1,4)
+        c=invented_shadow(d)
+        with tempfile.TemporaryDirectory() as tmp:
+            def opened():
+                return JournalSession(Path(tmp)/"j",c,symbol="US100.cash",
+                                      source_id="invented",model_id="test")
+            with opened() as j:
+                generated_prefix(j)
+                v,frame=frozen_pair(j)
+                version,digest,opening,fresh,panel,core=frame.split("#")
+                self.assertEqual(fresh,"5000")
+                f=core.split("|")
+                self.assertEqual((version,digest),("P9S1",j.last_digest))
+                self.assertEqual(int(opening),j.engine.clock.at(9,30))
+                self.assertEqual(panel.split(","),list(activity_fields(v)))
+                self.assertEqual(panel.split(",")[3],"10:00")
+                self.assertEqual(f[:2],["P7OV3","S"])
+                self.assertEqual(f[7:10],["120","3000","3000"])
+                self.assertEqual(f[11],c.candidate_id)
+                self.assertEqual(f[45:-1:8],[str(int(opening)+i*60000) for i in range(30)])
+                self.assertEqual(int(f[14]),j.watermark)
+                self.assertEqual(f[12:14],["1","1"])
+                self.assertEqual(frozen_pair(j,-300)[1].split("#")[-1].split("|")[14:],f[14:])
+                for bad in (2999,8001):
+                    with self.assertRaises(ValueError):
+                        frozen_pair(j,latency=bad)
+                with self.assertRaises(ValueError):
+                    frozen_pair(j,offset=61)
+            with opened() as j:
+                self.assertEqual(frozen_pair(j)[1],frame)
+                j.append(FeedBatch(j.watermark+5001,(),()))
+                with self.assertRaises(ValueError):
+                    frozen_pair(j)
+
     def test_delay_restart_revision(self):
         d=date(2027,1,4); t=SessionClock(d).context_ms
         c=fixture(d); c.status="prospective_shadow_unvalidated"; c.candidate_id="a"*64

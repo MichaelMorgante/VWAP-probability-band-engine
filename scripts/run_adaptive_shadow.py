@@ -11,8 +11,8 @@ from src.adaptive_prospective import FIRST_SHADOW,load_approved
 from src.adaptive_mt5_feed import MT5HistoryReader
 from src.adaptive_journal import JournalSession
 from src.adaptive_shadow import ShadowPolicy,ShadowAdmission
-from src.adaptive_snapshot import snapshot,write_snapshot
-from src.adaptive_overlay import london_open_ms,write_overlay,invalidate_overlay
+from src.adaptive_snapshot import write_atomic_text,write_snapshot
+from src.adaptive_overlay import london_open_ms,shadow_publication,invalidate_overlay
 
 def require_demo(mt5, terminal, overlay, expected_login=None):
     """Verify the selected instance and demo identity before reading market data."""
@@ -134,15 +134,16 @@ def run(args, *, stop_event=None):
                 if stopped():
                     return
                 require_demo(mt5, terminal, overlay.resolve(), login)
-                if (clock.at(9,30) <= j.watermark < j.engine.events.end
+                if (now_ms() < j.engine.events.end and clock.at(9,30) <= j.watermark < j.engine.events.end
                         and j.watermark>old and target-j.watermark<=1000):
-                    v=snapshot(j,shadow_delay_ms=policy.delay_ms)
-                    v["operational_latency_ms"]=now_ms()-j.watermark
-                    if v["operational_latency_ms"]>policy.delay_ms+policy.freshness_ms:
-                        raise RuntimeError("Publication latency exceeds configured support")
+                    v,frame=shadow_publication(j,policy=policy,offset_minutes=offset,
+                                               london_open=london_open)
+                    if stopped():
+                        return
                     write_snapshot(state,v)
-                    write_overlay(overlay,j,v,offset_minutes=offset,london_open=london_open,
-                                  latency_ms=v["operational_latency_ms"])
+                    if stopped():
+                        return
+                    write_atomic_text(overlay,frame)
                     print("PROVISIONAL",j.watermark,"latency_ms",v["operational_latency_ms"],flush=True)
                 # Backfill at full speed; once caught up, use native polling.
                 if target-j.watermark<=1000:
