@@ -212,7 +212,7 @@ class ShadowTests(unittest.TestCase):
                         await asyncio.sleep(.05)
                     self.fail("Display did not update")
                 from threading import Event
-                publish, exited = Event(), Event()
+                publish, exited, caught_up = Event(), Event(), Event()
                 def produce(*, stop_event):
                     try:
                         if not publish.wait(12):
@@ -231,8 +231,12 @@ class ShadowTests(unittest.TestCase):
                     def fake(path,offset,events,*,stop_event):
                         if path.name!="terminal64.exe" or offset!=180:
                             raise AssertionError("Wrong selection")
-                        events.put("Monitoring")
                         events.put(source)
+                        if worker is produce:
+                            events.put("Catching up | 09:12 of 09:30 NY")
+                            if not caught_up.wait(12):
+                                raise TimeoutError("No catch-up status")
+                        events.put("Monitoring")
                         worker(stop_event=stop_event)
                     runner.side_effect=fake
                     ui["desk_start"].click()
@@ -240,6 +244,10 @@ class ShadowTests(unittest.TestCase):
                 stamp.side_effect=lambda:now
                 task=launch(produce)
                 self.assertIs(launch(produce),task)
+                await until(lambda:"09:12 of 09:30 NY" in ui["desk_status"].value)
+                self.assertIsNone(ui["packet"])
+                self.assertNotIn("Publication absent",ui["caption"].value)
+                caught_up.set()
                 await until(lambda:"Publication absent" in ui["caption"].value)
                 publish.set()
                 await until(lambda:ui["m15_current"] is not None)

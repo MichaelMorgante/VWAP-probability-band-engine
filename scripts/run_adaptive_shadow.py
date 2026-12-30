@@ -92,6 +92,30 @@ def desk_source(state, overlay, identity, calibration, policy, offset):
     return read, release_index(calibration), overlay
 
 
+class _Stopped(Exception):
+    pass
+
+
+class _SessionReads:
+    """Check both sides of every history call, including restart comparisons."""
+    def __init__(self, mt5, check):
+        self._mt5, self._check = mt5, check
+        self.COPY_TICKS_ALL = mt5.COPY_TICKS_ALL
+        self.TIMEFRAME_M1 = mt5.TIMEFRAME_M1
+
+    def _read(self, method, args):
+        self._check()
+        rows = method(*args)
+        self._check()
+        return rows
+
+    def copy_ticks_range(self, *args):
+        return self._read(self._mt5.copy_ticks_range, args)
+
+    def copy_rates_range(self, *args):
+        return self._read(self._mt5.copy_rates_range, args)
+
+
 def run(args, *, stop_event=None, events=None):
     def notify(note):
         if events is not None:
@@ -179,16 +203,31 @@ def run(args, *, stop_event=None, events=None):
         invalidate_overlay(overlay)
         write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
                               "feed_status":"starting","structural_ready":False,"ghost_ready":False})
+
+        def check():
+            if stopped():
+                raise _Stopped()
+            if datetime.now(NY).date()!=d:
+                raise RuntimeError("Session changed. Start again for the new NY date")
+            if events is not None and not clock.context_ms<=now_ms()<clock.at(14,0):
+                raise RuntimeError("Outside the NY session")
+            require_demo(mt5, terminal, overlay.resolve(), login)
+            if stopped():
+                raise _Stopped()
+
+        reads = _SessionReads(mt5, check)
+        check()
         if not mt5.symbol_select(SYMBOL,True):
             raise RuntimeError("Supported symbol unavailable")
+        check()
         offset=detect_mt5_timestamp_offset_minutes(SYMBOL)
+        check()
         if offset!=args.offset_minutes:
             raise RuntimeError("Configured timestamp offset failed live verification")
-        require_demo(mt5, terminal, overlay.resolve(), login)
         # London open is presentation-only and outside the native engine context.
         ldn=(london_open_ms(clock)+offset*60000)//1000
         def london():
-            rates=mt5.copy_rates_range(SYMBOL,mt5.TIMEFRAME_M1,ldn,ldn)
+            rates=reads.copy_rates_range(SYMBOL,mt5.TIMEFRAME_M1,ldn,ldn)
             if rates is None or len(rates)!=1 or int(rates[0]["time"])!=ldn:
                 return None
             return float(rates[0]["open"])
@@ -196,13 +235,17 @@ def run(args, *, stop_event=None, events=None):
         london_open=l1 if l1==l2 and l1 is not None and l1>0 else None
         if stopped():
             return
-        reader=MT5HistoryReader(mt5,c,SYMBOL,offset_minutes=offset,provisional=True)
+        reader=MT5HistoryReader(reads,c,SYMBOL,offset_minutes=offset,provisional=True)
         source=f"mt5-provisional:{SERVER}:{SYMBOL}:{offset}:all:{policy.delay_ms}:{policy.overlap_ms}:{policy.freshness_ms}"
         identity = model_id(ROOT)
         notify("Checking saved session" if journal.exists() else "Preparing session")
         with JournalSession(journal,c,symbol=SYMBOL,source_id=source,model_id=identity) as j:
-            require_demo(mt5, terminal, overlay.resolve(), login)
+            check()
+            if j.last_id:
+                saved = datetime.fromtimestamp(j.watermark/1000,NY).strftime("%H:%M:%S")
+                notify(f"Rechecking saved observations through {saved} NY")
             admission=ShadowAdmission(j,reader,policy)
+            check()
             if events is not None:
                 notify(desk_source(state,overlay,identity,c,policy,offset))
             progress = None
@@ -212,7 +255,7 @@ def run(args, *, stop_event=None, events=None):
                 if events is not None and now_ms()>=clock.at(14,0):
                     notify("New York session closed")
                     break
-                require_demo(mt5, terminal, overlay.resolve(), login)
+                check()
                 tick=mt5.symbol_info_tick(SYMBOL)
                 if tick is None or not 0<tick.bid<=tick.ask:
                     raise RuntimeError("Missing connected native quote")
@@ -228,28 +271,34 @@ def run(args, *, stop_event=None, events=None):
                 admission.advance(now,newest)
                 if stopped():
                     return
-                require_demo(mt5, terminal, overlay.resolve(), login)
+                check()
                 if (now_ms() < j.engine.events.end and clock.at(9,30) <= j.watermark < j.engine.events.end
                         and j.watermark>old and target-j.watermark<=1000):
                     v,frame=shadow_publication(j,policy=policy,offset_minutes=offset,
                                                london_open=london_open)
-                    if stopped():
-                        return
+                    check()
                     write_snapshot(state,v)
-                    if stopped():
-                        return
+                    check()
                     write_atomic_text(overlay,frame)
                     if events is None:
                         print("PROVISIONAL",j.watermark,"latency_ms",v["operational_latency_ms"],flush=True)
                 if events is not None:
-                    step = ("Catching up" if target-j.watermark>1000 else
-                            "Waiting for 09:30 NY" if j.watermark<clock.at(9,30) else "Monitoring")
+                    if target-j.watermark>1000:
+                        through = datetime.fromtimestamp(j.watermark/1000,NY)
+                        goal = datetime.fromtimestamp(target/1000,NY)
+                        step = f"Catching up | {through:%H:%M} of {goal:%H:%M} NY"
+                    elif j.watermark<clock.at(9,30):
+                        step = "Waiting for 09:30 NY"
+                    else:
+                        step = "Monitoring"
                     if step != progress:
                         notify(step)
                         progress = step
                 # Backfill at full speed; once caught up, use native polling.
                 if target-j.watermark<=1000:
                     pause()
+    except _Stopped:
+        return
     finally:
         # Fail closed even after an orderly stop; journal remains recoverable.
         try:

@@ -178,6 +178,27 @@ class WorkerIsolationTests(unittest.TestCase):
                     self.assertIs(runner.call_args.kwargs["stop_event"],stop)
                     self.assertFalse(args.journal.exists() or args.state.exists())
 
+    def test_history_read_boundaries(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from scripts.run_adaptive_shadow import _SessionReads, _Stopped
+        api = SimpleNamespace(COPY_TICKS_ALL=1, TIMEFRAME_M1=2,
+                              copy_ticks_range=Mock(return_value=(1,)),
+                              copy_rates_range=Mock(return_value=(2,)))
+        check = Mock(side_effect=[None,None,None,_Stopped(),_Stopped()])
+        reads = _SessionReads(api,check)
+        self.assertEqual(reads.copy_ticks_range("sample",10,20,1),(1,))
+        with self.assertRaises(_Stopped):
+            reads.copy_rates_range("sample",2,10,20)
+        with self.assertRaises(_Stopped):
+            reads.copy_ticks_range("sample",20,30,1)
+        api.copy_ticks_range.assert_called_once_with("sample",10,20,1)
+        api.copy_rates_range.assert_called_once_with("sample",2,10,20)
+        check.side_effect = RuntimeError("Session changed")
+        with self.assertRaisesRegex(RuntimeError,"Session changed"):
+            reads.copy_rates_range("sample",2,30,40)
+        self.assertEqual(api.copy_rates_range.call_count,1)
+
     def test_worker_permissions_precede_terminal_checks(self):
         from datetime import date
         from types import SimpleNamespace
