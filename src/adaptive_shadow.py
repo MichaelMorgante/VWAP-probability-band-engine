@@ -1,6 +1,6 @@
 """Provisional source agreement, explicitly not a complete-feed certification."""
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from .adaptive_journal import FeedBatch
 
 
@@ -28,6 +28,7 @@ class ShadowAdmission:
             raise ValueError("Provisional candidate required")
         self.journal,self.reader,self.policy=journal,reader,policy
         self.recent=deque()
+        self.first_poll_ms = self.last_poll_ms = None
         # Full prefix comparison is mandatory once before resumed issuance.
         previous=journal.engine.clock.context_ms-1
         sequence=0
@@ -85,6 +86,11 @@ class ShadowAdmission:
     def advance(self,now_ms,newest_ms):
         j=self.journal
         target=self.policy.target(now_ms,newest_ms,j.engine.events.end)
+        if type(now_ms) is not int or (self.last_poll_ms is not None and now_ms < self.last_poll_ms):
+            raise RuntimeError("Provisional poll clock regressed")
+        if self.first_poll_ms is None:
+            self.first_poll_ms = now_ms
+        self.last_poll_ms = now_ms
         if target<j.watermark:
             raise RuntimeError("Provisional source frontier regressed")
         if target==j.watermark:
@@ -99,7 +105,12 @@ class ShadowAdmission:
         if through!=j.engine.events.end and (last is None or through-last.timestamp_ms>self.policy.freshness_ms):
             raise RuntimeError("No fresh native quote at provisional batch frontier")
         self._check_bars(b)
-        updates=j.append(b)
+        if b.synthetic_before_ms is not None or b.shadow_from_ms is not None:
+            raise ValueError("Observation reader cannot assign forecast provenance")
+        # Only classify origins. Keep the raw source and all engine clocks unchanged.
+        # A restart opens a new observation window. A stalled poll can also backfill.
+        boundary = max(self.first_poll_ms, now_ms-self.policy.delay_ms-self.policy.freshness_ms)
+        updates=j.append(replace(b, shadow_from_ms=boundary))
         self.recent.append((previous,self.sequence,b))
         self.sequence+=len(b.quotes)
         self._trim(through)

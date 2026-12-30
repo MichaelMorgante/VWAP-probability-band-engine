@@ -8,7 +8,7 @@ import sqlite3
 
 from .adaptive_clock import Quote, BidBar
 from .adaptive_coordinator import AdaptiveCoordinator
-from .adaptive_m15_view import record_issue
+from .adaptive_m15_view import record_issue, record_short
 
 
 def _json(value):
@@ -20,9 +20,20 @@ class FeedBatch:
     through_ms: int
     quotes: tuple
     bars: tuple
+    synthetic_before_ms: int | None = None
+    shadow_from_ms: int | None = None
+
+    def __post_init__(self):
+        if self.shadow_from_ms is not None and (
+                type(self.shadow_from_ms) is not int or self.shadow_from_ms <= 0
+                or self.synthetic_before_ms is not None):
+            raise ValueError("Invalid provisional origin boundary")
 
     def encode(self):
-        return _json({"through_ms": self.through_ms,
+        tag = {} if self.synthetic_before_ms is None else {"synthetic_before_ms": self.synthetic_before_ms}
+        if self.shadow_from_ms is not None:
+            tag["shadow_from_ms"] = self.shadow_from_ms
+        return _json({**tag, "through_ms": self.through_ms,
                       "quotes": [asdict(q) for q in self.quotes],
                       "bars": [asdict(b) for b in self.bars]})
 
@@ -30,7 +41,8 @@ class FeedBatch:
     def decode(cls, encoded):
         v = json.loads(encoded)
         return cls(v["through_ms"], tuple(Quote(**q) for q in v["quotes"]),
-                   tuple(BidBar(**b) for b in v["bars"]))
+                   tuple(BidBar(**b) for b in v["bars"]),
+                   v.get("synthetic_before_ms"), v.get("shadow_from_ms"))
 
 
 class JournalSession:
@@ -46,8 +58,15 @@ class JournalSession:
             candidate_id=getattr(calibration,"candidate_id",None)))
         self.failed = False
         self.solid_publications=deque(maxlen=6)
+        self._structural_history=[]
+        self.activity = {}
+        self.activity_context = None
         self.latest_bid_terminal=None
+        self.synthetic_origins = {}
+        self._provisional = bool(getattr(calibration, "candidate_id", None))
+        self._shadow_origins = {}
         self._m15_issuances=[]
+        self._short_bid_issuances=[]
         self.ny_open=None
         self.last_id = 0
         self.last_digest = sha256(self.identity.encode()).hexdigest()
@@ -70,6 +89,7 @@ class JournalSession:
                 if i != self.last_id + 1 or digest != self._digest(encoded):
                     raise ValueError("Corrupt native journal chain")
                 b = FeedBatch.decode(encoded)
+                self._check_source(b)
                 updates=self.engine.advance(b.through_ms, quotes=b.quotes, bars=b.bars)
                 self._remember(b,updates)
                 self.last_id, self.last_digest = i, digest
@@ -78,19 +98,74 @@ class JournalSession:
             self.db.close()
             raise
 
+    def _check_source(self, batch):
+        if ((self._provisional and batch.synthetic_before_ms is not None)
+                or (not self._provisional and batch.shadow_from_ms is not None)):
+            raise ValueError("Origin metadata conflicts with journal mode")
+
+    @property
+    def shadow_origins(self):
+        if self.failed or not self._provisional:
+            raise RuntimeError("Expected a valid provisional journal")
+        return dict(self._shadow_origins)
+
     def _remember(self,batch,updates):
         for b in batch.bars:
             if b.open_ms==self.engine.clock.at(9,30):
                 self.ny_open=b.open
         for u in updates:
-            self.solid_publications.extend(p for p in u.structural if p.model=="RMS15")
+            for p in u.structural:
+                if p.model == "RMS15":
+                    self.solid_publications.append(p)
+                    if p.post_anchor and p.publication_ms < self.engine.events.end:
+                        self._structural_history.append(p)
+            bundle = u.forecasts
+            if bundle is not None:
+                for event in bundle.scheduled:
+                    ctx = event.origin.price_context
+                    if ctx.native_price == "midpoint":
+                        self.activity_context = ctx
+                        break
+                for f in (*bundle.midpoint_variation, *bundle.minute_variation):
+                    key = (f.horizon_s, f.model, f.target)
+                    if key == (60, "EWMA 1s H60", "future_1s_realized_variation"):
+                        self.activity["m1"] = (f, None)
+                    elif key == (300, "HAR-RV 5s", "future_1s_realized_variation"):
+                        self.activity["m5"] = (f, bundle.recent_mid_300)
+                    elif key == (300, "Seasonal", "future_1s_realized_variation"):
+                        self.activity["seasonal"] = (f, None)
+                    elif key == (900, "Local H15", "future_bid_close_M1_realized_variation"):
+                        self.activity["m15"] = (f, bundle.recent_bid_900)
             if u.forecasts is not None and u.forecasts.bid_terminal is not None:
                 issue=u.forecasts.bid_terminal
+                if batch.synthetic_before_ms is not None:
+                    self.synthetic_origins[str(bundle.origin_ms)] = (
+                        "Reconstructed" if bundle.origin_ms < batch.synthetic_before_ms else "During replay")
+                if self._provisional:
+                    origin = bundle.origin_ms
+                    boundary = batch.shadow_from_ms
+                    self._shadow_origins[str(origin)] = (
+                        "Unknown" if boundary is None else
+                        "Reconstructed" if origin < boundary else "During run")
                 self.latest_bid_terminal=issue.standalone_m15
                 self._m15_issuances.extend(record_issue(issue))
+                self._short_bid_issuances.extend(record_short(issue))
 
     def _digest(self, encoded):
         return sha256((self.last_digest + "\n" + encoded).encode()).hexdigest()
+
+    @property
+    def structural_history(self):
+        """Committed post-anchor M1 publications for this session only."""
+        if self.failed:
+            raise RuntimeError("Reopen the committed journal before inspecting history")
+        return tuple(self._structural_history)
+
+    @property
+    def short_bid_issuances(self):
+        if self.failed:
+            raise RuntimeError("Reopen the committed journal first")
+        return tuple(self._short_bid_issuances)
 
     @property
     def m15_issuances(self):
@@ -104,6 +179,7 @@ class JournalSession:
         if self.failed:
             raise RuntimeError("Discard failed journal session and recover committed inputs")
         try:
+            self._check_source(batch)
             encoded = batch.encode()
             digest = self._digest(encoded)
             self.db.execute("BEGIN IMMEDIATE")

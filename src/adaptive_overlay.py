@@ -101,3 +101,107 @@ def write_overlay(path,j,v,**kwargs):
 
 def invalidate_overlay(path):
     write_atomic_text(path,"P7OV1|INVALID|END")
+
+def archive_steps(j, v, *, history_minutes=30, london_open=None):
+    """UTC archive frame with completed historical slots, oldest first."""
+    if (v["mode"] != "archive_replay" or v["candidate_id"] is not None
+            or getattr(j.engine.calibration, "candidate_id", None) is not None
+            or v["session"] != j.engine.clock.session.isoformat()
+            or v["journal_digest"] != j.last_digest
+            or (history_minutes is not None and
+                (type(history_minutes) is not int or not 0 <= history_minutes <= 30))):
+        raise ValueError("Invalid archive history request")
+    base = overlay_payload(j, v, offset_minutes=0, london_open=london_open)
+    return _steps(j, v, base, history_minutes)
+
+
+def _steps(j, v, base, history_minutes):
+    """Append completed slots to one active level set. All times stay UTC."""
+    if history_minutes == 0 or v["structural"] is None:
+        return base
+    active = v["structural"]
+    at = active["publication_ms"]
+    history = j.structural_history
+    if (not history or history[-1].publication_ms != at or at % 60000
+            or not 0 <= j.watermark-at < 60000
+            or history[-1].reference != active["centre"]
+            or history[-1].levels != tuple(active["levels"])):
+        raise ValueError("Structural history and active publication disagree")
+    fields = base.split("|")[:-1]
+    if history_minutes is None:
+        fields[0] = "P7OV3"
+        lower = j.engine.clock.at(9, 30)
+        if not lower <= at < j.engine.clock.end_ms:
+            raise ValueError("Outside New York operating window")
+    else:
+        fields[0] = "P7OV2"
+        lower = max(j.engine.clock.anchor_ms+60000, at-history_minutes*60000)
+    previous = lower-60000
+    for p in history[:-1]:
+        if p.publication_ms < lower:
+            continue
+        if (p.model != "RMS15" or p.session != j.engine.clock.session or not p.post_anchor
+                or p.publication_ms % 60000 or not previous < p.publication_ms < at):
+            raise ValueError("Invalid historical publication")
+        previous = p.publication_ms
+        values = [number(x) for x in (p.reference, *p.levels)]
+        ordered = list(map(float, values[1:4]+values[:1]+values[4:]))
+        if len(ordered) != 7 or ordered[0] <= 0 or any(
+                left >= right for left, right in zip(ordered, ordered[1:])):
+            raise ValueError("Invalid historical geometry")
+        fields.extend([str(previous), *values])
+    payload = "|".join([*fields, "END"])
+    if len(payload) > (196608 if history_minutes is None else 10000):
+        raise ValueError("Archive frame exceeds indicator limit")
+    return payload
+
+
+def shadow_publication(j, *, policy, offset_minutes, london_open=None):
+    """Build both projections of the same committed provisional cut. No I/O."""
+    import re
+    from .adaptive_snapshot import activity_fields, snapshot
+    from .adaptive_release_policy import FIRST_SHADOW
+    from .adaptive_shadow import ShadowPolicy
+
+    if not isinstance(policy, ShadowPolicy):
+        raise ValueError("Missing transport policy")
+    v = snapshot(j, shadow_delay_ms=policy.delay_ms)
+    clock = j.engine.clock
+    opening = clock.at(9, 30)
+    t = v["watermark_ms"]
+    latency = v["generated_utc_ms"] - t
+    if (v["mode"] != "provisional_shadow" or clock.session < FIRST_SHADOW
+            or v["calibration_status"] != "prospective_shadow_unvalidated"
+            or not re.fullmatch("[0-9a-f]{64}", v["candidate_id"] or "")
+            or v["symbol"] != "US100.cash" or v["session_complete"]
+            or not opening <= t <= v["generated_utc_ms"] < j.engine.events.end or not v["quote_ready"]
+            or not 0 <= t-v["quote_timestamp_ms"] <= policy.freshness_ms
+            or not policy.delay_ms <= latency <= policy.delay_ms+policy.freshness_ms):
+        raise ValueError("Unsupported shadow source, cutoff or freshness")
+    v.update(shadow_origins=j.shadow_origins,
+             operational_latency_ms=latency, broker_offset_minutes=offset_minutes,
+             transport_freshness_ms=policy.freshness_ms)
+    base = overlay_payload(j, v, offset_minutes=offset_minutes,
+                           london_open=london_open, latency_ms=latency)
+    core = _steps(j, v, base, None)
+    if j.failed or j.last_digest != v["journal_digest"] or j.last_id != v["sequence"]:
+        raise ValueError("Journal changed during publication")
+    frame = "#".join(("P9S1", v["journal_digest"], str(opening), str(policy.freshness_ms),
+                      ",".join(activity_fields(v)), core))
+    if not frame.isascii() or frame.count("#") != 5 or len(frame) > 196608:
+        raise ValueError("Invalid shadow frame")
+    v["publication_sha256"] = publication_digest(v, frame)
+    return v, frame
+
+
+def publication_digest(v, frame):
+    """Match the two files across replacements. This is not approval evidence."""
+    from hashlib import sha256
+    import json
+    body = {k: value for k, value in v.items() if k != "publication_sha256"}
+    text = json.dumps(body, sort_keys=True, allow_nan=False, separators=(",", ":"))
+    return sha256((text+"\n"+frame).encode("utf-8")).hexdigest()
+
+
+def write_archive_steps(path, j, v, **kwargs):
+    write_atomic_text(path, archive_steps(j, v, **kwargs))

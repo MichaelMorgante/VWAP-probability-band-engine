@@ -1,4 +1,4 @@
-"""Compact committed M15 issuance records and exact absolute-price projections."""
+"""Compact committed bid terminal issuance records and exact absolute-price projections."""
 from dataclasses import dataclass
 from datetime import date
 from math import ceil, floor, isfinite
@@ -24,7 +24,7 @@ def release_key(r):
 
 
 @dataclass(frozen=True)
-class M15Record:
+class _BidRecord:
     origin_ms: int
     expiry_ms: int
     channel: str
@@ -37,13 +37,17 @@ class M15Record:
     effective: str | None
     trained_through: str | None
 
+    @property
+    def horizon_s(self):
+        return (self.expiry_ms - self.origin_ms) // 1000
+
     def __post_init__(self):
         if (type(self.origin_ms) is not int or type(self.expiry_ms) is not int
                 or self.origin_ms % 60000
-                or self.expiry_ms != self.origin_ms + 900000
+                or self.expiry_ms - self.origin_ms not in self.allowed_durations
                 or self.channel not in CHANNELS
                 or not isfinite(self.origin_bid) or self.origin_bid <= 0):
-            raise ValueError("Invalid native M15 origin")
+            raise ValueError("Invalid native bid terminal origin")
         routes = (("Fine direct", "Empirical fallback", "Unavailable")
                   if self.channel == "standalone" else ("Common-path empirical",))
         if self.route not in routes or self.status not in (
@@ -64,14 +68,28 @@ class M15Record:
                 raise ValueError("Noncausal M15 provenance")
 
 
-def compact_m15(f, channel):
+@dataclass(frozen=True)
+class M15Record(_BidRecord):
+    allowed_durations = (900000,)
+
+
+@dataclass(frozen=True)
+class ShortBidRecord(_BidRecord):
+    allowed_durations = (60000, 300000)
+
+    def __post_init__(self):
+        super().__post_init__()
+        if self.channel != "common_path" or (self.release_id is not None
+                                             and not self.release_id.startswith("path:")):
+            raise ValueError("Short bid laws require the common path")
+
+
+def _compact(f, channel, kind):
     """Copy only scalar parameters from an already-issued immutable law."""
-    if f.horizon_s != 900:
-        raise ValueError("Expected M15 issuance")
     r, law = f.release, f.law
     if f.ready != (law is not None):
         raise ValueError("Inconsistent issued law")
-    return M15Record(
+    return kind(
         int(f.origin.origin_ms), int(f.expiry_ms), channel, f.route, f.status,
         float(f.origin.native_bid),
         None if law is None else law.location,
@@ -79,6 +97,34 @@ def compact_m15(f, channel):
         None if r is None else release_key(r),
         None if r is None else r.effective.isoformat(),
         None if r is None else r.latest_training_session.isoformat())
+
+
+def compact_m15(f, channel):
+    return _compact(f, channel, M15Record)
+
+
+def record_short(issue):
+    if (issue.m1.horizon_s, issue.m5.horizon_s) != (60, 300):
+        raise ValueError("Unexpected common-path endpoints")
+    return tuple(_compact(f, "common_path", ShortBidRecord) for f in (issue.m1, issue.m5))
+
+
+def read_short(snapshot, m15):
+    """Check the short endpoints against each already verified common-path M15 origin."""
+    if snapshot.get("short_bid_version") != 1:
+        raise ValueError("Missing short bid release")
+    rows = tuple(ShortBidRecord(**r) for r in snapshot["short_bid_issuances"])
+    common = tuple(r for r in m15 if r.channel == "common_path")
+    if len(rows) != 2*len(common):
+        raise ValueError("Missing short bid origin")
+    for i, base in enumerate(common):
+        for j, seconds in enumerate((60, 300)):
+            if rows[2*i+j] != ShortBidRecord(
+                    base.origin_ms, base.origin_ms+1000*seconds, base.channel, base.route,
+                    base.status, base.origin_bid, base.location, base.scale, base.release_id,
+                    base.effective, base.trained_through):
+                raise ValueError("Inconsistent common-path origin or release")
+    return rows
 
 
 def record_issue(issue):
@@ -99,7 +145,7 @@ def restore_law(record, releases, session):
     r = None
     if record.release_id is not None:
         r = releases.get(record.release_id)
-        if (r is None or r.effective.isoformat() != record.effective
+        if (r is None or release_key(r) != record.release_id or r.effective.isoformat() != record.effective
                 or r.latest_training_session.isoformat() != record.trained_through
                 or not r.latest_training_session < r.effective <= session):
             raise ValueError("Issued M15 release identity or chronology differs")
@@ -111,7 +157,7 @@ def restore_law(record, releases, session):
     if record.status != "ready":
         return None
     if isinstance(r, PathRelease):
-        innovation = r.marginal(900)
+        innovation = r.marginal(record.horizon_s)
     elif isinstance(r, FineRelease):
         innovation = TwoPieceStudentT(r.df).freeze()
     else:
@@ -122,8 +168,35 @@ def restore_law(record, releases, session):
 def select_m15(records, as_of_ms, *, channel="standalone", active=True):
     if channel not in CHANNELS:
         raise ValueError("Unknown M15 channel")
-    return tuple(r for r in records if r.channel == channel
+    return tuple(r for r in records if r.horizon_s == 900 and r.channel == channel
                  and r.origin_ms <= as_of_ms and (not active or as_of_ms < r.expiry_ms))
+
+
+def select_terminal(snapshot, m15, seconds, *, channel="standalone", active=True,
+                    as_of_ms=None):
+    # Expire on the display clock. Never advance the publication or issue rows.
+    t = snapshot["watermark_ms"]
+    if snapshot.get("mode") == "provisional_shadow":
+        from .adaptive_clock import SessionClock
+        generated = snapshot["generated_utc_ms"]
+        delay = snapshot["publication_delay_ms"]
+        fresh = snapshot["transport_freshness_ms"]
+        clock = SessionClock(date.fromisoformat(snapshot["session"]))
+        if (type(as_of_ms) is not int or snapshot["session_complete"]
+                or snapshot["feed_status"] != "observational_agreement_only"
+                or not 1000 <= fresh <= 5000 or not 1000 <= delay <= 60000
+                or not t+delay <= generated <= as_of_ms < clock.at(14,0)
+                or as_of_ms-generated > 5000 or as_of_ms-t > delay+fresh):
+            raise ValueError("Missing or stale provisional display clock")
+        t = as_of_ms
+    elif as_of_ms is not None and as_of_ms != t:
+        raise ValueError("Playback must use its committed cutoff")
+    if seconds == 900:
+        return select_m15(m15, t, channel=channel, active=active)
+    if seconds not in (60, 300) or channel != "common_path":
+        raise ValueError("Unsupported native bid view")
+    return tuple(r for r in read_short(snapshot, m15) if r.horizon_s == seconds
+                 and r.origin_ms <= t and (not active or t < r.expiry_ms))
 
 
 def absolute_edges(records, step=5., *, lower=None, upper=None):
@@ -148,7 +221,7 @@ def absolute_edges(records, step=5., *, lower=None, upper=None):
     return edges
 
 
-def project_m15(records, edges, releases, session):
+def project_terminal(records, edges, releases, session):
     z = np.asarray(edges, float)
     if z.ndim != 1 or len(z)<2 or not np.isfinite(z).all() or not (np.diff(z)>0).all():
         raise ValueError("Strict finite ordered price boundaries required")
@@ -157,6 +230,13 @@ def project_m15(records, edges, releases, session):
         law = restore_law(record, releases, session)
         rows.append(np.full(len(z)+1, np.nan) if law is None else law.partition_masses(z))
     return np.asarray(rows,float).reshape(-1,len(z)+1)
+
+
+def project_m15(records, edges, releases, session):
+    records = tuple(records)
+    if any(r.horizon_s != 900 for r in records):
+        raise ValueError("Expected M15 records")
+    return project_terminal(records, edges, releases, session)
 
 
 def read_m15_snapshot(path, *, model_id, candidate_id, now_ms):

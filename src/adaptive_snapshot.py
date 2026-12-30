@@ -2,12 +2,79 @@
 from datetime import datetime, timezone
 from dataclasses import asdict
 import json
-from math import isfinite
+from math import isfinite, sqrt
 import os
 from pathlib import Path
 import tempfile
 
 from .adaptive_coordinator import PRIMARY_LOCAL
+
+
+def _activity_change(rv, baseline):
+    if (rv is None or baseline is None or not isfinite(rv) or rv < 0
+            or not isfinite(baseline) or baseline <= 0):
+        return None
+    result = 100*(sqrt(rv/baseline)-1)
+    return result if isfinite(result) else None
+
+
+def _activity_view(records, day, cutoff, fresh):
+    """Use the last native issue only. Never resurrect an older ready forecast."""
+    view = {}
+    for name in ("m1", "m5", "m15"):
+        f, recent = records.get(name, (None, None))
+        row = dict(origin_ms=None, expiry_ms=None, points=None,
+                   vs_recent=None, vs_seasonal=None, status="unavailable")
+        view[name] = row
+        if (f is None or f.session != day or not f.origin_ms <= cutoff < f.expiry_ms
+                or (name != "m15" and cutoff-f.origin_ms >= 15000)):
+            continue
+        row.update(origin_ms=f.origin_ms, expiry_ms=f.expiry_ms,
+                   status=f.status if fresh else "stale")
+        rv = f.expected_rv
+        if not fresh or f.status != "ready":
+            continue
+        if rv is None or not isfinite(rv) or rv < 0:
+            row["status"] = "invalid"
+            continue
+        row["points"] = sqrt(rv)
+        if name != "m1":
+            row["vs_recent"] = _activity_change(rv, recent)
+        if name == "m5":
+            base, _ = records.get("seasonal", (None, None))
+            if (base is not None and base.status == "ready" and base.session == day
+                    and base.origin_ms == f.origin_ms and base.expiry_ms == f.expiry_ms
+                    and base.target == f.target and base.age_limit_s == f.age_limit_s):
+                row["vs_seasonal"] = _activity_change(rv, base.expected_rv)
+    return view
+
+
+def activity_fields(v):
+    """Presentation only. The M15 time is its spaced issue in New York."""
+    from .adaptive_clock import NY
+    rows = v["activity"]
+    def show(name, field="points"):
+        r = rows[name]
+        value = r[field]
+        if (value is None or r["status"] != "ready" or not v["quote_ready"]
+                or not r["origin_ms"] <= v["watermark_ms"] < r["expiry_ms"]
+                or not isfinite(value)):
+            return "NA"
+        return format(value, ".2f" if field == "points" else "+.1f")
+    stamp = rows["m15"]["origin_ms"]
+    m15 = show("m15")
+    issued = ("NA" if m15 == "NA" else
+              datetime.fromtimestamp(stamp//1000, NY).strftime("%H:%M"))
+    recent = show("m5", "vs_recent")
+    note = "NA"
+    if recent != "NA" and float(recent) != 0:
+        note = "ABOVE" if float(recent) > 0 else "BELOW"
+    elif v["quote_ready"] and v["structural_ready"]:
+        change = v["structural"]["width_shift_points"]
+        if change is not None and isfinite(change) and change != 0:
+            note = "WIDER" if change > 0 else "NARROWER"
+    return (show("m1"), show("m5"), m15, issued, recent,
+            show("m5", "vs_seasonal"), show("m15", "vs_recent"), note)
 
 
 def snapshot(session, *, shadow_delay_ms=None):
@@ -50,8 +117,19 @@ def snapshot(session, *, shadow_delay_ms=None):
             midpoint=local.midpoint,signed_displacement=local.signed_displacement,
             status=occ.status,release_date=None if occ.release is None else occ.release.effective.isoformat(),
             target="descriptive_occupancy")
+    from .adaptive_features import CONTEXT
+    ctx = session.activity_context
+    efficiency = None
+    if (ctx is not None and ctx.ready and ctx.session == a.clock.session and active
+            and quote_ready and 0 <= t-ctx.origin_ms < 15000):
+        efficiency = dict(origin_ms=ctx.origin_ms, value=ctx.values[CONTEXT.index("eff60")])
     return dict(schema_version=1,m15_schema_version=1,
+        midpoint_efficiency_60s=efficiency,
+        activity=_activity_view(session.activity, a.clock.session, t, quote_ready and active),
         journal_model_id=json.loads(session.identity)["model"],journal_digest=session.last_digest,
+        **({"synthetic_origins": dict(session.synthetic_origins)} if session.synthetic_origins else {}),
+        short_bid_version=1,
+        short_bid_issuances=[asdict(r) for r in session.short_bid_issuances],
         m15_issuances=[asdict(r) for r in session.m15_issuances],
         mode="provisional_shadow" if candidate else "archive_replay",
         candidate_id=candidate,publication_delay_ms=shadow_delay_ms,

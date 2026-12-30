@@ -1,5 +1,40 @@
 # VWAP-probability-band-engine
 
+## Start here | Adaptive VWAP
+
+**[Live trading](notebooks/live_trading.ipynb)** opens on the New York MT5 controls for US100.cash. This is a development revision. Read-only demo access requires separate approval. No connected session, account check or trade starts on opening the notebook.
+
+1. Download the whole repository and extract it. In VS Code use the Python and Jupyter extensions. Install once with 64-bit Windows Python 3.11 using `py -3.11 -m scripts.adaptive_runtime --setup-notebook` in the project folder. Use `-3.12` for 3.12.
+2. Follow the [one-time indicator instructions](docs/offline_setup.md#mt5-indicator) only when authorised. Use the selected demo terminal and the single adaptive indicator.
+3. Open the live notebook, choose the project .venv kernel and Run All. Save your local preferences. Once authorised, Start model handles catch-up and the M1/M5/M15 heatmap. Stop ends the worker.
+4. Use [Strategy Lab](notebooks/strategy_lab.ipynb) for registered historical research. Historical playback is outside the live controls.
+
+[Setup and troubleshooting](docs/offline_setup.md) | [Canonical MT5 indicator](mql5/VWAP_Adaptive.mq5) | [Strategy Lab requirements](docs/offline_setup.md#strategy-lab)
+
+### Which notebook should I open?
+
+| Goal | Open | What to expect |
+|---|---|---|
+| Monitor US100.cash | [Live trading](notebooks/live_trading.ipynb) | Run All prepares the controls. A separate decision is required for a read-only demo. |
+| Run registered historical tests | [Strategy Lab](notebooks/strategy_lab.ipynb) | Requires the matching admitted datasets and checkpoints. See [Strategy Lab setup](docs/offline_setup.md#strategy-lab). |
+| Inspect the earlier investigations | Research notebooks listed below | Their datasets, assumptions and reproduction rules are specific to each investigation. |
+
+### What the adaptive screen shows
+
+After approval, **Start model** checks the selected demo terminal and recovers the New York session. Context begins at 07:30 NY, the structural anchor is 09:00 and the operational display starts at 09:30. Local time labels follow your chosen zone. Joining late needs no manual date or warmup. After an interruption, use the same installation and Start again. Preserve the journal if recovery reports a conflict.
+
+- **MT5** shows a blue VWAP and six solid bands. Each step starts when its completed M1 publication becomes available. The latest segment extends right. Dotted ghost levels are finite five-second snapshots.
+- **The notebook** shows terminal bid probability by absolute price interval. M15 is the default. M1 and M5 use common-path endpoints. Changing the horizon changes the view only. Each origin keeps its own forecast and expiry. Details includes both tails and previously issued rows.
+- **Status** distinguishes model readiness, quote age and an acknowledgement for the displayed batch. An unconfirmed chart is unavailable. The activity scale is the square root of forecast realised variation in points. Grey N/A fields carry no prediction or trade recommendation.
+- **Stop** is available beside Start and below the heatmap. Both views control one session. Wait for STOPPED before closing the kernel.
+
+The following material documents the research history. Earlier screenshots, trading rules and V5 results belong to those experiments. Phase 8 promoted no strategy.
+
+<details>
+<summary>Earlier research, model versions and reproducibility notes</summary>
+
+## Research background
+
 Intraday VWAP probability-band research framework for historical calibration, no-lookahead replay, live MT5 monitoring, and automated strategy backtesting.
 
 This project studies how intraday Nasdaq / US100 price behaves around a session-reset VWAP/TWAP reference line and converts that behaviour into a structured research pipeline: probability bands, z-score zones, empirical mean-reversion / continuation probabilities, contextual filters, live overlay state, and automated backtest runners.
@@ -11,7 +46,7 @@ The repository now contains two connected layers:
 
 The project is research-focused. It does not automatically place live trades.
 
-## Current Project Scope
+## Earlier project scope
 
 The engine has evolved from a VWAP probability-band overlay into a broader intraday strategy research environment.
 
@@ -35,19 +70,13 @@ It now supports:
 
 The long-term purpose is to develop a modular research workflow where each strategy idea can be isolated, tested, compared, and later promoted into a cleaner `.py` execution/backtest engine if it proves robust.
 
-## Current Main Notebook
+## Legacy automated research notebook
 
-The current main automated strategy notebook is:
+The V5 modular notebook preserves earlier automated experiments. Use Strategy Lab for registered historical tests.
 
-    notebooks/automated_vwap_v5_modular_engine.ipynb
+## Legacy MT5 screenshots
 
-This is the latest modular engine and should be treated as the primary automated backtest runner.
-
-Earlier automated notebooks are kept for research history and version isolation. They are useful for understanding how the strategy evolved, but V5 is the current combined engine.
-
-## Live MT5 Overlay
-
-The live MT5 overlay displays VWAP probability bands, z-score/zone context, mean-reversion probability, continuation probability, signal state, session distance, volume behaviour, and Adaptive Trend Health directly on the trading chart.
+The earlier MT5 overlay displayed VWAP probability bands, z-score/zone context, mean-reversion probability, continuation probability, signal state, session distance, volume behaviour, and Adaptive Trend Health directly on the trading chart.
 
 ![Live MT5 overlay with volume spike](docs/images/mt5-live-overlay-volume-spike.png)
 
@@ -332,13 +361,13 @@ The notebooks export research artifacts such as:
 | V3 | `notebooks/automated_vwap_v3.ipynb` | Second-close green reclaim / rejection continuation setup. |
 | V4 | `notebooks/automated_vwap_v4.ipynb` | Dynamic regime selector designed to route between continuation modules. |
 | V4.5 | `notebooks/automated_vwap_v4_5.ipynb` | V4 regime selector plus conditional V2 trend-health safety filtering. |
-| V5 | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Current main automated engine. Modular strategy framework with V1/V2/V3/V4-style components, intelligent routing, optional manual module toggles, runner/exit-manager controls, richer diagnostics, skipped-signal logging, and experiment tracking. |
+| V5 | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Legacy automated engine. Modular strategy framework with V1/V2/V3/V4-style components, intelligent routing, optional manual module toggles, runner/exit-manager controls, richer diagnostics, skipped-signal logging, and experiment tracking. |
 
 V5 is currently the main automated strategy notebook. Earlier notebooks are preserved as isolated research versions so that each idea can be tested independently before being combined into the modular engine.
 
 ## Automated VWAP V5 Modular Engine
 
-`automated_vwap_v5_modular_engine.ipynb` is the current main automated backtest notebook.
+`automated_vwap_v5_modular_engine.ipynb` is the legacy automated backtest notebook.
 
 V5 combines the earlier strategy experiments into a more modular research engine. Instead of treating V1, V2, V3, V4, and V4.5 as separate dead-end notebooks, V5 uses them as strategy components that can be toggled, routed, filtered, and compared.
 
@@ -499,21 +528,7 @@ It steps through historical data one bar at a time using only information that w
 
 #### `live_trading.ipynb`
 
-Live MT5 monitoring notebook.
-
-It:
-
-- connects to MT5,
-- loads or exports live-use artifacts,
-- runs the live engine,
-- writes live JSON state,
-- generates the MQL5 overlay source file.
-
-#### `live_trading_double_overlay.ipynb`
-
-Extended live-monitoring notebook for double-overlay experimentation.
-
-This is used for testing richer MT5 display workflows without changing the core research notebooks.
+Read-only MT5 controls, session recovery and an updating M1, M5 or M15 terminal bid heatmap.
 
 ### Automated execution workflow
 
@@ -555,7 +570,7 @@ V4.5 extends V4 by adding conditional V2 trend-health protection.
 
 #### `automated_vwap_v5_modular_engine.ipynb`
 
-Current main automated strategy notebook.
+Legacy automated strategy notebook.
 
 V5 is the modular engine that combines the strongest ideas from the previous versions. It supports module toggles, intelligent routing, configurable entry filters, V2 trend-health controls, S-tier / A-tier diagnostics, runner-mode settings, exit-management controls, skipped-signal analysis, multi-dataset comparison, and automatic experiment logging.
 
@@ -565,15 +580,16 @@ V5 is the modular engine that combines the strongest ideas from the previous ver
 |---|---|---|
 | Probability research | `notebooks/backtest_research.ipynb`, `src/calibration.py`, `src/labelling.py`, `src/zones.py` | Build VWAP/TWAP bands, classify zones, label outcomes, and calibrate historical probabilities. |
 | Replay validation | `notebooks/replay_python.ipynb`, `src/replay.py` | Step through historical candles without look-ahead bias and validate state transitions. |
-| Live MT5 monitoring | `notebooks/live_trading.ipynb`, `src/live_runner.py`, `src/mql5_overlay.py` | Export live state and display VWAP bands, signal context, and Adaptive Trend Health on MT5. |
-| Double-overlay live testing | `notebooks/live_trading_double_overlay.ipynb` | Test richer live MT5 display workflows. |
+| Adaptive VWAP | `notebooks/live_trading.ipynb`, `mql5/VWAP_Adaptive.mq5` | Gated monitoring, probability heatmap and adaptive indicator source. |
 | Automated execution research | `notebooks/automated_execution_research.ipynb` | Prototype rule-based entries, execution assumptions, risk controls, and filter comparisons. |
 | Versioned automated backtests | `notebooks/automated_vwap_v1.ipynb` to `notebooks/automated_vwap_v4_5.ipynb` | Compare isolated automated strategy versions across multiple historical regimes. |
-| Current automated engine | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Main modular automated VWAP backtest runner combining the strongest continuation, filtering, routing, runner, logging, and diagnostic ideas. |
+| Legacy V5 engine | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Main modular automated VWAP backtest runner combining the strongest continuation, filtering, routing, runner, logging, and diagnostic ideas. |
 
 The live overlay is intended as a discretionary decision-support tool. The automated notebooks are historical research/backtest tools. Neither layer currently places live trades automatically.
 
-## Setup Guide
+## Research setup
+
+For the operational notebook use the [ZIP instructions](docs/offline_setup.md). The research environment below has separate access requirements.
 
 Clone the repository:
 
@@ -582,11 +598,11 @@ git clone https://github.com/MichaelMorgante/VWAP-probability-band-engine.git
 cd VWAP-probability-band-engine
 ```
 
-Create and activate a virtual environment:
+In a separate research checkout, create and activate its environment in PowerShell.
 
-```bash
+```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 ```
 
 Install dependencies:
@@ -595,7 +611,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-For live MT5 usage, MetaTrader 5 must be installed and logged in to the account or data feed being used. The Python environment also needs access to the `MetaTrader5` package from `requirements.txt`.
+Installing research dependencies grants no historical data access or terminal approval.
 
 ## Running the Project
 
@@ -627,24 +643,9 @@ notebooks/replay_python.ipynb
 
 This notebook replays historical data bar by bar. It is useful for checking that the engine behaves consistently without look-ahead bias.
 
-### 3. Live MT5 workflow
+### 3. Adaptive VWAP
 
-Open:
-
-```text
-notebooks/live_trading.ipynb
-```
-
-The live workflow:
-
-1. connects to MT5,
-2. loads or exports live-use artifacts,
-3. runs the live engine,
-4. writes the latest state to `live_artifacts/states/live_state.json`,
-5. generates the MQL5 overlay source file,
-6. displays VWAP bands, signal context, and Adaptive Trend Health on MT5.
-
-After generating the overlay, compile the generated `.mq5` file in MetaEditor and attach it to the relevant MT5 chart.
+Use the [operational setup](docs/offline_setup.md). Start is subject to approval.
 
 ### 4. Automated strategy research workflow
 
@@ -652,7 +653,7 @@ Open:
 
     notebooks/automated_vwap_v5_modular_engine.ipynb
 
-This is the current main automated VWAP backtest runner.
+This is the legacy automated VWAP backtest runner.
 
 Use this notebook to:
 
@@ -676,18 +677,9 @@ Earlier automated notebooks are kept for version isolation:
 
 These earlier notebooks are useful for checking whether a new V5 result is genuinely coming from the combined modular logic or from one specific inherited component.
 
-## Key Live Outputs
+## Earlier live outputs
 
-The live engine writes a JSON state file containing values such as:
-
-| Field type            | Examples                                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Reference / bands     | VWAP/TWAP, sigma bands, z-score, zone                                                                        |
-| Signal context        | signal type, signal display, bias, setup type, suppression reason                                            |
-| Probability context   | mean-reversion probability, continuation probability, edge gap                                               |
-| Adaptive Trend Health | trend state, trend hold, average red shift, last red shift, spread state, orange pressure, compression state |
-
-The MQL5 overlay reads this JSON file and displays the live state directly on the MT5 chart.
+The legacy display used a JSON state file with signal and trend fields. The adaptive worker publishes a notebook snapshot and an indicator frame from one committed state. The single adaptive indicator reads the frame in the selected terminal. No manual JSON selection or file transfer is required during operation.
 
 ## Automated Backtest Outputs
 
@@ -706,7 +698,7 @@ Typical outputs include:
 
 This is designed so that different strategy versions can be tested without losing track of which settings produced which result.
 
-## Configuration Notes
+## Legacy research configuration
 
 Most key parameters are controlled in:
 
@@ -782,7 +774,7 @@ The aim is not to curve-fit one perfect backtest. The aim is to build a research
 - The live MT5 overlay is discretionary decision support and does not automatically execute trades.
 
 
-## Repository Structure
+## Earlier repository structure
 
 ```text
 VWAP-probability-band-engine/
@@ -813,7 +805,6 @@ VWAP-probability-band-engine/
 │   ├── automated_vwap_v5_modular_engine.ipynb
 │   ├── backtest_research.ipynb
 │   ├── live_trading.ipynb
-│   ├── live_trading_double_overlay.ipynb
 │   └── replay_python.ipynb
 ├── src/
 │   ├── __init__.py
@@ -846,6 +837,8 @@ VWAP-probability-band-engine/
 ├── README.md
 └── requirements.txt
 ```
+
+</details>
 
 ## License
 
