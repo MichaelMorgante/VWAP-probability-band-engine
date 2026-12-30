@@ -42,9 +42,14 @@ with redirect_stdout(io.StringIO()) as messages:
         assert desk_task is None and "STOPPED" in desk_status.value
         assert desk_stop.disabled and not desk_start.disabled and m15_current is None
         assert desk_mode.value == "synthetic" and demo_launch.value == "auto"
+        assert desk_mode.label == "Offline demo" and desk_start.description == "Start model"
+        assert options.selected_index is None and setup_details.selected_index is None
+        assert "Automatic" in options.get_title(0) and "09:38" not in options.get_title(0)
+        assert demo_launch in demo_settings.children and desk_rebuild in demo_settings.children
         desk_mode.value = "live"
         assert desk_start.disabled and desk_rebuild.disabled and desk_stop.disabled
         assert "LOCKED" in desk_status.value and "2027-01-01" in desk_status.value
+        assert options.layout.display == "none"
         terminal_input.value = "C:/Example/terminal64.exe"
         format_button.click()
         assert "Format accepted" in format_result.value
@@ -113,12 +118,15 @@ with redirect_stdout(io.StringIO()) as messages:
         assert desk_stop.disabled and "STOPPED" in desk_status.value
         assert m15_current is not None
         assert not desk_rebuild.disabled
+        assert desk_start.description == "Start model"
         demo_launch.value = "10:12"
+        assert "10:12 NY" in options.get_title(0)
         slot = root.parent/"disconnected fixture"/"MQL5"/"Files"
         slot.mkdir(parents=True)
         marker = Path(os.environ["VWAP_RUNTIME_DIR"])/"synthetic-ny-v2"/"current.txt"
         previous_run = marker.read_text()
         preview_box.value = True
+        assert "Isolated preview selected" in options.get_title(0)
         preview_folder.value = str(slot.resolve())
         assert desk_start.disabled and desk_rebuild.disabled and not demo_launch.disabled
         preview_confirm.value = True
@@ -171,6 +179,24 @@ with redirect_stdout(io.StringIO()) as messages:
         assert not display_clock.value and not issue_card.value
         assert packet is None and m15_current is None and not len(chart.value)
         assert "FORECASTS UNAVAILABLE" in caption.value and desk_start.disabled
+        desk_mode.value = "synthetic"
+        assert options.selected_index is None and not preview_box.value
+        from unittest.mock import Mock
+        def finished(root, launch, *, rebuild):
+            yield "REBUILDING" if rebuild else "RECOVERING"
+            yield first
+        factory = Mock(side_effect=finished)
+        global pause
+        pause = .01
+        with patch.dict(globals(), {"desk_session":factory}):
+            desk_start.click()
+            await desk_task
+            assert "STOPPED" in desk_status.value and desk_start.description == "Repeat demo"
+            assert not factory.call_args.kwargs["rebuild"]
+            desk_start.click()
+            await desk_task
+            assert factory.call_args.kwargs["rebuild"] and factory.call_count == 2
+            assert "ERROR" not in desk_status.value
         assert "scripts.run_adaptive_shadow" not in sys.modules and "MetaTrader5" not in sys.modules
     with patch("scripts.adaptive_assets.inspection_assets", side_effect=AssertionError) as assets:
         asyncio.run(exercise())
