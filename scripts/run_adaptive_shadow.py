@@ -92,6 +92,24 @@ def desk_source(state, overlay, identity, calibration, policy, offset):
     return read, release_index(calibration), overlay
 
 
+def _write_display(writer, *args, before=None):
+    """Retry only the local atomic write. Never advance or replay the journal."""
+    for delay in (0, .02, .05, .10):
+        if delay:
+            time.sleep(delay)
+        if before is not None:
+            before()
+        try:
+            return writer(*args)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 33):
+                raise
+            if delay == .10:
+                raise RuntimeError(
+                    f"Cannot update {Path(args[0]).name}. Check file locks and write access."
+                ) from exc
+
+
 class _Stopped(Exception):
     pass
 
@@ -200,8 +218,8 @@ def run(args, *, stop_event=None, events=None):
         login = require_demo(mt5, terminal, overlay.resolve())
         notify("Demo connected | verifying market clock")
         publishing = True
-        invalidate_overlay(overlay)
-        write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
+        _write_display(invalidate_overlay, overlay)
+        _write_display(write_snapshot, state, {"schema_version":1,"mode":"provisional_shadow",
                               "feed_status":"starting","structural_ready":False,"ghost_ready":False})
 
         def check():
@@ -276,10 +294,14 @@ def run(args, *, stop_event=None, events=None):
                         and j.watermark>old and target-j.watermark<=1000):
                     v,frame=shadow_publication(j,policy=policy,offset_minutes=offset,
                                                london_open=london_open)
-                    check()
-                    write_snapshot(state,v)
-                    check()
-                    write_atomic_text(overlay,frame)
+                    def current():
+                        check()
+                        wall = now_ms()
+                        if (not 0 <= wall-v["generated_utc_ms"] <= 5000
+                                or wall-v["watermark_ms"] > policy.delay_ms+policy.freshness_ms):
+                            raise RuntimeError("Display expired before publication")
+                    _write_display(write_snapshot, state, v, before=current)
+                    _write_display(write_atomic_text, overlay, frame, before=current)
                     if events is None:
                         print("PROVISIONAL",j.watermark,"latency_ms",v["operational_latency_ms"],flush=True)
                 if events is not None:
@@ -303,13 +325,13 @@ def run(args, *, stop_event=None, events=None):
         # Fail closed even after an orderly stop; journal remains recoverable.
         try:
             if publishing:
-                write_snapshot(state,{"schema_version":1,"mode":"provisional_shadow",
+                _write_display(write_snapshot, state, {"schema_version":1,"mode":"provisional_shadow",
                                      "feed_status":"stopped_or_failed","structural_ready":False,
                                      "ghost_ready":False})
         finally:
             try:
                 if publishing:
-                    invalidate_overlay(overlay)
+                    _write_display(invalidate_overlay, overlay)
             finally:
                 if connected:
                     mt5.shutdown()

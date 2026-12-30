@@ -182,6 +182,33 @@ class WorkerIsolationTests(unittest.TestCase):
                     self.assertIs(runner.call_args.kwargs["stop_event"],stop)
                     self.assertFalse(args.journal.exists() or args.state.exists())
 
+    def test_display_write_contention(self):
+        from unittest.mock import Mock
+        from scripts import run_adaptive_shadow as worker
+        busy = PermissionError("file in use")
+        busy.winerror = 32
+        with patch.object(worker.time,"sleep") as pause:
+            write = Mock(side_effect=[busy,None])
+            before = Mock()
+            worker._write_display(write,"display.frame","same batch",before=before)
+            self.assertEqual(before.call_count,2)
+            self.assertEqual(write.call_count,2)
+            self.assertEqual(write.call_args_list[0],write.call_args_list[1])
+            pause.assert_called_once()
+            write = Mock(side_effect=busy)
+            with self.assertRaises(worker._Stopped):
+                worker._write_display(write,"display.frame",before=Mock(
+                    side_effect=[None,worker._Stopped()]))
+            self.assertEqual(write.call_count,1)
+            write.reset_mock()
+            with self.assertRaisesRegex(RuntimeError,"display.frame"):
+                worker._write_display(write,"display.frame")
+            self.assertEqual(write.call_count,4)
+            write = Mock(side_effect=OSError("disk full"))
+            with self.assertRaisesRegex(OSError,"disk full"):
+                worker._write_display(write,"display.frame")
+            self.assertEqual(write.call_count,1)
+
     def test_history_read_boundaries(self):
         from types import SimpleNamespace
         from unittest.mock import Mock
