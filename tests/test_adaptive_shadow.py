@@ -227,6 +227,13 @@ class ShadowTests(unittest.TestCase):
                 ui["select_mode"]()
                 ui["terminal_input"].value="C:/Example/terminal64.exe"
                 ui["broker_offset"].value=180
+                ui["forget_terminal"].value=True
+                ui["save_defaults"].click()
+                self.assertIn("Not saved",ui["settings_note"].value)
+                ui["desk_start"].click()
+                self.assertIsNone(ui["desk_task"])
+                self.assertEqual(runner.call_count,0)
+                ui["forget_terminal"].value=False
                 def launch(worker):
                     def fake(path,offset,events,*,stop_event):
                         if path.name!="terminal64.exe" or offset!=180:
@@ -340,6 +347,9 @@ class ShadowTests(unittest.TestCase):
                 now=t+65001
                 await until(lambda:ui["packet"] is None)
                 self.assertFalse(ui["display_clock"].value or ui["chart"].value or ui["issue_card"].value)
+                bottom = ui["shutdown_panel"].children
+                self.assertIn(ui["desk_status"],bottom)
+                self.assertIn(ui["desk_stop"],bottom)
                 ui["desk_stop"].click()
                 await asyncio.wait_for(task,3)
                 self.assertIn("STOPPED",ui["desk_status"].value)
