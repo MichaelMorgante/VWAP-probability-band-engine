@@ -186,6 +186,34 @@ with redirect_stdout(io.StringIO()) as messages:
         def finished(root, launch, *, rebuild):
             yield "REBUILDING" if rebuild else "RECOVERING"
             yield first
+        from threading import Event, get_ident
+        entered, release = Event(), Event()
+        owners = []
+        def busy(root, launch, *, rebuild):
+            owners.append(get_ident())
+            try:
+                entered.set()
+                release.wait(6)
+                yield first
+            finally:
+                owners.append(get_ident())
+        with patch.dict(globals(), {"desk_session":busy}):
+            desk_start.click()
+            try:
+                for _ in range(100):
+                    if entered.is_set():
+                        break
+                    await asyncio.sleep(.02)
+                assert entered.is_set() and owners[0] != get_ident()
+                desk_stop.click()
+                await asyncio.sleep(.05)
+                assert "STOPPING" in desk_status.value and desk_start.disabled and desk_stop.disabled
+                assert not desk_task.done() and packet is None
+            finally:
+                release.set()
+            await asyncio.wait_for(desk_task,4)
+            assert owners == [owners[0]]*2 and not desk_start.disabled
+            assert "STOPPED" in desk_status.value and packet is None
         factory = Mock(side_effect=finished)
         global pause
         pause = .01

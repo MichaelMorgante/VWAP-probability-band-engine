@@ -212,11 +212,26 @@ class ShadowTests(unittest.TestCase):
                             return
                         await asyncio.sleep(.05)
                     self.fail("Display did not update")
-                task=asyncio.create_task(ui["watch_pairs"](read,release_index(c),lambda:now,overlay=frame))
-                ui["desk_task"]=task
+                from threading import Event
+                publish, exited = Event(), Event()
+                def produce(*, stop_event):
+                    try:
+                        if not publish.wait(12):
+                            raise TimeoutError("No publication requested")
+                        write_snapshot(state,v)
+                        frame.write_bytes(text.encode("ascii"))
+                        if not stop_event.wait(60):
+                            raise TimeoutError("No stop received")
+                    finally:
+                        exited.set()
+                def launch(worker):
+                    ui["start"](ui["desk_start"],generated=dict(worker=worker,read=read,
+                        releases=release_index(c),clock_ms=lambda:now,overlay=frame))
+                    return ui["desk_task"]
+                task=launch(produce)
+                self.assertIs(launch(produce),task)
                 await until(lambda:"Publication absent" in ui["caption"].value)
-                write_snapshot(state,v)
-                frame.write_bytes(text.encode("ascii"))
+                publish.set()
                 await until(lambda:ui["m15_current"] is not None)
                 self.assertEqual(len(ui["m15_current"][0]),15)
                 self.assertIn("current batch unconfirmed",ui["desk_status"].value)
@@ -264,6 +279,16 @@ class ShadowTests(unittest.TestCase):
                 ui["desk_stop"].click()
                 await asyncio.wait_for(task,3)
                 self.assertIn("STOPPED",ui["desk_status"].value)
+                self.assertIsNone(ui["packet"])
+                self.assertTrue(exited.is_set())
+                self.assertFalse(ui["desk_start"].disabled)
+                now=t+59001
+                def broken(*,stop_event):
+                    raise RuntimeError("Generated startup failure")
+                task=launch(broken)
+                await asyncio.wait_for(task,4)
+                self.assertIn("ERROR",ui["desk_status"].value)
+                self.assertFalse(ui["desk_start"].disabled or ui["chart"].value)
                 self.assertIsNone(ui["packet"])
             with patch.dict(os.environ,{"VWAP_RUNTIME_DIR":tmp,"MPLBACKEND":"Agg"}), redirect_stdout(io.StringIO()):
                 os.environ.pop("VWAP_INPUT_DIR",None)
