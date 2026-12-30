@@ -27,6 +27,8 @@ class RuntimeTests(unittest.TestCase):
         os.environ["VWAP_INPUT_DIR"] = str(source)
         with self.assertRaisesRegex(ValueError, "VWAP_INPUT_DIR"):
             runtime.runtime_paths()
+        self.assertEqual(runtime.runtime_paths(require_inputs=False), (out, None))
+        self.assertIsNone(runtime.desk_preferences())
         self.assertFalse(source.exists())
         source.mkdir()
         self.assertEqual(runtime.runtime_paths(), (out, source))
@@ -40,6 +42,8 @@ class RuntimeTests(unittest.TestCase):
         os.environ["VWAP_INPUT_DIR"] = "../inputs"
         with self.assertRaises(ValueError):
             runtime.runtime_paths()
+        with self.assertRaisesRegex(ValueError, "separate"):
+            runtime.runtime_paths(require_inputs=False)
         self.assertFalse((self.root / "inputs").exists())
 
     def test_local_preferences_are_data_only(self):

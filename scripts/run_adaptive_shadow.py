@@ -56,7 +56,7 @@ def desk_worker(terminal, offset, events, *, stop_event):
     clock = SessionClock(day)
     if now_ms() >= clock.at(14,0):
         raise RuntimeError("New York session closed")
-    directory = runtime_paths()[0]/"provisional"/day.isoformat()
+    directory = runtime_paths(require_inputs=False)[0]/"provisional"/day.isoformat()
     if directory.resolve()!=directory or activation.is_relative_to(directory):
         raise ValueError("Keep approvals and session files separate")
     directory.mkdir(parents=True, exist_ok=True)

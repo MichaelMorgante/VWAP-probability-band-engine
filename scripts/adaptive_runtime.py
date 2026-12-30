@@ -39,14 +39,14 @@ def _folder(key, default):
     return (ROOT / path).resolve()
 
 
-def runtime_paths():
+def runtime_paths(*, require_inputs=True):
     """Create writable output storage only. Never manufacture missing inputs."""
     output = _folder("VWAP_RUNTIME_DIR", Path.home() / ".vwap-adaptive").resolve()
     inputs = _folder("VWAP_INPUT_DIR", None)
     if inputs is not None:
         if output.is_relative_to(inputs) or inputs.is_relative_to(output):
             raise ValueError("Keep VWAP_RUNTIME_DIR and VWAP_INPUT_DIR separate")
-        if not inputs.is_dir():
+        if require_inputs and not inputs.is_dir():
             raise ValueError("VWAP_INPUT_DIR is missing or is not a directory")
     if output == ROOT or output.is_relative_to(ROOT):
         raise ValueError("Choose VWAP_RUNTIME_DIR outside the extracted project")
@@ -54,7 +54,7 @@ def runtime_paths():
         output.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
         raise ValueError("Choose a writable VWAP_RUNTIME_DIR") from exc
-    return output, inputs
+    return output, inputs if require_inputs else None
 
 
 def desk_activation():
@@ -79,7 +79,7 @@ def desk_preferences(*, save=None):
     import json
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-    path = runtime_paths()[0]/"desk-settings.json"
+    path = runtime_paths(require_inputs=False)[0]/"desk-settings.json"
     if path.is_symlink():
         raise ValueError("Settings must be a regular local file")
     if save is None:
@@ -231,6 +231,9 @@ def check_notebook():
     import ipykernel, ipywidgets, jinja2, matplotlib.pyplot, pyarrow
     ZoneInfo("America/New_York")
     ZoneInfo("Europe/London")
+    output, _ = runtime_paths(require_inputs=False)
+    with TemporaryDirectory(dir=output, prefix="setup-"):
+        pass
     print(*inventory_summary(report), sep="\n")
     if report["mql5/VWAP_Adaptive.mq5"] != "listed":
         print("Indicator source unavailable | notebook only")
@@ -276,7 +279,7 @@ if __name__ == "__main__":
         parser.add_argument("--preview", action="store_true",
                             help="Check stepped frames using generated inputs only")
         parser.add_argument("--notebook", action="store_true",
-                            help="Also check notebook imports and extracted project files")
+                            help="Check notebook imports, writable storage and project file listings")
         parser.add_argument("--setup-notebook", action="store_true",
                             help="Create a fresh .venv, install packages and check the notebook")
         args = parser.parse_args()
@@ -288,7 +291,8 @@ if __name__ == "__main__":
             raise SystemExit(0)
         if args.notebook:
             check_notebook()
-        check_install(preview=args.preview)
+        if args.preview or not args.notebook:
+            check_install(preview=args.preview)
         if args.notebook:
             print("Notebook imports ready | open notebooks/live_trading.ipynb in this environment")
     except (ImportError, ZoneInfoNotFoundError) as exc:

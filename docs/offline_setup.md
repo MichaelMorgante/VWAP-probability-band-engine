@@ -16,7 +16,7 @@ py -3.11 -m scripts.adaptive_runtime --setup-notebook
 
 For Python 3.12 use `-3.12`. The command creates `.venv`, installs the packages in `requirements-inspection.txt` and runs the dependency and offline notebook checks. It requires a package index or configured local wheels. It leaves an existing `.venv` alone. There is no activation command or PowerShell policy change. Keep research packages in a separate environment.
 
-Wait for **Setup complete**. The checks use invented data. Missing calibration assets are reported separately and do not prevent the offline demo. No broker or historical feed is opened.
+Wait for **Setup complete**. The installer checks notebook imports, time zones, writable storage and project file listings. It runs no market session. If section 1 flags files, expand Installation details for their names. A pointer-sized LFS file needs the matching release object. Inventory alone cannot verify calibration or grant access. Keep connected operation locked. The optional offline demo can run without calibration assets.
 
 ## MT5 indicator
 
@@ -53,7 +53,7 @@ Open the same project and select the same kernel on later visits. If setup was i
 - If `py` is unavailable, use the full path to the installed 64-bit Python executable with PowerShell's call operator and omit the launcher version flag.
 - For missing widgets, modules or clock data, check the selected kernel, restart it and run all cells in order. If another copy is loaded, close that kernel and open the correct project folder.
 - If files are missing, extract the approved package into a fresh folder. Recreate the environment on a different computer. Never copy a virtual environment, journal or personal settings into the package.
-- Output defaults to `.vwap-adaptive` under your home folder and is created automatically. For a different writable location set `VWAP_RUNTIME_DIR` outside the project before starting VS Code. Relative paths resolve from the project root. Leave `VWAP_INPUT_DIR` unset. If configured, it must exist and be separate from output. No setting grants access to data.
+- Output defaults to `.vwap-adaptive` under your home folder and is created automatically. For a different writable location set `VWAP_RUNTIME_DIR` outside the project before starting VS Code. Relative paths resolve from the project root. Leave `VWAP_INPUT_DIR` unset. If configured, keep it separate from output. The notebook tolerates a missing archive directory. The standalone diagnostic still checks it strictly. No setting grants access to data.
 - For the smaller command-line check alone, install `requirements-offline.txt` in a fresh environment. Run `python -m scripts.adaptive_runtime` with that interpreter. The notebook needs the inspection profile, which includes that core.
 
 ## Strategy Lab

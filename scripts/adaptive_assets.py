@@ -71,8 +71,12 @@ LFS_FILES = ("artifacts/model_releases/common_path_atoms_2025.parquet",
              "artifacts/model_releases/native_empirical_atoms_2025.npz")
 
 
+LIVE_FILES = ("scripts/run_adaptive_shadow.py", "src/adaptive_mt5_feed.py",
+              "src/adaptive_shadow.py", "src/mt5_clock.py", "src/adaptive_overlay.py")
+
+
 def inventory_names():
-    return tuple(dict.fromkeys((*DESK_FILES, MANIFEST, *release_paths(), *LFS_FILES)))
+    return tuple(dict.fromkeys((*DESK_FILES, *LIVE_FILES, MANIFEST, *release_paths(), *LFS_FILES)))
 
 
 def size_status(name, size):
@@ -106,13 +110,14 @@ def folder_inventory(root):
 
 def inventory_summary(report):
     problems = [name for name in inventory_names() if report.get(name) != "listed"]
-    desk = sum(name in DESK_FILES for name in problems)
+    desk = sum(name in DESK_FILES + LIVE_FILES for name in problems)
     blocked = len(problems)-desk
     files = f"{desk} missing or unusable" if desk else "listed"
     assets = f"incomplete ({blocked} flagged)" if blocked else "listed, integrity unverified"
     lfs = " | ".join(Path(n).suffix[1:]+" "+report.get(n, "missing") for n in LFS_FILES)
     return (f"Key project files: {files}",
-            f"Calibration: {assets} | disabled", "LFS size check: "+lfs)
+            f"Calibration: {assets} | not loaded", "LFS size check: "+lfs,
+            *(f"{report.get(name, 'missing')} | {name}" for name in problems))
 
 
 def zip_inventory(path):
