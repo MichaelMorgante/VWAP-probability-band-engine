@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, mock
-from contextlib import nullcontext
 from types import SimpleNamespace
 
 import numpy as np
@@ -140,23 +139,180 @@ class History(TestCase):
         with self.assertRaisesRegex(ValueError,"Missing admitted"):
             sim.interval([d,sim.DAYS[2]],d,sim.DAYS[2])
 
-    def test_locked_and_resume(self):
-        def progress(*_):
-            pass
-        d = self.day
+    def fake_terminal(self, *, multiple=False, permit=True):
+        import sys
+        from pathlib import PureWindowsPath
+        from scripts import run_adaptive_shadow as identity
+        path = PureWindowsPath("C:/Example MT5/terminal64.exe")
+        running = {path: mock.Mock(pid=8)}
+        if multiple:
+            running[PureWindowsPath("D:/Other/terminal64.exe")] = mock.Mock(pid=9)
+        self.enterContext(mock.patch.object(identity, "_running_terminals", return_value=running))
+        api = mock.Mock(spec=["initialize","shutdown","terminal_info","account_info","symbol_info",
+                              "copy_rates_range","copy_ticks_range","ACCOUNT_TRADE_MODE_DEMO",
+                              "TIMEFRAME_M1","COPY_TICKS_ALL","last_error"])
+        api.initialize.return_value = True
+        api.ACCOUNT_TRADE_MODE_DEMO = 0
+        api.terminal_info.return_value = SimpleNamespace(
+            connected=True,path=str(path.parent),data_path="C:/Data",maxbars=500000,build=1)
+        api.account_info.return_value = SimpleNamespace(
+            server="FTMO-Server",company="fixture",login=7,trade_mode=0)
+        api.symbol_info.return_value = SimpleNamespace(
+            name="US100.cash",digits=2,point=.01,custom=False)
+        def rates(symbol, frame, lo, stop):
+            day = lo.date().isoformat()
+            self.assertEqual(symbol, "US100.cash")
+            self.assertEqual((stop-lo).total_seconds(),449*60-1)
+            self.assertEqual(lo.strftime("%H:%M"),"14:30")
+            b = fixture(day)[0]
+            shift = (2 if day[5:7] == "01" else 3)*3600
+            return b.assign(time=b.open_ms//1000+shift, spread=1,real_volume=0).to_records(index=False)
+        def ticks(symbol, lo, stop, flags):
+            self.assertEqual(symbol, "US100.cash")
+            self.assertEqual((stop-lo).total_seconds(),450*60-1)
+            self.assertEqual(lo.strftime("%H:%M"),"14:30")
+            return fixture(lo.date().isoformat())[2]
+        api.copy_rates_range.side_effect = rates
+        api.copy_ticks_range.side_effect = ticks
+        self.enterContext(mock.patch.dict(sys.modules, {"MetaTrader5":api}))
+        if permit:
+            self.enterContext(mock.patch.object(ui,"HISTORICAL_AUTHORITY",lambda *args:True))
+        return api, running, path
+
+    def test_lock_before_discovery(self):
+        from scripts import run_adaptive_shadow as identity
+        api, _, _ = self.fake_terminal(permit=False)
         with self.assertRaises(PermissionError):
-            ui.download(self.root,[d],progress)
+            ui.download(self.root,[self.day],lambda *_:None)
+        identity._running_terminals.assert_not_called()
+        api.initialize.assert_not_called()
         self.assertFalse(list(self.root.iterdir()))
-        api = mock.Mock()
-        api.account_info.return_value=SimpleNamespace(server="FTMO-Server",company="fixture")
-        raw = self.b.assign(time=self.b.open_ms//1000+7200,spread=1,real_volume=0)
-        api.copy_rates_range.return_value=raw.to_records(index=False)
-        api.copy_ticks_range.return_value=self.x
-        source=dict(broker_server="FTMO-Server",broker_company="fixture",
-                    symbol="US100.cash",symbol_digits=2,symbol_point=.01)
-        with mock.patch.object(ui,"approved_source",side_effect=lambda _:nullcontext((api,source))):
-            ui.download(self.root,[d],progress)
-            ui.download(self.root,[d],progress)
+        for d in ("2022-03-18","2023-05-25","2025-01-02","2026-01-02"):
+            with self.assertRaises(ValueError):
+                ui.download(self.root,[d],print)
+
+    def test_adapter_and_resume(self):
+        api, _, path = self.fake_terminal()
+        days = [self.day, "2023-07-05"]
+        log = []
+        def progress(*args):
+            log.append(args)
+        ui.download(self.root,days,progress)
+        api.initialize.assert_called_once_with(str(path),timeout=15000)
+        api.shutdown.assert_called_once()
+        arch = h.Archive(self.root)
+        self.assertEqual(arch.days(),days)
+        np.testing.assert_array_equal(arch.load(days[1]).ms,fixture(days[1])[1].time_msc)
+        ref = sim.simulate_day(sim.validate(self.day,self.b,self.t),"S",["B29"])
+        for got, expected in zip(sim.run(arch,self.day,self.day,"S","B29"),
+                                 sim.account(ref,[self.day],"S","B29"),strict=True):
+            pd.testing.assert_frame_equal(got,expected,check_exact=True)
+        ui.download(self.root,days,progress)
+        self.assertEqual(api.initialize.call_count,1)
+        self.assertEqual(api.copy_rates_range.call_count,2)
+        self.assertEqual(api.copy_ticks_range.call_count,2)
+        self.assertTrue(any("Validated" in row[2] for row in log))
+
+    def test_manual_and_existing_m1(self):
+        api, _, path = self.fake_terminal(multiple=True)
+        self.annual()
+        h.import_m1(self.base,[self.day])
+        before = h.mfile(self.day).read_bytes()
+        h.save(self.root)
+        panel = ui.panel().children
+        panel[1].children[2].value = self.day
+        button = panel[4].children[2]
+        button.click()
+        api.initialize.assert_not_called()
+        self.assertEqual(panel[-2].value,"Manual")
+        self.assertIn(str(path),panel[-1].options)
+        self.assertEqual(panel[-1].value,"")
+        panel[-1].value = str(path)
+        button.click()
+        self.assertIn("1 validated pairs",panel[7].value)
+        api.copy_rates_range.assert_not_called()
+        api.copy_ticks_range.assert_called_once()
+        self.assertEqual(before,h.mfile(self.day).read_bytes())
+
+    def test_identity_and_source_fail_closed(self):
+        api, _, _ = self.fake_terminal()
+        for obj,attr,bad in [(api.account_info.return_value,"trade_mode",2),
+                             (api.account_info.return_value,"server","other"),
+                             (api.terminal_info.return_value,"path","C:/wrong"),
+                             (api.symbol_info.return_value,"name","other"),
+                             (api.symbol_info.return_value,"point",1)]:
+            with mock.patch.object(obj,attr,bad), self.assertRaises(RuntimeError):
+                ui.download(self.root,[self.day],lambda *_:None)
+        api.copy_rates_range.assert_not_called()
+        api.copy_ticks_range.assert_not_called()
+        self.assertEqual(api.shutdown.call_count,5)
+        self.assertFalse(list(self.root.iterdir()))
+
+    def test_change_mid_request(self):
+        api, _, _ = self.fake_terminal()
+        def switched(*_):
+            api.account_info.return_value.login = 9
+            return self.x
+        api.copy_ticks_range.side_effect = switched
+        with self.assertRaisesRegex(RuntimeError,"unchanged demo"):
+            ui.download(self.root,[self.day],lambda *_:None)
+        api.shutdown.assert_called_once()
+        self.assertFalse(h.mfile(self.day).exists())
+        self.assertFalse(h.Archive(self.root).tick(self.day).exists())
+
+    def test_interruption_and_retry(self):
+        api, _, _ = self.fake_terminal()
+        days = list(sim.DAYS[:2])
+        original = api.copy_ticks_range.side_effect
+        api.copy_ticks_range.side_effect = [self.x,KeyboardInterrupt()]
+        with self.assertRaises(KeyboardInterrupt):
+            ui.download(self.root,days,lambda *_:None)
+        api.shutdown.assert_called_once()
+        arch = h.Archive(self.root)
+        self.assertEqual(arch.days(),days[:1])
+        api.copy_ticks_range.side_effect = original
+        ui.download(self.root,days,lambda *_:None)
+        self.assertEqual(api.copy_ticks_range.call_count,3)
+        self.assertEqual(arch.days(),days)
+        with self.assertRaisesRegex(RuntimeError,"No native tick"):
+            api.copy_ticks_range.side_effect = [None]
+            ui.download(self.root,[sim.DAYS[2]],lambda *_:None)
+        self.assertEqual(arch.days(),days)
+
+    def test_only_m1_missing_and_conflict(self):
+        api, _, _ = self.fake_terminal()
+        day = self.day
+        ui.download(self.root,[day],lambda *_:None)
+        arch = h.Archive(self.root)
+        original = arch.tick(day).read_bytes()
+        # Second empty project cache, same external folder.
+        with mock.patch.object(h,"M1",self.base/"other project"):
+            ui.download(self.root,[day],lambda *_:None)
+            self.assertEqual(api.copy_rates_range.call_count,2)
             api.copy_ticks_range.assert_called_once()
-            api.copy_rates_range.assert_called_once()
-            np.testing.assert_array_equal(h.Archive(self.root).load(d).ms,self.t.time_msc)
+            self.assertEqual(arch.tick(day).read_bytes(),original)
+            self.assertEqual(arch.days(),[day])
+            bad = self.x.copy()
+            bad["bid"][0] -= 1
+            np.save(arch.tick(day),bad)
+            stored = arch.tick(day).read_bytes()
+            with self.assertRaisesRegex(ValueError,"OHLC"):
+                ui.download(self.root,[day],lambda *_:None)
+            self.assertEqual(arch.tick(day).read_bytes(),stored)
+            self.assertEqual(api.initialize.call_count,2)
+
+    def test_authority_and_process_loss(self):
+        api, running, path = self.fake_terminal()
+        with mock.patch.object(ui,"HISTORICAL_AUTHORITY",lambda days,p,login: p is None):
+            with self.assertRaises(PermissionError):
+                ui.download(self.root,[self.day],lambda *_:None)
+        api.initialize.assert_not_called()
+        def replaced(*args,**kwargs):
+            running[path] = mock.Mock(pid=99)
+            return True
+        api.initialize.side_effect = replaced
+        with self.assertRaisesRegex(RuntimeError,"terminal changed"):
+            ui.download(self.root,[self.day],lambda *_:None)
+        api.shutdown.assert_called_once()
+        api.copy_rates_range.assert_not_called()
+        api.copy_ticks_range.assert_not_called()
