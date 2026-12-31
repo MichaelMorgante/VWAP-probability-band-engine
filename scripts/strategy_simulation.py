@@ -226,13 +226,19 @@ def account(rows, days, arm, rule):
 
 
 def run(folder, first, last, arm, rule, side=0, window=(0,264), progress=None):
-    root, available = dataset(folder)
+    from scripts.history_store import Archive
+    if isinstance(folder, Archive):
+        available, read = folder.days(), folder.load
+    else:
+        root, available = dataset(folder)
+        def read(day):
+            return load_day(root, day)
     days = interval(available, first, last)
     parts = []
     for i, day in enumerate(days, 1):
         if progress:
             progress(i, len(days), day)
-        result = simulate_day(load_day(root, day), arm, [rule], side, window)
+        result = simulate_day(read(day), arm, [rule], side, window)
         if not result.empty:
             parts.append(result)
     rows = pd.concat(parts, ignore_index=True) if parts else result
