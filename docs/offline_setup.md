@@ -1,6 +1,6 @@
 # Adaptive VWAP | Windows quick start
 
-Use the complete repository. The operational model needs no Git, research branch or personal cache. This development revision has no approval for connected operation or terminal preflight. Keep MT5 closed. The instructions below describe the intended approved workflow.
+Use the complete repository. The operational model needs no Git, research branch or personal cache. Live monitoring and its terminal preflight remain locked pending separate approval. Historical downloads are independent. Open the intended FTMO terminal, run notebooks/data_fetcher.ipynb, select admitted dates and an external tick folder, then press **Download missing**. Run All alone stays offline.
 
 ## 1. Prepare the project
 
@@ -26,19 +26,19 @@ Only after separate permission for the selected installation, open its data fold
 
 Open notebooks/live_trading.ipynb with the project .venv kernel and Run All. Section 2 opens on Live. New installations use Automatic. Older saved paths or expected offsets reopen in Manual. Run All, changing settings and Save defaults perform no MT5 discovery or connection. Keep credentials out of the notebook.
 
-**Automatic** uses one running terminal in your Windows session. After approval, open only the intended demo installation and press Start model. On first use, check the displayed full path, choose Confirm and save, then press Start again. The confirmation saves the current display preferences too. On later days, open that terminal, Run All and press Start. The offset is measured again each time.
+**Automatic** uses one running terminal in your Windows session. After monitoring approval, open the intended installation, Run All and press Start model. The worker verifies terminal identity and measures broker time on each start. If several terminals are running, choose one explicitly. A saved terminal must match.
 
 **Manual** opens Advanced settings. Select the running installation by its full terminal64.exe path. A blank field keeps a saved path. Broker time can stay automatic or specify an expected UTC offset. A disagreement stops startup. If Automatic finds multiple installations, select the correct path in section 4 and confirm to save Manual with automatic broker time. Two instances of the same path cannot be distinguished safely. Close duplicates first. If a saved installation is absent, the worker refuses to substitute another. To change it, select Manual or use Forget and save before fresh discovery.
 
-**Save defaults** remembers the mode, path, manual offset preference, display zone, horizon and bin width. Automatic ignores a saved manual offset. The display zone never changes the New York session. Only US100.cash on FTMO-Server with an approved demo account is supported.
+**Save defaults** remembers the mode, path, manual offset preference, display zone, horizon and bin width. Automatic ignores a saved manual offset. The display zone never changes the New York session. Only US100.cash on FTMO-Server at FTMO Global Markets Ltd is supported. Free Trial, Challenge, Verification and funded accounts must meet the same source checks.
 
 Preferences are local plain text under the runtime directory. They grant no permissions. Never commit settings, notebook outputs or journals. Setup from a clean download does not require a pre-existing runtime directory. An older Windows installation needs the updated inspection requirements once before authorised use.
 
 ## 4. Operating after approval
 
-Open the approved demo terminal and chart first. Press Start model. Separate local approval, the existing frozen release checks and a matching demo on FTMO-Server are required. Live never falls back to invented prices. A provisional feed is not evidence of completeness. If locked, leave the terminal closed and seek the scoped approval decision.
+Open the approved FTMO terminal and chart first. Press Start model. Separate local approval, the existing frozen release checks and a matching FTMO account on FTMO-Server are required. Live never falls back to invented prices. A provisional feed is not evidence of completeness. If locked, wait for monitoring approval.
 
-Keep the selected installation open throughout startup. The Python bridge can launch the explicitly named program if it exits during initialization. The worker checks the same running process before and after initialization and rejects a changed process. It never asks the bridge to choose a path. A detected disconnect ends the run. Once the intended demo reconnects, press Start again. Approval, identity, timestamp verification and journal checks run again before resumed publication. There is no unattended reconnect.
+Keep the selected installation open throughout startup. The Python bridge can launch the explicitly named program if it exits during initialization. The worker checks the same running process before and after initialization and rejects a changed process. It never asks the bridge to choose a path. A detected disconnect ends the run. Once the intended account reconnects, press Start again. Approval, identity, timestamp verification and journal checks run again before resumed publication. There is no unattended reconnect.
 
 Startup prepares context from 07:30 New York with the existing 09:00 anchor. Publication starts at 09:30. A late start catches up. Resume uses the same day's local provisional journal and verifies its prefix. Check the observation age, estimator status, chart acknowledgement and issuance labels. A missing acknowledgement means the chart is unconfirmed. The heatmap expires rows against the display clock. Stop closes the worker and clears live publications. After interruption use the same settings and Start again. If the prefix, clock, account or model differs, stop and investigate. Never overwrite a disputed journal.
 
@@ -52,7 +52,7 @@ Development diagnostics in section 2 contains a separate offline example. Its sy
 
 | Status | What to do |
 |---|---|
-| LOCKED | Leave MT5 closed. Saved preferences and the calendar cannot grant approval. |
+| LOCKED | Live monitoring is unavailable. Saved preferences and the calendar cannot grant approval. |
 | STARTING or WAITING | Read the stage in section 4. During catch-up, wait for the current publication. No manual rebuild is needed. |
 | CONNECTED | Check the cutoff, quote age, estimator readiness and chart acknowledgement separately. A provisional feed cannot certify completeness. |
 | STOPPING | Allow a running request or local replay to finish. |
