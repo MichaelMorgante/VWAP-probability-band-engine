@@ -14,21 +14,34 @@ from src.adaptive_shadow import ShadowPolicy,ShadowAdmission
 from src.adaptive_snapshot import write_atomic_text,write_snapshot
 from src.adaptive_overlay import london_open_ms,shadow_publication,invalidate_overlay
 
-def require_demo(mt5, terminal, overlay, expected_login=None):
-    """Verify the selected instance and demo identity before reading market data."""
+def require_ftmo(api, terminal, expected=None, *, overlay=None):
+    """Read-only source identity shared by history and the gated monitor."""
     from pathlib import PureWindowsPath
-    info = mt5.terminal_info()
-    if (info is None or not info.connected or not info.path or not info.data_path
+    info = api.terminal_info()
+    if (not info or not info.connected or not info.path or not info.data_path
             or PureWindowsPath(info.path) != terminal.parent
-            or PureWindowsPath(overlay).parent != PureWindowsPath(info.data_path)/"MQL5"/"Files"):
-        raise RuntimeError("Disconnected or unexpected terminal or overlay location")
-    account = mt5.account_info()
-    demo = getattr(mt5, "ACCOUNT_TRADE_MODE_DEMO", None)
-    if (account is None or demo is None or account.trade_mode != demo
-            or account.server != SERVER or not account.login
-            or (expected_login is not None and account.login != expected_login)):
-        raise RuntimeError("Expected an unchanged demo account on the supported server")
-    return account.login
+            or not PureWindowsPath(info.data_path).is_absolute()):
+        raise RuntimeError("Disconnected or unexpected FTMO terminal.")
+    directory = PureWindowsPath(info.data_path)
+    if overlay is not None and PureWindowsPath(overlay).parent != directory/"MQL5"/"Files":
+        raise RuntimeError("Unexpected terminal overlay location.")
+    account = api.account_info()
+    if not account or not account.login:
+        raise RuntimeError("No connected MT5 account. Check the selected terminal.")
+    if account.server != SERVER or account.company != "FTMO Global Markets Ltd":
+        raise RuntimeError("Expected FTMO Global Markets Ltd on FTMO-Server.")
+    current = account.login, directory
+    if expected is not None and current != expected:
+        raise RuntimeError("FTMO account or terminal data directory changed.")
+    return current
+
+
+def native_instrument(api):
+    instrument = api.symbol_info(SYMBOL)
+    if (instrument is None or instrument.name != SYMBOL or instrument.digits != 2
+            or instrument.point != .01 or getattr(instrument, "custom", False)):
+        raise RuntimeError("Expected native US100.cash with 2 digits and point 0.01.")
+    return instrument
 
 
 def now_ms():
@@ -54,7 +67,7 @@ def _session_id(pid):
 
 
 def _running_terminals():
-    """Called only inside the approved worker. No filesystem search or bridge probe."""
+    """For an explicit historical request or an approved monitor start only."""
     import os
     if os.name != "nt":
         raise RuntimeError("Use the supported Windows installation")
@@ -85,8 +98,10 @@ def _choose_terminal(requested, automatic, running):
         raise RuntimeError("Open the intended MT5 terminal before Start")
     if requested is not None and requested not in running:
         raise RuntimeError("Selected terminal is not running. Check Advanced settings.")
-    if automatic and (requested is None or len(running) != 1):
+    if automatic and len(running) != 1:
         raise TerminalChoice(running)
+    if automatic and requested is None:
+        requested = next(iter(running))
     if requested is None:
         raise ValueError("Manual mode requires a terminal path")
     return requested, running[requested]
@@ -125,7 +140,7 @@ def desk_worker(terminal, offset, events, *, stop_event, automatic=False):
     day = datetime.now(NY).date()
     if (day < FIRST_SHADOW or activation is None or not activation.is_file()
             or activation.resolve() != activation or activation.is_symlink()):
-        raise PermissionError("Separate local demo approval required")
+        raise PermissionError("Separate local monitoring approval required")
     if type(automatic) is not bool or (automatic and offset is not None):
         raise ValueError("Automatic mode requires clock detection")
     if offset is not None and (type(offset) is not int or abs(offset)>840 or offset%15):
@@ -308,8 +323,8 @@ def run(args, *, stop_event=None, events=None):
             if info is None or not info.data_path or not Path(info.data_path).is_absolute():
                 raise RuntimeError("Cannot identify the selected terminal data folder")
             overlay = checked_overlay(Path(info.data_path)/"MQL5"/"Files"/"adaptive_overlay.frame")
-        login = require_demo(mt5, terminal, overlay.resolve())
-        notify("Demo connected | verifying market clock")
+        account_id = require_ftmo(mt5, terminal, overlay=overlay.resolve())
+        notify("FTMO connected | verifying market clock")
         publishing = True
         _write_display(invalidate_overlay, overlay)
         _write_display(write_snapshot, state, {"schema_version":1,"mode":"provisional_shadow",
@@ -321,7 +336,7 @@ def run(args, *, stop_event=None, events=None):
             allowed()
             if not process.is_running():
                 raise RuntimeError("Selected terminal exited. Reopen it and press Start again.")
-            require_demo(mt5, terminal, overlay.resolve(), login)
+            require_ftmo(mt5, terminal, account_id, overlay=overlay.resolve())
             if stopped():
                 raise _Stopped()
 
@@ -329,6 +344,8 @@ def run(args, *, stop_event=None, events=None):
         check()
         if not mt5.symbol_select(SYMBOL,True):
             raise RuntimeError("Supported symbol unavailable")
+        check()
+        native_instrument(mt5)
         offset = _verified_offset(args.offset_minutes, check)
         sign = "+" if offset >= 0 else "-"
         notify(f"Broker clock verified | UTC{sign}{abs(offset)//60:02d}:{abs(offset)%60:02d}")

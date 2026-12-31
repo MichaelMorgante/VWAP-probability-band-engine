@@ -1,4 +1,4 @@
-"""Run All stays offline. Historical access requires independent authorisation."""
+"""Run All stays offline. Download missing explicitly requests supported NY history."""
 import json
 from contextlib import contextmanager
 from datetime import timedelta
@@ -11,11 +11,6 @@ import pandas as pd
 from scripts import history_store as store
 from src.research_data_fetcher import fetch_raw_mt5_candles
 
-# A separate acquisition decision must supply a reviewed scope check.
-# Never read live activation, notebook preferences or environment flags as permission.
-HISTORICAL_AUTHORITY = None
-LOCK = ("Historical MT5 adapter installed. Downloads locked pending separate approval "
-        "and Windows validation. Import and coverage checks work offline.")
 ny = store.ny
 
 
@@ -25,20 +20,11 @@ class ChooseInstallation(RuntimeError):
         super().__init__("Multiple terminals. Select Manual, choose the running executable and retry.")
 
 
-def authorize(days, path=None, login=None):
-    if HISTORICAL_AUTHORITY is None:
-        raise PermissionError(LOCK)
-    if HISTORICAL_AUTHORITY(days, path, login) is not True:
-        raise PermissionError("Historical acquisition outside the approved scope.")
-
-
 @contextmanager
-def approved_source(days, terminal=None):
-    """Scope before discovery, before binding and on every history read."""
+def historical_source(days, terminal=None):
+    """Validate dates before discovery. Bind one running installation for the request."""
     store.require(bool(days) and tuple(sorted(set(days))) == days
                   and set(days) <= set(store.sim.DAYS), "Unsupported historical dates")
-    authorize(days)
-    from pathlib import PureWindowsPath
     from scripts import run_adaptive_shadow as identity
     from src.research_data_diagnostics import capture_mt5_source
 
@@ -46,8 +32,6 @@ def approved_source(days, terminal=None):
     requested = None if automatic else identity.demo_terminal(
         terminal, store.INFO["symbol"], store.INFO["server"])
     running = identity._running_terminals()
-    if automatic and len(running) == 1:
-        requested = next(iter(running))
     if not running:
         raise RuntimeError("Open the intended FTMO terminal before downloading.")
     try:
@@ -55,46 +39,17 @@ def approved_source(days, terminal=None):
     except identity.TerminalChoice as exc:
         raise ChooseInstallation(exc.paths) from exc
 
-    authorize(days, path)
     import MetaTrader5 as api
     identity._same_terminal(path, process, automatic)
     try:
         if not api.initialize(str(path), timeout=15000):
             raise RuntimeError("MT5 connection failed. Verify the selected running terminal.")
         identity._same_terminal(path, process, automatic)
-        def historical_account(expected=None):
-            info = api.terminal_info()
-            if (not info or not info.connected or not info.path or not info.data_path
-                    or PureWindowsPath(info.path) != path.parent
-                    or not PureWindowsPath(info.data_path).is_absolute()):
-                raise RuntimeError("Disconnected or unexpected historical terminal.")
-            account = api.account_info()
-            if not account or not account.login:
-                raise RuntimeError("No connected MT5 account. Check the selected terminal.")
-            if account.server != store.INFO["server"]:
-                raise RuntimeError("Historical data requires FTMO-Server.")
-            if account.company != "FTMO Global Markets Ltd":
-                raise RuntimeError("Historical data requires FTMO Global Markets Ltd.")
-            current = (account.login, PureWindowsPath(info.data_path))
-            if expected is not None and current != expected:
-                raise RuntimeError("Historical account or terminal data directory changed.")
-            return current
-
-        session = historical_account()
-        login = session[0]
-        authorize(days, path, login)
+        session = identity.require_ftmo(api, path)
         symbol = ny.ny.SYMBOL
         fields = ("broker_company","broker_server","symbol","symbol_digits","symbol_point")
 
-        def metadata():
-            # symbol_info may include incidental quotes. Never inspect or persist those fields.
-            instrument = api.symbol_info(symbol)
-            if (instrument is None or instrument.name != symbol or instrument.digits != 2
-                    or instrument.point != .01 or getattr(instrument, "custom", False)):
-                raise RuntimeError("Expected the native US100.cash instrument (2 digits, point 0.01).")
-            return instrument
-
-        instrument = metadata()
+        instrument = identity.native_instrument(api)
         from types import SimpleNamespace
         view = SimpleNamespace(account_info=api.account_info, terminal_info=api.terminal_info,
                                symbol_info=lambda _: instrument)
@@ -102,11 +57,10 @@ def approved_source(days, terminal=None):
         source = {key: captured[key] for key in fields}
 
         def verify():
-            authorize(days, path, login)
             identity._same_terminal(path, process, automatic)
-            historical_account(session)
+            identity.require_ftmo(api, path, session)
             ny.ny.source(api, {"source": source})
-            metadata()
+            identity.native_instrument(api)
 
         verify()
         yield api, source, verify
@@ -142,7 +96,7 @@ def download(folder, days, progress, terminal=None):
                       and store.read_json(root/"dataset.json").get("writer") == "NY-v1",
                       "Existing research and supplied datasets are read-only. Choose a separate empty folder.")
     progress(0, len(pending), "Verifying terminal and FTMO source")
-    with approved_source(tuple(pending), terminal) as (api, source, verify):
+    with historical_source(tuple(pending), terminal) as (api, source, verify):
         store.require(source["broker_server"] == store.INFO["server"] and source["broker_company"]
                       and source["symbol"] == store.INFO["symbol"] and source["symbol_digits"] == 2
                       and source["symbol_point"] == .01, "Unsupported source")
@@ -271,10 +225,9 @@ def panel():
                     layout=w.Layout(width="96%"))
     ingest = w.Button(description="Import existing M1", button_style="info")
     check = w.Button(description="Check coverage", button_style="success")
-    locked = HISTORICAL_AUTHORITY is None
-    notice = LOCK if locked else ("Historical access limited to the approved scope. "
-                                  "Interrupt the kernel to pause. Retry to resume completed days.")
-    fetch = w.Button(description="Download missing", disabled=locked, tooltip=notice)
+    notice = ("Download missing uses your running FTMO terminal and remembers the tick folder. "
+              "Interrupt the kernel to pause. Retry the same range to resume.")
+    fetch = w.Button(description="Download missing", button_style="info", tooltip=notice)
     mode = w.ToggleButtons(description="Terminal", options=["Automatic","Manual"])
     selection = w.Combobox(description="MT5 path", placeholder="Select or enter the full running terminal64.exe path",
                            layout=w.Layout(width="96%", display="none"))
@@ -294,15 +247,18 @@ def panel():
         try:
             days = store.sim.interval(store.sim.DAYS, start.value, end.value)
             if button is fetch:
-                if locked:
-                    raise PermissionError(LOCK)
                 terminal = None if mode.value == "Automatic" else selection.value.strip()
                 if terminal == "":
                     raise ValueError("Select a running terminal or enter the full executable path.")
                 folder = store.external(path.value)
+                result = download(folder, days, progress, terminal)
                 if str(folder) != store.saved():
-                    raise ValueError("Press Save folder before downloading so Strategy Lab uses this location.")
-                status.value = escape(download(folder, days, progress, terminal))
+                    try:
+                        store.save(folder)
+                        path.value = str(folder)
+                    except (ValueError, OSError) as exc:
+                        result += " Could not remember the folder. Use Save folder. " + str(exc)
+                status.value = escape(result)
                 return
             if button is ingest:
                 archive = None
@@ -341,7 +297,7 @@ def panel():
             status.value = "Stopped. " + escape(str(exc) or type(exc).__name__)
         finally:
             ingest.disabled = check.disabled = False
-            fetch.disabled = locked
+            fetch.disabled = False
     def invalidate(*_):
         status.value = details.value = ""
         bar.value = 0

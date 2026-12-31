@@ -96,7 +96,7 @@ class History(TestCase):
                 controls[1].children[2].value = d
                 controls[4].children[1].click()
                 self.assertIn("1 / 1 validated pairs", controls[7].value)
-                self.assertTrue(controls[4].children[2].disabled)
+                self.assertFalse(controls[4].children[2].disabled)
                 scope["simulation_controls"][8].click()
                 self.assertIn("Complete.", scope["simulation_controls"][9].value)
             f.write_bytes(b"invalid")
@@ -139,7 +139,7 @@ class History(TestCase):
         with self.assertRaisesRegex(ValueError,"Missing admitted"):
             sim.interval([d,sim.DAYS[2]],d,sim.DAYS[2])
 
-    def fake_terminal(self, *, multiple=False, permit=True):
+    def fake_terminal(self, *, multiple=False):
         import sys
         from pathlib import PureWindowsPath
         from scripts import run_adaptive_shadow as identity
@@ -175,21 +175,44 @@ class History(TestCase):
         api.copy_rates_range.side_effect = rates
         api.copy_ticks_range.side_effect = ticks
         self.enterContext(mock.patch.dict(sys.modules, {"MetaTrader5":api}))
-        if permit:
-            self.enterContext(mock.patch.object(ui,"HISTORICAL_AUTHORITY",lambda *args:True))
         return api, running, path
 
-    def test_lock_before_discovery(self):
+    def test_no_implicit_acquisition(self):
         from scripts import run_adaptive_shadow as identity
-        api, _, _ = self.fake_terminal(permit=False)
-        with self.assertRaises(PermissionError):
-            ui.download(self.root,[self.day],lambda *_:None)
+        api, _, _ = self.fake_terminal()
+        panel = ui.panel().children
+        self.assertEqual(len(sim.DAYS),740)
+        self.assertFalse(panel[4].children[2].disabled)
+        panel[0].children[0].value = "US100.cash"
+        panel[1].children[0].value = "All"
+        self.assertEqual(tuple(panel[1].children[1].options),sim.DAYS)
+        panel[2].children[0].value = str(self.root)
+        for d in ("2022-03-18","2023-05-25","2025-01-02","2026-01-02"):
+            with self.assertRaises(ValueError):
+                ui.download(self.root,[self.day,d],lambda *_:None)
         identity._running_terminals.assert_not_called()
         api.initialize.assert_not_called()
         self.assertFalse(list(self.root.iterdir()))
-        for d in ("2022-03-18","2023-05-25","2025-01-02","2026-01-02"):
-            with self.assertRaises(ValueError):
-                ui.download(self.root,[d],print)
+
+    def test_download_click_saves_and_reuses(self):
+        from scripts import run_adaptive_shadow as identity
+        api, _, _ = self.fake_terminal()
+        panel = ui.panel().children
+        d = "2024-01-16"
+        panel[1].children[0].value = "2024"
+        for date in panel[1].children[1:]:
+            date.value = d
+        panel[2].children[0].value = str(self.root)
+        identity._running_terminals.assert_not_called()
+        panel[4].children[2].click()
+        self.assertIn("1 validated pairs",panel[7].value)
+        self.assertEqual(h.Archive(h.saved()).days(),[d])
+        identity._running_terminals.reset_mock()
+        panel[4].children[2].click()
+        identity._running_terminals.assert_not_called()
+        api.initialize.assert_called_once()
+        api.copy_ticks_range.assert_called_once()
+        api.copy_rates_range.assert_called_once()
 
     def test_adapter_and_resume(self):
         api, _, path = self.fake_terminal()
@@ -234,12 +257,8 @@ class History(TestCase):
         api.copy_ticks_range.assert_called_once()
         self.assertEqual(before,h.mfile(self.day).read_bytes())
 
-    def test_history_ignores_mode_live_still_requires_demo(self):
-        from scripts import run_adaptive_shadow as live
-        api, _, path = self.fake_terminal()
-        overlay = type(path)("C:/Data/MQL5/Files/adaptive_overlay.frame")
-        with self.assertRaisesRegex(RuntimeError, "demo account"):
-            live.require_demo(api, path, overlay)
+    def test_history_without_trade_mode(self):
+        api, _, _ = self.fake_terminal()
         del api.account_info.return_value.trade_mode
         del api.ACCOUNT_TRADE_MODE_DEMO
         ui.download(self.root,[self.day],lambda *_:None)
@@ -277,7 +296,7 @@ class History(TestCase):
             api.account_info.return_value.login = 9
             return self.x
         api.copy_ticks_range.side_effect = switched
-        with self.assertRaisesRegex(RuntimeError,"Historical account"):
+        with self.assertRaisesRegex(RuntimeError,"FTMO account"):
             ui.download(self.root,[self.day],lambda *_:None)
         api.shutdown.assert_called_once()
         self.assertFalse(h.mfile(self.day).exists())
@@ -324,12 +343,8 @@ class History(TestCase):
             self.assertEqual(arch.tick(day).read_bytes(),stored)
             self.assertEqual(api.initialize.call_count,2)
 
-    def test_authority_and_process_loss(self):
+    def test_process_loss(self):
         api, running, path = self.fake_terminal()
-        with mock.patch.object(ui,"HISTORICAL_AUTHORITY",lambda days,p,login: p is None):
-            with self.assertRaises(PermissionError):
-                ui.download(self.root,[self.day],lambda *_:None)
-        api.initialize.assert_not_called()
         def replaced(*args,**kwargs):
             running[path] = mock.Mock(pid=99)
             return True

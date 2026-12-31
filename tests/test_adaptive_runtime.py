@@ -128,7 +128,7 @@ class RuntimeTests(unittest.TestCase):
 
 
 class WorkerIsolationTests(unittest.TestCase):
-    def test_demo_settings_and_identity(self):
+    def test_monitor_settings_and_identity(self):
         from types import SimpleNamespace
         from scripts import run_adaptive_shadow as worker
         from pathlib import PureWindowsPath
@@ -146,17 +146,26 @@ class WorkerIsolationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(path, server="Other")
         info = SimpleNamespace(connected=True, path="C:/Example", data_path="C:/Isolated")
-        account = SimpleNamespace(server="FTMO-Server", trade_mode=0, login=7)
-        fake = SimpleNamespace(ACCOUNT_TRADE_MODE_DEMO=0, terminal_info=lambda:info,
-                               account_info=lambda:account)
+        account = SimpleNamespace(server="FTMO-Server", company="FTMO Global Markets Ltd", login=7)
+        instrument = SimpleNamespace(name="US100.cash", digits=2, point=.01, custom=False)
+        fake = SimpleNamespace(terminal_info=lambda:info, account_info=lambda:account,
+                               symbol_info=lambda _:instrument)
         overlay = PureWindowsPath("C:/Isolated/MQL5/Files/adaptive_overlay.frame")
-        self.assertEqual(worker.require_demo(fake, terminal, overlay), 7)
-        for obj, attr, value in ((info, "connected", False), (info, "path", "C:/Other"),
-                                 (info, "data_path", "C:/Other"), (account, "login", 8),
-                                 (account, "server", "Other"), (account, "trade_mode", 2),
-                                 (fake, "ACCOUNT_TRADE_MODE_DEMO", None)):
-            with patch.object(obj, attr, value), self.assertRaises(RuntimeError):
-                worker.require_demo(fake, terminal, overlay, 7)
+        session = worker.require_ftmo(fake, terminal, overlay=overlay)
+        self.assertEqual(session, (7,PureWindowsPath(info.data_path)))
+        for mode in (0,1,2):
+            account.trade_mode = mode
+            self.assertEqual(worker.require_ftmo(fake, terminal, session, overlay=overlay), session)
+        for obj, attr, value in ((info,"connected",False),(info,"path","C:/Other"),
+                                 (info,"data_path","C:/Other"),(account,"login",8),
+                                 (account,"server","Other"),(account,"company","Other")):
+            with patch.object(obj,attr,value), self.assertRaises(RuntimeError):
+                worker.require_ftmo(fake, terminal, session, overlay=overlay)
+        with self.assertRaises(RuntimeError):
+            worker.require_ftmo(fake, terminal, overlay=PureWindowsPath("C:/Wrong/f"))
+        for attr,value in (("name","OTHER"),("digits",3),("point",1),("custom",True)):
+            with patch.object(instrument,attr,value), self.assertRaises(RuntimeError):
+                worker.native_instrument(fake)
 
     def test_desk_gate_and_paths(self):
         from datetime import date
@@ -223,7 +232,8 @@ class WorkerIsolationTests(unittest.TestCase):
         one={a:both[a]}
         self.assertEqual(w._choose_terminal(a,True,one),(a,both[a]))
         self.assertEqual(w._choose_terminal(b,False,both),(b,both[b]))
-        for path,available in ((None,one),(a,both),(None,both)):
+        self.assertEqual(w._choose_terminal(None,True,one),(a,both[a]))
+        for path,available in ((a,both),(None,both)):
             with self.assertRaises(w.TerminalChoice):
                 w._choose_terminal(path,True,available)
         for auto in (False,True):
@@ -265,7 +275,8 @@ class WorkerIsolationTests(unittest.TestCase):
         self.enterContext(patch.object(w,"now_ms",return_value=w.SessionClock(day).at(10,0)))
         self.enterContext(patch.object(w,"load_approved",return_value=Mock(candidate_id=w.CANDIDATE)))
         self.enterContext(patch.object(w,"demo_terminal",return_value=exe))
-        self.enterContext(patch.object(w,"require_demo",return_value=7))
+        self.enterContext(patch.object(w,"require_ftmo",return_value=(7,root)))
+        api.symbol_info.return_value=SimpleNamespace(name="US100.cash",digits=2,point=.01,custom=False)
         self.enterContext(patch.object(w,"_running_terminals",return_value={exe:proc}))
         detect=self.enterContext(patch.object(mt5_clock,"detect_mt5_timestamp_offset_minutes"))
         detect.side_effect=[RuntimeError("No clock"),120,180]
