@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 import time
 
-from scripts.adaptive_runtime import ROOT, SYMBOL, SERVER, demo_terminal
+from scripts.adaptive_runtime import ROOT, SYMBOL, SERVER, demo_terminal, source_identity, feed_key
 from scripts.adaptive_assets import model_id
 from src.adaptive_clock import NY,SessionClock
 from src.adaptive_prospective import FIRST_SHADOW,load_approved
@@ -14,33 +14,37 @@ from src.adaptive_shadow import ShadowPolicy,ShadowAdmission
 from src.adaptive_snapshot import write_atomic_text,write_snapshot
 from src.adaptive_overlay import london_open_ms,shadow_publication,invalidate_overlay
 
-def require_ftmo(api, terminal, expected=None, *, overlay=None):
+def require_connection(api, terminal, expected=None, *, overlay=None):
     """Read-only source identity shared by history and the gated monitor."""
     from pathlib import PureWindowsPath
     info = api.terminal_info()
     if (not info or not info.connected or not info.path or not info.data_path
             or PureWindowsPath(info.path) != terminal.parent
             or not PureWindowsPath(info.data_path).is_absolute()):
-        raise RuntimeError("Disconnected or unexpected FTMO terminal.")
+        raise RuntimeError("Disconnected or unexpected MT5 terminal.")
     directory = PureWindowsPath(info.data_path)
     if overlay is not None and PureWindowsPath(overlay).parent != directory/"MQL5"/"Files":
         raise RuntimeError("Unexpected terminal overlay location.")
     account = api.account_info()
-    if not account or not account.login:
+    if not account or type(account.login) is not int or account.login <= 0:
         raise RuntimeError("No connected MT5 account. Check the selected terminal.")
-    if account.server != SERVER or account.company != "FTMO Global Markets Ltd":
-        raise RuntimeError("Expected FTMO Global Markets Ltd on FTMO-Server.")
-    current = account.login, directory
+    try:
+        feed = source_identity(account.company, account.server)
+    except ValueError as exc:
+        raise RuntimeError(str(exc)) from exc
+    current = account.login, directory, feed
     if expected is not None and current != expected:
-        raise RuntimeError("FTMO account or terminal data directory changed.")
+        raise RuntimeError("MT5 account, source or terminal data directory changed.")
     return current
 
 
 def native_instrument(api):
     instrument = api.symbol_info(SYMBOL)
     if (instrument is None or instrument.name != SYMBOL or instrument.digits != 2
-            or instrument.point != .01 or getattr(instrument, "custom", False)):
-        raise RuntimeError("Expected native US100.cash with 2 digits and point 0.01.")
+            or instrument.point != .01 or getattr(instrument, "custom", None) is not False
+            or getattr(instrument, "chart_mode", None) != 0  # SYMBOL_CHART_MODE_BID
+            or getattr(instrument, "currency_profit", None) != "USD"):
+        raise RuntimeError("Expected native US100.cash bid bars, USD, 2 digits and point 0.01.")
     return instrument
 
 
@@ -223,8 +227,15 @@ class _SessionReads:
     def copy_ticks_range(self, *args):
         return self._read(self._mt5.copy_ticks_range, args)
 
-    def copy_rates_range(self, *args):
-        return self._read(self._mt5.copy_rates_range, args)
+    def copy_rates_range(self, *args, presentation_only=False):
+        rows = self._read(self._mt5.copy_rates_range, args)
+        # Activity is the native completed M1 field, never a reconstructed quote count.
+        if rows is not None and not presentation_only:
+            for row in rows:
+                volume = float(row["tick_volume"])
+                if not volume.is_integer() or volume <= 0:
+                    raise ValueError("Expected positive native M1 tick volume.")
+        return rows
 
 
 def run(args, *, stop_event=None, events=None):
@@ -323,36 +334,44 @@ def run(args, *, stop_event=None, events=None):
             if info is None or not info.data_path or not Path(info.data_path).is_absolute():
                 raise RuntimeError("Cannot identify the selected terminal data folder")
             overlay = checked_overlay(Path(info.data_path)/"MQL5"/"Files"/"adaptive_overlay.frame")
-        account_id = require_ftmo(mt5, terminal, overlay=overlay.resolve())
-        notify("FTMO connected | verifying market clock")
+        account_id = require_connection(mt5, terminal, overlay=overlay.resolve())
+        feed = account_id[2]
+        notify(f"{feed[0]} | {feed[1]} | verifying market clock")
+        if events is not None:
+            # Separate daily notebook journals. Keep the existing single-writer lock.
+            journal = journal.with_name("session-" + feed_key(feed) + ".sqlite")
+            if journal.is_symlink() or journal.resolve() != journal.absolute():
+                raise ValueError("Unexpected source journal path")
+            overlay = checked_overlay(overlay)
         publishing = True
         _write_display(invalidate_overlay, overlay)
         _write_display(write_snapshot, state, {"schema_version":1,"mode":"provisional_shadow",
                               "feed_status":"starting","structural_ready":False,"ghost_ready":False})
 
-        def check():
+        def check(*, instrument=True):
             if stopped():
                 raise _Stopped()
             allowed()
             if not process.is_running():
                 raise RuntimeError("Selected terminal exited. Reopen it and press Start again.")
-            require_ftmo(mt5, terminal, account_id, overlay=overlay.resolve())
+            require_connection(mt5, terminal, account_id, overlay=overlay.resolve())
+            if instrument:
+                native_instrument(mt5)
             if stopped():
                 raise _Stopped()
 
         reads = _SessionReads(mt5, check)
-        check()
+        check(instrument=False)
         if not mt5.symbol_select(SYMBOL,True):
             raise RuntimeError("Supported symbol unavailable")
         check()
-        native_instrument(mt5)
         offset = _verified_offset(args.offset_minutes, check)
         sign = "+" if offset >= 0 else "-"
         notify(f"Broker clock verified | UTC{sign}{abs(offset)//60:02d}:{abs(offset)%60:02d}")
         # London open is presentation-only and outside the native engine context.
         ldn=(london_open_ms(clock)+offset*60000)//1000
         def london():
-            rates=reads.copy_rates_range(SYMBOL,mt5.TIMEFRAME_M1,ldn,ldn)
+            rates=reads.copy_rates_range(SYMBOL,mt5.TIMEFRAME_M1,ldn,ldn,presentation_only=True)
             if rates is None or len(rates)!=1 or int(rates[0]["time"])!=ldn:
                 return None
             return float(rates[0]["open"])
@@ -361,7 +380,11 @@ def run(args, *, stop_event=None, events=None):
         if stopped():
             return
         reader=MT5HistoryReader(reads,c,SYMBOL,offset_minutes=offset,provisional=True)
-        source=f"mt5-provisional:{SERVER}:{SYMBOL}:{offset}:all:{policy.delay_ms}:{policy.overlap_ms}:{policy.freshness_ms}"
+        # Compound identity must stay unambiguous even if a broker label contains punctuation.
+        import json
+        source = json.dumps(["mt5-provisional", *feed, SYMBOL, offset, "all",
+                             policy.delay_ms, policy.overlap_ms, policy.freshness_ms],
+                            separators=(",", ":"))
         identity = model_id(ROOT)
         notify("Checking saved session" if journal.exists() else "Preparing session")
         with JournalSession(journal,c,symbol=SYMBOL,source_id=source,model_id=identity) as j:
@@ -382,6 +405,7 @@ def run(args, *, stop_event=None, events=None):
                     break
                 check()
                 tick=mt5.symbol_info_tick(SYMBOL)
+                check()
                 if tick is None or not 0<tick.bid<=tick.ask:
                     raise RuntimeError("Missing connected native quote")
                 now=now_ms()

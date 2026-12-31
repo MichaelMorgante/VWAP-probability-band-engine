@@ -30,7 +30,7 @@ def historical_source(days, terminal=None):
 
     automatic = terminal is None
     requested = None if automatic else identity.demo_terminal(
-        terminal, store.INFO["symbol"], store.INFO["server"])
+        terminal, store.INFO["symbol"], identity.SERVER)
     running = identity._running_terminals()
     if not running:
         raise RuntimeError("Open the intended FTMO terminal before downloading.")
@@ -45,7 +45,11 @@ def historical_source(days, terminal=None):
         if not api.initialize(str(path), timeout=15000):
             raise RuntimeError("MT5 connection failed. Verify the selected running terminal.")
         identity._same_terminal(path, process, automatic)
-        session = identity.require_ftmo(api, path)
+        session = identity.require_connection(api, path)
+        try:
+            store.require_historical_clock(*session[2])
+        except ValueError as exc:
+            raise RuntimeError(str(exc)) from exc
         symbol = ny.ny.SYMBOL
         fields = ("broker_company","broker_server","symbol","symbol_digits","symbol_point")
 
@@ -56,9 +60,12 @@ def historical_source(days, terminal=None):
         captured = capture_mt5_source(view, symbol)
         source = {key: captured[key] for key in fields}
 
+        if (source["broker_company"], source["broker_server"]) != session[2]:
+            raise RuntimeError("FTMO account source changed during identification.")
+
         def verify():
             identity._same_terminal(path, process, automatic)
-            identity.require_ftmo(api, path, session)
+            identity.require_connection(api, path, session)
             ny.ny.source(api, {"source": source})
             identity.native_instrument(api)
 
@@ -76,7 +83,7 @@ def missing(folder, days, progress):
     pending = []
     for i, d in enumerate(days, 1):
         progress(i, len(days), "Checking local files " + d)
-        if arch.tick(d).exists() and store.mfile(d).exists():
+        if arch.tick(d).exists() and arch.candle(d).exists():
             arch.load(d)
         else:
             pending.append(d)
@@ -90,20 +97,23 @@ def download(folder, days, progress, terminal=None):
     root = store.external(folder)
     arch, pending = missing(root, days, progress)
     if not pending:
-        return "All requested pairs validated. Nothing to download."
+        return f"{arch.feed[0]} | {arch.feed[1]} | All requested pairs validated. Nothing to download."
     if arch is not None:
         store.require(arch.plan is None and arch.clock == store.RAW
                       and store.read_json(root/"dataset.json").get("writer") == "NY-v1",
                       "Existing research and supplied datasets are read-only. Choose a separate empty folder.")
     progress(0, len(pending), "Verifying terminal and FTMO source")
     with historical_source(tuple(pending), terminal) as (api, source, verify):
-        store.require(source["broker_server"] == store.INFO["server"] and source["broker_company"]
-                      and source["symbol"] == store.INFO["symbol"] and source["symbol_digits"] == 2
-                      and source["symbol_point"] == .01, "Unsupported source")
-        metadata = dict(store.INFO, clock=store.RAW, writer="NY-v1", source=source)
+        metadata = dict(store.INFO, server=source["broker_server"], clock=store.RAW,
+                        writer="NY-v1", source=source)
+        feed = store.dataset_feed(metadata)
+        store.require(arch is None or arch.feed == feed,
+                      "Tick folder belongs to another source. Choose a new empty folder for this server.")
         store.require(arch is not None or not any(root.iterdir()), "Folder changed. Check it and retry.")
         store.publish(root/"dataset.json", json.dumps(metadata, sort_keys=True).encode())
         arch = store.Archive(root)
+        store.require(arch.feed == feed and arch.plan is None and arch.metadata == metadata,
+                      "Tick folder changed during setup. Select the intended folder again.")
         for i, d in enumerate(pending, 1):
             progress(i-1, len(pending), "Retrieving " + d)
             try:
@@ -112,7 +122,7 @@ def download(folder, days, progress, terminal=None):
                 raise RuntimeError(f"{d} stopped after {i-1} new pairs. {exc} "
                                    "Check coverage and retry missing dates.") from exc
             progress(i, len(pending), "Validated " + d)
-    return (f"{len(days)} validated pairs. {len(pending)} completed, "
+    return (f"{feed[0]} | {feed[1]} | {len(days)} validated pairs. {len(pending)} completed, "
             f"{len(days)-len(pending)} reused. Load dates in Strategy Lab.")
 
 
@@ -120,11 +130,11 @@ def acquire_day(arch, d, api, verify):
     store.sim.clock_for(d)
     lo, hi, _ = ny.clock(d)
     f = arch.tick(d)
-    store.require(f.resolve() == f and store.mfile(d).resolve() == store.mfile(d),
+    store.require(f.resolve() == f and arch.candle(d).resolve() == arch.candle(d),
                   "Redirected session path")
     new_bars = payload = None
-    if store.mfile(d).exists():
-        bars, identity = store.read_m1(d)
+    if arch.candle(d).exists():
+        bars, identity = store.read_m1(d, arch.feed)
     else:
         verify()
         result = fetch_raw_mt5_candles(api, ny.ny.SYMBOL, lo, hi-timedelta(minutes=1))
@@ -137,7 +147,7 @@ def acquire_day(arch, d, api, verify):
         bars.insert(0, "open_ms", utc.astype("datetime64[ns, UTC]").astype("int64")//1000000)
         store.bars_ok(d, bars)
         identity = store.sha256(raw.to_csv(index=False).encode()).hexdigest()
-        new_bars = store.encode(d, bars, identity)
+        new_bars = store.encode(d, bars, identity, arch.feed)
     if f.exists():
         ticks = arch.ticks(d, identity)
     else:
@@ -151,8 +161,9 @@ def acquire_day(arch, d, api, verify):
         np.save(payload, raw, allow_pickle=False)
     store.sim.validate(d, bars, ticks)
     verify()
+    arch.verify_folder()
     if new_bars is not None:
-        store.publish(store.mfile(d), new_bars)
+        store.publish(arch.candle(d), new_bars)
     if payload is not None:
         store.publish(f, payload.getvalue())
     arch.load(d)
@@ -225,7 +236,7 @@ def panel():
                     layout=w.Layout(width="96%"))
     ingest = w.Button(description="Import existing M1", button_style="info")
     check = w.Button(description="Check coverage", button_style="success")
-    notice = ("Download missing uses your running FTMO terminal and remembers the tick folder. "
+    notice = ("Downloads use the supported FTMO historical clock and remember your tick folder. "
               "Interrupt the kernel to pause. Retry the same range to resume.")
     fetch = w.Button(description="Download missing", button_style="info", tooltip=notice)
     mode = w.ToggleButtons(description="Terminal", options=["Automatic","Manual"])
@@ -273,7 +284,7 @@ def panel():
                 issues = {}
                 for i, d in enumerate(days, 1):
                     progress(i, len(days), d)
-                    absent = [label for label, f in (("M1",store.mfile(d)), ("ticks",archive.tick(d)))
+                    absent = [label for label, f in (("M1",archive.candle(d)), ("ticks",archive.tick(d)))
                               if not f.is_file()]
                     if absent:
                         issues[d] = "Missing " + " and ".join(absent)

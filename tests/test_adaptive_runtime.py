@@ -65,7 +65,8 @@ class RuntimeTests(unittest.TestCase):
         old = dict(mode="live",symbol=runtime.SYMBOL,server=runtime.SERVER,
                    terminal="C:/Desk/terminal64.exe",zone="UTC",horizon=5,bin_points=5.,offset=120)
         file = runtime.runtime_paths()[0]/"desk-settings.json"
-        file.write_text(json.dumps(old),encoding="utf-8")
+        file.write_text(json.dumps(dict(old,server="FTMO-Server")),encoding="utf-8")
+        self.assertEqual(runtime.desk_preferences()["server"],runtime.SERVER)
         self.assertEqual(runtime.desk_preferences()["connection"],"manual")
         for method in ("automatic","manual"):
             new = runtime.desk_preferences(save=dict(old,connection=method,offset=None))
@@ -147,23 +148,36 @@ class WorkerIsolationTests(unittest.TestCase):
             validate(path, server="Other")
         info = SimpleNamespace(connected=True, path="C:/Example", data_path="C:/Isolated")
         account = SimpleNamespace(server="FTMO-Server", company="FTMO Global Markets Ltd", login=7)
-        instrument = SimpleNamespace(name="US100.cash", digits=2, point=.01, custom=False)
+        instrument = SimpleNamespace(name="US100.cash", digits=2, point=.01, custom=False, chart_mode=0, currency_profit="USD")
         fake = SimpleNamespace(terminal_info=lambda:info, account_info=lambda:account,
                                symbol_info=lambda _:instrument)
         overlay = PureWindowsPath("C:/Isolated/MQL5/Files/adaptive_overlay.frame")
-        session = worker.require_ftmo(fake, terminal, overlay=overlay)
-        self.assertEqual(session, (7,PureWindowsPath(info.data_path)))
+        session = worker.require_connection(fake, terminal, overlay=overlay)
+        self.assertEqual(session, (7,PureWindowsPath(info.data_path),runtime.LEGACY_FEED))
+        with patch.object(account,"server","FTMO-Server2"):
+            other = worker.require_connection(fake,terminal,overlay=overlay)
+            self.assertNotEqual(runtime.feed_key(session[2]),runtime.feed_key(other[2]))
+            with self.assertRaises(RuntimeError):
+                worker.require_connection(fake, terminal, session, overlay=overlay)
+        with patch.object(account,"company","Example Markets"), patch.object(account,"server","Desk:7"):
+            other = worker.require_connection(fake,terminal,overlay=overlay)
+            self.assertEqual(other[2], ("Example Markets","Desk:7"))
+            self.assertIs(worker.native_instrument(fake),instrument)
+        for obj, attr, value in ((account,"company",""), (account,"login",-1),
+                                 (account,"server"," "), (account,"server","Desk\n7")):
+            with patch.object(obj,attr,value), self.assertRaises(RuntimeError):
+                worker.require_connection(fake,terminal,overlay=overlay)
         for mode in (0,1,2):
             account.trade_mode = mode
-            self.assertEqual(worker.require_ftmo(fake, terminal, session, overlay=overlay), session)
+            self.assertEqual(worker.require_connection(fake, terminal, session, overlay=overlay), session)
         for obj, attr, value in ((info,"connected",False),(info,"path","C:/Other"),
                                  (info,"data_path","C:/Other"),(account,"login",8),
                                  (account,"server","Other"),(account,"company","Other")):
             with patch.object(obj,attr,value), self.assertRaises(RuntimeError):
-                worker.require_ftmo(fake, terminal, session, overlay=overlay)
+                worker.require_connection(fake, terminal, session, overlay=overlay)
         with self.assertRaises(RuntimeError):
-            worker.require_ftmo(fake, terminal, overlay=PureWindowsPath("C:/Wrong/f"))
-        for attr,value in (("name","OTHER"),("digits",3),("point",1),("custom",True)):
+            worker.require_connection(fake, terminal, overlay=PureWindowsPath("C:/Wrong/f"))
+        for attr,value in (("name","OTHER"),("digits",3),("point",1),("custom",True),("chart_mode",1),("currency_profit","GBP")):
             with patch.object(instrument,attr,value), self.assertRaises(RuntimeError):
                 worker.native_instrument(fake)
 
@@ -275,8 +289,8 @@ class WorkerIsolationTests(unittest.TestCase):
         self.enterContext(patch.object(w,"now_ms",return_value=w.SessionClock(day).at(10,0)))
         self.enterContext(patch.object(w,"load_approved",return_value=Mock(candidate_id=w.CANDIDATE)))
         self.enterContext(patch.object(w,"demo_terminal",return_value=exe))
-        self.enterContext(patch.object(w,"require_ftmo",return_value=(7,root)))
-        api.symbol_info.return_value=SimpleNamespace(name="US100.cash",digits=2,point=.01,custom=False)
+        self.enterContext(patch.object(w,"require_connection",return_value=(7,root,("FTMO Global Markets Ltd","FTMO-Server2"))))
+        api.symbol_info.return_value=SimpleNamespace(name="US100.cash",digits=2,point=.01,custom=False,chart_mode=0,currency_profit="USD")
         self.enterContext(patch.object(w,"_running_terminals",return_value={exe:proc}))
         detect=self.enterContext(patch.object(mt5_clock,"detect_mt5_timestamp_offset_minutes"))
         detect.side_effect=[RuntimeError("No clock"),120,180]
@@ -294,6 +308,23 @@ class WorkerIsolationTests(unittest.TestCase):
         self.assertEqual(detect.call_count,3)
         self.assertEqual(api.shutdown.call_count,3)
         self.assertFalse(args.journal.exists())
+        # Identity must reach the real recovery boundary before any forecasts.
+        detect.side_effect = None
+        detect.return_value = 120
+        api.copy_rates_range.side_effect = None
+        api.copy_rates_range.return_value = None
+        self.enterContext(patch.object(w,"MT5HistoryReader"))
+        self.enterContext(patch.object(w,"model_id",return_value="test"))
+        journals = self.enterContext(patch.object(w,"JournalSession",side_effect=RuntimeError("Journal boundary")))
+        paths = []
+        for feed in (("Example Markets","A:1"),runtime.LEGACY_FEED,("Example Markets","A:1")):
+            w.require_connection.return_value = (7,root,feed)
+            with self.assertRaisesRegex(RuntimeError,"Journal boundary"):
+                w.run(args,events=SimpleQueue())
+            paths.append(journals.call_args.args[0])
+            self.assertEqual(json.loads(journals.call_args.kwargs["source_id"])[1:5],[*feed,"US100.cash",120])
+        self.assertEqual(paths[0],paths[2])
+        self.assertNotEqual(paths[0],paths[1])
 
     def test_connection_clock_and_restart(self):
         from scripts import run_adaptive_shadow as w
@@ -348,6 +379,18 @@ class WorkerIsolationTests(unittest.TestCase):
             with self.assertRaisesRegex(OSError,"disk full"):
                 worker._write_display(write,"display.frame")
             self.assertEqual(write.call_count,1)
+
+    def test_native_activity_required(self):
+        from unittest.mock import Mock
+        from scripts.run_adaptive_shadow import _SessionReads
+        api = Mock()
+        reads = _SessionReads(api,Mock())
+        for volume in (0,-1,1.5,float("nan")):
+            api.copy_rates_range.return_value = [{"tick_volume":volume}]
+            with self.assertRaisesRegex(ValueError,"tick volume"):
+                reads.copy_rates_range()
+        api.copy_rates_range.return_value = [{"tick_volume":23}]
+        self.assertEqual(reads.copy_rates_range()[0]["tick_volume"],23)
 
     def test_history_read_boundaries(self):
         from types import SimpleNamespace

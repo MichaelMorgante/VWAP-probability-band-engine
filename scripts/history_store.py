@@ -11,12 +11,13 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from scripts.adaptive_runtime import LEGACY_FEED, dataset_feed, feed_key
 from scripts import strategy_simulation as sim, ny_history as ny, ny_admission
 from src.research_data_diagnostics import ftmo_us100_utc_from_raw
 
 PROJECT = sim.LOCAL.parents[1]
 M1 = sim.LOCAL / "US100.cash" / "NY" / "M1"
-INFO = dict(symbol="US100.cash", server="FTMO-Server", order="native", bars="bid_M1_open")
+INFO = dict(symbol="US100.cash", server=LEGACY_FEED[1], order="native", bars="bid_M1_open")
 RAW = "FTMO_NY_broker_ms"
 COLS = ["open_ms", *sim.BARS]
 
@@ -24,6 +25,18 @@ COLS = ["open_ms", *sim.BARS]
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def require_historical_clock(company, server):
+    """The raw acquisition adapter only implements the established FTMO NY clock."""
+    import re
+    flags = re.ASCII | re.IGNORECASE
+    if not (isinstance(company, str) and len(company) <= 96
+            and re.fullmatch(r"FTMO +Global +Markets(?:,? +(?:Ltd\.?|Limited))?", company, flags)
+            and isinstance(server, str) and len(server) <= 96
+            and re.fullmatch(r"FTMO[0-9]*(?:[-_. ]+[A-Za-z0-9]+)*", server, flags)):
+        raise ValueError("Historical clock unsupported for this source. Use compatible UTC paired CSVs.")
+    return company, server
 
 
 def settings():
@@ -98,27 +111,30 @@ def bars_ok(day, frame):
     return frame
 
 
-def mfile(day):
+def mfile(day, feed=LEGACY_FEED):
     sim.clock_for(day)
-    return M1/(day+".parquet")
+    folder = M1 if feed == LEGACY_FEED else M1/"sources"/feed_key(feed)
+    return folder/(day+".parquet")
 
 
 def value_hash(bars):
     return sha256(bars[COLS].to_numpy(dtype="<f8").tobytes()).hexdigest()
 
 
-def encode(day, bars, source):
+def encode(day, bars, source, feed=LEGACY_FEED):
     table = pa.Table.from_pandas(bars_ok(day, bars), preserve_index=False)
-    meta = dict(INFO, session=day, clock="UTC_ms", source=source, values=value_hash(bars))
+    meta = dict(INFO, broker_company=feed[0], server=feed[1], session=day, clock="UTC_ms", source=source, values=value_hash(bars))
     buf = BytesIO()
     pq.write_table(table.replace_schema_metadata({b"history": json.dumps(meta).encode()}), buf)
     return buf.getvalue()
 
 
-def read_m1(day):
-    table = pq.ParquetFile(sim.regular(mfile(day))).read()
+def read_m1(day, feed=LEGACY_FEED):
+    table = pq.ParquetFile(sim.regular(mfile(day, feed))).read()
     meta = json.loads((table.schema.metadata or {}).get(b"history", b"{}"))
-    expected = dict(INFO, session=day, clock="UTC_ms")
+    if feed == LEGACY_FEED:
+        meta.setdefault("broker_company", LEGACY_FEED[0])
+    expected = dict(INFO, broker_company=feed[0], server=feed[1], session=day, clock="UTC_ms")
     require(all(meta.get(k) == v for k, v in expected.items()), f"{day} check M1 metadata")
     frame = bars_ok(day, table.to_pandas())
     require(meta.get("values") == value_hash(frame), f"{day} local M1 content changed")
@@ -135,6 +151,7 @@ class Archive:
     def __init__(self, folder):
         self.root = external(folder)
         self.plan = None
+        self.feed = LEGACY_FEED
         plan = self.root/"plan.json"
         if plan.exists():
             body = sim.regular(plan).read_bytes()
@@ -147,15 +164,28 @@ class Archive:
             require((self.root/"dataset.json").is_file(),
                     "Select the folder containing plan.json or dataset.json. Use an empty folder only for a new download.")
             meta = read_json(self.root/"dataset.json")
-            require(all(meta.get(k) == v for k, v in INFO.items())
+            self.feed = dataset_feed(meta)
+            require(all(meta.get(k) == v for k, v in INFO.items() if k != "server")
                     and meta.get("clock") in (RAW, "UTC_ms"), "Check symbol, server, native order and clock.")
             self.clock = meta["clock"]
+            if self.clock == RAW:
+                require_historical_clock(*self.feed)
+            self.metadata = meta
+
+    def verify_folder(self):
+        if self.plan is None:
+            require(read_json(self.root/"dataset.json") == self.metadata,
+                    "Dataset source changed. Reload the selected folder.")
+
+    def candle(self, day):
+        return mfile(day, self.feed)
 
     def tick(self, day):
         sim.clock_for(day)
         return self.root/day/("ticks.npy" if self.clock == RAW else "ticks.csv")
 
     def ticks(self, day, source):
+        self.verify_folder()
         f = sim.regular(self.tick(day))
         if self.clock == "UTC_ms":
             return pd.read_csv(f, float_precision="round_trip", skip_blank_lines=False)
@@ -171,13 +201,13 @@ class Archive:
 
     def load(self, day):
         try:
-            frame, source = read_m1(day)
+            frame, source = read_m1(day, self.feed)
             return sim.validate(day, frame, self.ticks(day, source))
         except Exception as exc:
             raise ValueError(f"{day} | check M1 and ticks | {exc}") from exc
 
     def days(self):
-        return [d for d in sim.DAYS if mfile(d).is_file() and self.tick(d).is_file()]
+        return [d for d in sim.DAYS if self.candle(d).is_file() and self.tick(d).is_file()]
 
 
 def native_ticks(day, x):
@@ -214,6 +244,8 @@ def annual(folder, year, days):
 
 def import_m1(folder, days, progress=lambda *args: None, archive=None):
     require(bool(days) and set(days) <= set(sim.DAYS), "Select supported NY dates")
+    require(archive is None or archive.feed == LEGACY_FEED,
+            "Annual CSVs have legacy provenance. Use Download missing for this server.")
     cache, issues = {}, {}
     for i, d in enumerate(days, 1):
         progress(i, len(days), d)

@@ -46,9 +46,11 @@ def dataset(folder):
         raise ValueError("Select an existing local dataset folder")
     info = json.loads(regular(root/"dataset.json").read_text(encoding="utf-8-sig"))
     if not isinstance(info, dict) or any(info.get(k) != v for k, v in {
-            "symbol": "US100.cash", "server": "FTMO-Server", "clock": "UTC_ms",
+            "symbol": "US100.cash", "clock": "UTC_ms",
             "order": "native", "bars": "bid_M1_open"}.items()):
-        raise ValueError("Expected US100.cash, FTMO-Server, UTC_ms, native, bid_M1_open")
+        raise ValueError("Expected US100.cash, UTC_ms, native, bid_M1_open")
+    from scripts.adaptive_runtime import dataset_feed
+    dataset_feed(info)
     days = sorted(p.name for p in root.iterdir() if p.name in DAYS and p.is_dir())
     if not days:
         raise ValueError("No permitted NY date folders found")
@@ -231,7 +233,10 @@ def run(folder, first, last, arm, rule, side=0, window=(0,264), progress=None):
         available, read = folder.days(), folder.load
     else:
         root, available = dataset(folder)
+        manifest = regular(root/"dataset.json").read_bytes()
         def read(day):
+            if regular(root/"dataset.json").read_bytes() != manifest:
+                raise ValueError("Paired CSV source changed. Reload the selected folder.")
             return load_day(root, day)
     days = interval(available, first, last)
     parts = []

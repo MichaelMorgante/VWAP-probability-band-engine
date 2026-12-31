@@ -135,7 +135,8 @@ class History(TestCase):
                     pd.testing.assert_frame_equal(a,b,check_exact=True)
         with self.assertRaises(ValueError):
             h.publish(h.mfile(d),b"bad")
-        arch.load(d)
+        # Previously opened descriptor used UTC CSV. Refresh after fixture format changes.
+        h.Archive(self.root).load(d)
         with self.assertRaisesRegex(ValueError,"Missing admitted"):
             sim.interval([d,sim.DAYS[2]],d,sim.DAYS[2])
 
@@ -158,7 +159,7 @@ class History(TestCase):
         api.account_info.return_value = SimpleNamespace(
             server="FTMO-Server",company="FTMO Global Markets Ltd",login=7,trade_mode=2)
         api.symbol_info.return_value = SimpleNamespace(
-            name="US100.cash",digits=2,point=.01,custom=False)
+            name="US100.cash",digits=2,point=.01,custom=False,chart_mode=0,currency_profit="USD")
         def rates(symbol, frame, lo, stop):
             day = lo.date().isoformat()
             self.assertEqual(symbol, "US100.cash")
@@ -213,6 +214,63 @@ class History(TestCase):
         api.initialize.assert_called_once()
         api.copy_ticks_range.assert_called_once()
         api.copy_rates_range.assert_called_once()
+
+    def test_distinct_feeds_and_missing_only(self):
+        api, _, _ = self.fake_terminal()
+        account = api.account_info.return_value
+        d = self.day
+        ui.download(self.root,[d],lambda *_:None)
+        first = h.Archive(self.root)
+        original = first.candle(d).read_bytes()
+        account.server = "FTMO-Server2"
+        with self.assertRaisesRegex(ValueError,"another source"):
+            ui.download(self.root,["2023-07-05"],lambda *_:None)
+        api.copy_rates_range.assert_called_once()
+        api.copy_ticks_range.assert_called_once()
+        second = self.base/"other feed"
+        second.mkdir()
+        account.company = "FTMO Global Markets Limited"
+        def shifted(fn, fields):
+            def get(*args):
+                rows = fn(*args)
+                for col in fields:
+                    rows[col] += 10.
+                return rows
+            return get
+        for fn, cols in ((api.copy_rates_range,sim.BARS[:4]),(api.copy_ticks_range,["bid","ask"])):
+            fn.side_effect = shifted(fn.side_effect,cols)
+        ui.download(second,[d],lambda *_:None)
+        other = h.Archive(second)
+        self.assertEqual(other.feed,(account.company,account.server))
+        self.assertNotEqual(first.candle(d),other.candle(d))
+        self.assertEqual(first.candle(d).read_bytes(),original)
+        np.testing.assert_allclose(first.load(d).bid+10,other.load(d).bid)
+        self.assertFalse(sim.run(other,d,d,"S","B29")[0].empty)
+        ui.download(second,[d],lambda *_:None)
+        self.assertEqual(api.copy_ticks_range.call_count,2)
+        with self.assertRaisesRegex(ValueError,"legacy provenance"):
+            h.import_m1(self.base,[d],archive=other)
+        meta = h.read_json(second/"dataset.json")
+        self.assertEqual(meta["server"],account.server)
+        meta["server"] = "FTMO-Server3"
+        (second/"dataset.json").write_text(json.dumps(meta))
+        with self.assertRaises(ValueError):
+            h.Archive(second)
+        with self.assertRaisesRegex(ValueError,"source changed"):
+            other.load(d)
+
+    def test_changed_server_stops_before_persistence(self):
+        api, _, _ = self.fake_terminal()
+        before = api.copy_ticks_range.side_effect
+        def switch(*args):
+            api.account_info.return_value.server = "FTMO-Server2"
+            return before(*args)
+        api.copy_ticks_range.side_effect = switch
+        with self.assertRaisesRegex(RuntimeError,"source"):
+            ui.download(self.root,[self.day],lambda *_:None)
+        self.assertFalse(h.mfile(self.day).exists())
+        self.assertFalse(h.Archive(self.root).tick(self.day).exists())
+        api.shutdown.assert_called_once()
 
     def test_adapter_and_resume(self):
         api, _, path = self.fake_terminal()
@@ -274,6 +332,33 @@ class History(TestCase):
         api.copy_rates_range.assert_not_called()
         api.shutdown.assert_called_once()
 
+    def test_utc_pairs_do_not_require_the_broker_clock(self):
+        d = self.day
+        (self.root/d).mkdir()
+        self.b.to_csv(self.root/d/"m1.csv",index=False)
+        self.t.to_csv(self.root/d/"ticks.csv",index=False)
+        source = dict(broker_company="Example Markets",broker_server="Example-01",
+                      symbol="US100.cash",symbol_digits=2,symbol_point=.01)
+        meta = dict(h.INFO,server=source["broker_server"],source=source,clock="UTC_ms")
+        meta_file = self.root/"dataset.json"
+        meta_file.write_text(json.dumps(meta))
+        with mock.patch.object(h.ny,"clock",side_effect=AssertionError("No broker conversion")):
+            self.assertFalse(sim.run(self.root,d,d,"S","B29")[0].empty)
+        meta_file.write_text(json.dumps(dict(meta,clock=h.RAW)))
+        with self.assertRaisesRegex(ValueError,"Historical clock"):
+            h.Archive(self.root)
+        api, _, _ = self.fake_terminal()
+        api.account_info.return_value.company = "Example Markets"
+        api.account_info.return_value.server = "Example-01"
+        dest = self.base/"fresh"
+        dest.mkdir()
+        with self.assertRaisesRegex(RuntimeError,"Historical clock"):
+            ui.download(dest,[d],lambda *_:None)
+        api.copy_rates_range.assert_not_called()
+        api.copy_ticks_range.assert_not_called()
+        api.shutdown.assert_called_once()
+        self.assertFalse(list(dest.iterdir()))
+
     def test_identity_and_source_fail_closed(self):
         api, _, _ = self.fake_terminal()
         for obj,attr,bad in [(api.account_info.return_value,"company","other"),
@@ -296,7 +381,7 @@ class History(TestCase):
             api.account_info.return_value.login = 9
             return self.x
         api.copy_ticks_range.side_effect = switched
-        with self.assertRaisesRegex(RuntimeError,"FTMO account"):
+        with self.assertRaisesRegex(RuntimeError,"MT5 account"):
             ui.download(self.root,[self.day],lambda *_:None)
         api.shutdown.assert_called_once()
         self.assertFalse(h.mfile(self.day).exists())

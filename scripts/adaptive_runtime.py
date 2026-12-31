@@ -7,14 +7,41 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 SYMBOL = "US100.cash"
-SERVER = "FTMO-Server"
+SERVER = "Automatic (MT5)"  # UI preference only, never an observation source.
+LEGACY_FEED = ("FTMO Global Markets Ltd", "FTMO-Server")
+
+
+def source_identity(company, server):
+    """Identify a feed without inferring market conventions from display names."""
+    for label in (company, server):
+        if not isinstance(label, str) or not label.strip() or not label.isprintable():
+            raise ValueError("Missing or invalid MT5 company or server identity.")
+    return company, server
+
+
+def dataset_feed(meta):
+    """Old files without source metadata have one defined legacy origin."""
+    source = meta.get("source")
+    if "source" not in meta and meta.get("server") == LEGACY_FEED[1] and "writer" not in meta:
+        return LEGACY_FEED
+    if (not isinstance(source, dict) or source.get("broker_server") != meta.get("server")
+            or source.get("symbol") != SYMBOL or source.get("symbol_digits") != 2
+            or source.get("symbol_point") != .01):
+        raise ValueError("Expected consistent source metadata for native US100.cash.")
+    return source_identity(source.get("broker_company"), source.get("broker_server"))
+
+
+def feed_key(feed):
+    """Short filesystem component only. Full identifiers are checked separately."""
+    from hashlib import sha256
+    return sha256("\0".join(source_identity(*feed)).encode()).hexdigest()[:24]
 
 
 def demo_terminal(value, symbol, server):
     """Validate the proposed Windows settings without probing a terminal."""
     from pathlib import PureWindowsPath
-    if symbol != SYMBOL or server != SERVER:
-        raise ValueError("Only US100.cash on FTMO-Server is supported.")
+    if symbol != SYMBOL or server not in (SERVER, LEGACY_FEED[1]):
+        raise ValueError("Only US100.cash with automatic MT5 identity is supported.")
     raw = str(value or "").strip()
     if raw.startswith('"') and raw.endswith('"'):
         raw = raw[1:-1]
@@ -90,6 +117,9 @@ def desk_preferences(*, save=None):
         data = json.loads(path.read_text(encoding="utf-8"))
     else:
         data = save
+    if type(data) is dict and data.get("server") == LEGACY_FEED[1]:
+        # This field was disabled and fixed in older notebooks.
+        data = dict(data, server=SERVER)
     if type(data) is dict and "connection" not in data:
         # Preserve the meaning of existing explicit selections.
         manual = bool(data.get("terminal")) or data.get("offset") is not None
