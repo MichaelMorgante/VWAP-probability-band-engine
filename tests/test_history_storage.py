@@ -156,7 +156,7 @@ class History(TestCase):
         api.terminal_info.return_value = SimpleNamespace(
             connected=True,path=str(path.parent),data_path="C:/Data",maxbars=500000,build=1)
         api.account_info.return_value = SimpleNamespace(
-            server="FTMO-Server",company="fixture",login=7,trade_mode=0)
+            server="FTMO-Server",company="FTMO Global Markets Ltd",login=7,trade_mode=2)
         api.symbol_info.return_value = SimpleNamespace(
             name="US100.cash",digits=2,point=.01,custom=False)
         def rates(symbol, frame, lo, stop):
@@ -234,9 +234,32 @@ class History(TestCase):
         api.copy_ticks_range.assert_called_once()
         self.assertEqual(before,h.mfile(self.day).read_bytes())
 
+    def test_history_ignores_mode_live_still_requires_demo(self):
+        from scripts import run_adaptive_shadow as live
+        api, _, path = self.fake_terminal()
+        overlay = type(path)("C:/Data/MQL5/Files/adaptive_overlay.frame")
+        with self.assertRaisesRegex(RuntimeError, "demo account"):
+            live.require_demo(api, path, overlay)
+        del api.account_info.return_value.trade_mode
+        del api.ACCOUNT_TRADE_MODE_DEMO
+        ui.download(self.root,[self.day],lambda *_:None)
+        api.copy_ticks_range.assert_called_once()
+        api.shutdown.assert_called_once()
+
+    def test_history_lost_account(self):
+        api, _, _ = self.fake_terminal()
+        api.account_info.return_value = None
+        with self.assertRaisesRegex(RuntimeError, "No connected"):
+            ui.download(self.root,[self.day],lambda *_:None)
+        api.copy_ticks_range.assert_not_called()
+        api.copy_rates_range.assert_not_called()
+        api.shutdown.assert_called_once()
+
     def test_identity_and_source_fail_closed(self):
         api, _, _ = self.fake_terminal()
-        for obj,attr,bad in [(api.account_info.return_value,"trade_mode",2),
+        for obj,attr,bad in [(api.account_info.return_value,"company","other"),
+                             (api.account_info.return_value,"login",0),
+                             (api.terminal_info.return_value,"connected",False),
                              (api.account_info.return_value,"server","other"),
                              (api.terminal_info.return_value,"path","C:/wrong"),
                              (api.symbol_info.return_value,"name","other"),
@@ -245,7 +268,7 @@ class History(TestCase):
                 ui.download(self.root,[self.day],lambda *_:None)
         api.copy_rates_range.assert_not_called()
         api.copy_ticks_range.assert_not_called()
-        self.assertEqual(api.shutdown.call_count,5)
+        self.assertEqual(api.shutdown.call_count,7)
         self.assertFalse(list(self.root.iterdir()))
 
     def test_change_mid_request(self):
@@ -254,7 +277,7 @@ class History(TestCase):
             api.account_info.return_value.login = 9
             return self.x
         api.copy_ticks_range.side_effect = switched
-        with self.assertRaisesRegex(RuntimeError,"unchanged demo"):
+        with self.assertRaisesRegex(RuntimeError,"Historical account"):
             ui.download(self.root,[self.day],lambda *_:None)
         api.shutdown.assert_called_once()
         self.assertFalse(h.mfile(self.day).exists())

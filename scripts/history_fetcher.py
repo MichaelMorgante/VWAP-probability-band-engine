@@ -49,7 +49,7 @@ def approved_source(days, terminal=None):
     if automatic and len(running) == 1:
         requested = next(iter(running))
     if not running:
-        raise RuntimeError("Open the intended demo terminal before downloading.")
+        raise RuntimeError("Open the intended FTMO terminal before downloading.")
     try:
         path, process = identity._choose_terminal(requested, automatic, running)
     except identity.TerminalChoice as exc:
@@ -62,12 +62,26 @@ def approved_source(days, terminal=None):
         if not api.initialize(str(path), timeout=15000):
             raise RuntimeError("MT5 connection failed. Verify the selected running terminal.")
         identity._same_terminal(path, process, automatic)
-        info = api.terminal_info()
-        if not info or not info.data_path or not PureWindowsPath(info.data_path).is_absolute():
-            raise RuntimeError("Cannot verify the terminal data directory.")
-        # require_demo only compares the parent path. No overlay file is opened or written.
-        location = PureWindowsPath(info.data_path)/"MQL5"/"Files"/"history"
-        login = identity.require_demo(api, path, location)
+        def historical_account(expected=None):
+            info = api.terminal_info()
+            if (not info or not info.connected or not info.path or not info.data_path
+                    or PureWindowsPath(info.path) != path.parent
+                    or not PureWindowsPath(info.data_path).is_absolute()):
+                raise RuntimeError("Disconnected or unexpected historical terminal.")
+            account = api.account_info()
+            if not account or not account.login:
+                raise RuntimeError("No connected MT5 account. Check the selected terminal.")
+            if account.server != store.INFO["server"]:
+                raise RuntimeError("Historical data requires FTMO-Server.")
+            if account.company != "FTMO Global Markets Ltd":
+                raise RuntimeError("Historical data requires FTMO Global Markets Ltd.")
+            current = (account.login, PureWindowsPath(info.data_path))
+            if expected is not None and current != expected:
+                raise RuntimeError("Historical account or terminal data directory changed.")
+            return current
+
+        session = historical_account()
+        login = session[0]
         authorize(days, path, login)
         symbol = ny.ny.SYMBOL
         fields = ("broker_company","broker_server","symbol","symbol_digits","symbol_point")
@@ -90,7 +104,7 @@ def approved_source(days, terminal=None):
         def verify():
             authorize(days, path, login)
             identity._same_terminal(path, process, automatic)
-            identity.require_demo(api, path, location, login)
+            historical_account(session)
             ny.ny.source(api, {"source": source})
             metadata()
 
@@ -127,7 +141,7 @@ def download(folder, days, progress, terminal=None):
         store.require(arch.plan is None and arch.clock == store.RAW
                       and store.read_json(root/"dataset.json").get("writer") == "NY-v1",
                       "Existing research and supplied datasets are read-only. Choose a separate empty folder.")
-    progress(0, len(pending), "Verifying terminal and demo source")
+    progress(0, len(pending), "Verifying terminal and FTMO source")
     with approved_source(tuple(pending), terminal) as (api, source, verify):
         store.require(source["broker_server"] == store.INFO["server"] and source["broker_company"]
                       and source["symbol"] == store.INFO["symbol"] and source["symbol_digits"] == 2
@@ -258,7 +272,7 @@ def panel():
     ingest = w.Button(description="Import existing M1", button_style="info")
     check = w.Button(description="Check coverage", button_style="success")
     locked = HISTORICAL_AUTHORITY is None
-    notice = LOCK if locked else ("Historical demo access limited to the approved scope. "
+    notice = LOCK if locked else ("Historical access limited to the approved scope. "
                                   "Interrupt the kernel to pause. Retry to resume completed days.")
     fetch = w.Button(description="Download missing", disabled=locked, tooltip=notice)
     mode = w.ToggleButtons(description="Terminal", options=["Automatic","Manual"])
