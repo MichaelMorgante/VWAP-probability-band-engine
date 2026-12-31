@@ -1,6 +1,6 @@
 # Adaptive VWAP | Windows quick start
 
-Use the complete repository. The operational model needs no Git, research branch or personal cache. Live monitoring and its terminal preflight remain locked pending separate approval. Historical downloads are independent. Open the intended FTMO terminal, run notebooks/data_fetcher.ipynb, select admitted dates and an external tick folder, then press **Download missing**. Run All alone stays offline.
+Use the complete repository. The operational model needs no Git, research branch or personal cache. Live monitoring and its terminal preflight remain locked pending separate approval. Historical downloads are independent. Open the intended FTMO terminal, run notebooks/data/data_fetcher.ipynb, select admitted dates and an external tick folder, then press **Download missing**. Run All alone stays offline.
 
 ## 1. Prepare the project
 
@@ -24,7 +24,7 @@ Only after separate permission for the selected installation, open its data fold
 
 ## 3. Open the notebook
 
-Open notebooks/live_trading.ipynb with the project .venv kernel and Run All. Section 2 opens on Live. New installations use Automatic. Older saved paths or expected offsets reopen in Manual. Run All, changing settings and Save defaults perform no MT5 discovery or connection. Keep credentials out of the notebook.
+Open notebooks/live/live_trading.ipynb with the project .venv kernel and Run All. Section 2 opens on Live. New installations use Automatic. Older saved paths or expected offsets reopen in Manual. Run All, changing settings and Save defaults perform no MT5 discovery or connection. Keep credentials out of the notebook.
 
 **Automatic** uses one running terminal in your Windows session. After monitoring approval, open the intended installation, Run All and press Start model. The worker verifies terminal identity and measures broker time on each start. If several terminals are running, choose one explicitly. A saved terminal must match.
 
@@ -85,7 +85,7 @@ Open the same project and select the same kernel on later visits. If setup was i
 
 ## Strategy Lab
 
-The read-only [Strategy Lab](../notebooks/strategy_lab.ipynb) is separate from the live model. It uses registered historical inputs. A repository download provides the code. The user must separately hold permission and the exact existing research checkpoints. No sample, alternate period or private cache is silently substituted.
+The read-only [Strategy Lab](../notebooks/backtesting/strategy_lab.ipynb) is separate from the live model. It uses registered historical inputs. A repository download provides the code. The user must separately hold permission and the exact existing research checkpoints. No sample, alternate period or private cache is silently substituted.
 
 The default data root is VWAP-research-data alongside the project folder. To use a different location, set the existing VWAP_RESEARCH_DATA_DIR to the absolute data root before opening VS Code and restart the kernel. Keep this folder outside the repository. It must contain historical_extension with the admitted ny_0730_1500_v1 archive, plan and register, its sibling geometry_exploratory_v1 and historical_fixed_paths_v1 folders, and structural_proposals_v1.json. Keep the repository's historical_geometry and historical_entry tables intact.
 

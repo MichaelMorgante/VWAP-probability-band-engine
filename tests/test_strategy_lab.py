@@ -126,7 +126,7 @@ class Simulation(unittest.TestCase):
                 (root/folder).mkdir(parents=True)
                 for file in (project/folder).glob("*.py"):
                     shutil.copyfile(file,root/folder/file.name)
-            shutil.copyfile(project/"notebooks"/"strategy_lab.ipynb",root/"lab.ipynb")
+            shutil.copyfile(project/"notebooks"/"backtesting"/"strategy_lab.ipynb",root/"lab.ipynb")
             source = root.parent/"inputs"
             (source/d).mkdir(parents=True)
             (source/"dataset.json").write_text(json.dumps(dict(symbol="US100.cash",
@@ -140,13 +140,22 @@ root=Path.cwd()
 sys.path.insert(0,str(root))
 assert not (root/"artifacts").exists() and not (root/".git").exists()
 assert not Path(os.environ["VWAP_RESEARCH_DATA_DIR"]).exists()
-for c in json.loads(Path("lab.ipynb").read_text(encoding="utf-8"))["cells"]:
-    if c["cell_type"]=="code":
-        exec("".join(c["source"]))
+from unittest.mock import patch
+from IPython.display import display
+with patch("IPython.display.display", wraps=display) as shown:
+    for c in json.loads(Path("lab.ipynb").read_text(encoding="utf-8"))["cells"]:
+        if c["cell_type"]=="code":
+            exec("".join(c["source"]))
 assert "tape" not in globals() and "scripts.historical_geometry" not in sys.modules
 assert "MetaTrader5" not in sys.modules
 path,scan,first,last,arm,rule,direction,window,go,info = simulation_controls
 assert go.disabled
+# Select the paired CSV fixture through the same Dataset control as the user.
+panel = next(arg for call in shown.call_args_list for arg in call.args if isinstance(arg, w.VBox))
+selector = panel.children[1].children[0]
+assert selector.description == "Dataset" and selector.label == "Shared history"
+selector.label = "Paired CSV folder..."
+assert selector.value == "" and not path.disabled
 path.value=str(root.parent/"inputs")
 scan.click()
 assert first.value == last.value == sim.DAYS[0] and not go.disabled
@@ -162,6 +171,7 @@ assert "MetaTrader5" not in sys.modules
 print("PASS code only")
 """
             env = dict(os.environ, VWAP_RESEARCH_DATA_DIR=str(root.parent/"absent"),
+                       LOCALAPPDATA=tmp, XDG_CONFIG_HOME=tmp,
                        MPLBACKEND="Agg",OPENBLAS_NUM_THREADS="1",PYTHONIOENCODING="utf-8")
             res = subprocess.run([sys.executable,"-I","-B","-X","utf8","-c",code],
                     cwd=root,env=env,capture_output=True,encoding="utf-8",timeout=150)

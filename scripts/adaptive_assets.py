@@ -60,7 +60,7 @@ def inspection_assets(root):
 
 
 DESK_FILES = (
-    "notebooks/live_trading.ipynb", "mql5/VWAP_Adaptive.mq5",
+    "notebooks/live/live_trading.ipynb", "mql5/VWAP_Adaptive.mq5",
     "requirements-inspection.txt", "requirements-offline.txt",
     "scripts/adaptive_assets.py", "scripts/adaptive_demo.py", "scripts/adaptive_display.py",
     "scripts/adaptive_playback.py", "scripts/adaptive_publication.py", "scripts/adaptive_runtime.py",

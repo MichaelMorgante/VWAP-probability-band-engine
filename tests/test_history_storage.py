@@ -85,7 +85,7 @@ class History(TestCase):
             np.testing.assert_array_equal(arch.load(d).ms,self.t.time_msc)
             with mock.patch("IPython.display.display"):
                 scope = {}
-                for file in ("data_fetcher", "strategy_lab"):
+                for file in ("data/data_fetcher", "backtesting/strategy_lab"):
                     nb = json.loads((h.PROJECT/"notebooks"/(file+".ipynb")).read_text("utf8"))
                     for cell in nb["cells"]:
                         if cell["cell_type"]=="code":

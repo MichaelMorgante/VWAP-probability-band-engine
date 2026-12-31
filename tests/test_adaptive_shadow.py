@@ -182,7 +182,7 @@ class ShadowTests(unittest.TestCase):
         from src.adaptive_snapshot import write_snapshot
         from pathlib import Path
         root=Path(__file__).resolve().parents[1]
-        doc=json.loads((root/"notebooks/live_trading.ipynb").read_text(encoding="utf-8"))
+        doc=json.loads((root/"notebooks/live/live_trading.ipynb").read_text(encoding="utf-8"))
         d=date(2027,7,7)
         c=invented_shadow(d)
         with tempfile.TemporaryDirectory() as tmp, JournalSession(

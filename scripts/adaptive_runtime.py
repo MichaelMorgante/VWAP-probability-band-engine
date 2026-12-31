@@ -281,7 +281,7 @@ def setup_notebook():
     if sys.maxsize <= 2**32 or sys.version_info[:2] not in ((3,11),(3,12)):
         raise ValueError("Use 64-bit Python 3.11 or 3.12")
     for name in ("requirements-inspection.txt", "requirements-offline.txt",
-                 "notebooks/live_trading.ipynb", "src/adaptive_clock.py"):
+                 "notebooks/live/live_trading.ipynb", "src/adaptive_clock.py"):
         if not (ROOT/name).is_file():
             raise ValueError("Extract the whole repository first. Missing "+name)
     env = ROOT/".venv"
@@ -300,7 +300,7 @@ def setup_notebook():
         print(step, flush=True)
         if subprocess.run(command, cwd=ROOT).returncode:
             raise ValueError(step+" failed. See Existing installation in docs/offline_setup.md")
-    print("Setup complete | Select the .venv kernel in notebooks/live_trading.ipynb and Run All")
+    print("Setup complete | Select the .venv kernel in notebooks/live/live_trading.ipynb and Run All")
 
 
 if __name__ == "__main__":
@@ -329,7 +329,7 @@ if __name__ == "__main__":
         if args.preview or not args.notebook:
             check_install(preview=args.preview)
         if args.notebook:
-            print("Notebook imports ready | open notebooks/live_trading.ipynb in this environment")
+            print("Notebook imports ready | open notebooks/live/live_trading.ipynb in this environment")
     except (ImportError, ZoneInfoNotFoundError) as exc:
         raise SystemExit(f"{exc} | Install {profile} in this interpreter.") from exc
     except (ValueError, OSError) as exc:

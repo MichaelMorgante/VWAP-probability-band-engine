@@ -25,7 +25,7 @@ for key in list(os.environ):
 os.environ["VWAP_RUNTIME_DIR"] = str(root.parent/"synthetic runtime")
 import matplotlib
 matplotlib.use("Agg")
-doc = json.loads(Path("notebooks/live_trading.ipynb").read_text(encoding="utf-8"))
+doc = json.loads(Path("notebooks/live/live_trading.ipynb").read_text(encoding="utf-8"))
 def run_cell(index):
     exec(compile("".join(doc["cells"][index]["source"]), "cell", "exec"), globals())
 

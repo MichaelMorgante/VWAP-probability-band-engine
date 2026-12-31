@@ -29,7 +29,7 @@ M1_HASH = "95618e3e598378ee47d4e214f3f5dfdab1c8e3923452757575edc9abef7b1f86"
 def frozen_functions(inventory, archive):
     # Extract only named function definitions; never execute notebook cells,
     # data loading statements, experiment loops, fitters or plotting code.
-    path = ROOT / "notebooks/adaptive_architecture_research.ipynb"
+    path = ROOT / "notebooks/research/reference_geometry/adaptive_architecture_research.ipynb"
     notebook = json.loads(path.read_text(encoding="utf-8"))
     names = {"utc", "epoch_ms", "load_quotes", "sample_at", "continuous_runs",
              "grid_clock", "ghost_batch", "archived_shape", "local_publications"}

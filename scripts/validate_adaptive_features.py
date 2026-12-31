@@ -51,16 +51,16 @@ def main():
     profiles=load_seasonal_profiles(ROOT/PROFILE_ARCHIVE)
     har=load_har_releases(ROOT/HAR_ARCHIVE)
     fine=load_fine_releases(ROOT/FINE_ARCHIVE)
-    arch=functions("adaptive_architecture_research.ipynb",
+    arch=functions("research/reference_geometry/adaptive_architecture_research.ipynb",
         {"sample_at","native_context","grid_clock","ghost_batch","continuous_runs","visible_index","scheduled"},
         END=END,SCORE_START=7200,ORIGINS=np.arange(7200,END+1,15),
         CONTEXT=CONTEXT,OWN=OWN,MULT=ndtri([.005,.05,.15,.85,.95,.995]),
         CANDIDATES={BASE:(60,60,5)},MODELS=(BASE,))
-    vol=functions("conditional_volatility_research.ipynb",
+    vol=functions("research/volatility_and_dynamics/conditional_volatility_research.ipynb",
         {"sample_at","sampled_returns","bucket_index","forward_sum","variance_level","local_frame","har_features","predict_loglink"},
         BUCKET=900,END=END,SCORE_START=7200,N_BUCKETS=26,HORIZONS=(30,60,300),
         HAR_WINDOWS=(60,300,900),MODELS=("Seasonal","Trailing 5s W300","EWMA 5s H60","EWMA 5s H300","EWMA 1s H60"))
-    bridge=functions("dynamic_distribution_research.ipynb",{"bridge_window"})
+    bridge=functions("research/distributions/dynamic_distribution_research.ipynb",{"bridge_window"})
     checks=[]
     def compare(d,lim,name,actual,expected,discrete=False):
         a,b=np.asarray(actual),np.asarray(expected)

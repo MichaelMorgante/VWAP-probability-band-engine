@@ -2,12 +2,14 @@
 
 ## Start here | Adaptive VWAP
 
-**[Live trading](notebooks/live_trading.ipynb)** opens on the New York MT5 controls for US100.cash. This is a development revision. Read-only demo access requires separate approval. No connected session, account check or trade starts on opening the notebook.
+[Notebook index](notebooks/README.md) | [Data Fetcher](notebooks/data/data_fetcher.ipynb)
+
+**[Live trading](notebooks/live/live_trading.ipynb)** opens on the New York MT5 controls for US100.cash. This is a development revision. Read-only demo access requires separate approval. No connected session, account check or trade starts on opening the notebook.
 
 1. Download the whole repository and extract it. In VS Code use the Python and Jupyter extensions. Install once with 64-bit Windows Python 3.11 using `py -3.11 -m scripts.adaptive_runtime --setup-notebook` in the project folder. Use `-3.12` for 3.12.
 2. Follow the [one-time indicator instructions](docs/offline_setup.md#mt5-indicator) only when authorised. Use the selected demo terminal and the single adaptive indicator.
 3. Open the live notebook, choose the project .venv kernel and Run All. Save your local preferences. Once authorised, Start model handles catch-up and the M1/M5/M15 heatmap. Stop ends the worker.
-4. Use [Strategy Lab](notebooks/strategy_lab.ipynb) for registered historical research. Historical playback is outside the live controls.
+4. Use [Strategy Lab](notebooks/backtesting/strategy_lab.ipynb) for registered historical research. Historical playback is outside the live controls.
 
 [Setup and troubleshooting](docs/offline_setup.md) | [Canonical MT5 indicator](mql5/VWAP_Adaptive.mq5) | [Strategy Lab requirements](docs/offline_setup.md#strategy-lab)
 
@@ -15,8 +17,8 @@
 
 | Goal | Open | What to expect |
 |---|---|---|
-| Monitor US100.cash | [Live trading](notebooks/live_trading.ipynb) | Run All prepares the controls. A separate decision is required for a read-only demo. |
-| Run registered historical tests | [Strategy Lab](notebooks/strategy_lab.ipynb) | Requires the matching admitted datasets and checkpoints. See [Strategy Lab setup](docs/offline_setup.md#strategy-lab). |
+| Monitor US100.cash | [Live trading](notebooks/live/live_trading.ipynb) | Run All prepares the controls. A separate decision is required for a read-only demo. |
+| Run registered historical tests | [Strategy Lab](notebooks/backtesting/strategy_lab.ipynb) | Requires the matching admitted datasets and checkpoints. See [Strategy Lab setup](docs/offline_setup.md#strategy-lab). |
 | Inspect the earlier investigations | Research notebooks listed below | Their datasets, assumptions and reproduction rules are specific to each investigation. |
 
 ### What the adaptive screen shows
@@ -355,13 +357,13 @@ The notebooks export research artifacts such as:
 
 | Version | Notebook | Main idea |
 |---|---|---|
-| Research base | `notebooks/automated_execution_research.ipynb` | Exploratory notebook for testing whether discretionary VWAP setups can become rule-based execution logic. |
-| V1 | `notebooks/automated_vwap_v1.ipynb` | Baseline continuation-only model using green reclaim / rejection logic. |
-| V2 | `notebooks/automated_vwap_v2.ipynb` | V1-style continuation logic plus Adaptive Trend Health filtering. |
-| V3 | `notebooks/automated_vwap_v3.ipynb` | Second-close green reclaim / rejection continuation setup. |
-| V4 | `notebooks/automated_vwap_v4.ipynb` | Dynamic regime selector designed to route between continuation modules. |
-| V4.5 | `notebooks/automated_vwap_v4_5.ipynb` | V4 regime selector plus conditional V2 trend-health safety filtering. |
-| V5 | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Legacy automated engine. Modular strategy framework with V1/V2/V3/V4-style components, intelligent routing, optional manual module toggles, runner/exit-manager controls, richer diagnostics, skipped-signal logging, and experiment tracking. |
+| Research base | `notebooks/backtesting/automated/automated_execution_research.ipynb` | Exploratory notebook for testing whether discretionary VWAP setups can become rule-based execution logic. |
+| V1 | `notebooks/backtesting/automated/automated_vwap_v1.ipynb` | Baseline continuation-only model using green reclaim / rejection logic. |
+| V2 | `notebooks/backtesting/automated/automated_vwap_v2.ipynb` | V1-style continuation logic plus Adaptive Trend Health filtering. |
+| V3 | `notebooks/backtesting/automated/automated_vwap_v3.ipynb` | Second-close green reclaim / rejection continuation setup. |
+| V4 | `notebooks/backtesting/automated/automated_vwap_v4.ipynb` | Dynamic regime selector designed to route between continuation modules. |
+| V4.5 | `notebooks/backtesting/automated/automated_vwap_v4_5.ipynb` | V4 regime selector plus conditional V2 trend-health safety filtering. |
+| V5 | `notebooks/backtesting/automated/automated_vwap_v5_modular_engine.ipynb` | Legacy automated engine. Modular strategy framework with V1/V2/V3/V4-style components, intelligent routing, optional manual module toggles, runner/exit-manager controls, richer diagnostics, skipped-signal logging, and experiment tracking. |
 
 V5 is currently the main automated strategy notebook. Earlier notebooks are preserved as isolated research versions so that each idea can be tested independently before being combined into the modular engine.
 
@@ -578,12 +580,12 @@ V5 is the modular engine that combines the strongest ideas from the previous ver
 
 | Mode | Main files | Purpose |
 |---|---|---|
-| Probability research | `notebooks/backtest_research.ipynb`, `src/calibration.py`, `src/labelling.py`, `src/zones.py` | Build VWAP/TWAP bands, classify zones, label outcomes, and calibrate historical probabilities. |
-| Replay validation | `notebooks/replay_python.ipynb`, `src/replay.py` | Step through historical candles without look-ahead bias and validate state transitions. |
-| Adaptive VWAP | `notebooks/live_trading.ipynb`, `mql5/VWAP_Adaptive.mq5` | Gated monitoring, probability heatmap and adaptive indicator source. |
-| Automated execution research | `notebooks/automated_execution_research.ipynb` | Prototype rule-based entries, execution assumptions, risk controls, and filter comparisons. |
-| Versioned automated backtests | `notebooks/automated_vwap_v1.ipynb` to `notebooks/automated_vwap_v4_5.ipynb` | Compare isolated automated strategy versions across multiple historical regimes. |
-| Legacy V5 engine | `notebooks/automated_vwap_v5_modular_engine.ipynb` | Main modular automated VWAP backtest runner combining the strongest continuation, filtering, routing, runner, logging, and diagnostic ideas. |
+| Probability research | `notebooks/backtesting/historical/backtest_research.ipynb`, `src/calibration.py`, `src/labelling.py`, `src/zones.py` | Build VWAP/TWAP bands, classify zones, label outcomes, and calibrate historical probabilities. |
+| Replay validation | `notebooks/backtesting/historical/replay_python.ipynb`, `src/replay.py` | Step through historical candles without look-ahead bias and validate state transitions. |
+| Adaptive VWAP | `notebooks/live/live_trading.ipynb`, `mql5/VWAP_Adaptive.mq5` | Gated monitoring, probability heatmap and adaptive indicator source. |
+| Automated execution research | `notebooks/backtesting/automated/automated_execution_research.ipynb` | Prototype rule-based entries, execution assumptions, risk controls, and filter comparisons. |
+| Versioned automated backtests | `notebooks/backtesting/automated/automated_vwap_v1.ipynb` to `notebooks/backtesting/automated/automated_vwap_v4_5.ipynb` | Compare isolated automated strategy versions across multiple historical regimes. |
+| Legacy V5 engine | `notebooks/backtesting/automated/automated_vwap_v5_modular_engine.ipynb` | Main modular automated VWAP backtest runner combining the strongest continuation, filtering, routing, runner, logging, and diagnostic ideas. |
 
 The live overlay is intended as a discretionary decision-support tool. The automated notebooks are historical research/backtest tools. Neither layer currently places live trades automatically.
 
@@ -620,7 +622,7 @@ Installing research dependencies grants no historical data access or terminal ap
 Open:
 
 ```text
-notebooks/backtest_research.ipynb
+notebooks/backtesting/historical/backtest_research.ipynb
 ```
 
 This notebook is used to:
@@ -638,7 +640,7 @@ This notebook is used to:
 Open:
 
 ```text
-notebooks/replay_python.ipynb
+notebooks/backtesting/historical/replay_python.ipynb
 ```
 
 This notebook replays historical data bar by bar. It is useful for checking that the engine behaves consistently without look-ahead bias.
@@ -651,7 +653,7 @@ Use the [operational setup](docs/offline_setup.md). Start is subject to approval
 
 Open:
 
-    notebooks/automated_vwap_v5_modular_engine.ipynb
+    notebooks/backtesting/automated/automated_vwap_v5_modular_engine.ipynb
 
 This is the legacy automated VWAP backtest runner.
 
@@ -669,11 +671,11 @@ Use this notebook to:
 
 Earlier automated notebooks are kept for version isolation:
 
-    notebooks/automated_vwap_v1.ipynb
-    notebooks/automated_vwap_v2.ipynb
-    notebooks/automated_vwap_v3.ipynb
-    notebooks/automated_vwap_v4.ipynb
-    notebooks/automated_vwap_v4_5.ipynb
+    notebooks/backtesting/automated/automated_vwap_v1.ipynb
+    notebooks/backtesting/automated/automated_vwap_v2.ipynb
+    notebooks/backtesting/automated/automated_vwap_v3.ipynb
+    notebooks/backtesting/automated/automated_vwap_v4.ipynb
+    notebooks/backtesting/automated/automated_vwap_v4_5.ipynb
 
 These earlier notebooks are useful for checking whether a new V5 result is genuinely coming from the combined modular logic or from one specific inherited component.
 
@@ -796,16 +798,17 @@ VWAP-probability-band-engine/
 ├── docs/
 │   └── images/
 ├── notebooks/
-│   ├── automated_execution_research.ipynb
-│   ├── automated_vwap_v1.ipynb
-│   ├── automated_vwap_v2.ipynb
-│   ├── automated_vwap_v3.ipynb
-│   ├── automated_vwap_v4.ipynb
-│   ├── automated_vwap_v4_5.ipynb
-│   ├── automated_vwap_v5_modular_engine.ipynb
-│   ├── backtest_research.ipynb
-│   ├── live_trading.ipynb
-│   └── replay_python.ipynb
+│   ├── README.md
+│   ├── data/
+│   │   └── data_fetcher.ipynb
+│   ├── backtesting/
+│   │   ├── strategy_lab.ipynb
+│   │   ├── automated/
+│   │   └── historical/
+│   ├── live/
+│   │   └── live_trading.ipynb
+│   ├── research/
+│   └── research_checkpoints.py
 ├── src/
 │   ├── __init__.py
 │   ├── adaptive_trend_health.py

@@ -81,9 +81,9 @@ class RuntimeTests(unittest.TestCase):
                 runtime.setup_notebook()
             self.assertFalse((self.project/".venv").exists())
             for name in ("requirements-inspection.txt", "requirements-offline.txt",
-                         "src/adaptive_clock.py", "notebooks/live_trading.ipynb"):
+                         "src/adaptive_clock.py", "notebooks/live/live_trading.ipynb"):
                 p = self.project/name
-                p.parent.mkdir(exist_ok=True)
+                p.parent.mkdir(parents=True, exist_ok=True)
                 p.touch()
             run.return_value.returncode = 1
             with self.assertRaisesRegex(ValueError, "environment failed"):
