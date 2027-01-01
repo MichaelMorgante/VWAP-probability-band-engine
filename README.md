@@ -4,6 +4,8 @@
 
 [Installation](docs/tutorials/01_installation.md) · [All tutorials](docs/tutorials/README.md) · [Notebook index](notebooks/README.md) · [Setup and recovery](docs/offline_setup.md)
 
+[Mathematics](docs/research.md) | [Empirical findings](docs/research.md#empirical-findings) | [Model history](docs/history.md)
+
 Explore a US100.cash probability heatmap with invented prices, or simulate a New York session using your own observations. The offline demonstration needs no market download or MT5 account. Connected monitoring requires separate approval. The notebook does not send orders.
 
 ### Which notebook should I open?

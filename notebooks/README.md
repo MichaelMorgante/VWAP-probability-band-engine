@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Practical tutorials](../docs/tutorials/README.md) · [Windows setup and recovery](../docs/offline_setup.md)
 
+[Mathematics](../docs/research.md) | [Empirical findings](../docs/research.md#empirical-findings) | [Model history](../docs/history.md)
+
 ## Start here
 
 Open the complete project folder in VS Code and select the project kernel. For an offline first look, open Live Trading and select the synthetic demonstration. Market files are local and are not included in the download.
