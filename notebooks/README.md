@@ -1,6 +1,6 @@
 # Notebook guide
 
-[Project overview](../README.md) · [Windows setup and recovery](../docs/offline_setup.md)
+[Project overview](../README.md) · [Practical tutorials](../docs/tutorials/README.md) · [Windows setup and recovery](../docs/offline_setup.md)
 
 ## Start here
 

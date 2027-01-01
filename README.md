@@ -2,24 +2,32 @@
 
 ## Start here | Adaptive VWAP
 
-[Notebook index](notebooks/README.md) | [Data Fetcher](notebooks/data/data_fetcher.ipynb)
+[Installation](docs/tutorials/01_installation.md) · [All tutorials](docs/tutorials/README.md) · [Notebook index](notebooks/README.md) · [Setup and recovery](docs/offline_setup.md)
 
-**[Live trading](notebooks/live/live_trading.ipynb)** opens on the New York MT5 controls for US100.cash. This is a development revision. Read-only demo access requires separate approval. No connected session, account check or trade starts on opening the notebook.
-
-1. Download the whole repository and extract it. In VS Code use the Python and Jupyter extensions. Install once with 64-bit Windows Python 3.11 using `py -3.11 -m scripts.adaptive_runtime --setup-notebook` in the project folder. Use `-3.12` for 3.12.
-2. Follow the [one-time indicator instructions](docs/offline_setup.md#mt5-indicator) only when authorised. Use the selected demo terminal and the single adaptive indicator.
-3. Open the live notebook, choose the project .venv kernel and Run All. Save your local preferences. Once authorised, Start model handles catch-up and the M1/M5/M15 heatmap. Stop ends the worker.
-4. Use [Strategy Lab](notebooks/backtesting/strategy_lab.ipynb) for registered historical research. Historical playback is outside the live controls.
-
-[Setup and troubleshooting](docs/offline_setup.md) | [Canonical MT5 indicator](mql5/VWAP_Adaptive.mq5) | [Strategy Lab requirements](docs/offline_setup.md#strategy-lab)
+Explore a US100.cash probability heatmap with invented prices, or simulate a New York session using your own observations. The offline demonstration needs no market download or MT5 account. Connected monitoring requires separate approval. The notebook does not send orders.
 
 ### Which notebook should I open?
 
-| Goal | Open | What to expect |
+| I want to… | Notebook | First step |
 |---|---|---|
-| Monitor US100.cash | [Live trading](notebooks/live/live_trading.ipynb) | Run All prepares the controls. A separate decision is required for a read-only demo. |
-| Run registered historical tests | [Strategy Lab](notebooks/backtesting/strategy_lab.ipynb) | Requires the matching admitted datasets and checkpoints. See [Strategy Lab setup](docs/offline_setup.md#strategy-lab). |
-| Inspect the earlier investigations | Research notebooks listed below | Their datasets, assumptions and reproduction rules are specific to each investigation. |
+| See a forecast on screen | [Live Trading](notebooks/live/live_trading.ipynb) | Select [Offline demo](docs/tutorials/05_running_the_live_model.md#first-run-offline) in section 2. |
+| Prepare local history | [Data Fetcher](notebooks/data/data_fetcher.ipynb) | [Check one day](docs/tutorials/02_downloading_historical_data.md) of candles and ticks. The MT5 downloader requires the supported FTMO clock. |
+| Test the structural S rule | [Strategy Lab](notebooks/backtesting/strategy_lab.ipynb) | [Run a single session](docs/tutorials/03_running_a_backtest.md) using Shared history or paired UTC CSVs. |
+| Inspect the mathematics | [Research notebook guide](notebooks/README.md#mathematical-research) | Choose a subject. Registered reproduction has separate source and data requirements. |
+
+### First run on Windows
+
+1. Install 64-bit CPython 3.11 or 3.12, VS Code and the Python and Jupyter extensions. Choose **Code → Download ZIP** on the revision containing these guides. Extract the whole project and open the inner folder containing `src`, `scripts`, `notebooks` and `requirements-inspection.txt`.
+2. For a fresh installation run the following command once in the VS Code PowerShell terminal. For Python 3.12 change `-3.11` to `-3.12`. If the project already has a working `.venv`, go straight to step 3.
+
+   ```powershell
+   py -3.11 -m scripts.adaptive_runtime --setup-notebook
+   ```
+
+3. After **Setup complete**, open Live Trading. Select the project `.venv` kernel and click **Run All**. Expand **Development diagnostics** in section 2 and select **Offline demo**. Keep the isolated MT5 preview off.
+4. Press **Start model** in section 4, then inspect the [heatmap](docs/tutorials/06_reading_the_probability_heatmap.md) in section 5. Press **Stop** and wait for **STOPPED** before closing the kernel.
+
+Market files stay local. The ordinary backtest uses a single-position account and reports overlapping signals separately. The [results guide](docs/tutorials/04_understanding_backtest_results.md) explains the difference. The twelve registered presets require their own approved inputs. Only separately authorised users should follow the [MT5 indicator instructions](docs/offline_setup.md#mt5-indicator).
 
 ### What the adaptive screen shows
 

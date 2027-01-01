@@ -85,7 +85,14 @@ Open the same project and select the same kernel on later visits. If setup was i
 
 ## Strategy Lab
 
-The read-only [Strategy Lab](../notebooks/backtesting/strategy_lab.ipynb) is separate from the live model. It uses registered historical inputs. A repository download provides the code. The user must separately hold permission and the exact existing research checkpoints. No sample, alternate period or private cache is silently substituted.
+For an ordinary historical simulation, open [Strategy Lab](../notebooks/backtesting/strategy_lab.ipynb) with this project's kernel. Press **Run All**. The ordinary S rule needs a complete compatible day of M1 bid candles and ordered bid/ask quotes. It does not need live monitoring, forecast releases or registered research checkpoints.
+
+- **Shared history** reads the saved external tick folder and matching local candles. [Check coverage in Data Fetcher](tutorials/02_downloading_historical_data.md), then return to Strategy Lab and click **Load dates**.
+- **Paired CSV folder...** must be selected under Dataset before entering the parent folder containing `dataset.json`. See [paired CSV format](tutorials/03_running_a_backtest.md#route-b-paired-csv-files) and [report interpretation](tutorials/04_understanding_backtest_results.md).
+
+### Optional registered research
+
+Only the separate **Open registered research** workflow needs the authorised research archive and original checkpoints described below. The ordinary simulation remains available without them. The twelve registered presets retain their original admission and provenance requirements.
 
 The default data root is VWAP-research-data alongside the project folder. To use a different location, set the existing VWAP_RESEARCH_DATA_DIR to the absolute data root before opening VS Code and restart the kernel. Keep this folder outside the repository. It must contain historical_extension with the admitted ny_0730_1500_v1 archive, plan and register, its sibling geometry_exploratory_v1 and historical_fixed_paths_v1 folders, and structural_proposals_v1.json. Keep the repository's historical_geometry and historical_entry tables intact.
 
