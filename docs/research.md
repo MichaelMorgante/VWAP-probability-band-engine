@@ -211,6 +211,10 @@ The first term measures price retracement and the second centre motion. A gap to
 
 At the local empirical 90% diagnostic, the [observed contact study, `6](../notebooks/research/reference_geometry/adaptive_boundary_research.ipynb) pooled **29,384** supported 60-second outcomes across both sides. Mean signed price retracement was **0.1218** points and mean centre motion **6.1310** points. Together they account for **6.2528** points of mean contraction. Counting apparent returns towards a moving centre would attribute much of the centre's own movement to the market. These are pooled contact observations before trading costs.
 
+![At 30, 60 and 300 seconds, the local centre gap contracts much more than the price retraces.](../artifacts/research_figures/adaptive_boundary/raw_contact_excursion_decomposition.png)
+
+**How much of the gap did price close?** In the lower left panel, the orange circles show signed price retracement for the empirical local levels. The crosses show the reduction in distance to the centre. Their vertical separation measures the contribution from centre motion. The lower right panel shows path extremes. It cannot tell us which extreme came first.
+
 ### What changed when the ghost became local?
 
 In the [matched midpoint comparison, `2](../notebooks/research/reference_geometry/adaptive_boundary_research.ipynb), the original minute Gaussian was translated to the midpoint convention. There were 185,952 common observations over 184 scoring sessions. At nominal 90% occupancy the two constructions gave the following results.
@@ -219,6 +223,10 @@ In the [matched midpoint comparison, `2](../notebooks/research/reference_geometr
 |---|---:|---:|---:|
 | Original Gaussian, translated | 91.8323% | 202.3552 | 219.6316 |
 | Five-second local Gaussian, 60 s mean age and 60 s residual half-life | 90.7799% | 22.2916 | 26.5812 |
+
+![Six geometries compared on the same midpoints. The first and fifth have similar coverage but very different widths and interval scores.](../artifacts/research_figures/adaptive_boundary/matched_geometry_comparison.png)
+
+**Read across the three panels.** Compare the first bar in each panel with the fifth. The two observed coverage rates lie close to the 90% guide, yet the original Gaussian covers a much wider range. The score in the final panel charges for that width as well as for observations outside the interval.
 
 For endpoints $l,u$ and observation $y$, the interval score at miscoverage $\alpha$ adds a penalty for misses to the width.
 
@@ -247,6 +255,10 @@ The units are bid price points. Lower scores reward a distribution that puts mas
 
 The primary reduction was **0.3563%** relative to the benchmark. Eight months favoured the router. The primary and strict populations differ, so compare models within a row. Consecutive 15-minute forecasts overlap. The study resampled paired sessions in blocks, retained the calendar and examined multiple block lengths. Such intervals address dependence under the study design. They cannot undo repeated model selection on development history.
 
+![Monthly M15 route availability, paired forecast score differences and the distribution of realised outcomes across forecast probability deciles.](../artifacts/research_figures/prospective_probability/m15_causal_routing_evidence.png)
+
+**Why do the monthly results vary?** The left panel shows how often the model needed a fallback or had no forecast to issue. In the middle panel, values below zero favour the router. June illustrates why an average gain need not hold every month. On the right, the probability integral transform (PIT) locates each outcome within its forecast distribution, with randomisation at probability atoms. A calibrated distribution should place about 10% of observations in each decile overall. Even a flat histogram can conceal errors within a particular route.
+
 **Follow the denominator.** Of 46,920 scheduled primary origins, 46,309 issued Fine and 607 used fallback. Four were unavailable. Of 46,916 issues, 396 lacked a resolved label, leaving 46,520 paired scores. Only 582 fallback forecasts were scored. On those, the empirical fallback versus same-history Gaussian CRPS interval [−0.8273, 0.2306] includes zero. The overall result supports the standalone route on this population. The fallback-only comparison remains inconclusive.
 
 [Issuance and label support](../artifacts/research_tables/prospective_probability/m15_route_support.csv) · [Mean losses](../artifacts/research_tables/prospective_probability/m15_route_scores.csv) · [Paired intervals](../artifacts/research_tables/prospective_probability/m15_route_intervals.csv) · [Decision criteria and result](../artifacts/research_tables/prospective_probability/m15_route_screen.csv)
@@ -262,6 +274,10 @@ For discrete zone masses $p,q$, total variation is $\tfrac12\sum_j|p_j-q_j|$. Su
 A separate [conditional payoff study, ``30–32](../notebooks/research/execution_and_payoffs/conditional_payoff_research.ipynb) asked whether a volatility adjustment improved a scheduled 15-minute decision. Its joint policy J used a volatility-adjusted payoff law. Its benchmark here stayed flat. The comparison used native quotes, 250 ms latency, 0.5 points of adverse slippage per leg and zero commission.
 
 In the [primary diagnostics](../artifacts/research_tables/conditional_payoff/scale15_primary.csv), row `scale15_J-flat`, 59 of 60 discovery dates were complete, one was unknown and only 25 were informative. Mean incremental value was **−20.2856 points per complete date** and the median was zero. The design required at least 40 informative dates and both simultaneous lower bounds above zero against cash. This policy failed those requirements.
+
+![Policy comparisons against cash and one another. The mean for J versus flat and both lower bounds lie below the zero hurdle.](../artifacts/research_figures/conditional_payoff/scale15.png)
+
+**Read the third row on the left.** The black dot is the mean for J against staying flat. The coloured lines extend from the mean to the simultaneous lower bounds obtained with five-date and ten-date blocks. The purple mark is the required hurdle. Both lower bounds must clear it. The right panel asks a separate question about differences between policies. A policy can beat an alternative while still losing against cash.
 
 This experiment evaluated its own decision rule. It provides no estimate of the return of the heatmap, the ordinary S simulation or discretionary V5. The [structural benchmark](../notebooks/research/execution_and_payoffs/structural_strategy_benchmark_research.ipynb), [ghost opportunities](../notebooks/research/entry_discovery/ghost_opportunity_research.ipynb) and [sequential timing studies](../notebooks/research/entry_discovery/sequential_entry_research.ipynb) document other information sets and opportunity populations. A favourable forecast comparison alone does not identify a viable entry, exit or sizing policy.
 
