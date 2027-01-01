@@ -36,8 +36,8 @@ For a trader executing a large buy order, trading below VWAP can be a favourable
 For price $S_t$ and cumulative traded volume $A_t$ with $A_0=0$ and $A_T>0$, the time-weighted average price (TWAP) gives each instant equal weight. VWAP gives more weight to periods of heavy trading.
 
 $$
-\mathrm{TWAP}_T=\frac{1}{T}\int_0^T S_t\,dt,\qquad
-\mathrm{VWAP}_T=\frac{1}{A_T}\int_0^T S_t\,dA_t.
+\mathrm{TWAP}_T=\frac{1}{T}\int_0^T S_t\thinspace dt,\qquad
+\mathrm{VWAP}_T=\frac{1}{A_T}\int_0^T S_t\thinspace dA_t.
 $$
 
 On the broker feed I observe completed one-minute bid candles and tick counts. For each candle take the typical price $u_i=(H_i+L_i+C_i)/3$ from its high, low and close. The engine uses $w_i=\max(v_i,1)$, where tick volume $v_i$ measures activity. The feed does not identify exchange trade sizes at each price.
@@ -153,7 +153,7 @@ $$
 \left(\sum_j r_j\right)^2=\mathrm{RV}_{t,h}+2\sum_{i<j}r_i r_j.
 $$
 
-Opposing moves can cancel in the second expression. **Activity** reports $\sqrt{\widehat{\mathbb E}_t[\mathrm{RV}_{t,h}]}$ in index points. It gives neither direction nor an interval with specified coverage.
+Opposing moves can cancel in the second expression. **Activity** reports $`\sqrt{\widehat{\mathbb E}_t[\mathrm{RV}_{t,h}]}`$ in index points. It gives neither direction nor an interval with specified coverage.
 
 ### Separating time of day from a change in volatility
 
@@ -224,7 +224,7 @@ For each earlier, complete, reconciled path $i$, normalise the bid displacement 
 $$
 X_i(h)=\frac{Y_{i,h}-S_i}{a_i},\qquad
 \widehat F^P_{t,h}(x)=\frac1N\sum_{i=1}^N
-\mathbf1\!\left\{X_i(h)\le\frac{x-S_t}{a_t}\right\}.
+\mathbf1\negthinspace\left\lbrace X_i(h)\le\frac{x-S_t}{a_t}\right\rbrace.
 $$
 
 The current bid and scale translate these scenarios back into points. The one- and five-minute forecasts use these empirical endpoints. Each historical row retains its identity across horizons.
@@ -245,7 +245,7 @@ $$
 The release fixes the centring, clipping, fitted coefficients and degrees of freedom. For a Student variable $T_\nu$ with $\nu>2$, the variance is $\nu/(\nu-2)$. To give the bid change variance $v_t$, the model uses
 
 $$
-Y_{900}=S_t+\sqrt{v_t\,\frac{\nu_r-2}{\nu_r}}\,T_{\nu_r}.
+Y_{900}=S_t+\sqrt{v_t\thinspace \frac{\nu_r-2}{\nu_r}}\thinspace T_{\nu_r}.
 $$
 
 At equal variance the Student law assigns more probability to sufficiently extreme terminal moves than a Gaussian. The law remains symmetric around the issue bid. A narrowing distribution can make the central cells brighter without adding any upward or downward drift.
@@ -257,13 +257,13 @@ The standalone M15 forecast uses Fine direct when ready, otherwise the common em
 Freeze the structural levels at issue. In the [analytical study](notebooks/research/probability/probability_zone_research.ipynb), the illustrative forecast is centred on the bid close $C_t$ with scale $s_{t,h}$. Express the reference offset and structural width in forecast units as $D=(V_t-C_t)/s_{t,h}$ and $R=\sigma_t/s_{t,h}$. With standardised Student cumulative distribution function $G_\nu$,
 
 $$
-\Pr(V_t-k\sigma_t<Y_h\le V_t+k\sigma_t\mid\mathcal F_t)
+\Pr(V_t-k\sigma_t\lt Y_h\le V_t+k\sigma_t\mid\mathcal F_t)
 =G_\nu(D+kR)-G_\nu(D-kR).
 $$
 
 ![Conditional terminal probability inside green, orange and red pairs as relative displacement and relative width vary](artifacts/research_figures/boundary_probability/structural_probability_surfaces.png)
 
-*Analytical example with a representative 15-minute shape, $\nu=6.195$.* Read down the centre of the green panel. Price stays at VWAP, so $z_t=0$ throughout. Greater forecast dispersion reduces $R$ for a fixed width. The chance of finishing inside green falls even though the structural reading is unchanged.
+*Analytical example with a representative 15-minute shape,* $\nu=6.195$. Read down the centre of the green panel. Price stays at VWAP, so $z_t=0$ throughout. Greater forecast dispersion reduces $R$ for a fixed width. The chance of finishing inside green falls even though the structural reading is unchanged.
 
 More generally, $z_t=-D/R$. A single structural reading fixes a ratio, leaving many possible combinations of offset and width in forecast units. This is why I keep structural distance and prospective probability separate on the display.
 
@@ -278,7 +278,7 @@ At 10:06 New York time, a five-minute forecast issued at 10:00 has expired. The 
 The continuous ranked probability score compares a forecast CDF $F$ with the step function at the observed bid $y$.
 
 $$
-\mathrm{CRPS}(F,y)=\int_{\mathbb R}\left(F(x)-\mathbf1\{y\le x\}\right)^2\,dx.
+\mathrm{CRPS}(F,y)=\int_{\mathbb R}\left(F(x)-\mathbf1\lbrace y\le x\rbrace\right)^2\thinspace dx.
 $$
 
 Its units here are bid points. Lower scores reward concentrating probability near the outcome while penalising misplaced confidence.
@@ -294,8 +294,8 @@ Calibration asks whether events assigned a probability near $p$ occur about a fr
 A bid can hit a target, fall through a stop and finish between them. Even a candle that records both extremes can leave their order unknown. For recorded bid $B$ and fixed barriers $L<U$, define
 
 $$
-\tau_U=\inf\{u>0:B_{t+u}\ge U\},\qquad
-\tau_L=\inf\{u>0:B_{t+u}\le L\}.
+\tau_U=\inf\lbrace u>0:B_{t+u}\ge U\rbrace,\qquad
+\tau_L=\inf\lbrace u>0:B_{t+u}\le L\rbrace.
 $$
 
 Upper first requires $\tau_U<\tau_L$ and $\tau_U<h$. These are competing risks. If the recorded ordering cannot resolve a tie, that probability stays visible. Together the cumulative first-event probabilities and the probability of surviving without a hit satisfy
@@ -349,7 +349,7 @@ In a [separate study over 184 sessions in 2025](notebooks/research/entry_discove
 For each outcome $j$ (target, stop or neither), let $m_j$ be the earlier mean advantage of holding over liquidating in units of the initial scale $s$. The rule estimated
 
 $$
-\widehat C_{15}=s\sum_j \widehat p_j(\mathcal F_{15})\,m_j
+\widehat C_{15}=s\sum_j \widehat p_j(\mathcal F_{15})\thinspace m_j
 $$
 
 and liquidated when $\widehat C_{15}\le0$. Holding the class means fixed across forecasts isolates the contribution of the event probabilities. It also limits the rule. Two stops can have different liquidation prices, even at identical estimated stop probabilities.
@@ -438,7 +438,7 @@ How much is another observation worth when the trade may disappear? I want to st
 
 $$
 V_t(x,q)=\max_{a\in\mathcal A(x,q)}
-\mathbb E_t\!\left[r_t(x,q,a)+V_{t+1}(X_{t+1},Q_{t+1})\right].
+\mathbb E_t\negthinspace\left[r_t(x,q,a)+V_{t+1}(X_{t+1},Q_{t+1})\right].
 $$
 
 Here $x$ describes observable market conditions, $q$ includes inventory and pending commitments, and $r_t$ accounts for immediate net reward. Waiting preserves the option to enter. Holding consumes capacity. I would estimate continuation values numerically on earlier paths and test the resulting policy on later dates, charging execution costs and enforcing terminal liquidation.
@@ -446,7 +446,7 @@ Here $x$ describes observable market conditions, $q$ includes inventory and pend
 A continuous-time extension would require defensible Markov dynamics. For an undiscounted stopping problem with immediate liquidation value $g$, no running reward and a controlled diffusion with generator $\mathcal L^a$, a candidate Hamilton–Jacobi–Bellman obstacle problem is
 
 $$
-\max\left\{g-V,\ \partial_t V+\sup_a\mathcal L^a V\right\}=0,
+\max\left\lbrace g-V,\ \partial_t V+\sup_a\mathcal L^a V\right\rbrace=0,
 \qquad V(T,\cdot)=g(T,\cdot).
 $$
 
